@@ -29,6 +29,7 @@
   "scripts": {
     "dev": "bun --bun vite --config site/vite.config.ts",
     "build": "bun run tools/build.ts",
+    "clean": "rm -rf dist site/dist",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.dev.json",
     "lint": "oxlint src tools site workshop tests",
     "test": "bun test",

@@ -24,6 +24,10 @@ run = "bun run build:site"
 description = "Build the npm package"
 run = "bun run build"
 
+[tasks.clean]
+description = "Remove package and documentation build outputs"
+run = "bun run clean"
+
 [tasks.test]
 description = "Run the plate tests"
 run = "bun test"
