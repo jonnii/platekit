@@ -43,7 +43,7 @@ export default function ComparisonOverview() {
         the frame contributes at most 20%. Shape measures matching edges. Color measures area-wide pixel agreement,
         while Background measures color in smooth reference areas, including gradients and solid shapes. Colors are not calibrated.
         These are comparison metrics, not percentages of visual accuracy. References and text masks affect coverage.
-        Lettering is unscored: review it in the browser pairs below. A dash means no measurable coverage, not a perfect match.
+        Scores can include outlined lettering. Live text, registrations and optional features are excluded. A dash means no measurable coverage.
       </p>
       <div className="mt-4 overflow-x-auto">
         <table className="w-full whitespace-nowrap text-left text-sm">

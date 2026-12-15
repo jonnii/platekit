@@ -1,13 +1,10 @@
-import { referencePath as referenceAssetPath } from "../paths.ts";
 /** Refresh the development dashboard's scores; keep failures visible and unranked. */
 import { execFile } from "node:child_process";
-import { createHash } from "node:crypto";
-import { copyFile, mkdir, readFile, rename, writeFile, access } from "node:fs/promises";
-import { cpus } from "node:os";
+import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { cpus, tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 import { PLATE_REFERENCES } from "../references.ts";
-import { originalReference } from "../reference-assets.ts";
 import { SCORED_STATES, comparisonDirectory, comparisonFingerprint, comparisonReportPath } from "./store.ts";
 import { comparisonReportSchema, scoresFromReport, type ComparisonEntry, type ComparisonReport } from "./data.ts";
 
@@ -25,28 +22,21 @@ async function compareState(state: string, previous?: ComparisonEntry): Promise<
     console.log(`${state}: unchanged`);
     return previous;
   }
-  const original = originalReference(reference);
-  if (original) {
-    const pixels = await readFile(referenceAssetPath(original.src));
-    if (createHash("sha256").update(pixels).digest("hex") !== original.sha256) {
-      throw new Error(`${state}: preserved reference checksum changed; update its provenance before scoring.`);
-    }
-  }
-  const referenceKey = createHash("sha256").update(JSON.stringify({ reference, original: original?.sha256 })).digest("hex").slice(0, 16);
-  const referencePath = path.join(comparisonDirectory, `${state}-${referenceKey}.jpg`);
+  const directory = await mkdtemp(path.join(tmpdir(), `platekit-${state}-`));
   const slug = `${state.toLowerCase()}-plate`;
+  const args = [`--state=${state}`, `--output-dir=${directory}`];
   const options = { cwd: process.cwd(), timeout: 120_000, maxBuffer: 2 * 1024 * 1024 };
   try {
-    await access(referencePath);
-  } catch {
-    await run(process.execPath, ["run", "tools/artwork/cli/prepare-reference.ts", `--state=${state}`], options);
-    await copyFile(`/tmp/${slug}-reference.jpg`, referencePath);
+    await run(process.execPath, ["run", "tools/artwork/cli/prepare-reference.ts", ...args], options);
+    const crop = path.join(directory, `${slug}-reference.jpg`);
+    await run(process.execPath, ["run", "tools/artwork/cli/compare.ts", ...args, `--reference=${crop}`], options);
+    const report = JSON.parse(await readFile(path.join(directory, `${slug}-report.json`), "utf8"));
+    const scores = scoresFromReport(report, state);
+    console.log(`${state}: ${scores.agreement.pixelAgreement == null ? "unranked" : scores.agreement.pixelAgreement.toFixed(1) + "%"} feature pixel agreement; ${scores.weakestRegion}`);
+    return { state, status: "ready", fingerprint, scores };
+  } finally {
+    await rm(directory, { recursive: true, force: true });
   }
-  await run(process.execPath, ["run", "tools/artwork/cli/compare.ts", `--state=${state}`, `--reference=${referencePath}`], options);
-  const report = JSON.parse(await readFile(`/tmp/${slug}-report.json`, "utf8"));
-  const scores = scoresFromReport(report, state);
-  console.log(`${state}: ${scores.agreement.pixelAgreement?.toFixed(1) ?? "unranked"}% feature pixel agreement; ${scores.weakestRegion}`);
-  return { state, status: "ready", fingerprint, scores };
 }
 
 /** Bound CPU/memory use while keeping results in registry order, regardless of completion order. */

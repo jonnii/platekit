@@ -12,11 +12,18 @@ const only = process.argv.find((arg) => arg.startsWith("--states="))?.slice(9).t
 const configs = (await readdir(new URL("./artwork/traces/", import.meta.url))).filter((file) => /^[a-z]{2}\.ts$/.test(file))
   .map((file) => file.slice(0, 2)).filter((state) => !only || only.includes(state));
 
+const images = process.argv.filter(arg => arg.startsWith("--image=")).map(arg => arg.slice(8));
+if (only?.some(state => !configs.includes(state))) throw new Error("Unknown trace configuration");
+if (images.length && (!only || configs.length !== 1)) throw new Error("--image requires a single --states=XX");
+
 for (const state of configs) {
   const sources = await loadSources(state);
+  if (images.length && images.length !== sources.length) {
+    throw new Error(`Supply one --image per source in config order (${sources.length} for ${state})`);
+  }
   const exports = [];
-  for (const source of sources) {
-    const bytes = await fetchSource(source);
+  for (const [index, source] of sources.entries()) {
+    const bytes = await fetchSource(source, images[index]);
     const { image, plate } = await sourceImage(source, bytes);
     const { data, info } = await sharp(image).flatten({ background: "#fff" }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
     const toPlate = (px: number, py: number) => [(px - plate.x) * 1000 / plate.width, (py - plate.y) * 500 / plate.height] as const;

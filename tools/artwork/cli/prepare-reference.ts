@@ -1,3 +1,4 @@
+import path from "node:path";
 import { referencePath } from "../paths.ts";
 /**
  * Crop a reference photo down to just the plate, ready for compare-plate.
@@ -11,9 +12,9 @@ import { referencePath } from "../paths.ts";
  *   bun run prepare-plate-reference --state=FL
  *   bun run prepare-plate-reference --state=FL --src=/tmp/my-photo.png
  *
- * Writes /tmp/<state>-plate-reference.jpg, which is what compare-plate expects.
+ * Use --output-dir for isolated runs. The legacy default is /tmp.
  */
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import sharp from "sharp";
 import { PLATE_REFERENCES } from "../references.ts";
@@ -38,6 +39,9 @@ async function main() {
     );
   }
 
+  const directory = argv.find((arg) => arg.startsWith("--output-dir="))?.slice("--output-dir=".length) ?? "/tmp";
+  await mkdir(directory, { recursive: true });
+  const out = path.resolve(directory, `${state.toLowerCase()}-plate-reference.jpg`);
   let input: Buffer;
   const preserved = originalReference(ref);
   if (!srcArg && preserved && !argv.includes("--fetch")) {
@@ -45,7 +49,6 @@ async function main() {
     if (createHash("sha256").update(cropped).digest("hex") !== preserved.sha256) {
       throw new Error(`${state}: preserved reference checksum changed. Update its provenance deliberately before scoring.`);
     }
-    const out = `/tmp/${state.toLowerCase()}-plate-reference.jpg`;
     await writeFile(out, cropped);
     console.log(`Wrote ${out} from the preserved original scoring crop.`);
     return;
@@ -84,7 +87,6 @@ async function main() {
     );
   }
 
-  const out = `/tmp/${state.toLowerCase()}-plate-reference.jpg`;
   const cropped = await sharp(input)
     .extract({
       left: ref.plate.x,

@@ -848,7 +848,7 @@ export async function main() {
   });
 
   formatMetric("Full Plate", fullComparison);
-  formatMetric("All artwork (lettering masked)", structuralComparison);
+  formatMetric("All scored artwork (including eligible outlines)", structuralComparison);
   formatMetric(`Top Band (y=0..${TOP_END})`, topComparison);
   formatMetric("Top Stripes (feature mask)", topStripesComparison);
   formatMetric("Top Wordmark (feature mask)", topWordmarkComparison);

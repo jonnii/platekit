@@ -22,9 +22,16 @@ export async function sourceImage(source: TraceSource, bytes: Buffer) {
   return { image, plate: { x: x * k, y: y * k, width: width * k, height: height * k } };
 }
 
-/** Download a trace source and verify its pinned checksum. */
-export async function fetchSource(source: TraceSource) {
-  const bytes = Buffer.from(await (await fetch(source.url, { headers: { "user-agent": "platekit-trace/1.0 (https://github.com/jonnii/platekit)" } })).arrayBuffer());
+/** Check the original bytes, whether supplied locally or downloaded, before rasterising. */
+export async function fetchSource(source: TraceSource, localPath?: string) {
+  let bytes: Buffer;
+  if (localPath !== undefined) {
+    bytes = await readFile(localPath);
+  } else {
+    const response = await fetch(source.url, { headers: { "user-agent": "platekit-trace/1.0 (https://github.com/jonnii/platekit)" } });
+    if (!response.ok) throw new Error(`HTTP ${response.status} for ${source.url}`);
+    bytes = Buffer.from(await response.arrayBuffer());
+  }
   const sha = createHash("sha256").update(bytes).digest("hex");
   if (sha !== source.sha256) throw new Error(`Unexpected checksum ${sha} for ${source.url}`);
   return bytes;

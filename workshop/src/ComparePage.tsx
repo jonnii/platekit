@@ -29,11 +29,11 @@ export default function ComparePage({ state, plate }: { state?: string; plate?: 
     <div className="min-h-screen bg-zinc-100 p-8 text-zinc-900">
       <h1 className="text-2xl font-bold">Plate redraws — reference vs ours</h1>
       <p className="mt-1 max-w-2xl text-sm text-zinc-600">
-        Left is the cleaned reference with sample registrations, mounting holes,
-        and sticker areas removed using AI where a cleaned copy is available.
-        Right is our artwork at the same width. Scores use the original photos,
-        excluding lettering and optional features. Check lettering in the
-        registration samples below.
+        The left side shows a cleaned reference when available. Some cleaned
+        images retain mounting holes or decals. The right side shows our artwork
+        at the same width. Scores use the original crop and include regions
+        dominated by outlined lettering. Check live text, registrations and
+        optional features visually below.
       </p>
 
       <fieldset className="mt-4 flex flex-wrap items-center gap-4 text-sm">

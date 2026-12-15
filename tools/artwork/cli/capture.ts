@@ -173,15 +173,32 @@ async function main() {
         const rect = document.querySelector('${selector}').getBoundingClientRect();
         return {x: rect.x + scrollX, y: rect.y + scrollY, width: Math.min(rect.width, 980), height: rect.height};
       })()`);
-      const textBounds = await evaluate(`Array.from(document.querySelectorAll('${selector} svg')).map(svg => ({
-        width: svg.getBoundingClientRect().width,
-        texts: Array.from(svg.querySelectorAll('text')).map(text => {
-          const box = text.getBBox();
-          return {text: text.textContent, font: getComputedStyle(text).fontFamily,
-            x: box.x, y: box.y, width: box.width, height: box.height,
-            horizontalOverflow: box.x < -1 || box.x + box.width > 1001};
-        })
-      }))`);
+      // Convert nested run transforms back to the owning SVG's viewBox units.
+      const textBounds = await evaluate(`Array.from(document.querySelectorAll('${selector} svg')).map(svg => {
+        const view = svg.viewBox.baseVal;
+        const inverse = svg.getScreenCTM().inverse();
+        const bounds = node => {
+          const box = node.getBBox();
+          const matrix = inverse.multiply(node.getScreenCTM());
+          const corners = [box.x, box.x + box.width].flatMap(x =>
+            [box.y, box.y + box.height].map(y => new DOMPoint(x, y).matrixTransform(matrix)));
+          const xs = corners.map(p => p.x), ys = corners.map(p => p.y);
+          const x = Math.min(...xs), y = Math.min(...ys), right = Math.max(...xs), bottom = Math.max(...ys);
+          return {x, y, width: right - x, height: bottom - y,
+            horizontalOverflow: x < view.x - 1 || right > view.x + view.width + 1,
+            verticalOverflow: y < view.y - 1 || bottom > view.y + view.height + 1};
+        };
+        return {
+          width: svg.getBoundingClientRect().width,
+          texts: Array.from(svg.querySelectorAll('text')).map(text => ({
+            text: text.textContent, font: getComputedStyle(text).fontFamily, ...bounds(text)
+          })),
+          outlines: Array.from(svg.querySelectorAll('[data-registration], [data-lettering]')).map(group => ({
+            kind: group.hasAttribute('data-registration') ? 'registration' : 'lettering',
+            text: group.dataset.registration ?? group.dataset.lettering, face: group.dataset.face, ...bounds(group)
+          }))
+        };
+      })`);
       const fontStatus = await evaluate(`Array.from(document.fonts).map(face => ({family: face.family, status: face.status}))`);
       const shot = await call("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { ...bounds, scale: 1 } });
       await writeFile(path.join(directory, `${name}.png`), Buffer.from(shot.data as string, "base64"));

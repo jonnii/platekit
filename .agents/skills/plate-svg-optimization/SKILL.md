@@ -11,10 +11,11 @@ Optimize the existing editable React/SVG artwork. Preserve the user's chosen des
 
 Run Bun from the active Platekit checkout root. Discover components through `src/registry.ts` and samples through `tools/artwork/metadata.ts`; include helper artwork such as `MaineIllustration.tsx`. Source file length is misleading because loops expand into hundreds of nodes or long coordinate strings.
 
-Use [the shared audit CLI](../../../tools/artwork/cli/audit.ts) to snapshot rendered SVGs and measure bytes, gzip bytes, element count, path count, and path-data length. Run the package command from the repository root:
+Use [the shared audit CLI](../../../tools/artwork/cli/audit.ts) to snapshot rendered SVGs and measure standalone production ESM and gzip sizes alongside SVG bytes, SVG gzip bytes, element count, path count and path-data length. Run the package command from the repository root:
 
 ```bash
-bun run audit-plates --states=IN,NH,MD --output-dir=/tmp/plate-opt-before
+run_dir=$(mktemp -d /tmp/plate-opt.XXXXXX)
+bun run audit-plates --states=IN,NH,MD --output-dir="$run_dir/before" --include-outlines
 ```
 
 Omit `--states` to audit the registry. Choose a fresh task-specific output directory; the helper intentionally refuses to overwrite snapshots. It reads display widths from `tools/artwork/config.ts` and also checks 1000px. Element counts include definitions and do not expand the internal instances of `use`; reduced markup is not proof of less painting. Gzipped SVG savings are not JavaScript bundle savings or measured runtime gains.
@@ -33,17 +34,14 @@ Read [references/findings.md](references/findings.md) for measured successes and
 
 ## Prove preservation
 
-1. Save current components, references, full comparison reports, SVG snapshots, and actual browser captures before editing. Use the working tree rather than assuming `HEAD` is the baseline. `tools/artwork/references.ts` records source dimensions, crop, and design limitations. Preserved original scoring crops are in `references/originals/`, with provenance and checksums in `references/original-references.json`. `bun run prepare-plate-reference --state=IN` selects the matching crop. The `.plate-comparisons/` cache contains prepared references; historical material in `docs/history/reference-material/` is not a current baseline.
-2. Change a coherent visual group. Compare the actual edited component against its saved SVG:
+Use the [shared evidence procedure](../../../docs/artwork-workflow.md) before editing and again for every affected state. For an exact optimization, pass `--require-identical` on the candidate evidence run. A geometry-only audit can pass with a missing wordmark. For standalone SVG verification, run the following against the snapshots above.
 
-   ```bash
-   bun run audit-plates --states=IN,NH,MD --baseline=/tmp/plate-opt-before --output-dir=/tmp/plate-opt-after --require-identical
-   ```
+```bash
+bun run audit-plates --states=IN,NH,MD --baseline="$run_dir/before" --output-dir="$run_dir/after" --include-outlines --require-identical
+```
 
-   The helper strips text for artwork-only raster comparison. Exact pixel equality is the preferred gate for geometry reuse and batching. A failed exact gate is evidence to investigate, not a reason to loosen a threshold. For intentionally approximate precision/contour changes, omit that flag to inspect changed pixel count, maximum channel delta, and mean delta, then evaluate the affected artwork against its reference. Whole-image averages can hide local damage.
-3. Run `bun run compare-plate --state=IN --reference=/tmp/task/IN-reference.jpg --output-dir=/tmp/task/before/IN` before edits and the same command with an `after` output directory afterward. Use `bun run compare-plate:check --baseline=/tmp/task/before/IN/in-plate-report.json --candidate=/tmp/task/after/IN/in-plate-report.json`. Repeat for selected states. Keep source pixels, masks, threshold, alignment, and calibration fixed; never hide changed detail to get a pass. If settings need correction, remeasure both versions under the corrected settings.
-4. Capture the real font-loaded page with `bun run capture-plates --states=IN,NH,MD --output-dir=/tmp/task/browser-before` and again after editing. Inspect reference/SVG pairs at both current display widths with canonical, anonymized, and relevant long registrations. Compare decoded screenshot pixels when claiming browser equality; PNG file hashes can differ solely because of metadata. Mask only unrelated dynamic UI if needed, and disclose it. Text-free raster results do not validate fonts or browser resource behavior.
-5. Run `mise run check` and `git diff --check`. The existing `LicensePlate.test.tsx` covers resource uniqueness and reference resolution for multiple plates; use that coverage for added SVG resources. Avoid tests that merely assert decorative coordinates.
-6. Refresh the dashboard with `bun run compare-plates` after final edits and check selected states have fresh results. Report actual retained savings, exact or approximate pixel differences, reference regression results, browser checks, and remaining fidelity limitations. Stop when the selected optimization is verified.
+The default raster removes grouped lettering and registration along with live text. The outlined mode retains both groups and excludes live text. Neither establishes live text fidelity. Compare decoded browser pixels, inspect intersections and verify both widths. For an intentionally approximate change, omit the exact flag, inspect changed pixels, maximum channel delta and affected close-ups, and verify against the reference. Investigate a failed exact gate instead of relaxing it to claim equality.
 
-The audit helper does not change components, compare reference photographs, validate browser typography, benchmark runtime, or assert that an approximation is visually acceptable. Use the repository's comparison and browser tools for those separate checks.
+For generated lettering, follow the [lettering guide](../plate-improvements/references/lettering.md). Regenerate from source, verify reproducibility and check all affected glyphs and plates. Test per-instance SVG relationships when introducing resources.
+
+Report actual retained changes in SVG bytes, nodes, path data and standalone bundle bytes separately, with gzip where relevant. Bundle measurements include helpers per plate. Avoid summing them to estimate a shared application bundle. Report any raster differences, reference checks and browser limitations. Only claim runtime changes from a benchmark.

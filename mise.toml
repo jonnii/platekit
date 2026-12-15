@@ -60,6 +60,10 @@ run = "bun run compare-plate:check"
 description = "Capture the running comparison page in Chrome; pass --states=GA"
 run = "bun run capture-plates"
 
+[tasks.plate-evidence]
+description = "Capture or compare one plate in a fresh directory"
+run = "bun run plate-evidence"
+
 [tasks.audit-plates]
 description = "Measure SVG complexity; pass --output-dir=... and optionally --states=GA"
 run = "bun run audit-plates"

@@ -39,6 +39,7 @@
     "compare-plates": "bun run tools/artwork/cli/compare-all.ts",
     "capture-plates": "bun run tools/artwork/cli/capture.ts",
     "compare-fonts": "bun run tools/artwork/cli/compare-fonts.ts",
+    "plate-evidence": "bun run tools/artwork/cli/evidence.ts",
     "audit-plates": "bun run tools/artwork/cli/audit.ts",
     "prepack": "bun run build",
     "check": "bun run typecheck && bun run lint && bun test",

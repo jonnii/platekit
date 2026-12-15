@@ -55,8 +55,8 @@ export type PlateProfile = {
   };
   stripeZone?: Rect[];
   /**
-   * Every region that holds text. Excluded from all scoring by default — see
-   * ARTWORK-ONLY MODE at the top of this file.
+   * Regions containing text. The comparator scores whole rectangles dominated
+   * by outlined lettering and masks the remaining ones. See scoredTextRects.
    */
   textRects: Rect[];
   /** Areas expected to be plain white, used to calibrate rendered RGB. */

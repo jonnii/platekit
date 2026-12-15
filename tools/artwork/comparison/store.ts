@@ -1,3 +1,4 @@
+import { plateInputs } from "../plate-inputs.ts";
 import { referencePath } from "../paths.ts";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -20,17 +21,12 @@ export function scoredStateName(state: string): string {
 }
 
 export async function comparisonFingerprint(state: string): Promise<string> {
-  const custom = PLATE_METADATA[state as PlateState];
+  const artwork = await plateInputs(state as PlateState);
   const files = [
-    `src/plates/${custom.file}`,
-    ...(state === "ME" ? ["src/internal/MaineIllustration.tsx"] : []),
-    "src/types.ts",
+    "tools/artwork/plate-inputs.ts",
     "tools/artwork/metadata.ts",
     "tools/artwork/config.ts",
     "tools/artwork/profiles/index.tsx",
-    "src/internal/BaselinePlate.tsx",
-    "src/internal/PlateFrame.tsx",
-    "src/internal/PlateSvg.tsx",
     "tools/artwork/optional-features.ts",
     "tools/artwork/profiles/initial-states.ts",
     "tools/artwork/comparison/compare.tsx",
@@ -46,6 +42,7 @@ export async function comparisonFingerprint(state: string): Promise<string> {
   ];
   const contents = await Promise.all(files.map((file) => readFile(path.join(process.cwd(), file))));
   const hash = createHash("sha256");
+  for (const [file, bytes] of artwork) hash.update(file).update("\0").update(bytes).update("\0");
   for (const content of contents) hash.update(content);
   const reference = PLATE_REFERENCES.find((ref) => ref.state === state);
   const original = reference && originalReference(reference);

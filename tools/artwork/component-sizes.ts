@@ -8,13 +8,13 @@ export type ComponentSize = { bytes: number; gzipBytes: number };
 export type ComponentSizes = Record<PlateState, ComponentSize>;
 
 /** Standalone production ESM bundles; shared helpers are counted in each plate. */
-export async function measureComponentSizes() {
+export async function measureComponentSizes<T extends PlateState = PlateState>(states?: readonly T[]) {
   const root = fileURLToPath(new URL("../../", import.meta.url));
   const inputs = new Set<string>();
   const sizes = {} as ComponentSizes;
   // Separate builds are essential: Bun's multi-entry build retains exports used
   // by other entries, even with splitting disabled, inflating standalone sizes.
-  await Promise.all(ARTWORK_STATES.map(async state => {
+  await Promise.all((states ?? ARTWORK_STATES).map(async state => {
     const build = await Bun.build({
       entrypoints: [resolve(root, "src/plates", PLATE_METADATA[state].file)],
       target: "browser",
@@ -35,7 +35,7 @@ export async function measureComponentSizes() {
     for (const input of Object.keys(build.metafile!.inputs)) inputs.add(resolve(root, input));
   }));
   return {
-    sizes,
+    sizes: sizes as Record<T, ComponentSize>,
     inputs: [...inputs],
   };
 }
