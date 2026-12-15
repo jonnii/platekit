@@ -46,15 +46,16 @@ for (const state of configs) {
         (error: Error | null, output: string) => error ? reject(error) : resolve(output)));
       // potrace emits absolute coordinate pairs; map each into plate units.
       let index = 0, pending = 0;
-      let d = svg.match(/ d="([^"]+)"/)![1]!.replace(/-?\d+(?:\.\d+)?/g, (n) => {
+      const mapped = svg.match(/ d="([^"]+)"/)![1]!.replace(/-?\d+(?:\.\d+)?/g, (n) => {
         if (index++ % 2 === 0) { pending = Number(n); return ""; }
         const [x, y] = toPlate(left + pending, top + Number(n));
         return `${x.toFixed(1)} ${y.toFixed(1)}`;
-      }).replace(/\s+/g, " ").replace(/ ?([MCLZ]) ?/g, "$1").replace(/ ,/g, ",").trim();
+      });
       if (index % 2) throw new Error(`${state} ${name}: odd coordinate count`);
-      if (source.compactPaths) d = compactPathSyntax(d);
+      const d = compactPathSyntax(mapped);
       console.log(`${state.toUpperCase()} ${name}: ${kept.length} components, ${d.length} bytes`);
-      exports.push(`/** ${doc}. */\nexport const ${name} = ${JSON.stringify(d)};`);
+      // Widen the type so tsc doesn't copy the entire path into the declaration file.
+      exports.push(`/** ${doc}. */\nexport const ${name}: string = ${JSON.stringify(d)};`);
     }
   }
 

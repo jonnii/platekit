@@ -124,7 +124,7 @@ export default function BaselinePlate({
 }
 
 export function Pine({ x, y, size, fill = "#174838" }: { x: number; y: number; size: number; fill?: string }) {
-  return <path vectorEffect="non-scaling-stroke" transform={`translate(${x} ${y}) scale(${size / 100})`} fill={fill} d="M0 100 L-4 100 -4 79 -29 83 -18 66 -33 70 -18 50 -26 54 -12 32 -18 35 0 0 17 32 11 31 26 52 18 49 33 70 19 66 31 83 4 79 4 100Z" />;
+  return <path vectorEffect="non-scaling-stroke" transform={`translate(${x} ${y}) scale(${size / 100})`} fill={fill} d="m0 100h-4v-21l-25 4 11-17-15 4 15-20-8 4 14-22-6 3 18-35 17 32-6-1 15 21-8-3 15 21-14-4 12 17-27-4v21Z" />;
 }
 
 export function Star({ x, y, size, fill }: { x: number; y: number; size: number; fill: string }) {

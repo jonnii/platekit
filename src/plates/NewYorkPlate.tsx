@@ -9,29 +9,10 @@ import { TracedLettering } from "../internal/Lettering.js";
 import { NY_MOTTO_FILL, NY_MOTTO_OUTLINE, NY_NAME, NY_STATE } from "../internal/traces/ny.js";
 import { ANTONIO_600 } from "../internal/registrationGlyphs.js";
 
-/** An irregular, tiered conifer silhouette that stays legible at card size. */
-function fir(x: number, base: number, h: number, w: number, key: string) {
-  return (
-    <path
-      key={key}
-      d={`M${x - w * 0.08} ${base} v${-h * 0.1}
-        l${-w * 0.42} ${h * 0.02} l${w * 0.23} ${-h * 0.22}
-        l${-w * 0.13} ${h * 0.02} l${w * 0.22} ${-h * 0.26}
-        l${-w * 0.12} ${h * 0.03} L${x} ${base - h}
-        l${w * 0.25} ${h * 0.47} l${-w * 0.1} ${-h * 0.02}
-        l${w * 0.24} ${h * 0.24} l${-w * 0.13} ${-h * 0.02}
-        l${w * 0.24} ${h * 0.23} l${-w * 0.42} ${-h * 0.01} V${base} Z`}
-    />
-  );
-}
-
 export default function NewYorkPlate({ plate, state = "New York", className, style, ...rest }: PlateProps) {
   const id = useId();
   const navy = "#092b60";
-  const gold = "#f5ad32";
-  const sceneryFar = "#e7f5fa";
-  const sceneryMid = "#9dd6ed";
-  const sceneryNear = "#0a3567";
+  const inset = { x: 24, y: 23.5, width: 952.5, height: 455, rx: PLATE_INSET_RADIUS };
   const formatted = formatNyPlate(plate);
   const combinedReg = `${formatted.left}${formatted.right}`;
 
@@ -49,115 +30,120 @@ export default function NewYorkPlate({ plate, state = "New York", className, sty
       >
         <title>{`${state} license plate: ${plate}`}</title>
         <defs>
-          <linearGradient id={`rim-${id}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#fdfdfc" />
-            <stop offset="0.45" stopColor="#dce0df" />
-            <stop offset="0.55" stopColor="#f7f8f6" />
-            <stop offset="1" stopColor="#e0e3e3" />
+          <linearGradient id={`rim-${id}`} x1="0" y1="0" x2="0.25" y2="1">
+            <stop offset="0" stopColor="#f9faf9" />
+            <stop offset="0.45" stopColor="#edf0ef" />
+            <stop offset="1" stopColor="#e3e6e6" />
           </linearGradient>
-          <linearGradient id={`plateSheen-${id}`} x1="0" y1="0" x2="0.2" y2="1">
-            <stop offset="0" stopColor="#ffffff" />
-            <stop offset="1" stopColor="#f8faf8" />
-          </linearGradient>
-          <linearGradient id={`bandGradient-${id}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
-            <stop offset="0.85" stopColor="#edf7fa" stopOpacity="0.15" />
-            <stop offset="0.9" stopColor="#bee8f7" />
-            <stop offset="1" stopColor="#bee8f7" />
-          </linearGradient>
+          <path id={`fir-${id}`} d="M0 0 L-1 6 L-3 5 L-2 8 L-5 11 L-3 11 L-7 15 L-4 15 L-8 21
+            L-6 20 L-10 25 L-7 24 L-11 30 H11 L7 22 L10 23 L6 17 L8 17 L4 13 L6 12 L2 8 L4 8 L1 5 Z" />
           <linearGradient id={`falls-${id}`} x1="0" y1="0" x2="1" y2="0.2">
-            <stop offset="0" stopColor="#7ec9eb" />
-            <stop offset="0.45" stopColor="#a9e6f6" />
-            <stop offset="1" stopColor="#72bfe3" />
+            <stop offset="0" stopColor="#75c9fa" />
+            <stop offset="0.45" stopColor="#91d5fb" />
+            <stop offset="1" stopColor="#6ab9ed" />
           </linearGradient>
           <filter id={`emboss-${id}`} x="-5%" y="-5%" width="110%" height="110%" colorInterpolationFilters="sRGB">
             <feDropShadow dx="2" dy="2" stdDeviation="1" floodColor="#263f57" floodOpacity="0.28" />
             <feDropShadow dx="-1" dy="-1" stdDeviation="0.5" floodColor="#ffffff" floodOpacity="0.9" />
           </filter>
           <clipPath id={`plateClip-${id}`}>
-            <rect x="24" y="24" width="952" height="454" rx={PLATE_INSET_RADIUS} />
+            <rect {...inset} />
           </clipPath>
         </defs>
 
         {/* Rolled aluminum edge around the inset printed face. */}
         <g id={`canvas-${id}`}>
-          <rect {...PLATE_OUTLINE} fill={`url(#rim-${id})`} stroke="#363e40" strokeWidth="1.5" />
-          <rect x="8" y="8" width="984" height="484" rx={PLATE_OUTLINE.rx} fill={`url(#plateSheen-${id})`} stroke="#ffffff" strokeWidth="3" />
+          <rect {...PLATE_OUTLINE} fill="#fff" stroke="#555a5b" strokeWidth="1.5" />
+          <rect x="11" y="11" width="978" height="479" rx={PLATE_OUTLINE.rx} fill={`url(#rim-${id})`} />
         </g>
         <g clipPath={`url(#plateClip-${id})`}>
+          <rect {...inset} fill="#fff" />
           <g id={`accent-top-${id}`} fill={navy}>
-            <path d="M24 74 H248 V77 H24 Z M752 74 H976 V77 H752 Z" />
-            <path d="M24 83 H248 V97 H24 Z M752 83 H976 V97 H752 Z" fill={gold} />
+            <path d="M24 74 H246 L249 77.5 H24 Z M754 74 H976 V77.5 H751 Z" />
+            <path d="M24 83 H248 V98 H24 Z M752 83 H976 V98 H752 Z" fill="#fbaa26" />
           </g>
 
           {/* Niagara, the Adirondacks, New York Harbor, and Montauk, west to east.
               Reference: https://dmv.ny.gov/plates/excelsior-plates */}
           <g id={`landscape-${id}`}>
-            <rect x="20" y="372" width="960" height="106" fill={`url(#bandGradient-${id})`} />
-            <g fill={sceneryFar}>
-              <path d="M20 426 L74 416 L104 421 L132 413 L160 420 L184 410 L206 415 L229 407 L257 417 L282 413 L307 424 L340 419 L381 433 L410 442 L20 467 Z" />
-              <path d="M95 461 L140 420 L168 428 L195 428 L219 423 L250 413 L279 423 L305 433 L344 442 L379 460 L406 467 H95 Z" fill="#d4f0fa" />
-              <path d="M160 408 l12 -7 8 3 9 -8 7 4 9 -3 13 11 Z M355 407 l16 -8 11 2 9 -6 16 4 14 -2 17 10 Z" />
-              <path d="M668 409 l15 -7 10 2 8 -6 9 5 10 -1 17 7 Z M805 414 l12 -8 8 3 9 -6 12 3 8 -1 13 9 Z" />
+            {/* Distant clouds and overlapping Adirondack ridges. */}
+            <g fill="#e5f5fb">
+              <path d="M117 412 Q125 406 133 400 L141 404 L152 396 L162 399 Q171 400 178 409 Z
+                M249 406 L263 397 L270 398 L284 391 L294 396 L300 394 L327 404 Z
+                M653 407 L680 398 L689 401 L702 394 L711 398 L720 394 L750 406 Z
+                M797 411 L816 401 L825 403 L837 399 L855 411 Z M922 449 L949 436 L966 449 Z" />
+              <path d="M110 432 Q147 413 167 425 L180 421 Q196 429 218 420 L240 412 L252 415 L286 428
+                L318 425 L354 438 L394 433 L446 451 H110 Z M435 441 L487 421 L499 426 L512 422 L554 438 Z"
+                fill="#d7f2fc" />
+            </g>
+            <path d="M20 468 Q215 466 407 467 T739 465 L980 462 V480 H20 Z" fill="#b4e3ff" />
+
+            <g id={`nearTrees-${id}`} fill={navy}>
+              <path d="M120 451 Q142 433 164 442 L173 450 L186 452 L195 447 L215 452 Q244 449 277 463 V467 H120 Z" />
+              <use href={`#fir-${id}`} transform="translate(140 421) scale(1.15 1.35)" />
+              <use href={`#fir-${id}`} transform="translate(154 423) scale(1.2 1.1)" />
+              <use href={`#fir-${id}`} transform="translate(162 427) scale(.95 1.1)" />
+              <use href={`#fir-${id}`} transform="translate(177 433) scale(.85)" />
+              <use href={`#fir-${id}`} transform="translate(193 437) scale(.8 .6)" />
+              <use href={`#fir-${id}`} transform="translate(205 442) scale(1 .55)" />
+              <use href={`#fir-${id}`} transform="translate(222 438) scale(.9 .7)" />
+              <use href={`#fir-${id}`} transform="translate(234 444) scale(.8 .6)" />
+              <path d="M236 461 L242 447 L244 452 L246 450 L250 456 L254 452 L255 457 L258 455 L261 459
+                L265 454 L267 460 L270 458 L272 462 L276 460 L277 465 Z" />
             </g>
 
             <g id={`niagara-${id}`}>
-              <path d="M20 399 Q56 394 95 398 L120 400 Q126 414 128 437 L135 461 L112 465 L20 474 Z" fill={`url(#falls-${id})`} />
-              <path d="M20 394 Q45 391 64 392 Q84 390 103 397 Q62 397 20 401 Z" fill={sceneryNear} />
-              <g fill={sceneryNear}>
-                {Array.from({ length: 15 }, (_, n) => {
-                  const heights = [24, 16, 32, 23, 28, 19, 25];
-                  return fir(19 + n * 6.3, 398 + Math.max(0, n - 7) * 0.6, heights[n % heights.length], 9 + n % 4, `head-${n}`);
-                })}
+              <g fill={navy}>
+                <path d="M20 390 L36 384 L47 379 L57 385 L68 382 L73 390 L80 389 Q90 394 105 395 L105 403 H20 Z" />
+                <use href={`#fir-${id}`} transform="translate(29 369) scale(.8 .85)" />
+                <use href={`#fir-${id}`} transform="translate(39 374) scale(.8 .7)" />
+                <use href={`#fir-${id}`} transform="translate(47 366)" />
+                <use href={`#fir-${id}`} transform="translate(56 374) scale(.9 .7)" />
+                <use href={`#fir-${id}`} transform="translate(67 376) scale(.85 .7)" />
               </g>
-              <path d="M20 419 Q26 411 42 411 L62 407 L50 405 Q91 397 120 400 L122 405 Q92 407 74 412 L45 419 L20 438 Z" fill="#c7f1fb" />
-              {/* Uneven dark channels and narrow foam streaks turn over the curved lip. */}
-              {Array.from({ length: 16 }, (_, n) => {
-                const x = 23 + n * 6.2;
-                const top = 432 - n * 1.8 + [4, -4, 1, -7, 3][n % 5];
-                const bottom = 461 + [5, -1, 3, -5, 2, -2][n % 6];
-                const width = [3.8, 1.6, 5.5, 2.2, 4.2][n % 5];
-                return (
-                  <path key={n}
-                    d={`M${x} ${top} Q${x + 2} ${top - 3} ${x + width} ${top + 6} L${x + width + 5} ${bottom} L${x + 3} ${bottom + 1} Q${x + 2} ${top + 15} ${x} ${top} Z`}
-                    fill={n % 3 === 1 ? "#f4fcfd" : sceneryNear}
-                    opacity={n % 3 === 1 ? 0.95 : 0.9}
-                  />
-                );
-              })}
-              <path d="M20 474 Q31 464 43 469 Q54 460 67 465 Q78 454 92 461 Q105 455 117 465 Q129 461 146 474 Z" fill="#eef8fa" />
+              {/* The lip curves away to the right. Sheets of water merge into spray below. */}
+              <path d="M20 400 C60 400 81 394 111 397 Q122 397 123 404 L132 464 L111 471 H20 Z" fill={`url(#falls-${id})`} />
+              <path d="M20 430 Q38 429 34 423 Q28 413 56 412 L71 410 L65 406 Q71 404 99 402 L119 398
+                Q104 408 112 439 L114 460 L78 454 L46 461 L20 452 Z" fill="#bdeaff" />
+              <path fill={navy} d="M23 437 L25 431 L29 451 Q30 428 32 433 L34 449 Q35 428 37 433 L39 460 L24 457 Z
+                M40 422 Q43 414 45 420 L49 436 Q47 414 50 418 L56 450 L57 428 L60 460 L48 464 L44 426 Z
+                M76 415 Q78 410 81 419 L85 432 Q82 410 85 413 L94 458 Q86 446 78 449 Z
+                M94 407 Q100 415 104 455 L101 456 Z M106 406 Q109 401 112 414 L120 461 L113 458 Z
+                M120 399 Q125 407 130 455 L125 438 Z" />
+              <path fill="#fff" d="M40 430 L44 461 L42 459 Z M56 419 L65 460 L61 459 Z M65 417 L72 456 L68 458 Z
+                M71 415 L77 448 L74 451 Z M87 411 L94 433 L98 456 L94 456 Z M100 408 L107 428 L106 442 Z" />
+              <path fill="#fff" d="M38 471 Q43 466 48 466 Q53 459 64 463 Q75 467 86 458 L94 458 Q100 450 111 457
+                Q116 454 122 460 L137 463 Q144 462 153 468 Q142 469 149 473 L136 478 H38 Z" />
             </g>
 
-            <g id={`nearTrees-${id}`} fill={sceneryNear} transform="translate(0 -10)">
-              <path d="M133 467 Q151 455 171 465 Q207 463 236 474 L283 478 H125 Z" />
-              {Array.from({ length: 22 }, (_, n) => {
-                const heights = [33, 23, 40, 28, 21, 31, 19];
-                return fir(138 + n * 6.4, 467 + n * 0.5, heights[n % heights.length] * (1 - n / 36), 10 + n % 4, `near-${n}`);
-              })}
-            </g>
-            <path d="M20 476 Q178 474 302 476 T584 475 T808 474 T980 473 V480 H20 Z" fill={sceneryMid} opacity="0.35" />
-
-            {/* Liberty's raised torch, crown, tablet, robe folds, and pedestal. */}
-            <g id={`liberty-${id}`} transform="translate(756 393)" fill={sceneryNear}>
-              <path d="M-8 55 L-5 44 L-4 32 L-3 25 L1 23 L4 27 L4 42 L7 53 L5 57 H-8 Z" />
-              <path d="M-3 30 L-7 21 L-8 9 L-6 8 L-4 19 L0 25 Z M2 28 L6 26 L8 30 L5 36 L2 37 Z" />
-              <path d="M-8 10 L-9 5 L-8 2 L-7 -2 L-6 2 L-5 5 L-6 10 Z" />
-              <path d="M-3 23 L-5 20 L-2 21 L-3 17 L0 20 L1 16 L2 20 L5 18 L4 22 L6 22 L3 25 H-2 Z" />
-              <path d="M-7 56 H6 V62 L10 73 H13 V79 H19 L30 85 H-31 L-19 80 H-14 V75 H-10 L-8 63 Z" />
-              <path d="M-2 36 L-4 51 M1 39 L3 52 M-4 59 V62 M2 59 V62 M0 71 V75" fill="none" stroke={sceneryMid} strokeWidth="1.2" />
+            {/* Liberty and the windows in the pedestal. */}
+            <g id={`liberty-${id}`} transform="translate(756 393)" fill={navy}>
+              <path d="M-5 11 L-5 5 L-6 4 L-4 -1 L-3 2 L-2 5 H-3 L-2 14 L0 18 L3 20 L6 23
+                L8 21 L10 24 L7 31 L6 43 L9 51 L7 54 H-8 L-5 44 L-4 27 L-6 27 L-5 21 L-6 13 Z" />
+              <path d="M-1 20 L-3 14 L-1 15 L-2 11 L1 13 L2 9 L3 13 L6 11 L5 15 L7 14 L4 19 V22 Z" />
+              <path d="M-8 53 H8 V56 H7 L10 72 H13 V80 L21 81 L34 85 H-29 L-22 81 H-13 V76 H-10 L-7 56 H-8 Z" />
+              <path d="M-4 56 V59 M0 56 V59 M4 56 V59 M0 71 V74" stroke="#d7edff" strokeWidth="2" />
             </g>
 
-            <g id={`skyline-${id}`} transform="translate(812 397)" fill={sceneryNear}>
-              <path d="M0 70 V64 H7 V56 H12 V51 H17 V45 Q20 40 25 45 V41 Q29 37 33 41 V56 H37 V8 Q38 1 43 1 Q48 1 49 8 V54 H52 V37 L56 22 L60 37 V61 H64 V25 L68 15 V6 H69 V15 L73 25 V58 H78 V40 L82 29 L86 40 V58 H91 V54 H102 V59 H108 V65 H113 V70 Z" />
-              <path d="M42 8 V54 M46 11 V55 M56 39 V60 M68 28 V58 M82 43 V61 M22 51 V63 M30 49 V63" stroke={sceneryMid} strokeWidth="1" fill="none" />
-              <path d="M7 66 H18 V60 H26 V66 M36 67 V58 H46 V67 M61 68 V62 H72 V68 M89 67 H104" stroke="#7ab0d0" strokeWidth="2" fill="none" />
+            {/* Manhattan's high towers rise behind the lighter waterfront buildings. */}
+            <g id={`skyline-${id}`} fill={navy}>
+              <path d="M812 466 V460 Q814 455 817 460 H824 V447 Q827 439 834 446 V441 Q838 435 842 441 V451 H844
+                V443 Q847 438 850 443 L851 400 L854 398 L855 389 L856 398 L860 400 L861 440 H862 V434
+                L865 422 L868 434 V448 H871 V419 L874 412 L875 401 L876 412 L879 419 V440 Q883 437 886 441
+                V455 H888 V435 L890 431 L892 416 L894 431 L896 435 V451 L899 449 L902 451 L905 445 H916
+                L920 461 L926 463 V466 Z" />
+              <path fill="#607fb4" d="M851 456 L855 401 L858 455 Z M822 461 V455 H829 V458 H825 V461 Z
+                M833 458 V453 H843 V465 L838 461 V458 Z M858 454 H865 V446 L868 454 V458 H858 Z
+                M870 465 V452 H880 V465 H878 V454 H873 V465 Z M882 465 V456 H888 L889 452 L892 450
+                V460 H896 V450 H899 L901 460 L916 458 V464 Z M907 447 H916 V449 H907 Z" />
+              <path d="M806 466 L819 463 L846 464 L854 461 L869 465 H883 L891 462 H902 L908 460 L948 462
+                L954 469 Q913 471 891 468 L882 466 Z" />
             </g>
-            <g id={`lighthouse-${id}`} transform="translate(932 431) scale(0.8)">
-              <path d="M7 -4 V-17 M1 -2 L-7 -12 M-3 5 L-17 1 M17 5 L31 1 M13 -2 L21 -12" stroke="#d7edf5" strokeWidth="1.2" />
-              <path d="M-9 42 Q3 33 20 41 L30 45 H-14 Z" fill={sceneryNear} />
-              <path d="M0 38 L3 11 H11 L14 38 Z" fill="#f8faf8" stroke={sceneryNear} strokeWidth="1.3" />
-              <path d="M2 23 H12 L13 29 H1 Z M2 8 H12 V12 H2 Z M3 4 L7 0 L11 4 Z" fill={sceneryNear} />
-              <path d="M4 5 H10 V8 H4 Z M6 33 H9 V38 H6 Z" fill={sceneryNear} />
+
+            <g id={`lighthouse-${id}`} transform="translate(937 431)" fill={navy}>
+              <path d="M0 -4 V-17 M-4 -2 L-12 -12 M-8 3 L-20 0 M8 3 L20 0 M4 -2 L12 -12" stroke="#d7edf5" strokeWidth="1.3" />
+              <path d="M-5 31 L-3 8 H3 L5 31 Z" fill="#fff" stroke="#8eaac6" />
+              <path d="M-4 17 H4 V21 H-4 Z M-4 8 L-3 6 H3 L4 8 Z M-3 4 L0 0 L3 4 Z M-1 10 H1 V13 H-1 Z" />
             </g>
           </g>
         </g>
@@ -179,11 +165,14 @@ export default function NewYorkPlate({ plate, state = "New York", className, sty
           )}
         </g>
 
-        <g id={`motto-${id}`}>
-          <TracedLettering text="EXCELSIOR" paths={[{ d: NY_MOTTO_OUTLINE, fill: navy }, { d: NY_MOTTO_FILL, fill: gold }]} />
+        <g id={`motto-${id}`} transform="translate(0.5 0.5)">
+          {/* White separates the gold face from the navy outline even over the mountains. */}
+          <TracedLettering text="EXCELSIOR" paths={[{ d: NY_MOTTO_FILL }]} fill="#ffa719"
+            stroke="#fff" strokeWidth={3} strokeLinejoin="round" paintOrder="stroke" />
+          <path d={NY_MOTTO_OUTLINE} fill={navy} stroke={navy} strokeWidth={0.25} strokeLinejoin="round" fillRule="evenodd" />
         </g>
 
-        <rect x="24" y="24" width="952" height="454" rx={PLATE_INSET_RADIUS} fill="none" stroke={navy} strokeWidth="3" />
+        <rect {...inset} fill="none" stroke="#091b45" strokeWidth="3.5" />
       </PlateSvg>
     </PlateFrame>
   );

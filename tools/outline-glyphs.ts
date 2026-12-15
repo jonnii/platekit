@@ -51,7 +51,7 @@ function outline(font: fontkit.Font, glyphs: fontkit.Glyph[], positions: { xAdva
     x += xAdvance;
     return path;
   }).join("").replace(/-?\d*\.\d+/g, (n) => String(Math.round(Number(n)))).replace(/ (?=-)/g, "");
-  return { d, advance: Math.round(x * scale) };
+  return { d: compactIntegerPath(d), advance: Math.round(x * scale) };
 }
 
 // Registrations use each state's measured probe winner, or Bebas Neue where none beat it.
@@ -70,9 +70,7 @@ for (const id of registrationFaces) {
   const glyphs = chars.map((char) => {
     const glyph = font.glyphForCodePoint(char.codePointAt(0)!);
     const { d, advance } = outline(font, [glyph], [{ xAdvance: glyph.advanceWidth, xOffset: 0, yOffset: 0 }], size);
-    // Antonio is shared by NY and WY; its exact relative encoding is pixel-verified.
-    const path = id === "antonio-600" ? compactIntegerPath(d) : d;
-    return `    ${JSON.stringify(char)}: [${advance}, ${JSON.stringify(path)}],`;
+    return `    ${JSON.stringify(char)}: [${advance}, ${JSON.stringify(d)}],`;
   });
   faces.push(`/** ${id}, scaled ${size.toFixed(3)}× to Bebas Neue's glyph height. */
 export const ${id.toUpperCase().replace(/-/g, "_")}: RegistrationFace = { id: ${JSON.stringify(id)}, glyphs: {

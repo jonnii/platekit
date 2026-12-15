@@ -13,6 +13,10 @@ const manifest = JSON.parse(await readFile("src/fonts/manifest.json", "utf8")) a
 const fontFiles = new Set(["dist/fonts.css", "dist/fonts/NOTICE.md", "dist/fonts/manifest.json", ...manifest.files.map(({ path }) => `dist/fonts/${path}`)]);
 for (const file of files) {
   assert(metadata.has(file) || fontFiles.has(file) || /^dist\/.+\.(?:js|d\.ts)$/.test(file), `Unexpected published file: ${file}`);
+  if (file.startsWith("dist/internal/traces/") && file.endsWith(".d.ts")) {
+    const declaration = await readFile(file, "utf8");
+    assert.doesNotMatch(declaration, /export declare const \w+\s*=\s*["']/, `Duplicate SVG path in ${file}: declare traces as string`);
+  }
 }
 for (const file of fontFiles) assert(files.has(file), `Missing font asset or license: ${file}`);
 for (const { path, sha256 } of manifest.files) {

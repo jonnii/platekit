@@ -1,6 +1,6 @@
 /** Build-time encodings only: these helpers never round coordinates or simplify curves. */
 const command = /^[MmLlHhVvCcSsQqTtAaZz]$/;
-const number = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
+const integer = /^[+-]?\d+$/;
 
 function tokensFor(path: string): string[] | undefined {
   const tokens = path.match(/[MmLlHhVvCcSsQqTtAaZz]|[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/g) ?? [];
@@ -26,7 +26,7 @@ export function compactPathSyntax(path: string): string {
   }).join("");
 }
 
-/** Encode fontkit's explicit absolute integer M/L/Q/C/Z paths as exact relative commands.
+/** Encode absolute integer M/L/Q/C/Z paths as exact relative commands.
  * Other path formats are left intact. All endpoint/control-point arithmetic must be safe integers.
  */
 export function compactIntegerPath(path: string): string {
@@ -34,22 +34,26 @@ export function compactIntegerPath(path: string): string {
   if (!tokens?.length || tokens[0] !== "M") return path;
   const arities: Record<string, number> = { M: 2, L: 2, Q: 4, C: 6, Z: 0 };
   let i = 0, x = 0, y = 0, startX = 0, startY = 0, previous = "", output = "";
+  let implicit = "";
   const encode = ([cmd, values]: [string, number[]]) =>
     (cmd === previous && cmd !== "m" ? (values[0] < 0 ? "" : " ") : cmd) +
     values.join(" ").replace(/ (?=-)/g, "");
   while (i < tokens.length) {
-    const cmd = tokens[i++];
+    const cmd = command.test(tokens[i]) ? tokens[i++] : implicit;
     const count = arities[cmd];
     if (count === undefined) return path;
     if (cmd === "Z") {
       output += "Z";
-      x = startX; y = startY; previous = "Z";
+      x = startX; y = startY; previous = "Z"; implicit = "";
       continue;
     }
     const parameters = tokens.slice(i, i + count);
-    if (parameters.length !== count || parameters.some(value => !number.test(value) || !Number.isSafeInteger(Number(value)))) return path;
+    if (parameters.length !== count || parameters.some(value => !integer.test(value))) return path;
     const values = parameters.map(Number);
+    if (!values.every(Number.isSafeInteger)) return path;
     i += count;
+    // Additional pairs after moveto are lineto, even when separated only by commas.
+    implicit = cmd === "M" ? "L" : cmd;
     const relative = values.map((value, axis) => value - (axis % 2 ? y : x));
     if (!relative.every(Number.isSafeInteger)) return path;
     const candidates: [string, number[]][] = [[cmd.toLowerCase(), relative]];

@@ -54,6 +54,7 @@ describe("LicensePlate component", () => {
     ["OH", "Ohio"],
     ["IL", "Illinois"],
     ["NJ", "New Jersey"],
+    ["NY", "New York"],
   ])("keeps %s SVG resources unique when multiple plates share a page", (state, name) => {
     const html = renderToString(
       <>

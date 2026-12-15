@@ -137,7 +137,7 @@ export default function OhioPlate({ plate, state = "Ohio", className, style, ...
             <circle cx="949" cy="274" r="5" />
             <path d="M946 280 L941 291 L949 296 L948 304 L942 313 M944 292 L938 303 L939 313 M946 283 L954 272" fill="none" strokeWidth="4" strokeLinecap="round" />
             <path d="M938 293 L952 298" strokeWidth="3" />
-            <path d="M960 324 L968 317 L980 320 L986 316 L990 320 L985 329 L979 329 L978 339 L975 339 L975 329 L968 328 L966 337 L963 337 L964 328 L957 326 Z" stroke="none" />
+            <path d="m960 324l8-7 12 3 6-4 4 4-5 9h-6l-1 10h-3v-10l-7-1-2 9h-3l1-9-7-2Z" stroke="none" />
           </g>
 
           {/* Wright Flyer: two cambered wings, struts and fine cross-bracing. */}
