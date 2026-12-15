@@ -4,18 +4,36 @@ From the repository root, run `mise run dev:workshop`, then open http://localhos
 
 ## Compare a change
 
+Use a fresh directory for each run. Start the workshop in another terminal, then collect the accepted working version before editing. Substitute the requested jurisdiction and actual workshop port.
+
 ```sh
-bun run prepare-plate-reference --state=GA
-bun run compare-plate --state=GA --reference=/tmp/ga-plate-reference.jpg --output-dir=/tmp/ga-before
-# Save the working component and browser evidence before editing.
-# After editing, use the same reference and settings:
-bun run compare-plate --state=GA --reference=/tmp/ga-plate-reference.jpg --output-dir=/tmp/ga-after
-bun run compare-plate:check --baseline=/tmp/ga-before/ga-plate-report.json --candidate=/tmp/ga-after/ga-plate-report.json
-bun run compare-plates
+run_dir=$(mktemp -d /tmp/platekit.XXXXXX)
+bun run plate-evidence --state=GA --output-dir="$run_dir/before"
+# After editing, compare against that snapshot.
+bun run plate-evidence --state=GA --output-dir="$run_dir/after" --baseline="$run_dir/before"
 mise run check
+git diff --check
+bun run compare-plates
 ```
 
-Choose fresh task-specific output directories. The comparator overwrites its output files. `compare-plates` refreshes all 51 states and publishes progress into `.plate-comparisons/latest.json`; the workshop's Refresh comparisons button runs the same batch. Stale, missing, and failed results remain visible and unranked.
+`plate-evidence` saves the component and its local imports, relevant configuration, verified crop, report, masks, diff images, SVG and bundle metrics, screenshots, bounds and font status. It refuses to reuse an existing output directory. For a nondefault workshop port, pass the same `--url=http://127.0.0.1:3003` to both commands. Use `--no-browser` for an intermediate measurement and disclose the missing browser evidence. For exact optimizations add `--require-identical` to the candidate command. This additionally checks the outlined SVG at all audit widths and decoded browser screenshots when captured. A passing reference gate alone allows small differences.
+
+Inspect the raw render, scoring mask, largest diff regions, weakest columns and actual workshop samples. Compare feature pixel, shape and color agreement alongside coverage, structural similarity, scenic SSIM and edge F1. Report visible differences at the target sizes. For changes affecting publication, also run `mise run build` and `bun run check:package`.
+
+For individual measurements, the underlying commands accept separate output directories. Keep the same reference for both versions.
+
+```sh
+run_dir=$(mktemp -d /tmp/platekit.XXXXXX)
+bun run prepare-plate-reference --state=GA --output-dir="$run_dir"
+bun run compare-plate --state=GA --reference="$run_dir/ga-plate-reference.jpg" --output-dir="$run_dir/before"
+# After editing
+bun run compare-plate --state=GA --reference="$run_dir/ga-plate-reference.jpg" --output-dir="$run_dir/after"
+bun run compare-plate:check --baseline="$run_dir/before/ga-plate-report.json" --candidate="$run_dir/after/ga-plate-report.json"
+```
+
+The individual prepare and compare commands still default to shared filenames under `/tmp` and can overwrite files. The dashboard batch uses private temporary directories. `compare-plates` refreshes all 51 jurisdictions, publishing progress to `.plate-comparisons/latest.json`. The workshop refresh button runs the same batch. Check each relevant row and compare it with the fresh direct report. A successful batch can contain failed rows. Only fresh ready rows with numeric scores participate in the ranking. Frame-only coverage can leave a ready state unranked.
+
+The dashboard fingerprint includes transitive local artwork inputs. The regression comparison key instead tracks scoring conditions including the original reference pixels and masks. Keep crop, thresholds, calibration, alignment options and exclusions fixed. If the setup was wrong, remeasure both versions after correction. If changing the type of lettering changes coverage, report the new baseline separately and compare matched close-ups. Avoid a numeric improvement claim across different keys.
 
 Reference preparation uses checksummed original crops from this repository when their provenance matches current metadata. `--src=/path/to/full-source.jpg` crops a supplied full image; `--fetch` explicitly downloads the recorded source URL (or reads the preserved local raster for Oregon’s extracted PDF artwork). Both validate the original dimensions and crop. Changing a reference requires updating its provenance and regenerating both before and after reports. Reconstructed cleaned images are never valid scoring inputs.
 
@@ -35,22 +53,27 @@ scoring inputs.
 
 ## Browser and complexity checks
 
-For lettering work, use the [font probe workflow and fixed-reference selections](font-probes.md).
-The workshop covers 15 wordmark/motto probes and registration lettering for all 51 jurisdictions.
+Use `capture-plates` for the real workshop page. Chrome is required. Override detection with `CHROME_BIN` or `--chrome=...`. Pass `--url` for a different workshop origin. For lettering trials, see [font probes](font-probes.md).
 
 ```sh
-bun run capture-plates --states=GA --output-dir=/tmp/ga-browser
-bun run capture-plates --states=FL --mounting-holes=round --registration-sticker-areas --output-dir=/tmp/fl-features-browser
-bun run audit-plates --states=GA --output-dir=/tmp/ga-svg-before
-# After the optimization:
-bun run audit-plates --states=GA --baseline=/tmp/ga-svg-before --output-dir=/tmp/ga-svg-after --require-identical
+run_dir=$(mktemp -d /tmp/platekit.XXXXXX)
+bun run capture-plates --states=GA --output-dir="$run_dir/browser"
+bun run capture-plates --states=FL --mounting-holes=round --registration-sticker-areas --output-dir="$run_dir/features"
+bun run audit-plates --states=GA --include-outlines --output-dir="$run_dir/svg-before"
+# After a lossless optimization
+bun run audit-plates --states=GA --include-outlines --baseline="$run_dir/svg-before" --output-dir="$run_dir/svg-after" --require-identical
 ```
 
-Browser capture needs Chrome (`CHROME_BIN` or `--chrome=...` overrides detection). It saves screenshots, text bounds, and font-loading status. Fonts and original remote photos may need network access; preserved crops and cleaned images are local. The preview includes the originating serial font and loads the other faces from Google Fonts. React component and CSS changes update automatically through Vite. Server and configuration changes restart the development server.
+| Evidence | Coverage and limitations |
+| --- | --- |
+| `compare-plate` | The original crop is the scoring input. Live text and registrations are excluded. Whole text regions dominated by fixed outlines are scored. Inspect `settings.scoredTextRects`. |
+| `audit-plates` | The default artwork mode removes live text and grouped lettering and registrations. Bare paths remain. `--include-outlines` retains both groups and still excludes live text. `--require-identical` compares decoded RGBA pixels at the workshop widths and 1000px. |
+| `capture-plates` | Check the PNG at both widths, the fonts actually used and the canonical, anonymized and custom samples. The text JSON records live text and outlined runs separately, including transformed viewBox bounds and overflow flags. Bounds alone cannot establish readability or absence of overlaps. |
+| `audit.json` | Each snapshot records rendered SVG bytes, gzip bytes, elements, paths and path characters. The separate `bundle` field reports minified standalone production ESM bytes and level-9 gzip bytes including helpers and excluding React and fonts. These figures do not measure runtime performance. |
 
-The audit reports SVG bytes, gzip bytes, nodes, paths, and path-data length at the workshop widths plus 1000px. `--require-identical` checks decoded artwork pixels, excluding text. It does not establish browser typography equality or runtime performance.
+The workshop imports the optional local stylesheet. Registration glyphs use outlines and need no loaded face. An empty live text list can coexist with visible lettering. Check active live faces for fallback. Additional font probe candidates may require network access.
 
-Each command also has a matching mise task; pass script flags after `--`, for example `mise run compare-plate -- --state=GA --reference=/tmp/ga-plate-reference.jpg`.
+Pass mise flags after `--`, for example `mise run plate-evidence -- --state=GA --output-dir="$run_dir/snapshot"`.
 
 ## Reference material and history
 
@@ -58,12 +81,12 @@ Each command also has a matching mise task; pass script flags after `--`, for ex
 - `references/originals/`: 51 preserved scoring crops, including replacements from official samples and issued-plate photographs. `original-references.json` records provenance and checksums.
 - `references/cleaned/`: 51 reconstructed display copies, with source/crop provenance in `cleaned-references.json`.
 - `workshop/public/ny-plate-bg.svg`: legacy New York background asset.
-- `workshop/public/fonts/serial.otf`: originating serial font, development-only.
+- `src/fonts/` and `src/fonts.css` supply the optional local preview faces and notices.
 - `docs/history/reference-material/roasts-comparisons/`: complete historical comparison cache at extraction, including older crop variants and the previous summary. It is archival and never treated as current scores.
 - [Historical plate work](history/plate-comparisons.md): historical plate work, calibration decisions, and known limitations. References to old `/tmp` evidence describe past work; those temporary artifacts are not guaranteed to exist.
-- `.agents/skills/`: repository-local improvement and optimization skills, including measured findings; the audit CLI lives in `tools/artwork/cli/audit.ts`.
+- `.agents/skills/`: repository-local comparison, improvement and optimization skills, including measured findings; the audit CLI lives in `tools/artwork/cli/audit.ts`.
 
-Source code uses the repository's MIT license. Reference photographs, reconstructed derivatives, and the preserved font retain their recorded external provenance; the source-code license does not establish their licensing. They are development material and are excluded from the npm tarball.
+Source code uses the repository's MIT license. The npm package excludes reference photographs and reconstructed derivatives. Their provenance is recorded separately. Redistributable fonts ship with their own licenses and notices.
 
 See [contributing](contributing.md) for repository boundaries and the React development workflow. Shared display widths are in `tools/artwork/config.ts`; development samples and source filenames are in `tools/artwork/metadata.ts`.
 
@@ -77,4 +100,6 @@ bun run tools/trace-lettering.ts --states=TX                                    
 bun run tools/artwork/cli/trace-preview.tsx --state=TX --out=/tmp/tx-trace                            # source vs ours, per traced box
 ```
 
-Put colour cuts at half coverage between ink and background. Use `smooth` (plate units) for photo sources with noisy edges and a lower `minArea` for small text whose dots would otherwise be dropped. A trace that replaces a font wordmark lists its probe id in `replaces`; rerun `tools/outline-glyphs.ts` afterwards. Traced lettering renders through `TracedLettering` (or a `TracedRun` heading/footer on `BaselinePlate`), so the artwork comparator strips it like text; bare traced emblem paths count as artwork and need the regression gate.
+For offline regeneration use `bun run tools/trace-lettering.ts --states=NY --image=/path/to/original.jpg`. Supply the original bytes matching the pinned SHA-256, including the original document for a PDF. Specify one state and repeat `--image` for each source in configuration order. A scoring crop or cleaned image cannot substitute for the pinned source. Check that rerunning the generator reproduces the same output.
+
+Put colour cuts at half coverage between ink and background. Use `smooth` in plate units for noisy photo edges and lower `minArea` for small dots or counters. A trace replacing a font wordmark lists its probe ID in `replaces`. Rerun `bun run tools/outline-glyphs.ts` after changing replacements. The comparator retains fixed outlines and scores eligible regions as described above. Check bare traced emblems in the artwork diff as well.
