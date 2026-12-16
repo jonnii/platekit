@@ -36,6 +36,7 @@
     "prepare-plate-reference": "bun run tools/artwork/cli/prepare-reference.ts",
     "compare-plate": "bun run tools/artwork/cli/compare.ts",
     "compare-plate:check": "bun run tools/artwork/cli/check-regression.ts",
+    "benchmark-plates": "bun run tools/artwork/cli/benchmark.ts",
     "compare-plates": "bun run tools/artwork/cli/compare-all.ts",
     "capture-plates": "bun run tools/artwork/cli/capture.ts",
     "compare-fonts": "bun run tools/artwork/cli/compare-fonts.ts",
@@ -54,7 +55,6 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
     "@types/fontkit": "^2.0.9",
-    "@types/pngjs": "^6.0.5",
     "@types/potrace": "^2.1.5",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.0.0",
@@ -63,7 +63,6 @@
     "fontkit": "^2.0.4",
     "oxlint": "^1.89.0",
     "pixelmatch": "^7.2.0",
-    "pngjs": "^7.0.0",
     "potrace": "^2.1.8",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",

@@ -114,3 +114,17 @@ describe("plate artwork agreement", () => {
     }
   });
 });
+
+it("keeps tolerance searches within each feature even on adjacent edges", async () => {
+  const width = 100;
+  const a = solid(width), b = solid(width);
+  rect(a, width, 0, 0, 49, height);
+  rect(b, width, 0, 0, 51, height);
+  const mask = new Uint8Array(width * height).fill(1);
+  const left = mask.map((_, i) => Number(i % width < 49));
+  const right = left.map(v => 1 - v);
+  const { metrics } = await measureAgreement(a, b, width, height, mask, 0.15,
+    [{ label: "Left", mask: left }, { label: "Right", mask: right }]);
+  expect(metrics.overall.shapeAgreement).toBe(100);
+  expect(metrics.features.map(f => f.shapeAgreement)).toEqual([0, 0]);
+});

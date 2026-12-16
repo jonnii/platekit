@@ -146,11 +146,11 @@ export const PLATE_REFERENCES: PlateReference[] = [
   {
     state: "MD",
     label: "Maryland — Maryland Proud",
-    src: "https://signsandtagsonline.com/cdn/shop/products/custom-maryland-state-license-plate.jpg?v=1588179681&width=1946",
-    image: { w: 1200, h: 1200 },
-    plate: { x: 94, y: 347, w: 1012, h: 506 },
+    src: "https://upload.wikimedia.org/wikipedia/commons/4/41/Maryland_2016_License_Plate.jpg",
+    image: { w: 787, h: 402 },
+    plate: { x: 4, y: 1, w: 778, h: 399 },
     samples: ["1AB2345", "MD*99X"],
-    notes: "Maryland Proud base: off-white field, red calligraphic wordmark with a curled capital M and italic serif lowercase, black serial, and a softly faded, waving state flag. The flag alternates Calvert's black-and-gold pattern with Crossland's red-and-white crosses. The reference's ten-digit serial is excluded from artwork scoring; the lower flag remains measured.",
+    notes: "Maryland Proud issued plate, 2016 series. The registration partially obscures the upper flag and the mounting holes interrupt its lower edge.",
   },
   {
     state: "VA",
@@ -182,11 +182,11 @@ export const PLATE_REFERENCES: PlateReference[] = [
   {
     state: "LA",
     label: "Louisiana — Sportsman's Paradise (pelican)",
-    src: "https://signsandtagsonline.com/cdn/shop/products/louisiana-customized-license-plate.jpg?width=1946",
-    image: { w: 1200, h: 1200 },
-    plate: { x: 95, y: 347, w: 1010, h: 507 },
+    src: "https://upload.wikimedia.org/wikipedia/commons/b/b7/Louisiana_2026_license_plate.jpg",
+    image: { w: 3304, h: 1631 },
+    plate: { x: 50, y: 8, w: 3240, h: 1608 },
     samples: ["123ABC", "LA*99X", "PELICAN123"],
-    notes: "Pelican base: ivory sky fading through cream to salmon, red Louisiana script, and Sportsman’s Paradise at lower left. A brown pelican has a long bill, pale pouch, layered wing and breast feathers, and webbed feet on a weathered piling. Its black inset border, mounting slots, and blank lower-right decal well follow the reference.",
+    notes: "Issued pelican plate photographed in 2026. The screws and dated decal remain. The right registration group obscures part of the wing.",
   },
   {
     state: "MO",
@@ -281,11 +281,11 @@ export const PLATE_REFERENCES: PlateReference[] = [
   {
     state: "DC",
     label: "District of Columbia — End Taxation Without Representation",
-    src: "https://dmv.dc.gov/sites/default/files/dc/sites/dmv/End%20Taxation%20Without%20Representation%20Tag%202.jpg",
-    image: { w: 1232, h: 600 },
-    plate: { x: 0, y: 0, w: 1232, h: 600 },
+    src: "https://upload.wikimedia.org/wikipedia/commons/b/b5/Washington%2C_D.C._license_plate%2C_2017.png",
+    image: { w: 433, h: 214 },
+    plate: { x: 1, y: 0, w: 431, h: 214 },
     samples: ["AB1234", "DC*99X", "CUSTOM12345"],
-    notes: "Official DC DMV sample of the End Taxation Without Representation design. Weak photo: uneven warm lighting, cropped rim and mounting holes obscure footer letters. Do not use the cleanup to infer those letters.",
+    notes: "2017 End Taxation Without Representation plate. Low-resolution source with a more neutral field. Lower mounting holes interrupt the slogan.",
   },
   {
     state: "HI",

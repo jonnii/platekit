@@ -4,6 +4,18 @@ import type { Rect } from "./profiles";
  * Exclude optional hardware from artwork scoring; never score reconstructed pixels.
  */
 export function optionalFeatureRects(state: string): Rect[] {
+  // Large screw heads on the issued Louisiana plate extend beyond the standard slot bounds.
+  if (state === "LA") {
+    const screws = [200, 786].flatMap(cx => [58, 455].map(cy => ({
+      x: cx - 35, y: cy - 33, width: 70, height: 66,
+    })));
+    return [...screws, ...STICKER_AREAS.LA];
+  }
+  if (state === "MD") {
+    return [202, 784].flatMap(cx => [58, 440].map(cy => ({
+      x: cx - 20, y: cy - 20, width: 40, height: 40,
+    })));
+  }
   const round = ["FL", "KS", "OK", "SC", "WY"].includes(state);
   const xs = state === "NY" || state === "TX" ? [180, 768] : round ? [182, 775] : [150, 754];
   const ys = state === "TX" || round ? [22, 424] : state === "NY" ? [33, 424] : [30, 428];
@@ -38,7 +50,7 @@ const STICKER_AREAS: Record<string, Rect[]> = {
   IN: [{ x: 822, y: 384, width: 158, height: 116 }],
   KS: [{ x: 47, y: 33, width: 138, height: 129 }, { x: 815, y: 33, width: 139, height: 129 }],
   KY: [{ x: 245, y: 377, width: 508, height: 86 }],
-  LA: [{ x: 845, y: 372, width: 130, height: 100 }],
+  LA: [{ x: 823, y: 387, width: 146, height: 97 }],
   MA: [{ x: 20, y: 15, width: 140, height: 85 }, { x: 845, y: 12, width: 124, height: 113 }],
   MO: [{ x: 10, y: 15, width: 145, height: 75 }],
   MT: [{ x: 857, y: 23, width: 120, height: 84 }],

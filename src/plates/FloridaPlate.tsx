@@ -11,17 +11,17 @@ import { FL_MOTTO, FL_URL } from "../internal/traces/fl.js";
 
 /**
  * Stipple dots on an orange. The real artwork shades each fruit with a screen of
- * white dots that gets denser toward one shoulder, rather than with a gradient.
+ * light dots that gets denser toward one shoulder.
  * Generated in rings so the spacing stays even and the output is deterministic.
  */
 function stipple(cx: number, cy: number, r: number, fromDeg: number, key: string) {
   const dots = [];
   const rings = 5;
   for (let ring = 0; ring < rings; ring++) {
-    const rr = r * (0.42 + ring * 0.13);
+    const rr = r * (0.48 + ring * 0.1);
     // Outer rings carry more dots, and the arc narrows as it approaches the edge.
     const count = 5 + ring * 2;
-    const spreadDeg = 145 - ring * 7;
+    const spreadDeg = 123 - ring * 6;
     for (let n = 0; n < count; n++) {
       const t = count === 1 ? 0.5 : n / (count - 1);
       const deg = fromDeg - spreadDeg / 2 + t * spreadDeg + Math.sin(n * 7 + ring) * 4;
@@ -33,8 +33,8 @@ function stipple(cx: number, cy: number, r: number, fromDeg: number, key: string
           key={`${key}-${ring}-${n}`}
           cx={(cx + rr * Math.cos(rad)).toFixed(2)}
           cy={(cy + rr * Math.sin(rad)).toFixed(2)}
-          r={1.65 + ((n + ring) % 3) * 0.2}
-          fill="#ffffff"
+          r={1.5 + ((n + ring) % 3) * 0.22}
+          fill="#fff0d9" opacity=".62"
         />,
       );
     }
@@ -47,7 +47,7 @@ function blossom(cx: number, cy: number, scale: number, rotate: number, green: s
   const petals = [0, 72, 144, 216, 288].map((a, i) => (
     <path key={`${key}-p-${a}`} transform={`rotate(${a + i * 3})`}
       d="M-5 -2 C-10 -7 -17 -18 -13 -23 C-15 -29 -6 -32 -2 -29 C4 -33 12 -27 11 -21 C13 -15 6 -8 4 -2 Z"
-      fill="#fff" stroke={green} strokeWidth={1.7} />
+      fill="#f8f8ec" stroke={green} strokeWidth={2.6} />
   ));
   const stamens = [0, 60, 120, 180, 240, 300].map((a, i) => {
     const rad = (a * Math.PI) / 180;
@@ -57,7 +57,7 @@ function blossom(cx: number, cy: number, scale: number, rotate: number, green: s
         key={`${key}-s-${a}`}
         cx={(rr * Math.cos(rad)).toFixed(2)}
         cy={(rr * Math.sin(rad)).toFixed(2)}
-        r={2.4}
+        r={2.8}
         fill={orange}
       />
     );
@@ -65,6 +65,8 @@ function blossom(cx: number, cy: number, scale: number, rotate: number, green: s
   return (
     <g key={key} transform={`translate(${cx} ${cy}) rotate(${rotate}) scale(${scale})`}>
       {petals}
+      <path d="M-14 -19Q-4 -11 0 0Q1 -12 13 -18L5 -3L20 -6L6 2L12 14L0 6L-11 19L-6 3L-20 0L-5 -3Z" fill={green} />
+      <circle r="9" fill={green} />
       {stamens}
     </g>
   );
@@ -72,9 +74,9 @@ function blossom(cx: number, cy: number, scale: number, rotate: number, green: s
 
 export default function FloridaPlate({ plate, state = "Florida", className, style, registrationStickerAreas = false, ...rest }: PlateProps) {
   const id = useId().replace(/:/g, "");
-  const green = "#31684e";
-  const serialGreen = "#00672b";
-  const orange = "#ff7910";
+  const green = "#33745d";
+  const serialGreen = "#1c6956";
+  const orange = "#ff7726";
   const fl = formatFlPlate(plate);
 
   return (
@@ -91,9 +93,14 @@ export default function FloridaPlate({ plate, state = "Florida", className, styl
       >
         <title>Florida</title>
         <defs>
+          <radialGradient id={`flFruit-${id}`} cx=".27" cy=".29" r=".82">
+            <stop stopColor="#ff8a43" />
+            <stop offset=".58" stopColor="#fa7029" />
+            <stop offset="1" stopColor="#e95518" />
+          </radialGradient>
           {/* Keep the screen in plate coordinates so the state does not enlarge its dots. */}
           <pattern id={`flHalftone-${id}`} width="3" height="3" patternUnits="userSpaceOnUse">
-            <rect width="3" height="3" fill="#a4d4c8" />
+            <rect width="3" height="3" fill="#a5d0c8" />
             <path d="M-1 1 L1 -1 M0 3 L3 0 M2 4 L4 2" fill="none" stroke="#1f6b58" strokeWidth="0.8" opacity="0.6" />
           </pattern>
           <linearGradient id={`flRim-${id}`} x1="0" y1="0" x2="1" y2="1">
@@ -103,7 +110,7 @@ export default function FloridaPlate({ plate, state = "Florida", className, styl
             <feDropShadow dx="0" dy="2.2" stdDeviation="0.55" floodColor="#747b71" floodOpacity="0.55" />
           </filter>
         </defs>
-        <rect {...PLATE_OUTLINE} fill="#fff" />
+        <rect {...PLATE_OUTLINE} fill="#fbfbfb" />
         <rect x="7" y="6" width="986" height="487" rx={PLATE_OUTLINE.rx} fill="none" stroke={`url(#flRim-${id})`} strokeWidth="2.4" />
         {registrationStickerAreas && <g data-plate-registration-sticker-area=""><rect x="842" y="19" width="130" height="91" rx="6" fill="#fff" stroke={`url(#flRim-${id})`} strokeWidth="2.6" /></g>}
 
@@ -111,35 +118,35 @@ export default function FloridaPlate({ plate, state = "Florida", className, styl
         <TracedLettering text="MYFLORIDA.COM" fill={green} paths={[{ d: FL_URL }]} />
 
         {/* Panhandle, Atlantic coast, Everglades, and the small arc of the Keys. */}
-        <path d="M262 110 L420 108 L424 120 L498 122 L560 130 L566 114 L575 112 L594 114 L610 124 L615 145
+        <path d="M258 113 L406 109 L413 112 L418 127 L559 133 L563 145 L568 145 L567 123 L573 116 L602 125 L607 145
           L620 165 L625 185 L633 205 L642 225 L649 245 L649 262 L653 275 L663 295 L672 315 L680 335
           L688 355 L691 378 L687 395 L685 415 L672 428 L660 440 L656 455 L648 462 L638 456 L628 444
           L620 434 L605 420 L596 410 L590 398 L588 382 L578 355 L571 338 L563 320 L556 297 L546 272
-          L539 244 L524 217 L505 202 L470 194 L440 192 L420 190 L393 180
-          L386 170 L376 160 L352 152 L330 150 L282 148 L280 135 L273 125 Z
+          L539 244 L524 217 L505 202 L470 194 L447 180 L426 183 L395 199 L386 197 L381 161
+          L370 151 L298 151 L272 162 L274 139 L266 132 Z
           M618 466 L612 470 L605 471 L600 478 L590 481 L598 481 L610 475 L622 471 Z"
           fill={`url(#flHalftone-${id})`} />
 
         <g>
-          <circle cx="564" cy="222" r="56" fill={orange} stroke={green} strokeWidth="2.5" />
-          {stipple(564, 222, 56, -35, "far")}
+          <circle cx="552" cy="232" r="60" fill={`url(#flFruit-${id})`} stroke={green} strokeWidth="2.5" />
+          {stipple(552, 232, 60, -38, "far")}
           {/* Branch and upper leaves sit just above the lower orange. */}
-          <g transform="translate(6 12)">
+          <g transform="translate(5 18)">
           <g fill={green} stroke={green} strokeWidth="1.5">
             <path d="M400 177 Q401 164 410 170 L440 192 L483 215 L518 252 L512 261 L475 222 L433 202 Z" />
-            <path d="M444 190 C436 166 448 149 468 153 C485 157 501 155 514 145 C506 165 493 185 476 193 Z" />
+            <path d="M444 190 C440 161 452 145 468 149 C485 157 501 155 514 145 C506 165 493 185 476 193 Z" />
             <path d="M447 194 C468 179 489 176 505 185 C512 190 518 199 520 210 C494 203 475 217 454 207 Z" />
             <path d="M452 207 C431 198 422 210 419 228 C415 239 409 249 400 257 C423 263 452 247 465 225 Z" />
           </g>
           <g fill="none" stroke="#fff" strokeWidth="1.9" strokeLinecap="round">
             <path d="M444 190 C458 171 489 180 514 145" />
-            <path d="M454 199 C478 198 503 193 520 210" />
+            <path d="M454 199 C478 198 503 193 520 210 M456 207L462 221M434 203L449 204" />
             <path d="M452 209 C436 226 431 249 401 257" />
           </g>
           </g>
-          <ellipse cx="474" cy="329" rx="64" ry="76" fill={orange} stroke={green} strokeWidth="2.5" />
-          {stipple(474, 329, 68, -155, "near")}
-          <g transform="translate(8 6)">
+          <ellipse cx="480" cy="336" rx="75" ry="76" fill={`url(#flFruit-${id})`} stroke={green} strokeWidth="2.5" />
+          {stipple(480, 336, 75, -155, "near")}
+          <g transform="translate(6 13)">
           <path d="M469 252 L463 244 L475 247 L483 239 L484 249 L497 255 L483 255 L471 266 L475 256 L458 259 Z" fill={green} />
           {/* Leaves lie behind the irregular petals, with a few white midribs. */}
           <g fill={green} stroke={green} strokeWidth="1.5">
@@ -151,9 +158,9 @@ export default function FloridaPlate({ plate, state = "Florida", className, styl
           <g fill="none" stroke="#fff" strokeWidth="1.5">
             <path d="M519 242 Q529 254 529 264 M552 279 Q564 263 579 257 M469 312 Q484 319 497 317 M495 364 Q508 350 519 347" />
           </g>
-          {blossom(514, 298, 0.94, -15, green, orange, "b1")}
-          {blossom(565, 309, 0.95, 24, green, orange, "b2")}
-          {blossom(541, 341, 0.98, 8, green, orange, "b3")}
+          {blossom(514, 298, 1.02, -15, green, orange, "b1")}
+          {blossom(565, 309, 1.03, 24, green, orange, "b2")}
+          {blossom(541, 341, 1.04, 8, green, orange, "b3")}
           </g>
         </g>
 

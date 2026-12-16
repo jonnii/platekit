@@ -45,6 +45,22 @@ describe("refined plate lettering", () => {
 });
 
 describe("adopted wordmarks", () => {
+  it.each([["LA", "Louisiana"], ["MD", "Maryland"]])("keeps the full traced %s name independent of registration", (state, name) => {
+    for (const plate of ["", "AB*123", "custom–12345"]) {
+      const html = renderToString(<LicensePlate plate={plate} state={state} />);
+      expect(html.match(/data-lettering="[^"]*" data-face="traced"/g)).toEqual([
+        `data-lettering="${name}" data-face="traced"`,
+      ]);
+    }
+  });
+
+  it.each(["123ABC", "LA*99X", "868 HDM"])("leaves a gap for the pelican on %s", (plate) => {
+    const html = renderToString(<LicensePlate plate={plate} state="LA" />);
+    const runs = registrationRuns(html);
+    expect(runs.map(run => run.text.length)).toEqual([3, 3]);
+    expect(runs[1]!.left - runs[0]!.right).toBeGreaterThan(130);
+  });
+
   it.each(Object.entries(WORDMARKS))("draws %s as an outline, not live text", (key, run) => {
     const html = renderToString(<LicensePlate plate="ABC123" state={key.slice(0, 2)} />);
     expect(html).toContain(`data-lettering="${run.text}"`);

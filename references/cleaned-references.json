@@ -345,22 +345,42 @@
     }
   },
   "MD": {
-    "source": "https://signsandtagsonline.com/cdn/shop/products/custom-maryland-state-license-plate.jpg?v=1588179681&width=1946",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/4/41/Maryland_2016_License_Plate.jpg",
     "image": {
-      "w": 1200,
-      "h": 1200
+      "w": 787,
+      "h": 402
     },
     "plate": {
-      "x": 94,
-      "y": 347,
-      "w": 1012,
-      "h": 506
+      "x": 4,
+      "y": 1,
+      "w": 778,
+      "h": 399
     },
     "src": "/plate-references/cleaned/md.webp",
-    "optionalFeatureCleanup": {
-      "method": "AI image editing",
-      "inputSha256": "1314116e18780ce813c2d3d3e4e32a94f911e62728b7cc2204b65af348da6c68",
-      "sha256": "9587038b22ebbb664af63922eca84894c4c6da6cd50da43d39e5ec5306643905"
+    "serialCleanup": {
+      "method": "AI image editing inside feathered registration regions after resizing the original crop to output dimensions",
+      "inputSha256": "fe6aad326531a012bf2fe8b9b39465db7d272d461caf54544ab7f9bbc3f674da",
+      "sha256": "a8228e0e9078037b0d7315bc7b562835253f796517510359776a414d459a0305",
+      "generatedImage": {
+        "w": 1750,
+        "h": 899
+      },
+      "outputImage": {
+        "w": 778,
+        "h": 399
+      },
+      "prompt": "Edit this supplied Maryland license plate photo. Remove only the large black 7DC0657 serial and its embossing and shadows. Inpaint the light silver white field and softly fading Maryland flag behind those characters. Preserve the exact Maryland script, flag patterns including the red and white crosses and gold and black checks, their positions and their gentle wave, bolt holes, metal rim, colors, lighting and full photo framing. Keep the original aspect ratio, no new elements.",
+      "regions": [
+        [
+          41,
+          122,
+          912,
+          258
+        ]
+      ],
+      "regionUnits": "1000 × 500 plate units",
+      "credit": "Zcarstvnz, hue adjustment by Illegitimate Barrister, CC BY-SA 4.0",
+      "featherInPlateUnits": 8
     }
   },
   "MI": {
@@ -454,22 +474,48 @@
     }
   },
   "LA": {
-    "source": "https://signsandtagsonline.com/cdn/shop/products/louisiana-customized-license-plate.jpg?width=1946",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Louisiana_2026_license_plate.jpg",
     "image": {
-      "w": 1200,
-      "h": 1200
+      "w": 3304,
+      "h": 1631
     },
     "plate": {
-      "x": 95,
-      "y": 347,
-      "w": 1010,
-      "h": 507
+      "x": 50,
+      "y": 8,
+      "w": 3240,
+      "h": 1608
     },
     "src": "/plate-references/cleaned/la.webp",
-    "optionalFeatureCleanup": {
-      "method": "AI image editing",
-      "inputSha256": "5616ceb8430f8bd17b0c0ec09a21c47f84ee5161d5cd4e4da693f109349176f5",
-      "sha256": "91d1a7018bcfe6bf8c029148e762b567b69fbe993225608283478b14a9e80c3b"
+    "serialCleanup": {
+      "method": "AI image editing inside feathered registration regions after resizing the original crop to output dimensions",
+      "inputSha256": "fa75b84954435292c35ad407ac444c9425fe2e4ad79ca445c052c769a472bf1d",
+      "sha256": "4e7d2406fef8916c5c307120adcca661c479548c63727bb5870d82ea91b60b62",
+      "generatedImage": {
+        "w": 1781,
+        "h": 883
+      },
+      "outputImage": {
+        "w": 1500,
+        "h": 744
+      },
+      "prompt": "Edit the supplied Louisiana plate photo. Remove ONLY the large black embossed 868 HDM registration and its shadows, reconstruct the continuous soft gradient and the part of the pale brown pelican wing behind the H. Preserve the pelican exactly including its pose, beak, tail, feet and piling, Louisiana red script, Sportsman's Paradise, decal, screws, metal texture, lighting and full edge framing. Keep the original composition, placement and 2:1 aspect. No new elements.",
+      "regions": [
+        [
+          47,
+          143,
+          385,
+          239
+        ],
+        [
+          564,
+          146,
+          383,
+          244
+        ]
+      ],
+      "regionUnits": "1000 × 500 plate units",
+      "credit": "SuperSonic337, CC0 1.0",
+      "featherInPlateUnits": 8
     }
   },
   "MO": {
@@ -513,7 +559,7 @@
           221
         ]
       ],
-      "notes": "Selected target: Missouri Bicentennial (2018\u2013), replacing the bluebird reference by user decision. State Historical Society of Missouri artwork via Wikimedia Commons. The existing SVG still needs a bicentennial redraw. Cleaned seal details behind the serial are inferred; use the original for evidence.",
+      "notes": "Selected target: Missouri Bicentennial (2018–), replacing the bluebird reference by user decision. State Historical Society of Missouri artwork via Wikimedia Commons. The existing SVG still needs a bicentennial redraw. Cleaned seal details behind the serial are inferred; use the original for evidence.",
       "delivery": "Full-size PNG in the handoff for CO/ID/NV/FL/IL/UT; workshop WebP capped at 1800px wide. Original source pixels retained outside feathered registration regions before display resizing and compression."
     }
   },
@@ -703,48 +749,48 @@
     }
   },
   "DC": {
-    "source": "https://dmv.dc.gov/sites/default/files/dc/sites/dmv/End%20Taxation%20Without%20Representation%20Tag%202.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Washington%2C_D.C._license_plate%2C_2017.png",
     "image": {
-      "w": 1232,
-      "h": 600
+      "w": 433,
+      "h": 214
     },
     "plate": {
-      "x": 0,
+      "x": 1,
       "y": 0,
-      "w": 1232,
-      "h": 600
+      "w": 431,
+      "h": 214
     },
     "src": "/plate-references/cleaned/dc.webp",
     "serialCleanup": {
-      "method": "AI image editing; original pixels restored outside feathered registration regions",
-      "inputSha256": "91081120f51f87b831ce69f53f47a1bb19e0aba73ec8909af7b21c624bf2f306",
-      "sha256": "965e4bd28f224f7d007b358936417d0d821eecb15d1756e2d26f7e9ca42c2e36",
+      "method": "AI image editing inside feathered registration regions after resizing the original crop to output dimensions",
+      "inputSha256": "0aff869a8a4f0ddea207754185b890bfb688a0d7348581f7b6e4e3e43d406791",
+      "sha256": "fc80c3012febfe5cfb52594437cac621de32a155d8be38bb1529b00ed35d357f",
       "generatedImage": {
-        "w": 1797,
-        "h": 875
+        "w": 1780,
+        "h": 884
       },
       "outputImage": {
-        "w": 1232,
-        "h": 600
+        "w": 431,
+        "h": 214
       },
-      "featherInSourcePixels": 15,
-      "prompt": "Use case: precise-object-edit. Edit target: supplied license plate reference. Remove only the six large navy registration letters SAMPLE. Preserve the red three-star/two-bar flag separator, both thin red rules, WASHINGTON, DC, END TAXATION WITHOUT REPRESENTATION, NOT FOR OFFICIAL USE boxes, holes, all lettering exactly, and photographic colors/texture. Do not fix the holes obscuring footer letters. Keep everything else unchanged: exact composition, shapes, colors, texture, lighting, framing, dimensions and aspect ratio. Reconstruct only background pixels hidden by registration. No redesign, no added elements.",
+      "prompt": "Edit the supplied Washington DC license plate image by removing ONLY the large navy registration FN 9713. Preserve the red three stars and two bars between the groups in the exact same position, both red rules, WASHINGTON, DC, END TAXATION WITHOUT REPRESENTATION, sticker boxes and holes unchanged. Fill where the serial was with the existing white background. Preserve original 2:1 photo framing and colors.",
       "regions": [
         [
-          42,
-          130,
-          250,
-          255
+          71,
+          126,
+          228,
+          251
         ],
         [
-          445,
-          130,
-          541,
-          255
+          469,
+          126,
+          436,
+          251
         ]
       ],
-      "notes": "Official DC DMV sample of the End Taxation Without Representation design. Weak photo: uneven warm lighting, cropped rim and mounting holes obscure footer letters. Do not use the cleanup to infer those letters.",
-      "delivery": "Full-size PNG in the handoff for CO/ID/NV/FL/IL/UT; workshop WebP capped at 1800px wide. Original source pixels retained outside feathered registration regions before display resizing and compression."
+      "regionUnits": "1000 × 500 plate units",
+      "credit": "District of Columbia DMV via 15q.net and Wikimedia Commons",
+      "featherInPlateUnits": 8
     }
   },
   "TX": {

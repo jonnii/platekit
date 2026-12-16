@@ -40,6 +40,10 @@ run = "bun run typecheck"
 description = "Lint package code and development tools"
 run = "bun run lint"
 
+[tasks.benchmark-plates]
+description = "Benchmark full and scores-only comparisons with fresh and reused crops"
+run = "bun run benchmark-plates"
+
 [tasks.compare-plates]
 description = "Refresh artwork scores for all plates"
 run = "bun run compare-plates"

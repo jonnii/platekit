@@ -160,10 +160,10 @@ export const PLATE_PROFILES: Record<string, PlateProfile> = {
     render: (plate) => <LouisianaPlate plate={plate} state="Louisiana" />,
     scenicCore: { y0: 125, y1: 488 },
     textRects: [
-      { x: 285, y: 20, width: 480, height: 95 },
-      { x: 55, y: 135, width: 335, height: 227 },
-      { x: 504, y: 135, width: 446, height: 227 },
-      { x: 54, y: 372, width: 440, height: 49 },
+      { x: 260, y: 30, width: 510, height: 105 },
+      { x: 47, y: 143, width: 385, height: 239 },
+      { x: 564, y: 146, width: 383, height: 244 },
+      { x: 54, y: 369, width: 440, height: 70 },
     ],
   },
   MO: {
@@ -236,8 +236,8 @@ export const PLATE_PROFILES: Record<string, PlateProfile> = {
     }),
     // No footer lettering: retain the complete flag beneath the sample serial.
     textRects: [
-      { x: 320, y: 8, width: 390, height: 104 },
-      { x: 40, y: 118, width: 933, height: 266 },
+      { x: 320, y: 8, width: 390, height: 112 },
+      { x: 41, y: 122, width: 912, height: 258 },
     ],
     render: (plate) => <MarylandPlate plate={plate} state="Maryland" />,
   },
@@ -608,7 +608,7 @@ const reviewedTextMasks: Record<string, number[][]> = {
   TX: [[32, 170, 343, 244], [477, 170, 470, 244], [288, 14, 422, 113], [237, 428, 516, 60], [817, 461, 166, 39]],
   MI: [[50, 136, 340, 255], [509, 136, 447, 256], [266, 29, 473, 110], [348, 422, 317, 58], [839, 25, 132, 124]],
   PA: [[55, 131, 355, 244], [477, 121, 465, 258], [247, 41, 506, 69], [319, 396, 373, 72], [30, 27, 152, 98]],
-  DC: [[39, 127, 256, 261], [442, 127, 547, 261], [237, 8, 527, 81], [11, 409, 980, 84], [27, 9, 136, 91], [837, 7, 146, 89]],
+  DC: [[71, 126, 228, 251], [469, 126, 436, 251], [237, 8, 527, 96], [11, 405, 980, 88], [27, 9, 144, 99], [821, 7, 162, 101]],
   VA: [[117, 121, 773, 262], [237, 12, 543, 106], [222, 392, 586, 96], [27, 42, 126, 46], [872, 37, 116, 46]],
   MO: [[49, 117, 383, 272], [581, 117, 340, 272], [336, 24, 316, 80], [406, 385, 192, 46], [49, 18, 155, 67]],
   // These sources use seven-character serials, not the initial ten-character

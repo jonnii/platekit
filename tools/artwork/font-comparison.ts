@@ -67,7 +67,6 @@ function serialRegions(probe: FontProbe): Rect[] {
 const wordRegions: Record<string, Rect> = {
   "nh-new": { x: 350, y: 342, width: 295, height: 64 },
   "nh-hampshire": { x: 278, y: 399, width: 440, height: 80 },
-  "md-name": { x: 433, y: 24, width: 260, height: 85 },
   "ga-motto": { x: 53, y: 52, width: 340, height: 88 },
 };
 

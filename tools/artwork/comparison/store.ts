@@ -34,6 +34,7 @@ export async function comparisonFingerprint(state: string): Promise<string> {
     "tools/artwork/comparison/masks.ts",
     "tools/artwork/comparison/agreement.ts",
     "tools/artwork/comparison/batch.ts",
+    "tools/artwork/comparison/worker.ts",
     "tools/artwork/cli/prepare-reference.ts",
     "tools/artwork/comparison/data.ts",
     "tools/artwork/comparison/store.ts",

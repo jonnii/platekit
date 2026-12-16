@@ -34,11 +34,11 @@ const wordmark = (state: PlateState, suffix: string, text: string, crop: FontPro
 });
 
 export const WORDMARK_PROBES: FontProbe[] = [
-  wordmark("LA", "name", "Louisiana", { x: 270, y: 15, w: 500, h: 110 }, scripts, "Compare the angular L, repeated i strokes and trailing swash. A font alone may not reproduce the custom wordmark."),
+  wordmark("LA", "name", "Louisiana", { x: 270, y: 25, w: 500, h: 110 }, scripts, "Compare the angular L, repeated i strokes and trailing swash. A font alone may not reproduce the custom wordmark."),
   wordmark("SD", "name", "South Dakota", { x: 270, y: 0, w: 470, h: 135 }, scripts, "Compare the large S and D, connected letters and underline. Retain the selected Rushmore base."),
   wordmark("GA", "motto", "Peach State", { x: 45, y: 15, w: 370, h: 130 }, scripts, "Compare with the existing outline applied; the outline changes apparent stroke weight."),
   wordmark("GA", "name", "GEORGIA", { x: 385, y: 25, w: 560, h: 120 }, [...serifs.map((font) => ({ ...font, id: `${font.id}-regular`, weight: 400 })), face("Cinzel"), face("Marcellus")], "Compare the G, R leg, horizontal proportions and thin strokes. Cinzel and Marcellus test the reference’s inscription-style capitals."),
-  wordmark("MD", "name", "aryland", { x: 310, y: 10, w: 400, h: 100 }, italics, "Only ‘aryland’ changes. The custom SVG M stays visible so its join and stroke contrast can be judged."),
+  wordmark("MD", "name", "Maryland", { x: 320, y: 10, w: 360, h: 110 }, italics, "Compare the curled M and the loop of the y with the MVA outline."),
   wordmark("MA", "name", "Massachusetts", { x: 235, y: 10, w: 530, h: 100 }, italics, "Compare the italic M, double s and terminal s."),
   wordmark("MA", "motto", "The Spirit of America", { x: 235, y: 405, w: 535, h: 85 }, italics, "Compare italic rhythm and spacing at both display sizes."),
   wordmark("NV", "name", "NEVADA", { x: 240, y: 20, w: 520, h: 110 }, slabs, "Current Sanchez has only a bundled regular face; the plate requests 900. Compare real bold weights with the existing stroke applied."),
@@ -53,7 +53,8 @@ export const WORDMARK_PROBES: FontProbe[] = [
 
 /** Transcribed from the preserved original images, not the development samples. */
 const referenceSerials: Partial<Record<PlateState, string>> = {
-  CA: "1234567890", FL: "ABC234", KS: "038ADQ2", MD: "1234567890", MI: "BOBSTRUCK",
+  CA: "1234567890", CO: "DIAJ37", DC: "FN9713", FL: "AU86HS", ID: "IDAHO", IL: "DC20314",
+  KS: "038ADQ2", LA: "868HDM", MD: "7DC0657", MI: "BOBSTRUCK",
   MS: "ANYTXT", NM: "ANYTXT", NY: "ABC1234", OK: "ABC123", SC: "999AAA",
   TX: "LHD8448", VA: "1234567890", WY: "0P0000",
 };
@@ -66,9 +67,8 @@ export const FONT_PROBES = [...WORDMARK_PROBES, ...REGISTRATION_PROBES];
 
 /** Explicit provenance avoids treating vendor samples as issued lettering. */
 export function fontReferenceKind(state: PlateState) {
-  if (["NY", "KS", "OK", "SC", "WY"].includes(state)) return "Official agency sample";
-  if (state === "TX") return "Issued plate photograph";
-  if (state === "FL") return "Vendor reference — verify issued lettering";
+  if (["NY", "KS", "OK", "SC", "WY", "ID"].includes(state)) return "Official agency sample";
+  if (["TX", "LA", "MD", "DC", "FL", "CO", "IL"].includes(state)) return "Issued plate photograph";
   return "Novelty reference — issued lettering needs verification";
 }
 

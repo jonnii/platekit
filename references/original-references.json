@@ -200,19 +200,21 @@
     "sha256": "5d4b770bf9dc16afd3a43b19f5595b81a34848b91be3f6267c72ecb4425edfcf"
   },
   "MD": {
-    "source": "https://signsandtagsonline.com/cdn/shop/products/custom-maryland-state-license-plate.jpg?v=1588179681&width=1946",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/4/41/Maryland_2016_License_Plate.jpg",
     "image": {
-      "w": 1200,
-      "h": 1200
+      "w": 787,
+      "h": 402
     },
     "plate": {
-      "x": 94,
-      "y": 347,
-      "w": 1012,
-      "h": 506
+      "x": 4,
+      "y": 1,
+      "w": 778,
+      "h": 399
     },
     "src": "/plate-references/originals/md.jpg",
-    "sha256": "1e504c0d72c1e072a7d620f393301edb178f2d7bd61799a38f96634324c4c75d"
+    "sha256": "fe6aad326531a012bf2fe8b9b39465db7d272d461caf54544ab7f9bbc3f674da",
+    "sourceSha256": "9ad55c7d681816e814fd0fe1bdf0d58eb2120f854eeced7c6afff6e4bce00733",
+    "credit": "Zcarstvnz, hue adjustment by Illegitimate Barrister, CC BY-SA 4.0"
   },
   "VA": {
     "source": "https://www.dmv.virginia.gov/sites/default/files/images/va4loversplate-thumb.jpg",
@@ -271,19 +273,21 @@
     }
   },
   "LA": {
-    "source": "https://signsandtagsonline.com/cdn/shop/products/louisiana-customized-license-plate.jpg?width=1946",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Louisiana_2026_license_plate.jpg",
     "image": {
-      "w": 1200,
-      "h": 1200
+      "w": 3304,
+      "h": 1631
     },
     "plate": {
-      "x": 95,
-      "y": 347,
-      "w": 1010,
-      "h": 507
+      "x": 50,
+      "y": 8,
+      "w": 3240,
+      "h": 1608
     },
     "src": "/plate-references/originals/la.jpg",
-    "sha256": "da9af3e83e9f196a9dae2e4a3593952c7151620754315436d47756cd925b7160"
+    "sha256": "fa75b84954435292c35ad407ac444c9425fe2e4ad79ca445c052c769a472bf1d",
+    "sourceSha256": "bcccb96b127682bb3aa8eac8946788de143e01c4aef9f9d1834beff63908c3b8",
+    "credit": "SuperSonic337, CC0 1.0"
   },
   "MO": {
     "source": "https://upload.wikimedia.org/wikipedia/commons/0/02/Missouri_2021_Bicentennial_License_Plate.png",
@@ -457,20 +461,21 @@
     }
   },
   "DC": {
-    "source": "https://dmv.dc.gov/sites/default/files/dc/sites/dmv/End%20Taxation%20Without%20Representation%20Tag%202.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Washington%2C_D.C._license_plate%2C_2017.png",
     "image": {
-      "w": 1232,
-      "h": 600
+      "w": 433,
+      "h": 214
     },
     "plate": {
-      "x": 0,
+      "x": 1,
       "y": 0,
-      "w": 1232,
-      "h": 600
+      "w": 431,
+      "h": 214
     },
     "src": "/plate-references/originals/dc.jpg",
-    "sha256": "bd1acf59a4d8547bbf4e27734e876d2cf47ff203fdbd1e65eec11f277ac988c8",
-    "sourceSha256": "91081120f51f87b831ce69f53f47a1bb19e0aba73ec8909af7b21c624bf2f306"
+    "sha256": "0aff869a8a4f0ddea207754185b890bfb688a0d7348581f7b6e4e3e43d406791",
+    "sourceSha256": "288315a159a6a6a57256ed7652be16bc7acf1e68befa67ecd4359465a61f05ac",
+    "credit": "District of Columbia DMV via 15q.net and Wikimedia Commons"
   },
   "HI": {
     "source": "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/hawaii-any-text-custom-license-plate.jpg?v=1588173008",

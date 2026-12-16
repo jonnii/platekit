@@ -1,64 +1,125 @@
 /** Refresh the development dashboard's scores; keep failures visible and unranked. */
-import { execFile } from "node:child_process";
+import { execFile, fork, type ChildProcess } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { cpus, tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
-import { PLATE_REFERENCES } from "../references.ts";
+import { originalReference } from "../reference-assets.ts";
+import { referencePath } from "../paths.ts";
+import type { ComparisonJob, ComparisonResult } from "./worker.ts";
+import { PLATE_REFERENCES, type PlateReference } from "../references.ts";
 import { SCORED_STATES, comparisonDirectory, comparisonFingerprint, comparisonReportPath } from "./store.ts";
-import { comparisonReportSchema, scoresFromReport, type ComparisonEntry, type ComparisonReport } from "./data.ts";
+import { comparisonReportSchema, type ComparisonEntry, type ComparisonReport } from "./data.ts";
 
 const run = promisify(execFile);
 
-async function compareState(state: string, previous?: ComparisonEntry): Promise<ComparisonEntry> {
-  const reference = PLATE_REFERENCES.find((ref) => ref.state === state);
-  if (!reference) {
-    console.log(`${state}: reference needed`);
-    return { state, status: "missing-reference", message: "Add a reference and comparison profile." };
+/** Spawn only on a cache miss. Each process handles one comparison at a time. */
+class ComparisonWorker {
+  private child?: ChildProcess;
+
+  close() {
+    this.child?.kill();
+    this.child = undefined;
   }
-  const fingerprint = await comparisonFingerprint(state);
-  // The fingerprint covers the plate, the scoring scripts and the reference, so a match means nothing to redo.
-  if (previous?.status === "ready" && previous.fingerprint === fingerprint) {
-    console.log(`${state}: unchanged`);
-    return previous;
+
+  async score(job: ComparisonJob) {
+    if (!this.child?.connected) {
+      this.child = fork(path.join(import.meta.dir, "worker.ts"), [], { execArgv: [] });
+    }
+    const child = this.child;
+    const result = await new Promise<ComparisonResult>((resolve, reject) => {
+      const timer = setTimeout(() => fail(new Error("Comparison timed out after 120s")), 120_000);
+      const cleanup = () => {
+        clearTimeout(timer);
+        child.off("message", done);
+        child.off("error", fail);
+        child.off("exit", exited);
+      };
+      const done = (message: ComparisonResult) => {
+        cleanup();
+        resolve(message);
+      };
+      const fail = (error: Error) => {
+        cleanup();
+        this.close();
+        reject(error);
+      };
+      const exited = () => fail(new Error("Comparison worker exited unexpectedly"));
+      child.once("message", done);
+      child.once("error", fail);
+      child.once("exit", exited);
+      try {
+        child.send(job);
+      } catch (error) {
+        fail(error instanceof Error ? error : new Error(String(error)));
+      }
+    });
+    if ("error" in result) throw new Error(result.error);
+    return result.scores;
   }
+}
+
+async function measure(reference: PlateReference, worker: ComparisonWorker) {
+  const { state } = reference;
+  const preserved = originalReference(reference);
+  if (preserved) {
+    return worker.score({ state, referencePath: referencePath(preserved.src), sha256: preserved.sha256 });
+  }
+
+  // A new profile may still need to crop its source photo.
   const directory = await mkdtemp(path.join(tmpdir(), `platekit-${state}-`));
-  const slug = `${state.toLowerCase()}-plate`;
-  const args = [`--state=${state}`, `--output-dir=${directory}`];
-  const options = { cwd: process.cwd(), timeout: 120_000, maxBuffer: 2 * 1024 * 1024 };
   try {
-    await run(process.execPath, ["run", "tools/artwork/cli/prepare-reference.ts", ...args], options);
-    const crop = path.join(directory, `${slug}-reference.jpg`);
-    await run(process.execPath, ["run", "tools/artwork/cli/compare.ts", ...args, `--reference=${crop}`], options);
-    const report = JSON.parse(await readFile(path.join(directory, `${slug}-report.json`), "utf8"));
-    const scores = scoresFromReport(report, state);
-    console.log(`${state}: ${scores.agreement.pixelAgreement == null ? "unranked" : scores.agreement.pixelAgreement.toFixed(1) + "%"} feature pixel agreement; ${scores.weakestRegion}`);
-    return { state, status: "ready", fingerprint, scores };
+    await run(process.execPath, ["run", "tools/artwork/cli/prepare-reference.ts", `--state=${state}`, `--output-dir=${directory}`],
+      { timeout: 120_000 });
+    return await worker.score({ state, referencePath: path.join(directory, `${state.toLowerCase()}-plate-reference.jpg`) });
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
 }
 
+async function compareState(
+  state: string, worker: ComparisonWorker, previous?: ComparisonEntry, initial?: PromiseSettledResult<string>,
+): Promise<ComparisonEntry> {
+  const reference = PLATE_REFERENCES.find((ref) => ref.state === state);
+  if (!reference) {
+    console.log(`${state}: reference needed`);
+    return { state, status: "missing-reference", message: "Add a reference and comparison profile." };
+  }
+  if (initial?.status === "rejected") throw initial.reason;
+  const fingerprint = initial?.value ?? await comparisonFingerprint(state);
+  // The fingerprint covers the plate, the scoring scripts and the reference, so a match means nothing to redo.
+  if (previous?.status === "ready" && previous.fingerprint === fingerprint) {
+    console.log(`${state}: unchanged`);
+    return previous;
+  }
+  const scores = await measure(reference, worker);
+  if (fingerprint !== await comparisonFingerprint(state)) throw new Error("Plate inputs changed during comparison. Refresh again.");
+  console.log(`${state}: ${scores.agreement.pixelAgreement == null ? "unranked" : scores.agreement.pixelAgreement.toFixed(1) + "%"} feature pixel agreement; ${scores.weakestRegion}`);
+  return { state, status: "ready", fingerprint, scores };
+}
+
 /** Bound CPU/memory use while keeping results in registry order, regardless of completion order. */
 export async function compareStates(
   states: readonly string[],
-  compare: (state: string) => Promise<ComparisonEntry> = compareState,
+  compare: (state: string, worker: ComparisonWorker, index: number) => Promise<ComparisonEntry> = (state, worker) => compareState(state, worker),
   limit = Math.max(2, cpus().length - 2),
 ): Promise<ComparisonEntry[]> {
   const entries = Array.from<ComparisonEntry>({ length: states.length });
   let next = 0;
   const worker = async () => {
+    const client = new ComparisonWorker();
     while (next < states.length) {
       const index = next++;
       const state = states[index];
       try {
-        entries[index] = await compare(state);
+        entries[index] = await compare(state, client, index);
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
         entries[index] = { state, status: "error", message: message.slice(0, 1200) };
         console.error(`${state}: ${message}`);
       }
     }
+    client.close();
   };
   await Promise.all(Array.from({ length: Math.min(limit, states.length) }, worker));
   return entries;
@@ -89,10 +150,13 @@ export async function main() {
   await mkdir(comparisonDirectory, { recursive: true });
   const previous = await loadPrevious();
   const done = new Map<string, ComparisonEntry>();
-  const entries = await compareStates(SCORED_STATES, async (state) => {
-    const entry = await compareState(state, previous.get(state));
+  // A worker imports all components at startup. Pin inputs before the first
+  // import so edits mid-batch cannot give an old render a new fingerprint.
+  const inputs = await Promise.allSettled(SCORED_STATES.map(comparisonFingerprint));
+  const entries = await compareStates(SCORED_STATES, async (state, worker, index) => {
+    const entry = await compareState(state, worker, previous.get(state), inputs[index]);
     done.set(state, entry);
-    await save(SCORED_STATES.flatMap((s) => done.get(s) ?? previous.get(s) ?? []));
+    if (entry !== previous.get(state)) await save(SCORED_STATES.flatMap((s) => done.get(s) ?? previous.get(s) ?? []));
     return entry;
   });
   await save(entries);

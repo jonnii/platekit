@@ -5,21 +5,23 @@ import PlateSvg, { PLATE_INSET_RADIUS, PLATE_OUTLINE } from "../internal/PlateSv
 import { useId } from "react";
 import { PlateProps } from "../types.js";
 import Registration, { cleanRegistration } from "../internal/Registration.js";
-import Lettering from "../internal/Lettering.js";
-import { MD_NAME } from "../internal/wordmarks.js";
+import { TracedLettering } from "../internal/Lettering.js";
+import { MD_NAME } from "../internal/traces/md.js";
 import { TEKO_500 } from "../internal/registrationGlyphs.js";
 
-const GOLD = "#f4cd1a";
-const BLACK = "#202222";
-const RED = "#b31b35";
-const WHITE = "#f7f7f4";
+const GOLD = "#f1c728";
+const BLACK = "#262224";
+const RED = "#b32639";
+const WHITE = "#efefed";
 type Point = [number, number];
 
 /** Project every heraldic shape through the same cloth folds, including its clips. */
 function clothPoint([x, y]: Point): Point {
+  // The lower Crossland panel bends left where it meets the gold and black quarter.
+  const fold = 30 * Math.exp(-(((x - 250) / 122) ** 2)) * Math.min(1, Math.max(0, (y - 230) / 70));
   return [
-    x + 8 * Math.sin(y / 60 + x / 140),
-    270 + y * 0.5 + 7 * Math.sin(x / 85) + 5 * Math.sin(x / 160 + y / 80),
+    x - fold + 9 * Math.sin((y - 300) / 47 + x / 104) + 5 * Math.sin(x / 43),
+    409 + (y - 300) * 0.58 - 10 * Math.exp(-(((x - 211) / 118) ** 2)) + 3 * Math.sin(x / 89 + y / 55),
   ];
 }
 
@@ -48,17 +50,17 @@ function roundel(x: number, y: number, radius: number) {
 
 function cross(x: number, y: number) {
   const parts = [block(x + 226, y + 30, 48, 240), block(x + 70, y + 126, 360, 48)];
-  for (const [cx, cy] of [[250, 36], [250, 264], [76, 150], [424, 150]]) {
+  for (const [cx, cy] of [[250, 41], [250, 259], [76, 150], [424, 150]]) {
     const vertical = cx === 250;
     parts.push(roundel(x + cx, y + cy, 27));
-    parts.push(roundel(x + cx + (vertical ? -23 : 0), y + cy + (vertical ? 0 : -23), 22));
-    parts.push(roundel(x + cx + (vertical ? 23 : 0), y + cy + (vertical ? 0 : 23), 22));
+    parts.push(roundel(x + cx + (vertical ? -37 : 0), y + cy + (vertical ? 0 : -25), 31));
+    parts.push(roundel(x + cx + (vertical ? 37 : 0), y + cy + (vertical ? 0 : 25), 31));
   }
   return parts.join(" ");
 }
 
 function Calvert({ x, y, id }: { x: number; y: number; id: string }) {
-  const bend = clothPath([[x, y - 80], [x + 500, y + 220], [x + 500, y + 380], [x, y + 80]]);
+  const bend = clothPath([[x, y - 51], [x + 500, y + 249], [x + 500, y + 351], [x, y + 51]]);
   return (
     <g>
       <defs><clipPath id={id}><path d={bend} /></clipPath></defs>
@@ -78,7 +80,7 @@ function Crossland({ x, y, id }: { x: number; y: number; id: string }) {
   return (
     <g>
       {/* All four clips reveal the same warped cross; retain their paint order. */}
-      <defs><path id={`${id}-cross`} d={cross(x + (y ? -30 : 30), y)} /></defs>
+      <defs><path id={`${id}-cross`} d={cross(x, y)} /></defs>
       {[0, 1, 2, 3].map((n) => {
         const red = n === 1 || n === 2;
         const bounds = block(x + n % 2 * 250, y + Math.floor(n / 2) * 150, 250, 150);
@@ -104,25 +106,25 @@ export default function MarylandPlate({ plate, state = "Maryland", className, st
         preserveAspectRatio="xMidYMid meet" style={{ width: "100%", height: "auto" }}>
         <title>{`Maryland license plate: ${plate}`}</title>
         <defs>
-          <clipPath id={`mdFace-${id}`}><rect x="13" y="13" width="974" height="474" rx={PLATE_INSET_RADIUS} /></clipPath>
+          <clipPath id={`mdFace-${id}`}><rect x="23" y="22" width="954" height="458" rx={PLATE_INSET_RADIUS} /></clipPath>
           <linearGradient id={`mdRim-${id}`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#fafbf8" /><stop offset="0.5" stopColor="#e3e6df" /><stop offset="1" stopColor="#fafbf8" />
           </linearGradient>
-          <linearGradient id={`mdFade-${id}`} x1="0" y1="265" x2="0" y2="395" gradientUnits="userSpaceOnUse">
+          <linearGradient id={`mdFade-${id}`} x1="0" y1="275" x2="0" y2="387" gradientUnits="userSpaceOnUse">
             <stop offset="0" stopColor="#000000" /><stop offset="0.35" stopColor="#555555" /><stop offset="0.8" stopColor="#eeeeee" /><stop offset="1" stopColor="#ffffff" />
           </linearGradient>
           <mask id={`mdFlagFade-${id}`} maskUnits="userSpaceOnUse" x="0" y="250" width="1000" height="250">
             <rect x="0" y="250" width="1000" height="250" fill={`url(#mdFade-${id})`} />
           </mask>
-          <linearGradient id={`mdFolds-${id}`} x1="0" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
+          <linearGradient id={`mdFolds-${id}`} x1="0" y1="410" x2="850" y2="-50" gradientUnits="userSpaceOnUse">
             <stop offset="0" stopColor="#ffffff" stopOpacity="0.3" />
             <stop offset="0.12" stopColor="#000000" stopOpacity="0.06" />
-            <stop offset="0.22" stopColor="#ffffff" stopOpacity="0.2" />
-            <stop offset="0.32" stopColor="#000000" stopOpacity="0.24" />
-            <stop offset="0.44" stopColor="#ffffff" stopOpacity="0.05" />
-            <stop offset="0.56" stopColor="#000000" stopOpacity="0.18" />
-            <stop offset="0.69" stopColor="#ffffff" stopOpacity="0.2" />
-            <stop offset="0.83" stopColor="#000000" stopOpacity="0.17" />
+            <stop offset="0.24" stopColor="#ffffff" stopOpacity="0.14" />
+            <stop offset="0.28" stopColor="#110812" stopOpacity="0.38" />
+            <stop offset="0.38" stopColor="#ffffff" stopOpacity="0.07" />
+            <stop offset="0.49" stopColor="#000000" stopOpacity="0.12" />
+            <stop offset="0.59" stopColor="#ffffff" stopOpacity="0.1" />
+            <stop offset="0.64" stopColor="#130306" stopOpacity=".38" />
             <stop offset="0.95" stopColor="#ffffff" stopOpacity="0.1" />
             <stop offset="1" stopColor="#000000" stopOpacity="0.1" />
           </linearGradient>
@@ -143,16 +145,11 @@ export default function MarylandPlate({ plate, state = "Maryland", className, st
             <rect x="0" y="250" width="1000" height="250" fill={`url(#mdFolds-${id})`} />
           </g>
         </g>
-        <g aria-label="Maryland" fill="#951c24">
-          {/* The calligraphic M has a curled entry stroke and upright hairlines. */}
-          <path d="M365 48 C350 33 324 49 335 67 C343 79 363 72 375 54 L395 22 H407 L400 67 L434 22 H447 L426 78 H413 L432 29 L397 78 H386 L391 33 L376 60 C360 89 332 84 326 66 C317 41 349 29 365 43Z" />
-          <path d="M365 47 C375 38 354 33 368 26 C380 20 393 24 405 22" fill="none" stroke="#951c24" strokeWidth="6" strokeLinecap="round" />
-          <Lettering run={MD_NAME} x={442} y={78} fontSize={77} textLength={244} />
-        </g>
+        <TracedLettering text="Maryland" fill="#a42332" paths={[{ d: MD_NAME }]} />
         <Registration face={TEKO_500} text={cleaned} x={500} y={374} textAnchor="middle" fill="#060907"
           fontSize={Math.min(334, 2338 / Math.max(cleaned.length, 1))} width={Math.min(890, cleaned.length * 127)}
           filter={`url(#mdEmboss-${id})`} />
-        <rect x="13" y="13" width="974" height="474" rx={PLATE_INSET_RADIUS} fill="none" stroke="#ffffff" strokeWidth="2" opacity="0.7" />
+        <rect x="23" y="22" width="954" height="458" rx={PLATE_INSET_RADIUS} fill="none" stroke="#bfc1bd" strokeWidth="3" opacity="0.7" />
       </PlateSvg>
     </PlateFrame>
   );

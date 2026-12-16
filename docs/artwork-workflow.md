@@ -31,9 +31,22 @@ bun run compare-plate --state=GA --reference="$run_dir/ga-plate-reference.jpg" -
 bun run compare-plate:check --baseline="$run_dir/before/ga-plate-report.json" --candidate="$run_dir/after/ga-plate-report.json"
 ```
 
-The individual prepare and compare commands still default to shared filenames under `/tmp` and can overwrite files. The dashboard batch uses private temporary directories. `compare-plates` refreshes all 51 jurisdictions, publishing progress to `.plate-comparisons/latest.json`. The workshop refresh button runs the same batch. Check each relevant row and compare it with the fresh direct report. A successful batch can contain failed rows. Only fresh ready rows with numeric scores participate in the ranking. Frame-only coverage can leave a ready state unranked.
+The individual prepare and compare commands still default to shared filenames under `/tmp` and can overwrite files. The dashboard reuses a pool of Bun processes for changed plates. Each worker reads a verified original crop directly and returns scores in memory. New profiles without a preserved crop still use the reference preparation command in a private temporary directory. `compare-plates` refreshes all 51 jurisdictions, publishing progress to `.plate-comparisons/latest.json`. The workshop refresh button runs the same batch. Check each relevant row and compare it with the fresh direct report. A successful batch can contain failed rows. Only fresh ready rows with numeric scores participate in the ranking. Frame-only coverage can leave a ready state unranked.
 
-The dashboard fingerprint includes transitive local artwork inputs. The regression comparison key instead tracks scoring conditions including the original reference pixels and masks. Keep crop, thresholds, calibration, alignment options and exclusions fixed. If the setup was wrong, remeasure both versions after correction. If changing the type of lettering changes coverage, report the new baseline separately and compare matched close-ups. Avoid a numeric improvement claim across different keys.
+The dashboard fingerprint includes transitive local artwork inputs. The regression comparison key tracks the original reference pixels, sample registration, masks, scoring code and settings. Keep crop, thresholds, calibration, alignment options and exclusions fixed. If the setup was wrong, remeasure both versions after correction. If changing the type of lettering changes coverage, report the new baseline separately and compare matched close-ups. Avoid a numeric improvement claim across different keys.
+
+### Run faster experiments
+
+Add `--scores-only` to `compare-plate` for intermediate trials. It writes the same settings, alignment, calibration and metrics to the JSON report and skips PNGs and diff blobs. The regression checker accepts either mode. Use fresh directories and run the full evidence command for the final candidate. Regenerate old baselines when scoring code changes.
+
+```sh
+bun run compare-plate --state=NY --reference=references/originals/ny.jpg --output-dir="$(mktemp -d)" --scores-only
+bun run benchmark-plates --states=NY,ME --runs=5
+```
+
+The benchmark checks metric equality and reports median in-process times for full image output, scores alone, and scoring with a reused reference. It excludes CLI startup, Chrome and the dashboard cache. Use the same machine and inputs when comparing timings.
+
+For a series of drawings in one Bun process, call `prepareComparison(state, referencePath)` from `tools/artwork/comparison/compare.tsx` once. The returned async function accepts an optional `render(plateText)` callback for each candidate and an optional `imageDirectory` for diagnostics. It returns the report in memory. It pins the decoded crop and reuses reference edges until the scoring mask changes. Prepare again after a reference or profile change.
 
 Reference preparation uses checksummed original crops from this repository when their provenance matches current metadata. `--src=/path/to/full-source.jpg` crops a supplied full image; `--fetch` explicitly downloads the recorded source URL (or reads the preserved local raster for Oregon’s extracted PDF artwork). Both validate the original dimensions and crop. Changing a reference requires updating its provenance and regenerating both before and after reports. Reconstructed cleaned images are never valid scoring inputs.
 

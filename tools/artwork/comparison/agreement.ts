@@ -109,78 +109,104 @@ export function featureRegions(state: string, mask: Uint8Array, width: number, h
   return regions;
 }
 
-export async function measureAgreement(
-  reference: Uint8Array, rendered: Uint8Array, width: number, height: number,
-  mask: Uint8Array, threshold: number, regions: FeatureRegion[],
+/** Reuse the reference analysis only while both the crop and scoring mask stay fixed. */
+export async function prepareAgreement(
+  reference: Uint8Array, width: number, height: number, mask: Uint8Array, regions: FeatureRegion[],
 ) {
-  if (mask.length !== width * height || reference.length !== mask.length * 4 || rendered.length !== reference.length) {
+  if (mask.length !== width * height || reference.length !== mask.length * 4) {
     throw new Error("Agreement image and mask dimensions differ");
   }
-  const blur = (raw: Uint8Array) => sharp(Buffer.from(raw), { raw: { width, height, channels: 4 } })
+  const blur = (raw: Uint8Array) => sharp(raw, { raw: { width, height, channels: 4 } })
     .blur(AGREEMENT_SETTINGS.blurSigma).raw().toBuffer();
-  const [refSmooth, renderedSmooth] = await Promise.all([blur(reference), blur(rendered)]);
+  const refSmooth = await blur(reference);
   // Exclude the convolution footprint beside lettering; never create edges by
   // blacking out a text box, or let ignored text match a nearby artwork edge.
   const edgeValid = neighborhood(mask, width, height, 5, true);
   const refEdges = edges(refSmooth, width, height, edgeValid);
-  const renderEdges = edges(renderedSmooth, width, height, edgeValid);
   const detail = neighborhood(refEdges, width, height, AGREEMENT_SETTINGS.detailRadius);
-  const diff = new Uint8Array(reference.length);
-  pixelmatch(reference, rendered, diff, width, height, { threshold, diffMask: true });
-  const mismatch = (i: number) => diff[i * 4 + 3] !== 0;
+  return async (rendered: Uint8Array, threshold: number) => {
+    if (rendered.length !== reference.length) throw new Error("Agreement image and mask dimensions differ");
+    const renderEdges = edges(await blur(rendered), width, height, edgeValid);
+    const diff = new Uint8Array(reference.length);
+    pixelmatch(reference, rendered, diff, width, height, { threshold, diffMask: true });
+    const mismatch = (i: number) => diff[i * 4 + 3] !== 0;
 
-  function measure(region: Uint8Array): AgreementMetric {
-    let pixels = 0, detailPixels = 0, wrongDetail = 0, wrongFlat = 0;
-    let referenceEdges = 0, renderedEdges = 0, matchedReference = 0, matchedRendered = 0;
-    const a = refEdges.map((value, i) => value && region[i] ? 1 : 0);
-    const b = renderEdges.map((value, i) => value && region[i] ? 1 : 0);
-    const refNearby = neighborhood(a, width, height, AGREEMENT_SETTINGS.edgeTolerance);
-    const renderNearby = neighborhood(b, width, height, AGREEMENT_SETTINGS.edgeTolerance);
-    for (let i = 0; i < region.length; i++) {
-      if (!region[i] || !mask[i]) continue;
-      pixels++;
-      if (detail[i]) { detailPixels++; wrongDetail += Number(mismatch(i)); }
-      else wrongFlat += Number(mismatch(i));
-      referenceEdges += a[i]; renderedEdges += b[i];
-      matchedReference += a[i] && renderNearby[i] ? 1 : 0;
-      matchedRendered += b[i] && refNearby[i] ? 1 : 0;
+    function measure(region: Uint8Array): AgreementMetric {
+      let pixels = 0, detailPixels = 0, wrongDetail = 0, wrongFlat = 0;
+      let referenceEdges = 0, renderedEdges = 0, matchedReference = 0, matchedRendered = 0;
+      // Only edge pixels need a tolerance search. Keep matches inside this feature,
+      // even where two regions share a boundary.
+      function nearby(edges: Uint8Array, i: number) {
+        if (edges[i]) return true;
+        const radius = AGREEMENT_SETTINGS.edgeTolerance;
+        const x = i % width, y = Math.floor(i / width);
+        const left = Math.max(0, x - radius), right = Math.min(width - 1, x + radius);
+        for (let row = Math.max(0, y - radius); row <= Math.min(height - 1, y + radius); row++) {
+          for (let j = row * width + left; j <= row * width + right; j++) {
+            if (edges[j] && region[j]) return true;
+          }
+        }
+        return false;
+      }
+      for (let i = 0; i < region.length; i++) {
+        if (!region[i] || !mask[i]) continue;
+        pixels++;
+        if (detail[i]) { detailPixels++; wrongDetail += Number(mismatch(i)); }
+        else wrongFlat += Number(mismatch(i));
+        if (refEdges[i]) {
+          referenceEdges++;
+          if (nearby(renderEdges, i)) matchedReference++;
+        }
+        if (renderEdges[i]) {
+          renderedEdges++;
+          if (nearby(refEdges, i)) matchedRendered++;
+        }
+      }
+      const flat = pixels - detailPixels;
+      // Reference-only weights remain fixed even if a candidate deletes artwork.
+      // Large smooth areas together contribute at most 10% of detailed regions.
+      const flatWeight = detailPixels === 0 ? 1 : Math.min(AGREEMENT_SETTINGS.flatPixelWeight,
+        flat === 0 ? 0 : detailPixels * AGREEMENT_SETTINGS.maxFlatWeightShare / (flat * (1 - AGREEMENT_SETTINGS.maxFlatWeightShare)));
+      const weight = detailPixels + flat * flatWeight;
+      const precision = renderedEdges ? matchedRendered / renderedEdges : 0;
+      const recall = referenceEdges ? matchedReference / referenceEdges : 0;
+      return {
+        pixels, detailPixels, referenceEdges, renderedEdges,
+        pixelAgreement: weight ? 100 * (1 - (wrongDetail + wrongFlat * flatWeight) / weight) : null,
+        colorAgreement: pixels ? 100 * (1 - (wrongDetail + wrongFlat) / pixels) : null,
+        backgroundColorAgreement: flat ? 100 * (1 - wrongFlat / flat) : null,
+        shapeAgreement: referenceEdges + renderedEdges === 0 ? null
+          : precision + recall === 0 ? 0 : 100 * 2 * precision * recall / (precision + recall),
+      };
     }
-    const flat = pixels - detailPixels;
-    // Reference-only weights remain fixed even if a candidate deletes artwork.
-    // Large smooth areas together contribute at most 10% of detailed regions.
-    const flatWeight = detailPixels === 0 ? 1 : Math.min(AGREEMENT_SETTINGS.flatPixelWeight,
-      flat === 0 ? 0 : detailPixels * AGREEMENT_SETTINGS.maxFlatWeightShare / (flat * (1 - AGREEMENT_SETTINGS.maxFlatWeightShare)));
-    const weight = detailPixels + flat * flatWeight;
-    const precision = renderedEdges ? matchedRendered / renderedEdges : 0;
-    const recall = referenceEdges ? matchedReference / referenceEdges : 0;
-    return {
-      pixels, detailPixels, referenceEdges, renderedEdges,
-      pixelAgreement: weight ? 100 * (1 - (wrongDetail + wrongFlat * flatWeight) / weight) : null,
-      colorAgreement: pixels ? 100 * (1 - (wrongDetail + wrongFlat) / pixels) : null,
-      backgroundColorAgreement: flat ? 100 * (1 - wrongFlat / flat) : null,
-      shapeAgreement: referenceEdges + renderedEdges === 0 ? null
-        : precision + recall === 0 ? 0 : 100 * 2 * precision * recall / (precision + recall),
+    const overall = measure(mask);
+    const features = regions.map((region) => ({ label: region.label, frame: Boolean(region.frame), ...measure(region.mask) }))
+      .map((feature) => ({ ...feature, ranked: feature.referenceEdges >= AGREEMENT_SETTINGS.minFeatureEdges }));
+    const frame = features.find((feature) => feature.frame && feature.ranked);
+    const mean = (key: "pixelAgreement" | "shapeAgreement") => {
+      const artwork = features.filter((feature) => !feature.frame && (feature.ranked
+        || key === "shapeAgreement" && feature.renderedEdges >= AGREEMENT_SETTINGS.minFeatureEdges));
+      const measured = artwork.map((feature) => feature[key]).filter((value): value is number => value !== null);
+      if (!measured.length) return null;
+      const average = measured.reduce((sum, value) => sum + value, 0) / measured.length;
+      return frame?.[key] == null ? average
+        : average * (1 - AGREEMENT_SETTINGS.maxFrameWeight) + frame[key] * AGREEMENT_SETTINGS.maxFrameWeight;
     };
-  }
-  const overall = measure(mask);
-  const features = regions.map((region) => ({ label: region.label, frame: Boolean(region.frame), ...measure(region.mask) }))
-    .map((feature) => ({ ...feature, ranked: feature.referenceEdges >= AGREEMENT_SETTINGS.minFeatureEdges }));
-  const frame = features.find((feature) => feature.frame && feature.ranked);
-  const mean = (key: "pixelAgreement" | "shapeAgreement") => {
-    const artwork = features.filter((feature) => !feature.frame && (feature.ranked
-      || key === "shapeAgreement" && feature.renderedEdges >= AGREEMENT_SETTINGS.minFeatureEdges));
-    const measured = artwork.map((feature) => feature[key]).filter((value): value is number => value !== null);
-    if (!measured.length) return null;
-    const average = measured.reduce((sum, value) => sum + value, 0) / measured.length;
-    return frame?.[key] == null ? average
-      : average * (1 - AGREEMENT_SETTINGS.maxFrameWeight) + frame[key] * AGREEMENT_SETTINGS.maxFrameWeight;
+    return { detailMask: detail, metrics: {
+      version: AGREEMENT_VERSION,
+      pixelAgreement: mean("pixelAgreement"), shapeAgreement: mean("shapeAgreement"),
+      colorAgreement: overall.colorAgreement, backgroundColorAgreement: overall.backgroundColorAgreement,
+      coveragePct: 100 * overall.pixels / mask.length,
+      detailSharePct: overall.pixels ? 100 * overall.detailPixels / overall.pixels : 0,
+      overall, features,
+    } };
   };
-  return { detailMask: detail, metrics: {
-    version: AGREEMENT_VERSION,
-    pixelAgreement: mean("pixelAgreement"), shapeAgreement: mean("shapeAgreement"),
-    colorAgreement: overall.colorAgreement, backgroundColorAgreement: overall.backgroundColorAgreement,
-    coveragePct: 100 * overall.pixels / mask.length,
-    detailSharePct: overall.pixels ? 100 * overall.detailPixels / overall.pixels : 0,
-    overall, features,
-  } };
+}
+
+export async function measureAgreement(
+  reference: Uint8Array, rendered: Uint8Array, width: number, height: number,
+  mask: Uint8Array, threshold: number, regions: FeatureRegion[],
+) {
+  const measure = await prepareAgreement(reference, width, height, mask, regions);
+  return measure(rendered, threshold);
 }

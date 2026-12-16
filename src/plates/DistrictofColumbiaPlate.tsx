@@ -7,16 +7,15 @@ import { Star } from "../internal/BaselinePlate.js";
 import { BARLOW_CONDENSED_700, UNITS_PER_EM } from "../internal/registrationGlyphs.js";
 import type { PlateProps } from "../types.js";
 
-const NAVY = "#0b1f66";
-const RED = "#d21f2b";
+const NAVY = "#102c80";
+const RED = "#ce101c";
 const CONDENSED = "var(--font-plate-ny, sans-serif)";
-// Measured on the official DMV sample: SA|MPLE fills x 50–979 (kept inside the 960 frame limit) with caps 241 tall on baseline 377,
-// and the flag starts at the left group's ink (its last advance includes side bearing).
-const LEFT = 50, RIGHT = 960, GAP = 167, FLAG = -2, FLAG_WIDTH = 112, SIZE = 346, BASELINE = 377;
+// The 2017 plate reserves a flag between two letters and four digits.
+const LEFT = 74, RIGHT = 926, GAP = 173, FLAG_WIDTH = 110, SIZE = 314, BASELINE = 362;
 
 const advance = (text: string) => [...text].reduce((sum, char) => sum + (BARLOW_CONDENSED_700.glyphs[char]?.[0] ?? 500), 0);
 
-/** Official DC DMV sample; source and design caveats are in tools/artwork/references.ts. */
+/** Washington, DC • End Taxation Without Representation. */
 export default function DistrictofColumbiaPlate({ plate, state = "District of Columbia", className, style, ...rest }: PlateProps) {
   const cleaned = cleanRegistration(plate);
   // Standard issue is two letters then four digits (AB 1234), split by the flag; longer runs split in half.
@@ -27,24 +26,27 @@ export default function DistrictofColumbiaPlate({ plate, state = "District of Co
   const em = size / UNITS_PER_EM;
   // Groups keep their measured spacing around the flag and narrow together when the run is long.
   const squeeze = Math.min(1, (RIGHT - LEFT - GAP) / Math.max(1, (advance(left) + advance(right)) * em));
-  const leftWidth = advance(left) * em * squeeze, rightWidth = advance(right) * em * squeeze;
-  const start = LEFT + (RIGHT - LEFT - (leftWidth + GAP + rightWidth)) / 2;
+  const standard = cleaned.length === 6;
+  const leftWidth = standard ? 222 : advance(left) * em * squeeze;
+  const rightWidth = standard ? 410 : advance(right) * em * squeeze;
+  const start = standard ? 74 : LEFT + (RIGHT - LEFT - (leftWidth + GAP + rightWidth)) / 2;
   // With no registration the flag keeps its sample position.
-  const flag = cleaned ? start + leftWidth + FLAG + FLAG_WIDTH / 2 : 355;
+  const flag = cleaned ? start + leftWidth + GAP / 2 : 382;
 
   return (
     <PlateFrame className={className} style={{ userSelect: "none", display: "flex", position: "relative", alignItems: "stretch", justifyContent: "center", ...style }} aria-label={`License plate ${plate} from ${state}`} {...rest}>
       <PlateSvg viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg" role="img" preserveAspectRatio="xMidYMid meet" style={{ width: "100%", height: "auto" }}>
         <title>{`District of Columbia license plate: ${plate}`}</title>
-        <rect {...PLATE_OUTLINE} fill="#f6f6f4" />
-        <rect x="12" y="12" width="976" height="476" rx={PLATE_INSET_RADIUS} fill="none" stroke="#777" strokeOpacity=".25" strokeWidth="3" />
-        <path d="M20 106.5 H985 M16 404 H986" stroke={RED} strokeWidth="7" />
-        <text x="498.5" y="79.5" textAnchor="middle" fill={NAVY} fontFamily={CONDENSED} fontSize="82" textLength="507" lengthAdjust="spacingAndGlyphs">WASHINGTON, DC</text>
-        <text x="503" y="481" textAnchor="middle" fill={NAVY} fontFamily={CONDENSED} fontSize="86" textLength="964" lengthAdjust="spacingAndGlyphs">END TAXATION WITHOUT REPRESENTATION</text>
+        <rect {...PLATE_OUTLINE} fill="#d4d4d4" />
+        <rect x="12" y="15" width="976" height="474" rx={PLATE_INSET_RADIUS} fill="none" stroke="#babbbc" strokeWidth="4" />
+        <rect x="21" y="24" width="958" height="460" rx={PLATE_INSET_RADIUS} fill="#ebebee" stroke="#f6f6f6" strokeWidth="4" />
+        <path d="M27 121 H968 M25 404 H966" stroke={RED} strokeWidth="8" />
+        <text x="498.5" y="93" textAnchor="middle" fill={NAVY} fontFamily={CONDENSED} fontSize="82" textLength="495" lengthAdjust="spacingAndGlyphs">WASHINGTON, DC</text>
+        <text x="497" y="471" textAnchor="middle" fill={NAVY} fontFamily={CONDENSED} fontSize="82" textLength="930" lengthAdjust="spacingAndGlyphs">END TAXATION WITHOUT REPRESENTATION</text>
         <g data-dc-flag="" fill={RED}>
-          {[-39.5, 0, 40].map((dx) => <Star key={dx} x={flag + dx} y={211} size={31} fill={RED} />)}
-          <rect x={flag - FLAG_WIDTH / 2} y="244" width={FLAG_WIDTH} height="21" />
-          <rect x={flag - FLAG_WIDTH / 2} y="286" width={FLAG_WIDTH} height="21" />
+          {[-39, 0, 39].map((dx) => <Star key={dx} x={flag + dx} y={221} size={34} fill={RED} />)}
+          <rect x={flag - FLAG_WIDTH / 2} y="251" width={FLAG_WIDTH} height="21" />
+          <rect x={flag - FLAG_WIDTH / 2} y="292" width={FLAG_WIDTH} height="21" />
         </g>
         <g fill={NAVY}>
           <Registration face={BARLOW_CONDENSED_700} text={left} x={start} y={baseline} fontSize={size} width={leftWidth} />
