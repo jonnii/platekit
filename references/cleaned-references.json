@@ -31,6 +31,18 @@
       "h": 324
     },
     "src": "/plate-references/cleaned/ny.webp",
+    "rejected": "The reconstruction extends One World Trade Center's spire into the registration.",
+    "master": {
+      "src": "/plate-references/masters/ny.jpg",
+      "source": "https://dmv.ny.gov/sites/default/files/images/2021-11/excelsior_embossed_plate_3d_master.jpg",
+      "sha256": "b14f3b7116ec365765f90e6461be7410fa8721cf67121c1641b6d9fb8ff7c3ce"
+    },
+    "serialMasks": [
+      { "x": 96, "y": 148, "w": 295, "h": 243 },
+      { "x": 522, "y": 148, "w": 387, "h": 238 },
+      { "x": 522, "y": 345, "w": 288, "h": 46 },
+      { "x": 858, "y": 380, "w": 46, "h": 11 }
+    ],
     "optionalFeatureCleanup": {
       "method": "AI image editing",
       "inputSha256": "ea4923b8d1c26c5bd105ba3a5a331473c80c81dfb1a8d7474b4813fed53d8728",
@@ -1234,6 +1246,10 @@
       "h": 516
     },
     "src": "/plate-references/cleaned/sc.webp",
+    "rejected": "The reconstruction shifts the Revolutionary War slogan and state name.",
+    "serialMasks": [
+      { "x": 296, "y": 125, "w": 682, "h": 245 }
+    ],
     "optionalFeatureCleanup": {
       "method": "AI image editing",
       "inputSha256": "4994d86d9cb956ddd8aec46e4736100c31e1bea1d8894bcf47d0d203ca999df7",

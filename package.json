@@ -42,6 +42,7 @@
     "compare-fonts": "bun run tools/artwork/cli/compare-fonts.ts",
     "plate-evidence": "bun run tools/artwork/cli/evidence.ts",
     "audit-plates": "bun run tools/artwork/cli/audit.ts",
+    "audit-cleanups": "bun run tools/artwork/cli/audit-cleanups.ts",
     "prepack": "bun run build",
     "check": "bun run typecheck && bun run lint && bun test",
     "dev:workshop": "bun --bun vite --config workshop/vite.config.ts",

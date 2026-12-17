@@ -1,6 +1,6 @@
 # Plate improvement workflow
 
-From the repository root, run `mise run dev:workshop`, then open http://localhost:3002/compare. The gallery is at `/`; the workshop includes priorities, original and cleaned reference links, 340px/460px pairs, close-ups, canonical/anonymized/custom registrations, a contact sheet, and a font probe. `PORT` changes the local port; pass `--url=http://localhost:PORT` to browser capture when needed.
+From the repository root, run `mise run dev:workshop`, then open http://localhost:3002/compare. The gallery is at `/`. The workshop includes priorities, original and registration-free views, 340px/460px pairs, close-ups, canonical/anonymized/custom registrations, a contact sheet, and a font probe. `PORT` changes the local port. Pass `--url=http://localhost:PORT` to browser capture when needed.
 
 ## Compare a change
 
@@ -64,6 +64,33 @@ source hardware and decals; their sources, prompts and checksums are recorded in
 `references/cleaned-references.json`. Both are reconstructed display aids, never
 scoring inputs.
 
+### Reviewing reference cleanups
+
+The workshop opens on the original crop or a verified higher-resolution master.
+Use **Hide registration** to compare the blank artwork. Check any apparent
+difference against the original before editing the SVG. A reconstruction can
+change details outside the characters, including in areas excluded from scoring.
+
+Run `bun run audit-cleanups` to check both sets of checksums and locate suspicious
+changes. Add `--json` for every region in 1000 × 500 coordinates. The audit
+looks for connected groups of at least eight dark pixels against a light
+neighborhood in the other image, allowing three pixels of edge movement.
+It excludes hardware and ignores lost dark ink in central registration masks.
+It still flags new ink between digits, so removing light letters on a dark
+plate can trigger a review. Subtle color changes and details hidden by a
+registration require visual inspection.
+
+The initial review of all 51 pairs flagged 12. VT, MT, NM, OK, TN and WY
+included light registration strokes, MA, IA and WV had registration ink
+outside the estimated masks, and OH had a one-pixel border difference.
+Two reconstructions changed visible artwork. NY extended the spire from
+about y=389 to y=364. SC moved the slogan and state name. Both files stay
+in the audit with a `rejected` reason in `references/cleaned-references.json`.
+The workshop covers the characters on the original white fields using
+`serialMasks` in normalized crop coordinates. The NY view uses the unchanged
+DMV master pinned by `tools/artwork/traces/ny.ts`. Scoring still uses the
+preserved 642 × 324 crop.
+
 ## Browser and complexity checks
 
 Use `capture-plates` for the real workshop page. Chrome is required. Override detection with `CHROME_BIN` or `--chrome=...`. Pass `--url` for a different workshop origin. For lettering trials, see [font probes](font-probes.md).
@@ -71,6 +98,7 @@ Use `capture-plates` for the real workshop page. Chrome is required. Override de
 ```sh
 run_dir=$(mktemp -d /tmp/platekit.XXXXXX)
 bun run capture-plates --states=GA --output-dir="$run_dir/browser"
+bun run capture-plates --states=NY,SC --hide-reference-registration --output-dir="$run_dir/masked"
 bun run capture-plates --states=FL --mounting-holes=round --registration-sticker-areas --output-dir="$run_dir/features"
 bun run audit-plates --states=GA --include-outlines --output-dir="$run_dir/svg-before"
 # After a lossless optimization
@@ -92,7 +120,8 @@ Pass mise flags after `--`, for example `mise run plate-evidence -- --state=GA -
 
 - `tools/artwork/references.ts`: selected designs, source URLs, original dimensions, crop bounds, samples, notes, and close-ups.
 - `references/originals/`: 51 preserved scoring crops, including replacements from official samples and issued-plate photographs. `original-references.json` records provenance and checksums.
-- `references/cleaned/`: 51 reconstructed display copies, with source/crop provenance in `cleaned-references.json`.
+- `references/cleaned/`: 51 reconstructions, including two rejected copies retained for auditing. The manifest records provenance and display restrictions.
+- `references/masters/`: unmodified higher-resolution artwork for visual inspection.
 - `workshop/public/ny-plate-bg.svg`: legacy New York background asset.
 - `src/fonts/` and `src/fonts.css` supply the optional local preview faces and notices.
 - `docs/history/reference-material/roasts-comparisons/`: complete historical comparison cache at extraction, including older crop variants and the previous summary. It is archival and never treated as current scores.

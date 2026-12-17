@@ -41,6 +41,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     image: { w: 660, h: 343 },
     plate: { x: 9, y: 9, w: 642, h: 324 },
     samples: ["ABC1234", "AB***34", "PA*K1"],
+    details: [{ label: "Manhattan skyline", x: 804, y: 352, w: 156, h: 122 }],
     notes:
       "Official NY DMV Excelsior reference. Niagara's uneven spillway, pale Adirondack ridges, Liberty's raised torch, the navy skyline, and Montauk's beacon follow the lower edge. State name is a high-contrast serif; motto is an outlined Clarendon-style slab. Compare the inset border, mounting slots, and embossed serial as well as the scenery.",
   },

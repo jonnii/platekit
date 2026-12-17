@@ -2,37 +2,60 @@ import cleanedReferences from "../../references/cleaned-references.json" with { 
 import originals from "../../references/original-references.json" with { type: "json" };
 import type { PlateReference } from "./references.ts";
 
-type OriginalReference = {
-  source: string; image: PlateReference["image"]; plate: PlateReference["plate"];
+type SourceGeometry = {
+  source: string;
+  image: PlateReference["image"];
+  plate: PlateReference["plate"];
+};
+
+type OriginalReference = SourceGeometry & {
   src: string; sha256: string;
   /** Stored size when the crop was downscaled for the repository (scoring resizes to 1000 × 500 anyway). */
   stored?: { w: number; h: number };
 };
 
-/** Reuse a preserved crop only while its source and crop geometry still match. */
-export function originalReference(reference: PlateReference): OriginalReference | undefined {
-  const entry = (originals as Record<string, OriginalReference>)[reference.state];
+type Cleanup = SourceGeometry & {
+  src: string;
+  rejected?: string;
+  master?: { src: string; source: string; sha256: string };
+  serialMasks?: PlateReference["plate"][];
+};
+
+// A replacement source or crop must never silently reuse a previous asset.
+function matchingEntry<T extends SourceGeometry>(entries: Record<string, T>, reference: PlateReference) {
+  const entry = entries[reference.state];
   if (!entry || entry.source !== reference.src
     || entry.image.w !== reference.image.w || entry.image.h !== reference.image.h
     || (["x", "y", "w", "h"] as const).some((key) => entry.plate[key] !== reference.plate[key])) return undefined;
   return entry;
 }
 
-type CleanedReference = {
-  source: string;
-  image: PlateReference["image"];
-  plate: PlateReference["plate"];
-  src: string;
-};
+export function originalReference(reference: PlateReference) {
+  return matchingEntry<OriginalReference>(originals, reference);
+}
 
-// Keep edited display images separate from the original scoring references.
-// A replacement source or crop must never silently reuse an old cleaned plate.
-export function cleanedReferenceSource(reference: PlateReference): string | undefined {
-  const cleaned = (cleanedReferences as Record<string, CleanedReference>)[reference.state];
-  if (!cleaned || cleaned.source !== reference.src
-    || cleaned.image.w !== reference.image.w || cleaned.image.h !== reference.image.h
-    || (["x", "y", "w", "h"] as const).some((key) => cleaned.plate[key] !== reference.plate[key])) {
-    return undefined;
-  }
-  return cleaned.src;
+export function cleanupRecord(reference: PlateReference) {
+  return matchingEntry<Cleanup>(cleanedReferences, reference);
+}
+
+export function cleanedReferenceSource(reference: PlateReference) {
+  const entry = cleanupRecord(reference);
+  return entry?.rejected ? undefined : entry?.src;
+}
+
+export function displayReference(reference: PlateReference, hideSerial = false) {
+  const entry = cleanupRecord(reference);
+  const original = originalReference(reference);
+  // The DMV master and its CMS derivative share full-image crop proportions.
+  // Where the serial sits on white, cover just its field in the source view.
+  const masks = hideSerial && (entry?.master || original) ? entry?.serialMasks : undefined;
+  const cleaned = hideSerial && !masks && cleanedReferenceSource(reference);
+  if (cleaned) return { src: cleaned, cropped: true, label: "Reconstructed artwork, sample registration removed" };
+  const label = entry?.master ? "DMV master" : original ? "Original scoring crop" : "Original reference photo";
+  return {
+    src: entry?.master?.src ?? original?.src ?? reference.src,
+    cropped: !entry?.master && !!original,
+    label: masks ? label + ", registration masked" : label,
+    masks,
+  };
 }

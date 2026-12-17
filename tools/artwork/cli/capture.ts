@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { PLATE_REFERENCES } from "../references.ts";
-import { cleanedReferenceSource, originalReference } from "../reference-assets.ts";
+import { displayReference, originalReference } from "../reference-assets.ts";
 import { FONT_PROBES } from "../font-probes.ts";
 
 const args = process.argv.slice(2);
@@ -21,6 +21,7 @@ const trialCandidate = option("candidate", "current");
 const fontMasks = args.includes("--font-masks");
 const mountingHoles = option("mounting-holes", "none");
 const stickerAreas = args.includes("--registration-sticker-areas");
+const hideSerial = args.includes("--hide-reference-registration");
 const origin = option("url", "http://localhost:3002");
 const directory = path.resolve(option("output-dir", "/tmp/plate-browser"));
 const chrome = option("chrome", process.env.CHROME_BIN ?? (process.platform === "darwin"
@@ -30,7 +31,7 @@ const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 async function main() {
   if (!targets.length) throw new Error("No matching capture targets");
   if (fontProbe && probeIds[0] && probeIds[0] !== "all" && probeIds.some((id) => !FONT_PROBES.some((probe) => probe.id === id))) throw new Error("Unknown font probe ID");
-  if (fontProbe && (mountingHoles !== "none" || stickerAreas)) throw new Error("Optional hardware capture flags apply to --page=compare");
+  if (fontProbe && (mountingHoles !== "none" || stickerAreas || hideSerial)) throw new Error("Hardware and reference options apply to --page=compare");
   if (!["none", "slots", "round"].includes(mountingHoles)) throw new Error("--mounting-holes must be none, slots, or round");
   for (const state of states) {
     if (!PLATE_REFERENCES.some((ref) => ref.state === state)) throw new Error(`Unknown reference: ${state}`);
@@ -92,12 +93,13 @@ async function main() {
         await delay(250);
       }
       if (!ready) throw new Error(`${state}: comparison page did not load. Check the local server.`);
-      if (mountingHoles !== "none" || stickerAreas) {
+      if (mountingHoles !== "none" || stickerAreas || hideSerial) {
         await evaluate(`(() => {
           const select = document.querySelector('select[aria-label="Mounting holes"]');
           select.value = ${JSON.stringify(mountingHoles)};
           select.dispatchEvent(new Event('change', { bubbles: true }));
           if (${stickerAreas}) document.querySelector('fieldset input[type="checkbox"]').click();
+          if (${hideSerial}) document.querySelector('#plate-detail input[name="hideSerial"]').click();
           return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         })()`);
         if (mountingHoles !== "none") {
@@ -112,7 +114,7 @@ async function main() {
       const reference = PLATE_REFERENCES.find((ref) => ref.state === state)!;
       await evaluate(`Promise.all([document.fonts.ready, new Promise((resolve, reject) => {
         const image = new Image(); image.onload = resolve; image.onerror = () => reject(new Error('Reference image failed to load'));
-        image.src = ${JSON.stringify(new URL((fontProbe ? originalReference(reference)?.src : cleanedReferenceSource(reference)) ?? reference.src, origin).href)};
+        image.src = ${JSON.stringify(new URL((fontProbe ? originalReference(reference)?.src : displayReference(reference, hideSerial).src) ?? reference.src, origin).href)};
       })]).then(() => true)`);
       if (fontProbe) {
         for (let attempt = 0; attempt < 80; attempt++) {

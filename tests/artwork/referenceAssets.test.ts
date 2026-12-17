@@ -4,7 +4,8 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import sharp from "sharp";
 import { PLATE_REFERENCES } from "../../tools/artwork/references";
-import { originalReference } from "../../tools/artwork/reference-assets";
+import { cleanupRecord, originalReference } from "../../tools/artwork/reference-assets";
+import ny from "../../tools/artwork/traces/ny";
 import { cleanedReferenceSource } from "../../tools/artwork/reference-assets";
 import cleanedManifest from "../../references/cleaned-references.json";
 
@@ -20,15 +21,25 @@ describe("portable reference assets", () => {
       expect([meta.width, meta.height]).toEqual([stored.w, stored.h]);
       // A downscaled crop keeps the crop's proportions.
       expect(Math.abs(stored.w / stored.h - ref.plate.w / ref.plate.h)).toBeLessThan(.005);
-      const cleaned = cleanedReferenceSource(ref)!;
-      expect(cleaned).toBeDefined();
-      expect(await Bun.file(referencePath(cleaned)).exists()).toBe(true);
+      const record = cleanupRecord(ref)!;
+      const cleaned = record.src;
+      expect(cleanedReferenceSource(ref)).toBe(record.rejected ? undefined : cleaned);
       const entry = cleanedManifest[ref.state as keyof typeof cleanedManifest];
       const cleanup = "serialCleanup" in entry ? entry.serialCleanup : entry.optionalFeatureCleanup;
       expect(cleanup.inputSha256).toMatch(/^[a-f0-9]{64}$/);
       expect(createHash("sha256").update(await readFile(referencePath(cleaned))).digest("hex")).toBe(cleanup.sha256);
       expect(cleaned).not.toBe(original.src);
     }
+  });
+
+  it("uses the same unmodified New York master as the lettering tracer", async () => {
+    const master = cleanedManifest.NY.master;
+    expect(master.source).toBe(ny.url);
+    expect(master.sha256).toBe(ny.sha256);
+    const pixels = await readFile(referencePath(master.src));
+    expect(createHash("sha256").update(pixels).digest("hex")).toBe(master.sha256);
+    const meta = await sharp(pixels).metadata();
+    expect([meta.width, meta.height]).toEqual([3750, 1950]);
   });
 
   it("rejects an original crop when source provenance changes", () => {

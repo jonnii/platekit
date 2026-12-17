@@ -5,9 +5,8 @@ import { PLATES, PLATE_STATES, type PlateState } from "../../src/registry";
 import ComparisonOverview from "./components/ComparisonOverview";
 import ArtworkDetails from "./components/ArtworkDetails";
 import ReferencePlate from "./components/ReferencePlate";
-import { cleanedReferenceSource } from "../../tools/artwork/reference-assets";
+import { displayReference, originalReference } from "../../tools/artwork/reference-assets";
 import { PLATE_REFERENCES } from "../../tools/artwork/references";
-import { originalReference } from "../../tools/artwork/reference-assets";
 import { useState } from "react";
 
 // Card-grid width and plate-page width. Kept narrow enough that a reference and
@@ -15,6 +14,7 @@ import { useState } from "react";
 
 
 export default function ComparePage({ state, plate }: { state?: string; plate?: string }) {
+  const [hideSerial, setHideSerial] = useState(false);
   const [mountingHoles, setMountingHoles] = useState<false | "slots" | "round">(false);
   const [registrationStickerAreas, setRegistrationStickerAreas] = useState(false);
   const features = { mountingHoles, registrationStickerAreas };
@@ -29,11 +29,9 @@ export default function ComparePage({ state, plate }: { state?: string; plate?: 
     <div className="min-h-screen bg-zinc-100 p-8 text-zinc-900">
       <h1 className="text-2xl font-bold">Plate redraws — reference vs ours</h1>
       <p className="mt-1 max-w-2xl text-sm text-zinc-600">
-        The left side shows a cleaned reference when available. Some cleaned
-        images retain mounting holes or decals. The right side shows our artwork
-        at the same width. Scores use the original crop and include regions
-        dominated by outlined lettering. Check live text, registrations and
-        optional features visually below.
+        Check fine details against the original. Hiding the registration can reveal
+        reconstructed artwork that differs from the source. Scores always use the
+        preserved original crop. Check live text and registration samples visually.
       </p>
 
       <fieldset className="mt-4 flex flex-wrap items-center gap-4 text-sm">
@@ -85,7 +83,7 @@ export default function ComparePage({ state, plate }: { state?: string; plate?: 
         <section id={index === 0 ? "plate-detail" : undefined} key={ref.state} className="mt-12 max-w-[980px] scroll-mt-6">
           <h2 className="text-sm font-bold uppercase tracking-wider">{ref.label}</h2>
           <p className="mt-1 text-xs text-zinc-600">
-            Compare artwork, state name and slogan at both sizes. Both sides are blank of a registration, so only the artwork differs.{" "}
+            Compare artwork, state name and slogan at both sizes.{" "}
             <a href={ref.src} target="_blank" rel="noreferrer" className="underline">View original reference photo</a>
             {originalReference(ref) && <> · <a href={originalReference(ref)!.src} target="_blank" rel="noreferrer" className="underline">View preserved scoring crop</a></>}
           </p>
@@ -93,7 +91,11 @@ export default function ComparePage({ state, plate }: { state?: string; plate?: 
             <p className="mt-1 max-w-2xl text-xs text-zinc-500">{ref.notes}</p>
           ) : null}
 
-          <ArtworkDetails reference={ref} />
+          <label className="mt-4 flex items-center gap-2 text-sm">
+            <input type="checkbox" name="hideSerial" checked={hideSerial} onChange={event => setHideSerial(event.target.checked)} />
+            Hide registration on all references (may show reconstructed artwork)
+          </label>
+          <ArtworkDetails reference={ref} hideSerial={hideSerial} />
 
           {WIDTHS.map((width) => (
             <div key={width} className="mt-5">
@@ -103,9 +105,9 @@ export default function ComparePage({ state, plate }: { state?: string; plate?: 
               <div className="flex flex-wrap items-start gap-5">
                 <div>
                   <div className="mb-1 text-[10px] uppercase tracking-wider text-emerald-700">
-                    {cleanedReferenceSource(ref) ? "reference — cleaned artwork" : "reference photo"}
+                    {displayReference(ref, hideSerial).label}
                   </div>
-                  <ReferencePlate reference={ref} width={width} />
+                  <ReferencePlate reference={ref} width={width} hideSerial={hideSerial} />
                 </div>
                 <div>
                   <div className="mb-1 text-[10px] uppercase tracking-wider text-zinc-400">ours — no registration</div>
