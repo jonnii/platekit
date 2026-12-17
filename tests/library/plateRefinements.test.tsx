@@ -45,6 +45,17 @@ describe("refined plate lettering", () => {
 });
 
 describe("adopted wordmarks", () => {
+  it.each(["", "999AAA", "SC*99X", "A", "custom–12345"])("preserves South Carolina's three inscriptions with %s", (plate) => {
+    const html = renderToString(<LicensePlate plate={plate} state="SC" />);
+    expect([...html.matchAll(/data-lettering="([^"]+)" data-face="traced"/g)].map(match => match[1])).toEqual([
+      "LIBERTY", "Where the Revolutionary War Was Won", "South Carolina",
+    ]);
+    const [run] = registrationRuns(html);
+    expect(run!.text).toBe(plate.toUpperCase().replace("–", ""));
+    expect(run!.left).toBeGreaterThan(260);
+    expect(run!.right).toBeLessThanOrEqual(960);
+  });
+
   it.each([["LA", "Louisiana"], ["MD", "Maryland"]])("keeps the full traced %s name independent of registration", (state, name) => {
     for (const plate of ["", "AB*123", "custom–12345"]) {
       const html = renderToString(<LicensePlate plate={plate} state={state} />);

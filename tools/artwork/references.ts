@@ -124,7 +124,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     image: { w: 3800, h: 1954 },
     plate: { x: 0, y: 0, w: 3800, h: 1954 },
     samples: ["AB12345", "IL*99X"],
-    notes: "2017 issued plate scan. Lincoln and skyline behind the registration are partly inferred in the display cleanup.",
+    notes: "2017 issued plate scan. The registration obscures much of Lincoln’s face, the windmill and the dome. Those parts of the drawing are inferred. Check the visible landmarks and lettering against the original.",
   },
   {
     state: "OH",
@@ -268,7 +268,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     image: { w: 2586, h: 1288 },
     plate: { x: 0, y: 0, w: 2586, h: 1288 },
     samples: ["ABC123", "CO*99X", "CUSTOM12345"],
-    notes: "Issued 2018 plate photo; reflective sheeting and directional highlights remain.",
+    notes: "Issued 2018 plate photo. The reflective white field appears blue-gray under this lighting, which strongly lowers pixel agreement. Check mountain contours and lettering separately from the background color.",
   },
   {
     state: "DE",
@@ -434,7 +434,8 @@ export const PLATE_REFERENCES: PlateReference[] = [
     image: {"w": 1065, "h": 538},
     plate: {"x": 11, "y": 12, "w": 1040, "h": 516},
     samples: ["123ABC", "SC*99X", "CUSTOM12345"],
-    notes: "Official agency sample. Liberty flag and soldier vignette. Refined cyan rim, round holes, top rule and blank decal panel. Soldier and flag details remain simplified; printer barcode and sample labels are excluded from artwork scoring. County/month/year decals remain unassigned.",
+    details: [{ label: "Liberty flag and soldier", x: 31, y: 126, w: 238, h: 240 }],
+    notes: "Official SCDMV sample. The slogan, state name and LIBERTY inscription follow the agency artwork. The soldier and flag are hand drawn. The printer barcode and sample labels are excluded from scoring.",
   },
   {
     state: "SD",
