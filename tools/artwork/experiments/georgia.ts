@@ -18,9 +18,28 @@ const targets = {
 export function variants(text: string, key: string) {
   if (key !== "motto" && key !== "name") throw new Error("Use --target=motto or --target=name");
   const target = targets[key];
-  const tags = text.match(new RegExp(`<Lettering run=\\{${target.run}\\}[^>]*\\/>`, "g"));
+  const tags = text.match(/<(?:Traced)?Lettering\b[^>]*\/>/g)?.filter(tag => new RegExp(`\\b${target.run}\\b`).test(tag));
   if (tags?.length !== 1) throw new Error(`Expected one ${target.run} lettering element`);
   const tag = tags[0];
+  if (tag.startsWith("<TracedLettering")) {
+    // Traces are in plate units. Scale about the left edge so changing the
+    // width of GEORGIA doesn't also move the entire name across the plate.
+    const [left, width] = key === "motto" ? [66, 324] : [401, 528];
+    const transform = tag.match(/transform="translate\((-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)\)(?: scale\((\d+(?:\.\d+)?) 1\))?"/);
+    if (!transform && /\btransform\s*=/.test(tag)) throw new Error(`Unsupported transform on ${target.run}`);
+    const [, x = "0", y = "0", scale = "1"] = transform ?? [];
+    const choices = [];
+    for (const dx of [-1, 0, 1]) for (const dy of [-1, 0, 1]) for (const dw of key === "motto" ? [-2, -1, 0, 1] : [-2, 0, 2]) {
+      if (!dx && !dy && !dw) continue;
+      const factor = Number(scale) + dw / width;
+      const tx = Number(x) + dx - left * dw / width;
+      const ty = Number(y) + dy;
+      const attr = `transform="translate(${+tx.toFixed(4)} ${ty}) scale(${+factor.toFixed(6)} 1)"`;
+      const next = transform ? tag.replace(transform[0], attr) : tag.replace(/ *\/>$/, ` ${attr} />`);
+      choices.push({ x: left * Number(scale) + Number(x) + dx, y: ty, textLength: width * factor, text: text.replace(tag, next) });
+    }
+    return { label: target.label, choices };
+  }
   function number(attr: string) {
     const value = tag.match(new RegExp(`\\b${attr}=\\{(\\d+)\\}`));
     if (!value) throw new Error(`Expected a numeric ${attr} on ${target.run}`);

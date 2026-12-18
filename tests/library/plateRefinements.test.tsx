@@ -45,6 +45,14 @@ describe("refined plate lettering", () => {
 });
 
 describe("adopted wordmarks", () => {
+  it.each(["", "ABC1234", "GA*99X", "custom–12345"])("keeps both Georgia inscriptions on the orchard plate with %s", (plate) => {
+    const html = renderToString(<LicensePlate plate={plate} state="GA" />);
+    expect([...html.matchAll(/data-lettering="([^"]+)" data-face="traced"/g)].map(match => match[1])).toEqual([
+      "Peach State", "GEORGIA",
+    ]);
+    expect(registrationRuns(html).map(run => run.text).join("")).toBe(plate.toUpperCase().replace("–", ""));
+  });
+
   it.each(["", "999AAA", "SC*99X", "A", "custom–12345"])("preserves South Carolina's three inscriptions with %s", (plate) => {
     const html = renderToString(<LicensePlate plate={plate} state="SC" />);
     expect([...html.matchAll(/data-lettering="([^"]+)" data-face="traced"/g)].map(match => match[1])).toEqual([

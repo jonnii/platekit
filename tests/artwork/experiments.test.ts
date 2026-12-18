@@ -44,6 +44,18 @@ it("bounds searches to one labelled group and rejects ambiguous source", () => {
   expect(() => variants(motto, "name")).toThrow();
 });
 
+it("can sweep both current Georgia traces without moving the other inscription", async () => {
+  const text = await readFile("src/plates/GeorgiaPlate.tsx", "utf8");
+  const { choices } = variants(text, "motto");
+  expect(new Set(choices.map(row => row.text)).size).toBe(35);
+  const names = variants(choices[0].text, "name").choices;
+  expect(names).toHaveLength(26);
+  const inscription = (source: string) => source.match(/<TracedLettering text="Peach State"[^>]*\/>/)?.[0];
+  expect(inscription(choices[0].text)).toContain("transform=");
+  expect(names.every(row => inscription(row.text) === inscription(choices[0].text))).toBe(true);
+  expect(inscription(variants(choices[0].text, "motto").choices[0].text)?.match(/transform=/g)).toHaveLength(1);
+});
+
 it("keeps Georgia probes and the heatmap inside the scoring mask and reproduces unaligned agreement", async () => {
   const dir = await mkdtemp(path.join(tmpdir(), "plate-probes-"));
   try {

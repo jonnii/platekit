@@ -36,7 +36,7 @@ for (const state of configs) {
     const toPlate = (px: number, py: number) => [(px - plate.x) * 1000 / plate.width, (py - plate.y) * 500 / plate.height] as const;
     const toImage = (x: number, y: number) => [Math.round(plate.x + x * plate.width / 1000), Math.round(plate.y + y * plate.height / 500)] as const;
 
-    for (const { name, doc, box, ink, minArea = 8, smooth, tolerance = .2, previewFill = "#171717" } of source.traces) {
+    for (const { name, doc, box, ink, minArea = 8, minComponentArea = 0, smooth, tolerance = .2, previewFill = "#171717" } of source.traces) {
       const optTolerance = override === undefined ? tolerance : Number(override);
       if (!Number.isFinite(optTolerance) || optTolerance <= 0) throw new Error("Expected a positive curve tolerance");
       if (!/^#[a-f0-9]{6}$/i.test(previewFill)) throw new Error("Expected a six-digit preview color");
@@ -50,12 +50,13 @@ for (const state of configs) {
       // Neighbouring artwork that crosses the box edge (trees, landmarks, registration glyphs) is not this lettering.
       const parts = components({ pixels, width, height });
       const largest = Math.max(0, ...parts.map((c) => c.points.length));
-      const kept = parts.filter((c) => c.x > 0 && c.y > 0 && c.x + c.width < width && c.y + c.height < height && c.points.length > largest * .002);
+      const scale = plate.width / 1000;
+      const minimum = Math.max(largest * .002, minComponentArea * scale * scale);
+      const kept = parts.filter((c) => c.x > 0 && c.y > 0 && c.x + c.width < width && c.y + c.height < height && c.points.length > minimum);
       if (!kept.length) throw new Error(`${state} ${name}: no ink inside its box`);
       const mask = Buffer.alloc(width * height, 255);
       for (const c of kept) for (const p of c.points) mask[p] = 0;
       // Speckle, smoothing and curve tolerances are in source pixels, so scale them with the source's resolution.
-      const scale = plate.width / 1000;
       let png = await sharp(mask, { raw: { width, height, channels: 1 } }).png().toBuffer();
       // sharp thresholds before blurring within one pipeline, so blur in its own pass; 128 keeps the edge where it was.
       if (smooth) png = await sharp(await sharp(png).blur(smooth * scale).png().toBuffer()).threshold(128).png().toBuffer();

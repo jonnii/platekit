@@ -22,6 +22,8 @@ export type TraceSource = {
     ink: (color: Rgb) => boolean;
     /** Smallest shape kept, in square plate units (default 8). Lower it for small text whose dots and counters are tiny. */
     minArea?: number;
+    /** Discard isolated ink below this area before tracing, retaining small counters inside larger letters. */
+    minComponentArea?: number;
     /** Blur radius in plate units applied to the mask before tracing; evens out photo-edge noise without changing weight. */
     smooth?: number;
     /** Potrace curve optimization tolerance in source pixels. */

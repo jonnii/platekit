@@ -142,7 +142,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     image: { w: 1200, h: 1200 },
     plate: { x: 96, y: 348, w: 1008, h: 504 },
     samples: ["ABC1234", "GA*99X"],
-    notes: "Peach Orchard base: flowering tree at left, shaded fruit, receding orchard rows and a blue-to-white-to-peach sky. Simplified bark, peach-blush and distant-tree contours refine the illustration. The county decal stays blank because the app has no county data. The reference serial and county lettering are excluded from artwork scoring.",
+    notes: "Peach Orchard base. The Georgia Department of Revenue AA sample confirms the script, tree forks and overlapping fruit. The lettering follows contours from the larger retail source shown here. The optional county decal stays blank. Scoring excludes the reference registration and county lettering.",
   },
   {
     state: "MD",
