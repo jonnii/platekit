@@ -7,6 +7,30 @@ import * as WORDMARKS from "../../src/internal/wordmarks.js";
 import { registrationRuns } from "./registration.js";
 
 describe("refined plate lettering", () => {
+  it("keeps each Florida die in its own slot, clear of the citrus", () => {
+    for (const plate of ["ABCDEF", "GHIJKL", "MNOPQR", "STUVWX", "YZ0123", "456789", "ZO**99"]) {
+      const html = renderToString(<LicensePlate plate={plate} state="FL" />);
+      const runs = registrationRuns(html);
+      expect(runs.map(run => run.text)).toEqual([plate.slice(0, 3), plate.slice(3)]);
+      expect(runs[0]!.left).toBeGreaterThanOrEqual(40);
+      expect(runs[0]!.right).toBeLessThan(400);
+      expect(runs[1]!.left).toBeGreaterThan(615);
+      expect(runs[1]!.right).toBeLessThanOrEqual(960);
+      expect(html.match(/data-face="florida-dies"/g)).toHaveLength(2);
+    }
+  });
+
+  it("retains both Florida inscriptions on blank and custom plates", () => {
+    for (const plate of ["", "A", "custom–12345"]) {
+      const html = renderToString(<LicensePlate plate={plate} state="FL" />);
+      expect(html).toContain('data-lettering="MYFLORIDA.COM"');
+      expect(html).toContain('data-lettering="SUNSHINE STATE"');
+      const runs = registrationRuns(html);
+      expect(runs).toHaveLength(1);
+      expect(runs[0]!.left + runs[0]!.right).toBeCloseTo(1000);
+    }
+  });
+
   it("allows spaced mottos without changing the existing automatic width", () => {
     const props = { plate: "ABC123", state: "TN", name: "Tennessee", registrationFace: BEBAS_NEUE_400, colors: ["#fff"], heading: "TENNESSEE", footer: "MOTTO", footerStyle: { size: 20 } };
     const automatic = renderToString(<BaselinePlate {...props} />);
