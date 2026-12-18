@@ -51,7 +51,14 @@ const results = [];
 let changed = false;
 for (const state of states) {
   const entry = PLATES[state];
-  const html = renderToStaticMarkup(createElement(entry.component, { plate: PLATE_METADATA[state].sample, state: entry.name }));
+  const render = () => renderToStaticMarkup(createElement(entry.component, { plate: PLATE_METADATA[state].sample, state: entry.name }));
+  const html = render();
+  // Warm standalone server renders. Keep noisy wall-clock timings out of gates.
+  const renderMs = Array.from({ length: 7 }, () => {
+    const start = performance.now();
+    render();
+    return performance.now() - start;
+  }).sort((a, b) => a - b)[3];
   const svg = html.match(/<svg\b[\s\S]*?<\/svg>/)?.[0];
   if (!svg) throw new Error(`${state}: component did not render an SVG.`);
   const original = baseline ? await readFile(path.join(baseline, `${state}.svg`), "utf8") : undefined;
@@ -81,7 +88,7 @@ for (const state of states) {
         maximumChannelDelta, meanChannelDelta: totalDelta / before.length });
     }
   }
-  const result = { state, before: original ? metrics(original, previousSizes.get(state)) : undefined, after: metrics(svg, sizes[state]), differences };
+  const result = { state, before: original ? metrics(original, previousSizes.get(state)) : undefined, after: { ...metrics(svg, sizes[state]), renderMs }, differences };
   results.push(result);
   console.log(JSON.stringify(result));
 }

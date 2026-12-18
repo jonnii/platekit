@@ -197,9 +197,9 @@ export default function GeorgiaPlate({ plate, state = "Georgia", className, styl
         </g>
 
         <g fill={INK}>
-          <Lettering run={GA_MOTTO} x={70} y={122} fill="#fffefa" stroke={INK} strokeWidth={7} strokeLinejoin="round" paintOrder="stroke"
-            fontSize={98} textLength={325} />
-          <Lettering run={GA_NAME} x={663} y={123} textAnchor="middle" fontSize={92} textLength={530} />
+          <Lettering run={GA_MOTTO} x={70} y={126} fill="#fffefa" stroke={INK} strokeWidth={7} strokeLinejoin="round" paintOrder="stroke"
+            fontSize={98} textLength={317} />
+          <Lettering run={GA_NAME} x={665} y={125} textAnchor="middle" fontSize={92} textLength={530} />
           <Registration face={BARLOW_CONDENSED_500} text={cleaned} x={500} y={374} textAnchor="middle" fontSize={serialSize} width={Math.min(886, cleaned.length * 126)} />
         </g>
         <rect x="18" y="18" width="964" height="464" rx={PLATE_INSET_RADIUS} fill="none" stroke="#ffffff" strokeWidth="1.5" opacity="0.75" />

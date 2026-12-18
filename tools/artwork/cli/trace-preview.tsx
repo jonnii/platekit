@@ -1,5 +1,5 @@
 import sharp from "sharp";
-import { mkdir, readFile } from "node:fs/promises";
+import { mkdir } from "node:fs/promises";
 import { renderToStaticMarkup } from "react-dom/server";
 import LicensePlate from "../../../src/LicensePlate.tsx";
 import { PLATE_REFERENCES } from "../references.ts";
@@ -12,7 +12,7 @@ const arg = (name: string) => process.argv.find((a) => a.startsWith(`--${name}=`
 const state = arg("state")!.toLowerCase(), out = arg("out")!, local = arg("image");
 // --source picks one of a config's sources when it has several (default 0).
 const source = (await loadSources(state))[Number(arg("source") ?? 0)]!;
-const { image: bytes, plate } = await sourceImage(source, local ? await readFile(local) : await fetchSource(source));
+const { image: bytes, plate } = await sourceImage(source, await fetchSource(source, local));
 const sample = PLATE_REFERENCES.find((entry) => entry.state === state.toUpperCase())?.samples[0] ?? "ABC1234";
 const svg = renderToStaticMarkup(<LicensePlate state={state} plate={sample} />).match(/<svg[\s\S]*<\/svg>/)![0];
 

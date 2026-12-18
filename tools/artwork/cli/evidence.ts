@@ -14,6 +14,7 @@ const { values } = parseArgs({
     "output-dir": { type: "string" },
     baseline: { type: "string" },
     url: { type: "string" },
+    plate: { type: "string" },
     "no-browser": { type: "boolean" },
     "require-identical": { type: "boolean" },
   },
@@ -67,6 +68,7 @@ await run("audit-plates", `--states=${state}`, `--output-dir=${output}`, "--incl
 let browserIdentical: boolean | undefined;
 if (browser) {
   await run("capture-plates", `--states=${state}`, `--output-dir=${path.join(output, "browser")}`,
+    ...(values.plate ? [`--plate=${values.plate}`] : []),
     ...(values.url ? [`--url=${values.url}`] : []));
   if (baseline) {
     const [before, after] = await Promise.all([decodedScreenshot(baseline), decodedScreenshot(output)]);

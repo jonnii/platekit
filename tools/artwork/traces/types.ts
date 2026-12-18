@@ -1,6 +1,6 @@
 export type Rgb = [r: number, g: number, b: number];
 
-/** A full-resolution source for one state's fixed lettering, and what to trace from it. */
+/** A full-resolution source for one state's fixed lettering and artwork layers. */
 export type TraceSource = {
   url: string;
   sha256: string;
@@ -24,6 +24,10 @@ export type TraceSource = {
     minArea?: number;
     /** Blur radius in plate units applied to the mask before tracing; evens out photo-edge noise without changing weight. */
     smooth?: number;
+    /** Potrace curve optimization tolerance in source pixels. */
+    tolerance?: number;
+    /** Ink color for layered previews. Generated paths still inherit the component's paint. */
+    previewFill?: `#${string}`;
   }[];
 };
 

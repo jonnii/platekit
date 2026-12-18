@@ -84,6 +84,7 @@ export default function ComparePage({ state, plate }: { state?: string; plate?: 
           <h2 className="text-sm font-bold uppercase tracking-wider">{ref.label}</h2>
           <p className="mt-1 text-xs text-zinc-600">
             Compare artwork, state name and slogan at both sizes.{" "}
+            <a className="underline" href={`/experiments?state=${ref.state}`}>Open experiments</a> ·{" "}
             <a href={ref.src} target="_blank" rel="noreferrer" className="underline">View original reference photo</a>
             {originalReference(ref) && <> · <a href={originalReference(ref)!.src} target="_blank" rel="noreferrer" className="underline">View preserved scoring crop</a></>}
           </p>
@@ -111,7 +112,7 @@ export default function ComparePage({ state, plate }: { state?: string; plate?: 
                 </div>
                 <div>
                   <div className="mb-1 text-[10px] uppercase tracking-wider text-zinc-400">ours — no registration</div>
-                  <div style={{ width }}>
+                  <div style={{ width }} data-preview={width === 460 ? "blank" : undefined}>
                     <LicensePlate plate="" state={ref.state} {...features} />
                   </div>
                 </div>
@@ -129,7 +130,7 @@ export default function ComparePage({ state, plate }: { state?: string; plate?: 
               {[...new Set([...ref.samples, "AB***34", "CUSTOM12345", ...(plate ? [plate] : [])])].map((sample) => (
                 <figure key={sample}>
                   <figcaption className="mb-1 text-xs text-zinc-500">{sample} — {width}px</figcaption>
-                  <div style={{ width }}><LicensePlate plate={sample} state={ref.state} {...features} /></div>
+                  <div style={{ width }} data-preview={width === 460 && sample === plate ? "sample" : undefined}><LicensePlate plate={sample} state={ref.state} {...features} /></div>
                 </figure>
               ))}
             </div>

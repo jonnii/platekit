@@ -12,9 +12,9 @@ export default {
   plate: { x: 9 * 3750 / 660, y: 9 * 1950 / 343, width: 642 * 3750 / 660, height: 324 * 1950 / 343 },
   replaces: ["ny-name"],
   traces: [
-    { name: "NY_NAME", doc: "NEW YORK", box: { x0: 252, y0: 35, x1: 748, y1: 125 }, ink: navy },
-    { name: "NY_MOTTO_OUTLINE", doc: "EXCELSIOR, navy outline", box: { x0: 276, y0: 390, x1: 740, y1: 468 }, ink: navy },
-    { name: "NY_MOTTO_FILL", doc: "EXCELSIOR, gold face", box: { x0: 276, y0: 390, x1: 740, y1: 468 }, ink: gold },
-    { name: "NY_STATE", doc: "state outline and Long Island between registration groups", box: { x0: 392, y0: 215, x1: 522, y1: 330 }, ink: navy },
+    { name: "NY_NAME", doc: "NEW YORK", box: { x0: 252, y0: 35, x1: 748, y1: 125 }, ink: navy, previewFill: "#092b60" },
+    { name: "NY_MOTTO_OUTLINE", doc: "EXCELSIOR, navy outline", box: { x0: 276, y0: 390, x1: 740, y1: 468 }, ink: navy, previewFill: "#092b60" },
+    { name: "NY_MOTTO_FILL", doc: "EXCELSIOR, gold face", box: { x0: 276, y0: 390, x1: 740, y1: 468 }, ink: gold, previewFill: "#ffa719" },
+    { name: "NY_STATE", doc: "state outline and Long Island between registration groups", box: { x0: 392, y0: 215, x1: 522, y1: 330 }, ink: navy, previewFill: "#092b60" },
   ],
 } satisfies TraceSource;

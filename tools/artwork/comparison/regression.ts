@@ -189,10 +189,7 @@ function hasAllTopFeatures(report: Report): boolean {
   );
 }
 
-export async function main() {
-  const options = parseArgs(process.argv.slice(2));
-  const baseline = await readReport(options.baselinePath);
-  const candidate = await readReport(options.candidatePath);
+function regressionRows(baseline: Report, candidate: Report, options: Options) {
   assertComparable(baseline, candidate);
   const canUseTopFeatureComposite = hasAllTopFeatures(baseline) && hasAllTopFeatures(candidate);
 
@@ -287,6 +284,25 @@ export async function main() {
     },
   ];
 
+  return rows;
+}
+
+function fails(row: Row) {
+  if (row.baseline === null || row.candidate === null) return false;
+  const d = delta(row.candidate, row.baseline);
+  return row.comparator === "min" ? d < (row.minDelta ?? 0)
+    : row.comparator === "max" && d > (row.maxDelta ?? 0);
+}
+
+export function failedGates(baseline: Report, candidate: Report) {
+  return regressionRows(baseline, candidate, parseArgs([])).filter(fails).map(row => row.label);
+}
+
+export async function main() {
+  const options = parseArgs(process.argv.slice(2));
+  const baseline = await readReport(options.baselinePath);
+  const candidate = await readReport(options.candidatePath);
+  const rows = regressionRows(baseline, candidate, options);
   const failures: string[] = [];
   const skipped: string[] = [];
 
@@ -308,13 +324,13 @@ export async function main() {
     let status = "PASS";
 
     if (row.comparator === "min") {
-      const pass = d >= (row.minDelta ?? 0);
+      const pass = !fails(row);
       status = pass ? "PASS" : "FAIL";
       if (!pass) {
         failures.push(`${row.label}: delta ${signed(d, 4)} < ${signed(row.minDelta ?? 0, 4)}`);
       }
     } else if (row.comparator === "max") {
-      const pass = d <= (row.maxDelta ?? 0);
+      const pass = !fails(row);
       status = pass ? "PASS" : "FAIL";
       if (!pass) {
         failures.push(`${row.label}: delta ${signed(d, 4)} > ${signed(row.maxDelta ?? 0, 4)}`);

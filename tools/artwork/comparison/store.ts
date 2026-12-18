@@ -20,8 +20,8 @@ export function scoredStateName(state: string): string {
   return PLATE_METADATA[state as PlateState]?.name ?? state;
 }
 
-export async function comparisonFingerprint(state: string): Promise<string> {
-  const artwork = await plateInputs(state as PlateState);
+export async function comparisonFingerprint(state: string, component?: Buffer): Promise<string> {
+  const artwork = await plateInputs(state as PlateState, process.cwd(), component);
   const files = [
     "tools/artwork/plate-inputs.ts",
     "tools/artwork/metadata.ts",
@@ -37,6 +37,8 @@ export async function comparisonFingerprint(state: string): Promise<string> {
     "tools/artwork/comparison/worker.ts",
     "tools/artwork/cli/prepare-reference.ts",
     "tools/artwork/comparison/data.ts",
+    "tools/artwork/comparison/diagnostics.ts",
+    "references/cleaned-references.json",
     "tools/artwork/comparison/store.ts",
     "tools/artwork/reference-assets.ts",
     "references/original-references.json",

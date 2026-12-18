@@ -112,6 +112,7 @@ export function featureRegions(state: string, mask: Uint8Array, width: number, h
 /** Reuse the reference analysis only while both the crop and scoring mask stay fixed. */
 export async function prepareAgreement(
   reference: Uint8Array, width: number, height: number, mask: Uint8Array, regions: FeatureRegion[],
+  windows: FeatureRegion[] = [],
 ) {
   if (mask.length !== width * height || reference.length !== mask.length * 4) {
     throw new Error("Agreement image and mask dimensions differ");
@@ -124,14 +125,19 @@ export async function prepareAgreement(
   const edgeValid = neighborhood(mask, width, height, 5, true);
   const refEdges = edges(refSmooth, width, height, edgeValid);
   const detail = neighborhood(refEdges, width, height, AGREEMENT_SETTINGS.detailRadius);
-  return async (rendered: Uint8Array, threshold: number) => {
+  return async (rendered: Uint8Array, threshold: number, unaligned?: Uint8Array) => {
     if (rendered.length !== reference.length) throw new Error("Agreement image and mask dimensions differ");
     const renderEdges = edges(await blur(rendered), width, height, edgeValid);
     const diff = new Uint8Array(reference.length);
     pixelmatch(reference, rendered, diff, width, height, { threshold, diffMask: true });
+    // The raw comparison needs only pixel agreement. Reuse the same feature
+    // weights and reference edges without a second blur or edge search.
+    const rawDiff = unaligned && new Uint8Array(reference.length);
+    if (unaligned && rawDiff) pixelmatch(reference, unaligned, rawDiff, width, height, { threshold, diffMask: true });
     const mismatch = (i: number) => diff[i * 4 + 3] !== 0;
 
-    function measure(region: Uint8Array): AgreementMetric {
+    function measure(region: Uint8Array, raw?: Uint8Array) {
+      let rawDetail = 0, rawFlat = 0;
       let pixels = 0, detailPixels = 0, wrongDetail = 0, wrongFlat = 0;
       let referenceEdges = 0, renderedEdges = 0, matchedReference = 0, matchedRendered = 0;
       // Only edge pixels need a tolerance search. Keep matches inside this feature,
@@ -151,6 +157,10 @@ export async function prepareAgreement(
       for (let i = 0; i < region.length; i++) {
         if (!region[i] || !mask[i]) continue;
         pixels++;
+        if (raw?.[i * 4 + 3]) {
+          if (detail[i]) rawDetail++;
+          else rawFlat++;
+        }
         if (detail[i]) { detailPixels++; wrongDetail += Number(mismatch(i)); }
         else wrongFlat += Number(mismatch(i));
         if (refEdges[i]) {
@@ -170,7 +180,7 @@ export async function prepareAgreement(
       const weight = detailPixels + flat * flatWeight;
       const precision = renderedEdges ? matchedRendered / renderedEdges : 0;
       const recall = referenceEdges ? matchedReference / referenceEdges : 0;
-      return {
+      const metric: AgreementMetric = {
         pixels, detailPixels, referenceEdges, renderedEdges,
         pixelAgreement: weight ? 100 * (1 - (wrongDetail + wrongFlat * flatWeight) / weight) : null,
         colorAgreement: pixels ? 100 * (1 - (wrongDetail + wrongFlat) / pixels) : null,
@@ -178,13 +188,18 @@ export async function prepareAgreement(
         shapeAgreement: referenceEdges + renderedEdges === 0 ? null
           : precision + recall === 0 ? 0 : 100 * 2 * precision * recall / (precision + recall),
       };
+      const beforeAlignment = raw && weight ? 100 * (1 - (rawDetail + rawFlat * flatWeight) / weight) : metric.pixelAgreement;
+      return { metric, beforeAlignment };
     }
-    const overall = measure(mask);
-    const features = regions.map((region) => ({ label: region.label, frame: Boolean(region.frame), ...measure(region.mask) }))
-      .map((feature) => ({ ...feature, ranked: feature.referenceEdges >= AGREEMENT_SETTINGS.minFeatureEdges }));
-    const frame = features.find((feature) => feature.frame && feature.ranked);
-    const mean = (key: "pixelAgreement" | "shapeAgreement") => {
-      const artwork = features.filter((feature) => !feature.frame && (feature.ranked
+    const overall = measure(mask).metric;
+    const measuredRegions = regions.map(region => {
+      const { metric, beforeAlignment } = measure(region.mask, rawDiff);
+      return { label: region.label, frame: Boolean(region.frame), ...metric, beforeAlignment,
+        ranked: metric.referenceEdges >= AGREEMENT_SETTINGS.minFeatureEdges };
+    });
+    const frame = measuredRegions.find((feature) => feature.frame && feature.ranked);
+    const mean = (key: "pixelAgreement" | "shapeAgreement" | "beforeAlignment") => {
+      const artwork = measuredRegions.filter((feature) => !feature.frame && (feature.ranked
         || key === "shapeAgreement" && feature.renderedEdges >= AGREEMENT_SETTINGS.minFeatureEdges));
       const measured = artwork.map((feature) => feature[key]).filter((value): value is number => value !== null);
       if (!measured.length) return null;
@@ -192,7 +207,9 @@ export async function prepareAgreement(
       return frame?.[key] == null ? average
         : average * (1 - AGREEMENT_SETTINGS.maxFrameWeight) + frame[key] * AGREEMENT_SETTINGS.maxFrameWeight;
     };
-    return { detailMask: detail, metrics: {
+    const features = measuredRegions.map(({ beforeAlignment: _raw, ...feature }) => feature);
+    return { detailMask: detail, mismatches: diff, unaligned: mean("beforeAlignment"),
+      windows: windows.map(region => ({ label: region.label, ...measure(region.mask).metric })), metrics: {
       version: AGREEMENT_VERSION,
       pixelAgreement: mean("pixelAgreement"), shapeAgreement: mean("shapeAgreement"),
       colorAgreement: overall.colorAgreement, backgroundColorAgreement: overall.backgroundColorAgreement,

@@ -152,7 +152,7 @@ export async function main() {
   const done = new Map<string, ComparisonEntry>();
   // A worker imports all components at startup. Pin inputs before the first
   // import so edits mid-batch cannot give an old render a new fingerprint.
-  const inputs = await Promise.allSettled(SCORED_STATES.map(comparisonFingerprint));
+  const inputs = await Promise.allSettled(SCORED_STATES.map(state => comparisonFingerprint(state)));
   const entries = await compareStates(SCORED_STATES, async (state, worker, index) => {
     const entry = await compareState(state, worker, previous.get(state), inputs[index]);
     done.set(state, entry);

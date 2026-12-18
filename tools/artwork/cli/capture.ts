@@ -10,12 +10,13 @@ import { FONT_PROBES } from "../font-probes.ts";
 const args = process.argv.slice(2);
 const option = (name: string, fallback: string) => args.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback;
 const states = option("states", "FL,CA").toUpperCase().split(",");
+const plate = option("plate", "");
 const fontProbe = option("page", "compare") === "font-probe";
 const probeIds = option("probes", "").split(",");
 const targets = fontProbe ? FONT_PROBES.filter((probe) => probeIds[0] === "all" || (probeIds[0]
   ? probeIds.includes(probe.id) : states.includes(probe.state) && probe.kind === option("kind", "registration")))
   .map((probe) => ({ state: probe.state, name: probe.id, route: `/font-probe?probe=${probe.id}` }))
-  : states.map((state) => ({ state, name: state, route: `/compare?state=${state}` }));
+  : states.map((state) => ({ state, name: state, route: `/compare?state=${state}${plate ? "&plate=" + encodeURIComponent(plate) : ""}` }));
 const selector = fontProbe ? "#font-probe-detail" : "#plate-detail";
 const trialCandidate = option("candidate", "current");
 const fontMasks = args.includes("--font-masks");
@@ -206,6 +207,16 @@ async function main() {
       await writeFile(path.join(directory, `${name}.png`), Buffer.from(shot.data as string, "base64"));
       await writeFile(path.join(directory, `${name}-text.json`), `${JSON.stringify(textBounds, null, 2)}\n`);
       await writeFile(path.join(directory, `${name}-fonts.json`), `${JSON.stringify(fontStatus, null, 2)}\n`);
+      if (plate && !fontProbe) {
+        for (const variant of ["blank", "sample"]) {
+          const clip = await evaluate(`(() => {
+            const rect = document.querySelector('#plate-detail [data-preview="${variant}"] svg').getBoundingClientRect();
+            return {x: rect.x + scrollX, y: rect.y + scrollY, width: rect.width, height: rect.height, scale: 1000 / rect.width};
+          })()`);
+          const preview = await call("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip });
+          await writeFile(path.join(directory, `${name}-${variant}.png`), Buffer.from(preview.data as string, "base64"));
+        }
+      }
       console.log(`${name}: ${((performance.now() - started) / 1000).toFixed(1)}s — ${path.join(directory, `${name}.png`)}`);
     }
     await call("Browser.close");

@@ -41,6 +41,8 @@
     "capture-plates": "bun run tools/artwork/cli/capture.ts",
     "compare-fonts": "bun run tools/artwork/cli/compare-fonts.ts",
     "plate-evidence": "bun run tools/artwork/cli/evidence.ts",
+    "experiment": "bun run tools/artwork/cli/experiment.ts",
+    "trace-artwork": "bun run tools/trace-lettering.ts",
     "audit-plates": "bun run tools/artwork/cli/audit.ts",
     "audit-cleanups": "bun run tools/artwork/cli/audit-cleanups.ts",
     "prepack": "bun run build",

@@ -1,4 +1,4 @@
-import type { Rect } from "../profiles";
+import type { Rect } from "../profiles/index.tsx";
 
 /** Partition a scored mask without reintroducing any excluded lettering. */
 export function partitionColumns(mask: Uint8Array, width: number, count: number): Uint8Array[] {

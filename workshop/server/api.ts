@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { referencePath } from "../../tools/artwork/paths.ts";
 import { loadComparisons } from "../../tools/artwork/comparison/store.ts";
 import { refreshComparisons, refreshStatus } from "./comparisons.ts";
+import { assetPath, history } from "../../tools/artwork/experiments/store.ts";
 
 export function workshopApi(): Plugin {
   return {
@@ -11,9 +12,33 @@ export function workshopApi(): Plugin {
       server.middlewares.use(async (request, response, next) => {
         const url = new URL(request.url ?? "/", `http://${request.headers.host}`);
         const isReference = url.pathname.startsWith("/plate-references/");
-        if (url.pathname !== "/api/comparisons" && !isReference) return next();
+        if (url.pathname !== "/api/comparisons" && url.pathname !== "/api/experiments" && !isReference) return next();
         response.setHeader("Cache-Control", "no-store");
         try {
+          if (url.pathname === "/api/experiments") {
+            if (request.method !== "GET") {
+              response.writeHead(405, { Allow: "GET" }).end();
+              return;
+            }
+            const params = url.searchParams;
+            const state = params.get("state") ?? "";
+            const session = params.get("session") ?? undefined;
+            const asset = params.get("asset");
+            try {
+              if (asset) {
+                const file = assetPath(state, session ?? "", params.get("name") ?? "", asset);
+                const data = await readFile(file);
+                response.setHeader("Content-Type", "image/png");
+                response.end(data);
+              } else {
+                response.setHeader("Content-Type", "application/json");
+                response.end(JSON.stringify(await history(state, session)));
+              }
+            } catch {
+              response.writeHead(404).end("Experiment or asset unavailable");
+            }
+            return;
+          }
           if (isReference) {
             if (request.method !== "GET" && request.method !== "HEAD") {
               response.writeHead(405, { Allow: "GET, HEAD" }).end();

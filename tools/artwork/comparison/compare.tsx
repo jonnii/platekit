@@ -2,6 +2,7 @@ import { partitionColumns, rectangleMask } from "./masks";
 import { optionalFeatureRects } from "../optional-features";
 import { AGREEMENT_SETTINGS, AGREEMENT_VERSION, featureRegions, prepareAgreement } from "./agreement";
 import { rasterizePlateRaw } from "./raster";
+import { diagnose, diagnosticWindows } from "./diagnostics";
 import { mkdir, readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
@@ -56,6 +57,7 @@ function outputPaths(slug: string, directory: string) {
     bottomRendered: p("crop-rendered"),
     bottomDiff: p("crop-diff"),
     scoringMask: p("scoring-mask"),
+    heatmap: p("heatmap"),
   };
 }
 
@@ -509,7 +511,7 @@ function scoringMask(mask: Uint8Array, detail: Uint8Array) {
 
 async function analyze(state: string, reference: Buffer, mask: Uint8Array) {
   const regions = featureRegions(state, mask, WIDTH, HEIGHT);
-  const score = await prepareAgreement(reference, WIDTH, HEIGHT, mask, regions);
+  const score = await prepareAgreement(reference, WIDTH, HEIGHT, mask, regions, diagnosticWindows(state, WIDTH, HEIGHT));
   const hash = createHash("sha256").update(mask);
   for (const region of regions) hash.update(region.label).update(region.mask);
   return { score, maskKey: hash.digest("hex") };
@@ -524,7 +526,7 @@ async function loadReference(state: string, referencePath: string, expectedSha25
   }
   const referenceRaw = await sharp(bytes).resize(WIDTH, HEIGHT, { fit: "fill" }).ensureAlpha().raw().toBuffer();
   const hash = createHash("sha256").update(referenceRaw);
-  for (const source of ["./compare.tsx", "./agreement.ts", "./masks.ts", "./raster.ts", "../optional-features.ts", "../profiles/index.tsx", "../config.ts"]) {
+  for (const source of ["./compare.tsx", "./agreement.ts", "./diagnostics.ts", "./masks.ts", "./raster.ts", "../optional-features.ts", "../profiles/index.tsx", "../config.ts"]) {
     hash.update(await readFile(new URL(source, import.meta.url)));
   }
   // Hold at most one mask per crop. A change in outlined text coverage
@@ -574,6 +576,7 @@ async function comparePlate(
     throw new Error("Failed to extract SVG from rendered HTML");
   }
   let svg = svgMatch[0];
+  const liveTextCount = svg.match(/<text\b/g)?.length ?? 0;
   const scoredTextRects: Rect[] = [];
   let maskedTextRects: Rect[] = [];
   if (!withText) {
@@ -652,7 +655,10 @@ async function comparePlate(
   const comparisonKey = createHash("sha256").update(reference.referenceKey).update(maskKey)
     .update(JSON.stringify({ state, profile, plateText, threshold, align, calibrate, withText,
       settings: AGREEMENT_SETTINGS, version: AGREEMENT_VERSION })).digest("hex");
-  const { metrics: agreement, detailMask } = await score(processedRenderedRaw, threshold);
+  const { metrics: agreement, detailMask, windows, mismatches, unaligned } =
+    await score(processedRenderedRaw, threshold, alignment.dx || alignment.dy ? renderedRaw : undefined);
+  const refMean = meanRgb(referenceRaw, masks.whitePatches);
+  const diagnostics = diagnose(state, alignment, agreement, unaligned, liveTextCount, scoredTextRects.length, windows, refMean);
   log(`Feature pixel agreement: ${agreement.pixelAgreement?.toFixed(2) ?? "not scored"}%`);
   log(`Shape agreement: ${agreement.shapeAgreement?.toFixed(2) ?? "not scored"}%; color agreement: ${agreement.colorAgreement?.toFixed(2) ?? "not scored"}%`);
   log(`Scoring coverage: ${agreement.coveragePct.toFixed(1)}%; detail share: ${agreement.detailSharePct.toFixed(1)}%`);
@@ -665,7 +671,6 @@ async function comparePlate(
   };
   if (calibrate) {
     log("Applying color calibration from white sample patches...");
-    const refMean = meanRgb(referenceRaw, masks.whitePatches);
     const renderedMean = meanRgb(processedRenderedRaw, masks.whitePatches);
     const gains = {
       r: clamp(refMean.r / Math.max(1, renderedMean.r), 0.85, 1.15),
@@ -706,7 +711,12 @@ async function comparePlate(
       }, [20, 220, 20, 255], 2);
     }
     const bottomHeight = HEIGHT - bottomStart;
+    // Transparent overlay of actual agreement misses, before legacy calibration.
+    for (let i = 0; i < masks.full.length; i++) {
+      if (!masks.full[i]) mismatches[i * 4 + 3] = 0;
+    }
     await Promise.all([
+      saveImage(mismatches, outputs.heatmap),
       saveImage(referenceRaw, outputs.referenceResized),
       saveImage(renderedRaw, outputs.renderedRaw),
       saveImage(aligned, outputs.renderedAligned),
@@ -743,6 +753,7 @@ async function comparePlate(
       calibrationEnabled: calibrate,
     },
     outputs,
+    diagnostics,
     alignment,
     calibration,
     metrics: {

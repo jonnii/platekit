@@ -2,7 +2,45 @@
 
 From the repository root, run `mise run dev:workshop`, then open http://localhost:3002/compare. The gallery is at `/`. The workshop includes priorities, original and registration-free views, 340px/460px pairs, close-ups, canonical/anonymized/custom registrations, a contact sheet, and a font probe. `PORT` changes the local port. Pass `--url=http://localhost:PORT` to browser capture when needed.
 
-## Compare a change
+## Iterate on a plate
+
+Keep the workshop running. Start a session from the accepted working tree, including any uncommitted artwork. Capture one change at a time.
+
+```sh
+bun run experiment start GA
+# Edit the component, then record a named candidate.
+bun run experiment try GA --name=motto-spacing
+bun run experiment compare GA
+# After visual review and regression checks
+bun run experiment accept GA motto-spacing
+```
+
+The CLI uses `plate-evidence` for each capture. Add `--url=http://127.0.0.1:3016` to captures when using another port. Set `--plate=ANYTEXT` at start to match a source registration. Georgia and a few other states have source-specific defaults. Other states use their canonical sample. The preview serial stays fixed for the session and never changes scoring. Use `--no-browser` only for provisional measurements. Acceptance requires a browser baseline and a browser candidate.
+
+Open [Experiments](http://localhost:3002/experiments?state=GA) and reload trials after a capture. Compare the original scoring crop, baseline and selected trial at 340, 460 and 1000 px. Wipe and overlay support either the baseline or the original. Zoom and drag to inspect the same area in every panel. The registration toggle uses saved browser captures. Check the full browser capture, text bounds and font status for actual lettering at display sizes. Heatmap red marks uncalibrated pixel mismatches against the original after alignment. The scoring mask shows detail in cyan, smooth areas in gray and excluded areas in charcoal. Both use scoring coordinates.
+
+Each `start` creates a new session in `.platekit-dev/experiments/STATE/TIMESTAMP`. Commands default to the latest complete baseline. Pass `--session=TIMESTAMP` to revisit another session. Names are unique per session. Failed regression checks return a nonzero status and remain inspectable. Incomplete or incomparable captures retain their files but stay out of the table. Start a new session if the scoring setup changes.
+
+`accept` rechecks compatibility and regression gates. It can restore the single plate component when the current version has a snapshot in this session and the restored file matches the saved fingerprint with current dependencies. Record unsaved work first. For changes to shared helpers, restore those deliberately and recapture. Acceptance records the selected trial locally and leaves Git alone. Start another session to use that choice as the next baseline. Bundle gzip measures standalone component bytes. Render time is a local median of seven warm server renders and may vary with machine load.
+
+### Interpret the diagnostics
+
+The priorities table keeps the same ranking. Expand **Review first** to check source provenance, alignment, score before alignment, coverage warnings and excluded live text. Reference warnings are prompts to inspect the crop, lighting and anchor placement. A near-limit shift, high anchor error, unusually dark or tinted white patches, limited coverage, or a large alignment or shape/color gap can affect priority. Check the original crop before adjusting artwork. Prefer agency masters for fine contours, then documented scans or photos of the same issue. Verify retail samples against an issued design. Keep observations from alternate sources separate from the pinned scoring crop. Reconstructed display copies never enter scoring.
+
+Georgia has six additional diagnostic areas. Each rectangular area inherits the scoring exclusions and may include neighboring shapes. These measurements add no ranking weights or new regression gates.
+
+```sh
+bun run experiment sweep GA --target=motto
+bun run experiment sweep GA --target=name
+```
+
+The Georgia pilot searches 35 motto or 26 name variations of position and width. It prepares the verified original once, evaluates the current component and each variation under fixed settings, and checks regressions against the session baseline. The printed directory contains `results.json` and up to three `pick-N` directories with PNG previews and proposed component files. Each shortlisted choice improves local pixel agreement over the current version and passes baseline gates. Review spacing and shape as well as global metrics. Apply only the chosen edits to the working component and capture a named trial. Sweeps leave working artwork unchanged.
+
+### Preview layered traces
+
+For a configured source, run `bun run trace-artwork --states=NY --output-dir=NEW_DIR`. Supply one `--image=PATH` per source in config order for local files. Local and downloaded bytes must match the pinned checksums. Each trace has a separate ink predicate, box and optional `previewFill`. The output contains a layered SVG and proposed TypeScript paths. Compare multiple fresh directories using `--tolerance=0.3` to explore curve simplification. Default tolerance is 0.2 source pixels. Check small counters and silhouettes before changing the per-layer `tolerance`. Omitting `--output-dir` regenerates production traces using the saved configuration.
+
+## Compare a change with explicit directories
 
 Use a fresh directory for each run. Start the workshop in another terminal, then collect the accepted working version before editing. Substitute the requested jurisdiction and actual workshop port.
 

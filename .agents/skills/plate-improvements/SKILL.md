@@ -17,6 +17,8 @@ Work from the repository root. Locate the component in `src/registry.ts`, its fi
 
 ## Before and after
 
+For named iterations use [experiment sessions](../../../docs/artwork-workflow.md#iterate-on-a-plate). Start before editing, record one trial per coherent change, then inspect the saved captures at both widths. For Georgia, use a bounded lettering sweep when it fits the target. Review any proposed spacing, counters and contour changes before applying them. Accept only a visually reviewed trial that passes the gates. Preview layered traces in a fresh output directory before regenerating shared paths.
+
 Use the [shared evidence procedure](../../../docs/artwork-workflow.md). Save the accepted working version before editing, including uncommitted improvements and imported artwork. Inspect crop provenance, coverage, alignment and calibration before trusting a score. Keep the reference and settings fixed. When the profile needs correction, remeasure both versions under it.
 
 Work on one coherent visual group at a time. Keep editable, deterministic React SVG, the common outline, accessibility and registration behavior. Use per-instance `useId()` resources. Preserve optional holes and sticker areas as opt-in features. Keep reference notes accurate and photos outside runtime code.

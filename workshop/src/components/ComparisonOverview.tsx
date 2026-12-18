@@ -1,4 +1,5 @@
 import RefreshComparisons from "./RefreshComparisons";
+import Diagnostics from "./Diagnostics";
 import { PLATE_METADATA } from "../../../tools/artwork/metadata";
 import type { PlateState } from "../../../src/registry";
 import { useComparisons } from "../useComparisons";
@@ -31,7 +32,8 @@ export default function ComparisonOverview() {
         <p className="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-950">
           Start by inspecting <a className="font-semibold underline" href={`/compare?state=${next.state}#plate-detail`}>
             {scoredStateName(next.state)}
-          </a>: {percent(next.scores?.agreement.pixelAgreement)} pixel agreement. Largest mismatch: {next.scores?.weakestRegion.toLowerCase()}.
+          </a> at {percent(next.scores?.agreement.pixelAgreement)} pixel agreement. Largest mismatch in {next.scores?.weakestRegion.toLowerCase()}.
+          {next.scores?.diagnostics && <span className="block mt-1">Review {next.scores.diagnostics.review.toLowerCase()} first. {next.scores.diagnostics.flags.join(" · ")}</span>}
         </p>
       ) : (
         <p className="mt-4 rounded-lg bg-zinc-50 px-3 py-2 text-sm text-zinc-600">
@@ -48,7 +50,7 @@ export default function ComparisonOverview() {
       <div className="mt-4 overflow-x-auto">
         <table className="w-full whitespace-nowrap text-left text-sm">
           <thead className="border-b border-zinc-200 text-xs text-zinc-500">
-            <tr>{["Priority", "Plate", "Pixel agreement", "Shape", "Color", "Background", "Features / coverage", "Status"].map((label) => (
+            <tr>{["Priority", "Plate", "Review first", "Pixel agreement", "Shape", "Color", "Background", "Features / coverage", "Status"].map((label) => (
               <th key={label} className="px-3 py-2 font-medium" scope="col">{label}</th>
             ))}</tr>
           </thead>
@@ -61,6 +63,15 @@ export default function ComparisonOverview() {
                     {scoredStateName(row.state)} <span className="text-xs text-zinc-400">{row.state}</span>
                   </a>
                 </th>
+                <td className="px-3 py-3 text-xs">
+                  {row.status === "ready" && row.scores?.diagnostics ? <details>
+                    <summary className="cursor-pointer font-medium">{row.scores.diagnostics.review} · {row.scores.diagnostics.source}</summary>
+                    <div className="mt-2 w-64">
+                      <Diagnostics report={row.scores.diagnostics} />
+                      <a className="underline" href={`/experiments?state=${row.state}`}>Open experiments</a>
+                    </div>
+                  </details> : "—"}
+                </td>
                 <td className="px-3 py-3 font-semibold tabular-nums">{percent(row.scores?.agreement.pixelAgreement)}</td>
                 <td className="px-3 py-3 tabular-nums">{percent(row.scores?.agreement.shapeAgreement)}</td>
                 <td className="px-3 py-3 tabular-nums">{percent(row.scores?.agreement.colorAgreement)}</td>

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { diagnosticsSchema } from "./diagnostics.ts";
 
 const percent = z.number().finite().min(0).max(100);
 const unit = z.number().finite().min(0).max(1);
@@ -18,6 +19,7 @@ const agreementSchema = z.object({
   features: z.array(featureSchema),
 });
 export const scoreSchema = z.object({
+  diagnostics: diagnosticsSchema.optional(),
   agreement: agreementSchema,
   structural: percent,
   top: percent,
@@ -64,6 +66,7 @@ export function rankComparisons(rows: ComparisonRow[]): ComparisonRow[] {
 
 const regionSchema = z.object({ similarityPct: percent });
 const rawReportSchema = z.object({
+  diagnostics: diagnosticsSchema.optional(),
   settings: z.object({ state: z.string(), artworkOnly: z.literal(true), scoringVersion: z.literal(2) }),
   metrics: z.object({
     agreement: agreementSchema,
@@ -85,6 +88,7 @@ export function scoresFromReport(input: unknown, state: string): z.infer<typeof 
     .sort((a, b) => a.pixelAgreement! - b.pixelAgreement!)[0];
   return {
     agreement: metrics.agreement,
+    diagnostics: report.diagnostics,
     structural: metrics.structural.similarityPct,
     top: metrics.topBand.similarityPct,
     bottom: metrics.bottomBand.similarityPct,

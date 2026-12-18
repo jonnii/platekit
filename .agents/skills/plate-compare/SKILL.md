@@ -9,6 +9,8 @@ A state preference guides the recommendation. Only change source files when the 
 
 ## Select or diagnose
 
+- Expand **Review first** in the workshop to check source type, alignment sensitivity, white patches and live lettering. Treat these flags as leads. Use the [experiment viewer](../../../docs/artwork-workflow.md#iterate-on-a-plate) for saved comparisons, with the uncalibrated heatmap and mask. Treat additional Georgia regions as diagnostic crops with possible neighboring artwork. Keep reviews read-only.
+
 - For prioritization, run `bun run compare-plates` from the repository root and inspect the workshop's priorities. For a named design, start with its direct comparison. Follow the [shared evidence procedure](../../../docs/artwork-workflow.md) for commands and browser setup.
 - Rank only fresh, ready rows with numeric feature pixel agreement. Inspect the per-state results even after a successful batch. A frame alone can be measured while the plate remains unranked. Report absent, stale, failed and insufficient coverage separately.
 - Inspect the actual candidate pairs at both widths from `tools/artwork/config.ts`. Compare the same design against the preserved original. Cleaned images are display aids. Check whether photo lighting, perspective, a different base, or the sample serial explains the discrepancy. Weigh the user's preference, visibility at card size and feasibility alongside the score.
