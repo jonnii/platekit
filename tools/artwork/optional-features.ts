@@ -1,9 +1,48 @@
 import type { Rect } from "./profiles";
 
+type Bounds = [number, number, number, number];
+function holes(left: number, right: number, top: number, bottom: number): Bounds[] {
+  return [left, right].flatMap(x => [top, bottom].map((y): Bounds => [x - 32, y - 23, 64, 46]));
+}
+
+// Positions are specific to each source, including optional county and decal fields.
+const variantExclusions: Record<string, Bounds[]> = {
+  "CA-LEGACY-1960S": [...holes(205, 795, 53, 449), [24, 63, 193, 114], [783, 63, 193, 114]],
+  "NM-YELLOW": [...holes(204, 798, 50, 448), [827, 393, 166, 103]],
+  "NM-CHILE": holes(198, 800, 44, 455),
+  "MI-MACKINAC-BRIDGE": [...holes(206, 797, 50, 441), [822, 12, 148, 137]],
+  "MI-WATER-WINTER-WONDERLAND": holes(204, 796, 53, 450),
+  "MI-WATER-WONDERLAND": [...holes(210, 794, 58, 445), [860, 418, 84, 44]],
+  "CO-BLACK": [],
+  "CO-BLUE": [],
+  "CO-RED": [],
+  "CO-GREEN": [],
+  "ME-PINE-TREE": [...holes(207, 794, 52, 446), [815, 42, 135, 64], [815, 386, 135, 70]],
+  "ME-NO-TREE": [...holes(207, 795, 52, 445), [814, 36, 130, 62], [814, 390, 130, 67]],
+  "PA-LET-FREEDOM-RING": holes(207, 794, 52, 450),
+  "UT-SKIER": [...holes(211, 795, 52, 448), [67, 51, 108, 66], [828, 51, 100, 66]],
+  "UT-IN-GOD-WE-TRUST": holes(210, 790, 54, 450),
+  "MT-1989": [[815, 0, 181, 111]],
+  "MT-1991": [[815, 0, 181, 111]],
+  "MT-2000": [[815, 0, 181, 111]],
+  "MT-2006": [[815, 0, 181, 111]],
+  "AK-GRIZZLY-BEAR": [...holes(206, 792, 56, 440), [866, 0, 117, 120]],
+  "AK-CELEBRATING-THE-ARTS": [...holes(208, 790, 55, 448), [23, 22, 155, 88], [791, 20, 150, 84], [886, 386, 112, 107]],
+  "GA-PEACH": [...holes(209, 790, 54, 448), [850, 388, 97, 84], [290, 389, 436, 84]],
+  "GA-AMERICA-250": [[856, 401, 119, 82], [287, 408, 436, 83]],
+  "NC-FIRST-IN-FREEDOM": [...holes(208, 801, 49, 448), [821, 7, 157, 103]],
+  "NC-NATIONAL-AND-STATE-MOTTO": [...holes(221, 804, 53, 445), [819, 15, 148, 100]],
+  "FL-IN-GOD-WE-TRUST": [...holes(202, 798, 51, 450), [815, 26, 142, 79]],
+  "FL-COUNTY": [...holes(202, 798, 51, 450), [815, 26, 142, 79], [274, 405, 452, 74]],
+  "MN-BLACKOUT": [...holes(200, 798, 50, 447), [18, 392, 129, 94], [843, 387, 131, 99]],
+  "MA-GREEN": holes(209, 794, 54, 444),
+};
+
 /** Bounds in the original reference crops, normalized to 1000 × 500.
  * Exclude optional hardware from artwork scoring; never score reconstructed pixels.
  */
 export function optionalFeatureRects(state: string): Rect[] {
+  if (variantExclusions[state]) return variantExclusions[state].map(([x, y, width, height]) => ({ x, y, width, height }));
   if (state === "NY-EMPIRE-GOLD" || state === "NY-EMPIRE-BLUE-AND-WHITE") {
     return [167, 757].flatMap(x => [34, 423].map(y => ({ x, y, width: 70, height: 47 })));
   }

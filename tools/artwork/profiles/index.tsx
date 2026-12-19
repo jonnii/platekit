@@ -1,4 +1,4 @@
-import { PLATES } from "../../../src/registry";
+import { getPlateVariants, PLATES } from "../../../src/registry";
 import { BASELINE_PLATE_STATES } from "./initial-states";
 import { PLATE_REFERENCES } from "../references";
 import NewYorkEmpireGoldPlate from "../../../src/plates/NewYorkEmpireGoldPlate";
@@ -679,3 +679,65 @@ PLATE_PROFILES.IL.whitePatches = [{ x: 440, y: 475, width: 150, height: 12 }];
 PLATE_PROFILES.MI.whitePatches = [{ x: 45, y: 80, width: 160, height: 35 }, { x: 400, y: 350, width: 45, height: 40 }];
 PLATE_PROFILES.PA.whitePatches = [{ x: 36, y: 155, width: 15, height: 180 }, { x: 950, y: 155, width: 14, height: 180 }];
 PLATE_PROFILES.MO.label = "Missouri Bicentennial target";
+
+// Reference bounds at 1000 × 500. Keep gaps in the serial open for central motifs.
+// The first legend identifies the state. Separate live and outlined inscriptions
+// so the comparator can score the outlines independently.
+type Box = [x: number, y: number, width: number, height: number];
+type VariantBounds = { serial: Box[]; legends: Box[] };
+const colorado: VariantBounds = { serial: [[79,124,846,253]], legends: [[235,23,530,91]] };
+const bigSky: Box[] = [[207,161,204,242], [450,161,387,242]];
+const florida: Box[] = [[31,130,368,272], [601,130,370,272]];
+const variantBounds: Record<string, VariantBounds> = {
+  "CA-LEGACY-1960S": { serial: [[48,175,908,248]], legends: [[225,57,550,94]] },
+  "NM-YELLOW": { serial: [[38,96,377,259],[571,96,387,259]], legends: [[184,355,640,67],[272,422,456,64]] },
+  "NM-CHILE": { serial: [[260,86,724,258]], legends: [[184,345,632,62],[204,21,590,64],[279,407,442,63]] },
+  "MI-MACKINAC-BRIDGE": { serial: [[105,130,347,254],[557,130,344,254]], legends: [[256,19,488,110],[308,447,384,42]] },
+  "MI-WATER-WINTER-WONDERLAND": { serial: [[109,96,781,251]], legends: [[304,24,392,62],[215,348,570,128]] },
+  "MI-WATER-WONDERLAND": { serial: [[126,111,748,250]], legends: [[315,21,370,88],[126,365,748,62]] },
+  "CO-BLACK": colorado,
+  "CO-BLUE": colorado,
+  "CO-RED": colorado,
+  "CO-GREEN": { serial: [[105,146,790,238]], legends: [[224,385,552,79]] },
+  "ME-PINE-TREE": { serial: [[197,114,735,276]], legends: [[333,22,334,89],[228,406,544,77]] },
+  "ME-NO-TREE": { serial: [[135,107,819,280]], legends: [[333,17,334,89],[228,403,544,80]] },
+  "PA-LET-FREEDOM-RING": { serial: [[54,111,888,281]], legends: [[227,14,546,97],[235,407,530,75]] },
+  "UT-SKIER": { serial: [[49,170,385,241],[559,170,397,241]], legends: [[316,31,368,108],[328,139,344,31],[159,428,682,60]] },
+  "UT-IN-GOD-WE-TRUST": { serial: [[311,163,652,264]], legends: [[341,23,301,133],[30,278,262,128],[251,427,498,57]] },
+  "MT-1989": { serial: [[272,140,522,241]], legends: [[394,387,564,98],[17,383,151,102]] },
+  "MT-1991": { serial: [[222,145,189,228],[450,145,387,228]], legends: [[64,22,469,95],[543,372,262,113]] },
+  "MT-2000": { serial: bigSky, legends: [[222,29,559,121],[24,402,182,57]] },
+  "MT-2006": { serial: bigSky, legends: [[261,28,486,128]] },
+  "AK-GRIZZLY-BEAR": { serial: [[30,130,388,269],[570,130,412,269]], legends: [[252,26,496,97]] },
+  "AK-CELEBRATING-THE-ARTS": { serial: [[35,118,437,282],[577,118,391,282]], legends: [[223,21,554,97],[232,427,536,55]] },
+  "GA-PEACH": { serial: [[65,112,870,276]], legends: [[217,25,565,87]] },
+  "GA-AMERICA-250": { serial: [[239,117,747,271]], legends: [[222,13,556,99],[45,254,159,89]] },
+  "NC-FIRST-IN-FREEDOM": { serial: [[42,136,923,253]], legends: [[60,397,880,84],[143,26,714,110]] },
+  "NC-NATIONAL-AND-STATE-MOTTO": { serial: [[50,118,898,255]], legends: [[42,405,912,78],[225,34,548,77],[268,374,464,38]] },
+  "FL-IN-GOD-WE-TRUST": { serial: florida, legends: [[198,22,604,117],[221,402,558,81]] },
+  "FL-COUNTY": { serial: florida, legends: [[198,22,604,117]] },
+  "MN-BLACKOUT": { serial: [[21,112,421,285],[553,112,431,285]], legends: [[246,13,508,98],[278,407,444,73]] },
+  "MA-GREEN": { serial: [[47,142,916,276]], legends: [[158,55,684,83]] },
+};
+
+function boundsRect([x, y, width, height]: Box): Rect {
+  return { x, y, width, height };
+}
+
+for (const [key, { serial, legends }] of Object.entries(variantBounds)) {
+  const entry = PLATE_METADATA[key as keyof typeof PLATE_METADATA];
+  if (!entry || !("variant" in entry)) throw new Error(`Missing variant metadata for ${key}`);
+  const { state, variant, name, sample } = entry;
+  const design = getPlateVariants(state).find(item => item.id === variant);
+  if (!design) throw new Error(`Missing design for ${key}`);
+  const Component = design.component;
+  PLATE_PROFILES[key] = {
+    slug: key.toLowerCase() + "-plate", label: name, stateProp: PLATES[state].name,
+    defaultPlate: sample, render: plate => <Component plate={plate} />,
+    topEnd: serial[0]![1], bottomStart: serial[0]![1] + serial[0]![3],
+    scenicCore: { y0: 16, y1: HEIGHT - 16 },
+    features: { wordmark: [boundsRect(legends[0]!)] },
+    textRects: [...serial, ...legends].map(boundsRect),
+    whitePatches: [], calibrate: false, alignmentAnchor: FRAME_ANCHOR,
+  };
+}

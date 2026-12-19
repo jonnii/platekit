@@ -1,3 +1,6 @@
+import originals from "../../references/original-references.json" with { type: "json" };
+import { PLATE_METADATA } from "./metadata.ts";
+
 // Photo references for the plate redraws, one entry per artwork key.
 //
 // Development-only sources with preserved scoring crops and cleaned display copies
@@ -35,6 +38,38 @@ export type PlateReference = {
  */
 export const SPEC_SCORED_STATES = [] as const;
 
+// Use the preserved crop geometry directly for additional designs.
+const variantReferences = {
+  "CA-LEGACY-1960S": { serial: "SAM123", notes: "Black and gold sample under warm lighting. Both sticker wells are optional." },
+  "NM-YELLOW": { serial: "000AAA", notes: "Agency sample. Hardware and dated decals are omitted." },
+  "NM-CHILE": { serial: "AAAA00", notes: "Agency sample. Hardware and dated decals are omitted." },
+  "MI-MACKINAC-BRIDGE": { serial: "ABN084", notes: "Issued black-letter bridge plate. Water and cable details are simplified." },
+  "MI-WATER-WINTER-WONDERLAND": { serial: "SAMPLE", notes: "Reissued Michigan sample. The small decal field is left blank." },
+  "MI-WATER-WONDERLAND": { serial: "SAMPLE", notes: "Reissued Michigan sample. The small decal area is optional." },
+  "CO-BLACK": { serial: "XXXX00", notes: "One quadrant of the Colorado DMV background guide. The source is low resolution." },
+  "CO-BLUE": { serial: "XXXX00", notes: "One quadrant of the Colorado DMV background guide. The source is low resolution." },
+  "CO-RED": { serial: "XXXX00", notes: "One quadrant of the Colorado DMV background guide. The source is low resolution." },
+  "CO-GREEN": { serial: "XXXX00", notes: "One quadrant of the Colorado DMV background guide. The source is low resolution." },
+  "ME-PINE-TREE": { serial: "SAMPLE", notes: "General issue sample. Sticker areas are optional and unassigned." },
+  "ME-NO-TREE": { serial: "SAMPLE1", notes: "Lower plate in a photographed pair. The lighting darkens the reflective white background." },
+  "PA-LET-FREEDOM-RING": { serial: "ABC0123", notes: "Pennsylvania DMV artwork. The bell is visible through the gaps in the registration." },
+  "UT-SKIER": { serial: "A345BC", notes: "Utah DMV sample. The skier and prehistoric figures are simplified at this resolution." },
+  "UT-IN-GOD-WE-TRUST": { serial: "0000C", notes: "Agency sample. Hardware and dated decals are omitted." },
+  "MT-1989": { serial: "AAA000", notes: "Small Montana MVD sample. Fine details and state borders are approximate." },
+  "MT-1991": { serial: "000000A", notes: "Small Montana MVD sample. Fine details and state borders are approximate." },
+  "MT-2000": { serial: "000000A", notes: "Small Montana MVD sample. Fine details and state borders are approximate." },
+  "MT-2006": { serial: "000000A", notes: "Small Montana MVD sample. Fine details and state borders are approximate." },
+  "AK-GRIZZLY-BEAR": { serial: "JKT524", notes: "Issued plate photograph. Reflections, hardware and decal dates are excluded from the drawing." },
+  "AK-CELEBRATING-THE-ARTS": { serial: "LED172", notes: "Issued plate photograph. Reflections, hardware and decal dates are excluded from the drawing." },
+  "GA-PEACH": { serial: "ABC1234", notes: "The county label and registration decal are unassigned." },
+  "GA-AMERICA-250": { serial: "ABC123", notes: "The county label and registration decal are unassigned." },
+  "NC-FIRST-IN-FREEDOM": { serial: "RCW6915", notes: "Photographed plate. Perspective and lighting affect the comparison." },
+  "NC-NATIONAL-AND-STATE-MOTTO": { serial: "OBX2867C", notes: "Photographed plate. Perspective and lighting affect the comparison." },
+  "FL-IN-GOD-WE-TRUST": { serial: "SAMPLE", notes: "Agency example. The footer varies with the selected design." },
+  "FL-COUNTY": { serial: "N0000A", notes: "Agency example. The footer varies with the selected design." },
+  "MN-BLACKOUT": { serial: "AAA000", notes: "Agency sample. Hardware and dated decals are omitted." },
+  "MA-GREEN": { serial: "123ABC", notes: "Agency sample. Hardware and dated decals are omitted." },
+};
 export const PLATE_REFERENCES: PlateReference[] = [
   {
     state: "NY", serial: "ABC1234",
@@ -521,12 +556,19 @@ export const PLATE_REFERENCES: PlateReference[] = [
     samples: ["112345", "WY*99X", "CUSTOM12345"],
     notes: "Official agency sample. Flag border, corrected bison silhouette, seal engraving and reference-guided bucking horse and rider contours. The seal remains simplified where obscured by the sample serial. Vehicle-specific decals remain unassigned; typography is reviewed separately in the browser.",
   },
+  ...(Object.keys(variantReferences) as (keyof typeof variantReferences)[]).map(state => {
+    const { source, image, plate } = originals[state];
+    const { name, sample } = PLATE_METADATA[state];
+    const { serial, notes } = variantReferences[state];
+    return { state, serial, label: name, src: source, image, plate, samples: [...new Set([serial, sample, state.slice(0, 2) + "*1"])], notes };
+  }),
 ];
 
 export function sourceKind(state: string) {
   const ref = PLATE_REFERENCES.find(item => item.state === state);
   if (!ref) return "Unknown";
-  if (state === "OR") return "Agency PDF";
+  if (["AK-CELEBRATING-THE-ARTS", "AK-GRIZZLY-BEAR", "MI-MACKINAC-BRIDGE", "NC-FIRST-IN-FREEDOM", "NC-NATIONAL-AND-STATE-MOTTO"].includes(state)) return "Plate photo";
+  if (state === "OR" || state === "MA-GREEN" || state === "MN-BLACKOUT") return "Agency PDF";
   const host = new URL(ref.src, "https://localhost").hostname;
   if (host.endsWith(".gov") || host === "dot.state.wy.us" || state === "NJ") return "Agency sample";
   if (["cdn.shopify.com", "signsandtagsonline.com", "m.media-amazon.com"].includes(host)) return "Retail sample";

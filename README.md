@@ -25,17 +25,38 @@ Mounting holes and registration sticker areas are hidden by default. Use `mounti
 <LicensePlate state="FL" plate="ABC123" mountingHoles="round" registrationStickerAreas />
 ```
 
-### New York designs
+### Plate designs
 
-New York defaults to Excelsior. Set the optional `variant` on `LicensePlate` to choose either earlier design. A variant that the selected state does not support falls back to its default plate.
+Use `variant` to choose a design. Each state keeps its default when you omit the prop or supply an unsupported ID.
 
 ```tsx
 <LicensePlate state="NY" plate="ABC1234" />
 <LicensePlate state="NY" plate="FAA4563" variant="empire-gold" />
-<LicensePlate state="New York" plate="ATA3659" variant="empire-blue-and-white" />
+<LicensePlate state="California" plate="ABC123" variant="legacy-1960s" />
+<LicensePlate state="FL" plate="ABC123" variant="county" countyName="Orange" />
 ```
 
 `getPlateVariants("NY")` returns `PLATES.NY.variants`, an ordered list of `{ id, name, component }` entries starting with `excelsior`. States with a single design return an empty list. Use the exported `PlateVariant` type for a design ID.
+
+Florida’s `county` design accepts an optional `countyName` on the dispatcher or on `FloridaCountyPlate`. The footer displays the supplied name in capitals and stays blank if omitted. Other designs ignore this prop on the dispatcher.
+
+| State | Default ID | Other IDs |
+| --- | --- | --- |
+| AK | `gold` | `grizzly-bear`, `celebrating-the-arts` |
+| CA | `white` | `legacy-1960s` |
+| CO | `mountains` | `black`, `blue`, `red`, `green` |
+| FL | `sunshine-state` | `in-god-we-trust`, `county` |
+| GA | `peach-orchard` | `peach`, `america-250` |
+| MA | `spirit-of-america` | `green` |
+| ME | `chickadee` | `pine-tree`, `no-tree` |
+| MI | `pure-michigan` | `mackinac-bridge`, `water-winter-wonderland`, `water-wonderland` |
+| MN | `explore` | `blackout` |
+| MT | `treasure-state` | `1989`, `1991`, `2000`, `2006` |
+| NC | `first-in-flight` | `first-in-freedom`, `national-and-state-motto` |
+| NM | `turquoise` | `yellow`, `chile` |
+| NY | `excelsior` | `empire-gold`, `empire-blue-and-white` |
+| PA | `visitpa` | `let-freedom-ring` |
+| UT | `arches` | `skier`, `in-god-we-trust` |
 
 ### Individual imports and lazy loading
 
@@ -66,7 +87,7 @@ For a specific design use `lazy(PLATE_VARIANT_LOADERS.NY["empire-gold"])`. Impor
 
 ## Fonts
 
-Registration numbers, and the state names and mottos on most plates, are drawn as vector outlines and need no font. Each registration uses the face measured closest to that state's plate. The remaining headings use Georgia or the faces below; import the optional stylesheet once in your app's entry point or global layout:
+Registration numbers, and the state names and mottos on most plates, are drawn as vector outlines and need no font. Designs use state-specific or shared stamped registration shapes. The remaining headings use Georgia or the faces below; import the optional stylesheet once in your app's entry point or global layout:
 
 ```tsx
 import "platekit/fonts.css";

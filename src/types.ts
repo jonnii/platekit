@@ -17,4 +17,6 @@ export type LicensePlateProps = PlateProps & {
   state: PlateState | (string & {});
   /** Omit to render the state's default design. */
   variant?: PlateVariant;
+  /** Footer on Florida's county design. Omit to leave it unassigned. */
+  countyName?: string;
 };

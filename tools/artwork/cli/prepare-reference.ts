@@ -44,7 +44,7 @@ async function main() {
   const out = path.resolve(directory, `${state.toLowerCase()}-plate-reference.jpg`);
   let input: Buffer;
   const preserved = originalReference(ref);
-  if (!srcArg && preserved && !argv.includes("--fetch")) {
+  if (!srcArg && preserved && (!argv.includes("--fetch") || ref.src === preserved.src)) {
     const cropped = await readFile(referencePath(preserved.src));
     if (createHash("sha256").update(cropped).digest("hex") !== preserved.sha256) {
       throw new Error(`${state}: preserved reference checksum changed. Update its provenance deliberately before scoring.`);

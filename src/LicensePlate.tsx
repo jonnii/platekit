@@ -25,12 +25,12 @@ function GenericPlate(props: LicensePlateProps) {
   );
 }
 
-export default function LicensePlate({ variant, ...props }: LicensePlateProps) {
+export default function LicensePlate({ variant, countyName, ...props }: LicensePlateProps) {
   const normalized = props.state.trim().toUpperCase();
   const code = PLATE_STATES.find(
     (code) => code === normalized || PLATES[code].name.toUpperCase() === normalized,
   );
   if (!code) return <GenericPlate {...props} />;
   const Component = getPlateVariants(code).find(design => design.id === variant)?.component ?? PLATES[code].component;
-  return <Component {...props} />;
+  return <Component {...props} {...(code === "FL" && variant === "county" ? { countyName } : {})} />;
 }

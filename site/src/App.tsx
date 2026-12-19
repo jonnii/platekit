@@ -26,10 +26,21 @@ function DesignPicker({ state, variant, onChange }: {
   </select></label>;
 }
 
+// Fit the examples to the artwork until the visitor supplies their own registration.
+function samplePlate(state: PlateState, variant?: PlateVariant) {
+  if (state === "FL") return "ABC123";
+  if (!variant || variant === getPlateVariants(state)[0]?.id) return "ABC1234";
+  if (state === "UT") return variant === "skier" ? "A123BC" : "1234A";
+  if (state === "MT" && variant !== "1989") return "123456A";
+  if (state === "NM") return variant === "chile" ? "ABCD12" : "123ABC";
+  if (state === "NY" || state === "NC" || state === "PA" || variant === "peach" || variant === "no-tree") return "ABC1234";
+  return "ABC123";
+}
+
 function GalleryPlate({ code }: { code: PlateState }) {
   const [variant, setVariant] = useState<PlateVariant>();
   return <article>
-    <div className="state-preview"><LicensePlate state={code} variant={variant} plate="ABC1234" /></div>
+    <div className="state-preview"><LicensePlate state={code} variant={variant} plate={samplePlate(code, variant)} /></div>
     <h3>{PLATES[code].name}<span>{code}</span></h3>
     <DesignPicker state={code} variant={variant} onChange={setVariant} />
   </article>;
@@ -38,12 +49,15 @@ function GalleryPlate({ code }: { code: PlateState }) {
 export default function App() {
   const [state, setState] = useState<PlateState>("NY");
   const [variant, setVariant] = useState<PlateVariant>();
-  const [plate, setPlate] = useState("ABC1234");
+  const [registration, setPlate] = useState<string>();
+  const plate = registration ?? samplePlate(state, variant);
+  const [countyName, setCountyName] = useState("");
+  const showCounty = state === "FL" && variant === "county";
   const [search, setSearch] = useState("");
   const [mountingHoles, setMountingHoles] = useState<false | "slots" | "round">(false);
   const [registrationStickerAreas, setRegistrationStickerAreas] = useState(false);
   const shown = states.filter((code) => `${code} ${PLATES[code].name}`.toLowerCase().includes(search.toLowerCase().trim()));
-  const example = `<LicensePlate\n  state=${JSON.stringify(state)}${variant ? `\n  variant="${variant}"` : ""}\n  plate=${JSON.stringify(plate)}${mountingHoles ? `\n  mountingHoles="${mountingHoles}"` : ""}${registrationStickerAreas ? "\n  registrationStickerAreas" : ""}\n  style={{ width: 400 }}\n/>`;
+  const example = `<LicensePlate\n  state=${JSON.stringify(state)}${variant ? `\n  variant="${variant}"` : ""}${showCounty && countyName ? `\n  countyName=${JSON.stringify(countyName)}` : ""}\n  plate=${JSON.stringify(plate)}${mountingHoles ? `\n  mountingHoles="${mountingHoles}"` : ""}${registrationStickerAreas ? "\n  registrationStickerAreas" : ""}\n  style={{ width: 400 }}\n/>`;
   return <>
     <PublicHeader release={showcase} />
 
@@ -86,10 +100,11 @@ export default function App() {
               <label>State<select value={state} onChange={(event) => { setState(event.target.value as PlateState); setVariant(undefined); }}>{states.map((code) => <option key={code} value={code}>{PLATES[code].name}</option>)}</select></label>
               <label>Registration<input value={plate} onChange={(event) => setPlate(event.target.value)} maxLength={20} spellCheck={false} /></label>
               <DesignPicker state={state} variant={variant} onChange={setVariant} />
+              {showCounty && <label>County name<input value={countyName} onChange={event => setCountyName(event.target.value)} /></label>}
               <label>Mounting holes<select value={mountingHoles || "none"} onChange={(event) => setMountingHoles(event.target.value === "none" ? false : event.target.value as "slots" | "round")}><option value="none">None</option><option value="slots">Slots</option><option value="round">Round</option></select></label>
               <label>Registration sticker areas<select value={String(registrationStickerAreas)} onChange={(event) => setRegistrationStickerAreas(event.target.value === "true")}><option value="false">Hidden</option><option value="true">Show where supported</option></select></label>
             </div>
-            <div className="playground-preview"><LicensePlate state={state} variant={variant} plate={plate} mountingHoles={mountingHoles} registrationStickerAreas={registrationStickerAreas} /></div>
+            <div className="playground-preview"><LicensePlate state={state} variant={variant} countyName={showCounty ? countyName : undefined} plate={plate} mountingHoles={mountingHoles} registrationStickerAreas={registrationStickerAreas} /></div>
             <CodeBlock>{example}</CodeBlock>
           </div>
           <p className="small">This preview uses <a href="#fonts"><code>platekit/fonts.css</code></a>.</p>
@@ -100,10 +115,11 @@ export default function App() {
           <h3>State selection</h3>
           <p><code>LicensePlate</code> accepts a state code or full name, ignoring case and surrounding whitespace. Unknown states render a generic plate. The dispatcher imports all {designCount} designs.</p>
           <CodeBlock>{`<LicensePlate state="California" plate="1ABC234" />\n<LicensePlate state="ny" plate="ABC1234" />`}</CodeBlock>
-          <h3>New York designs</h3>
-          <p>New York defaults to Excelsior. Use <code>getPlateVariants("NY")</code> for all three designs, with the default first.</p>
+          <h3>Plate designs</h3>
+          <p>Use the Design menu in the playground or gallery to try alternatives. <code>getPlateVariants("NY")</code> lists New York’s designs with the default first. States with a single design return an empty list.</p>
           <CodeBlock>{`<LicensePlate state="NY" variant="empire-gold" plate="FAA4563" />
-<LicensePlate state="NY" variant="empire-blue-and-white" plate="ATA3659" />`}</CodeBlock>
+<LicensePlate state="CA" variant="legacy-1960s" plate="ABC123" />
+<LicensePlate state="FL" variant="county" countyName="Orange" plate="ABC123" />`}</CodeBlock>
           <h3>Single-state imports</h3>
           <p>Import a state component directly to omit the full registry. Only the registration is required.</p>
           <CodeBlock>{`import NewYorkPlate from "platekit/plates/NewYorkPlate";\n\n<NewYorkPlate plate="ABC1234" />`}</CodeBlock>
@@ -121,6 +137,7 @@ export default function App() {
           <div className="table-scroll"><table><thead><tr><th>Prop</th><th>Type</th><th>Behavior</th></tr></thead><tbody>
             <tr><th><code>plate</code></th><td><code>string</code></td><td>Required. Registration text; formatting varies by state.</td></tr>
             <tr><th><code>state</code></th><td><code>string</code></td><td>Required for the dispatcher. Optional label override for an individual plate.</td></tr>
+            <tr><th><code>countyName</code></th><td><code>string</code></td><td>Optional footer on Florida’s county design. It appears in capitals and defaults to blank.</td></tr>
             <tr><th><code>variant</code></th><td><code>PlateVariant</code></td><td>Optional design on the dispatcher. An omitted or unsupported design uses the state default.</td></tr>
             <tr><th><code>className</code></th><td><code>string</code></td><td>Class applied to the wrapping div.</td></tr>
             <tr><th><code>style</code></th><td><code>CSSProperties</code></td><td>Wrapper styles, merged with layout defaults.</td></tr>

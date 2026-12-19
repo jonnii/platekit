@@ -1,3 +1,4 @@
+import { PLATE_METADATA } from "./artwork/metadata.ts";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
@@ -33,14 +34,12 @@ assert(pkg.sideEffects.includes("**/*.css"), "Keep the opt-in stylesheet during 
 for (const file of [...metadata, "dist/index.js", "dist/index.d.ts", "dist/types.d.ts"]) {
   assert(files.has(file), `Missing published file: ${file}`);
 }
-const plates = [...files].filter((file) => /^dist\/plates\/[A-Za-z]+Plate\.js$/.test(file));
-assert.equal(plates.length, 53, "Expected 51 default designs and two New York alternatives");
-for (const design of ["NewYork", "NewYorkEmpireGold", "NewYorkEmpireBlueAndWhite"]) {
-  assert(files.has(`dist/plates/${design}Plate.js`), `Missing ${design} component`);
-}
+const plates = [...files].filter((file) => /^dist\/plates\/[A-Za-z0-9]+Plate\.js$/.test(file));
+assert.deepEqual(plates.sort(), Object.values(PLATE_METADATA).map(({ file }) =>
+  "dist/plates/" + file.replace(/\.tsx$/, ".js")).sort(), "Every registered design must have a public component");
 for (const file of plates) assert(files.has(file.replace(/\.js$/, ".d.ts")), `Missing declaration for ${file}`);
 for (const file of files) {
-  if (file.startsWith("dist/plates/")) assert(/\/[A-Za-z]+Plate\.(?:js|d\.ts)$/.test(file), `Internal module in public plate exports: ${file}`);
+  if (file.startsWith("dist/plates/")) assert(/\/[A-Za-z0-9]+Plate\.(?:js|d\.ts)$/.test(file), `Internal module in public plate exports: ${file}`);
 }
 assert(!files.has("dist/plates/BaselinePlate.js"), "BaselinePlate must stay internal");
 assert((await readFile("dist/index.js", "utf8")).startsWith('"use client";'), "Preserve the React client boundary");

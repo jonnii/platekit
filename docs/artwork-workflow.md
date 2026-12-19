@@ -2,9 +2,9 @@
 
 From the repository root, run `mise run dev:workshop`, then open http://localhost:3002/compare. The gallery is at `/`. The workshop includes priorities, original and registration-free views, 340px/460px pairs, close-ups, canonical/anonymized/custom registrations, a contact sheet, and a font probe. `PORT` changes the local port. Pass `--url=http://localhost:PORT` to browser capture when needed.
 
-### Compare a New York design
+### Compare a design
 
-Select **Design** in the workshop gallery or on the [New York comparison](http://localhost:3002/compare?state=NY). The CLI, reference manifest, comparison cache and experiments use a separate artwork key for each design.
+Select **Design** in the workshop gallery or on the [New York comparison](http://localhost:3002/compare?state=NY). The CLI, reference manifest, comparison cache and experiments use a separate artwork key for each design. Defaults use the state code. Alternatives append the uppercase [variant ID](../README.md#plate-designs), as in `CA-LEGACY-1960S` and `MT-1991`.
 
 | Design | Artwork key |
 | --- | --- |
@@ -210,7 +210,7 @@ Pass mise flags after `--`, for example `mise run plate-evidence -- --state=GA -
 ## Reference material and history
 
 - `tools/artwork/references.ts`: selected designs, source URLs, original dimensions, crop bounds, samples, notes, and close-ups.
-- `references/originals/`: 53 preserved scoring crops, including replacements from official samples and issued-plate photographs. `original-references.json` records provenance and checksums.
+- `references/originals/`: 82 preserved scoring crops, including replacements from official samples and issued-plate photographs. `original-references.json` records provenance and checksums.
 - `references/cleaned/`: 51 reconstructions, including two rejected copies retained for auditing. The manifest records provenance and display restrictions.
 - `references/masters/`: unmodified higher-resolution artwork for visual inspection.
 - `workshop/public/ny-plate-bg.svg`: legacy New York background asset.

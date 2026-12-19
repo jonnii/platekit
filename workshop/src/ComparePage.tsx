@@ -19,7 +19,8 @@ export default function ComparePage({ state, plate }: { state?: string; plate?: 
   const [matchSerial, setMatchSerial] = useState(false);
   const [mountingHoles, setMountingHoles] = useState<false | "slots" | "round">(false);
   const [registrationStickerAreas, setRegistrationStickerAreas] = useState(false);
-  const features = { mountingHoles, registrationStickerAreas };
+  const [countyName, setCountyName] = useState("");
+  const features = { mountingHoles, registrationStickerAreas, countyName };
   const selected = state?.toUpperCase();
   const selectedKey = ARTWORK_KEYS.find(key => key === selected);
   const jurisdiction = selectedKey ? artworkProps(selectedKey).state : selected;
@@ -42,6 +43,7 @@ export default function ComparePage({ state, plate }: { state?: string; plate?: 
         <legend className="mb-2 font-semibold">Optional plate features</legend>
         <label>Mounting holes <select aria-label="Mounting holes" className="rounded border bg-white p-2" value={mountingHoles || "none"} onChange={(event) => setMountingHoles(event.target.value === "none" ? false : event.target.value as "slots" | "round")}><option value="none">None</option><option value="slots">Slots</option><option value="round">Round</option></select></label>
         <label className="flex items-center gap-2"><input type="checkbox" checked={registrationStickerAreas} onChange={(event) => setRegistrationStickerAreas(event.target.checked)} />Registration sticker areas</label>
+        {selected === "FL-COUNTY" && <label>County name <input className="rounded border bg-white p-2" value={countyName} onChange={event => setCountyName(event.target.value)} /></label>}
       </fieldset>
 
       <ComparisonOverview />

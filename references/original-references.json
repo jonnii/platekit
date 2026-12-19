@@ -926,5 +926,532 @@
     },
     "src": "/plate-references/originals/wy.jpg",
     "sha256": "60151dba8718c919ce09b83a5f59264f4805c0d5ae723b762071f92afb1d41dc"
+  },
+  "CA-LEGACY-1960S": {
+    "source": "https://hips.hearstapps.com/mtg-prod/65c37b03a96cb40008d73838/127080233.jpg",
+    "image": {
+      "w": 718,
+      "h": 477
+    },
+    "plate": {
+      "x": 7,
+      "y": 69,
+      "w": 706,
+      "h": 338
+    },
+    "src": "/plate-references/originals/ca-legacy-1960s.jpg",
+    "sha256": "69a094a783f2975f631125132e6d3993b2b9dda07f3ea4f5ea3acbb6f8a58588",
+    "sourceSha256": "97509f6ee9d0c40ff1fc0437ba3ea1898f368cce7ce64079059879134488d9c2",
+    "credit": "MotorTrend, California legacy sample"
+  },
+  "NM-YELLOW": {
+    "source": "https://www.mvd.newmexico.gov/wp-content/uploads/2024/02/Standardyellow.jpg",
+    "image": {
+      "w": 522,
+      "h": 260
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 522,
+      "h": 260
+    },
+    "src": "/plate-references/originals/nm-yellow.jpg",
+    "sha256": "3dbaab7e254d89ace1df1c272a4357f90c29204684cd87fbec7d9eae2ed963f2",
+    "sourceSha256": "8bb91087acbde4d3a16f6b248b4d42f78d5101f3d5c8f967cac3806ec740d240",
+    "credit": "New Mexico MVD"
+  },
+  "NM-CHILE": {
+    "source": "https://www.mvd.newmexico.gov/wp-content/uploads/2024/02/Chile.jpg",
+    "image": {
+      "w": 522,
+      "h": 257
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 522,
+      "h": 257
+    },
+    "src": "/plate-references/originals/nm-chile.jpg",
+    "sha256": "022f19a003319f5d52ae6644fb69035bae414d3f137dd2ed808bd76ca9c0444e",
+    "sourceSha256": "cd47f0cbf02d41c865a7cece5c877de3c2f3063194384647b4283c0d3b3127d1",
+    "credit": "New Mexico MVD"
+  },
+  "MI-MACKINAC-BRIDGE": {
+    "source": "https://www.plateshack.com/y2k/Michigan3/mi2015mackinacbridgeblack.jpg",
+    "image": {
+      "w": 1200,
+      "h": 599
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 599
+    },
+    "src": "/plate-references/originals/mi-mackinac-bridge.jpg",
+    "sha256": "e20dde402173c90e1c53db1c8bef6c52d16e37dd839d038fc43e762ce57936b6",
+    "sourceSha256": "61774ee47f806e0103d3cc2a6b43584e99ec53a4881fe8b4832bb29dea5aa5ff",
+    "credit": "Plate Shack, 2015 Mackinac Bridge photograph"
+  },
+  "MI-WATER-WINTER-WONDERLAND": {
+    "source": "https://media2.metrotimes.com/metrotimes/imager/u/original/28646689/www_plate_742286_7.jpg",
+    "image": {
+      "w": 1000,
+      "h": 500
+    },
+    "plate": {
+      "x": 22,
+      "y": 10,
+      "w": 947,
+      "h": 479
+    },
+    "src": "/plate-references/originals/mi-water-winter-wonderland.jpg",
+    "sha256": "b186cdd205c7540d0ec861252e8d5ea814f7dddec5f0a429a3bedf7a87fa855a",
+    "sourceSha256": "920db1ce9a94b0ed3f18799c62fe9f9896eef670117df1d93b9d009b281da58f",
+    "credit": "Detroit Metro Times, Michigan sample"
+  },
+  "MI-WATER-WONDERLAND": {
+    "source": "https://media1.metrotimes.com/metrotimes/imager/u/original/34948357/ww_plate_sample.png",
+    "image": {
+      "w": 3900,
+      "h": 2100
+    },
+    "plate": {
+      "x": 118,
+      "y": 118,
+      "w": 3659,
+      "h": 1864
+    },
+    "src": "/plate-references/originals/mi-water-wonderland.jpg",
+    "sha256": "fe986c4ff87782cb44d5aa149871c04f3928581d5a2ed92dd9ce953fcd8cdcd7",
+    "sourceSha256": "72b5738f6b9d9a7af1f73bdb3ddace7e23688aba4617157943c6d28d99e37827",
+    "credit": "Detroit Metro Times, Michigan sample"
+  },
+  "CO-BLACK": {
+    "source": "https://dmv.colorado.gov/sites/default/files/styles/max_650x650/public/backgrounds_0.png.avif?itok=hVws3kON",
+    "image": {
+      "w": 500,
+      "h": 252
+    },
+    "plate": {
+      "x": 2,
+      "y": 2,
+      "w": 246,
+      "h": 122
+    },
+    "src": "/plate-references/originals/co-black.jpg",
+    "sha256": "7d3686e2f616d3288977805a87ae956be851352729d8429cac78a3cfb1ba7a4a",
+    "sourceSha256": "650093d9e36599e7f04e898dbbd070fc2c20691756b33bcaa4d4d144d31b32f8",
+    "credit": "Colorado DMV, historical and retired backgrounds"
+  },
+  "CO-BLUE": {
+    "source": "https://dmv.colorado.gov/sites/default/files/styles/max_650x650/public/backgrounds_0.png.avif?itok=hVws3kON",
+    "image": {
+      "w": 500,
+      "h": 252
+    },
+    "plate": {
+      "x": 251,
+      "y": 2,
+      "w": 246,
+      "h": 122
+    },
+    "src": "/plate-references/originals/co-blue.jpg",
+    "sha256": "e2522bafc0d11c621a0f7b39977e89a2f0307d99468d307a25b3f3317a3095da",
+    "sourceSha256": "650093d9e36599e7f04e898dbbd070fc2c20691756b33bcaa4d4d144d31b32f8",
+    "credit": "Colorado DMV, historical and retired backgrounds"
+  },
+  "CO-RED": {
+    "source": "https://dmv.colorado.gov/sites/default/files/styles/max_650x650/public/backgrounds_0.png.avif?itok=hVws3kON",
+    "image": {
+      "w": 500,
+      "h": 252
+    },
+    "plate": {
+      "x": 2,
+      "y": 128,
+      "w": 246,
+      "h": 122
+    },
+    "src": "/plate-references/originals/co-red.jpg",
+    "sha256": "ea7793dfbea8d3591b827ff405c9ae55551d00896ffabfbab73f61b6749f6d61",
+    "sourceSha256": "650093d9e36599e7f04e898dbbd070fc2c20691756b33bcaa4d4d144d31b32f8",
+    "credit": "Colorado DMV, historical and retired backgrounds"
+  },
+  "CO-GREEN": {
+    "source": "https://dmv.colorado.gov/sites/default/files/styles/max_650x650/public/backgrounds_0.png.avif?itok=hVws3kON",
+    "image": {
+      "w": 500,
+      "h": 252
+    },
+    "plate": {
+      "x": 251,
+      "y": 128,
+      "w": 246,
+      "h": 122
+    },
+    "src": "/plate-references/originals/co-green.jpg",
+    "sha256": "285af35db4c0f74091a4194b3ac3309cf5a09797a7e4248a3fdef707ff70f93b",
+    "sourceSha256": "650093d9e36599e7f04e898dbbd070fc2c20691756b33bcaa4d4d144d31b32f8",
+    "credit": "Colorado DMV, historical and retired backgrounds"
+  },
+  "ME-PINE-TREE": {
+    "source": "https://npr.brightspotcdn.com/dims4/default/e6e22b5/2147483647/strip/true/crop/707x353%2B0%2B0/resize/1760x878%21/quality/90/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2F3f%2Fae%2F24043bde439da6c5a96ff2e8853f%2Fnew-maine-standard-issue-plate-pine-tree.png",
+    "image": {
+      "w": 1760,
+      "h": 878
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1760,
+      "h": 878
+    },
+    "src": "/plate-references/originals/me-pine-tree.jpg",
+    "sha256": "46294d8729fa51a4a103bde5c8494c0dbfb0fb643a0f9c7d61ccc7d80dc81d89",
+    "sourceSha256": "b1b01b102d1c28ea43a430531504801a80bc0b16071075310ab6ce542e7feebd",
+    "credit": "Maine standard issue sample via NPR"
+  },
+  "ME-NO-TREE": {
+    "source": "https://w2pcms.com/wp-content/uploads/sites/10/2024/02/new-maine-plates-e1708962103970.jpg",
+    "image": {
+      "w": 1280,
+      "h": 960
+    },
+    "plate": {
+      "x": 194,
+      "y": 482,
+      "w": 890,
+      "h": 448
+    },
+    "src": "/plate-references/originals/me-no-tree.jpg",
+    "sha256": "8c1250655d42dff5d93df8253ebc4ff52025e0409068f745d7ce0667a9f57fc0",
+    "sourceSha256": "980eff79e6c069f2cd968b763e5c89f4b3cfe767191e23bb1ab3be5f3660afb6",
+    "credit": "Maine BMV samples via W2PCMS, lower plate"
+  },
+  "PA-LET-FREEDOM-RING": {
+    "source": "https://www.pa.gov/content/experience-fragments/copapwp-pagov/en/dmv/new-pa-license-plate/new-pa-license-plate/_jcr_content/root/container/columncontrol_1720854721/columControl2/image.coreimg.png/1752579699493/pa-new-license-plate-2025.png",
+    "image": {
+      "w": 1280,
+      "h": 663
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 663
+    },
+    "src": "/plate-references/originals/pa-let-freedom-ring.jpg",
+    "sha256": "8905f8f11f5b337719e88b8bf99624f6d0cc9012f51ee6399d2ac4be847aa9bb",
+    "sourceSha256": "db4f1f27ca4cfea8d60c0527ada8d5719827de4ded2dc00f8e14e96ede1797b1",
+    "credit": "Pennsylvania DMV"
+  },
+  "UT-SKIER": {
+    "source": "https://dmv.utah.gov/wp-content/uploads/skier.png",
+    "image": {
+      "w": 400,
+      "h": 199
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 400,
+      "h": 199
+    },
+    "src": "/plate-references/originals/ut-skier.jpg",
+    "sha256": "847c393c1377e8df98f95f856c905a63d7ab7800d2cd68c8cfc3e01655200c53",
+    "sourceSha256": "07ab1e3cdc22bf31dc74860a66dd4afe2831f68c7e3aecf2071befafb18d23b7",
+    "credit": "Utah DMV"
+  },
+  "UT-IN-GOD-WE-TRUST": {
+    "source": "https://dmv.utah.gov/wp-content/uploads/united-1.png",
+    "image": {
+      "w": 400,
+      "h": 199
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 400,
+      "h": 199
+    },
+    "src": "/plate-references/originals/ut-in-god-we-trust.jpg",
+    "sha256": "fed74431024406d8ae958e45f32ef679bfeb8fa1a5a9921e4499eefd669234dd",
+    "sourceSha256": "4fcb9b5554cc96f0e47131a92f0c31192097bfb4dc8811dce39c0112ccca48cd",
+    "credit": "Utah DMV"
+  },
+  "MT-1989": {
+    "source": "https://mvdmt.gov/wp-content/uploads/2023/11/StandardAlternative1889Centennial-300x.png",
+    "image": {
+      "w": 300,
+      "h": 152
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 300,
+      "h": 152
+    },
+    "src": "/plate-references/originals/mt-1989.jpg",
+    "sha256": "1b4f681361c4a436de29822dd7a5a1a56a61a5d3f7a85cb9771911c79320623e",
+    "sourceSha256": "17cb6f77e70b4d8af4a57e94e0062bb66fedc3ab4edaad0d1e3eac50e91b40a8",
+    "credit": "Montana MVD"
+  },
+  "MT-1991": {
+    "source": "https://mvdmt.gov/wp-content/uploads/2023/10/plate-reissued1991-300x152-1.jpg",
+    "image": {
+      "w": 300,
+      "h": 152
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 300,
+      "h": 152
+    },
+    "src": "/plate-references/originals/mt-1991.jpg",
+    "sha256": "f4a515ef49bd6dbe311e25aa8944206586d3b649c43423f52aeaaa6a68fc39f3",
+    "sourceSha256": "b2364707aeba262d0311fb1dd4b9ba076d9722af111a5bda68dbf54f6076005a",
+    "credit": "Montana MVD"
+  },
+  "MT-2000": {
+    "source": "https://mvdmt.gov/wp-content/uploads/2023/10/plate-reissued2000-300x152-1.jpg",
+    "image": {
+      "w": 300,
+      "h": 152
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 300,
+      "h": 152
+    },
+    "src": "/plate-references/originals/mt-2000.jpg",
+    "sha256": "df64eebffa34f090a47edcd2a3ad3ab65a8202d36736080e6f8c59674503235e",
+    "sourceSha256": "9faf6007163b309d50b592d6ec1b87512a895d93dba0eb4c6372ec0c377cb25d",
+    "credit": "Montana MVD"
+  },
+  "MT-2006": {
+    "source": "https://mvdmt.gov/wp-content/uploads/2023/10/plate-reissued2006-300x152-1.jpg",
+    "image": {
+      "w": 300,
+      "h": 152
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 300,
+      "h": 152
+    },
+    "src": "/plate-references/originals/mt-2006.jpg",
+    "sha256": "858d0a3c4b0d05d8510a4b2dcda2e98623ac7375106eabeb3693d7a517d21a19",
+    "sourceSha256": "7cec6d3f14b0cb5aad275717d062ca096337575858516b3b0996bac6f81b04a4",
+    "credit": "Montana MVD"
+  },
+  "AK-GRIZZLY-BEAR": {
+    "source": "https://plateshack.com/y2k/Alaska2/akperm.jpg",
+    "image": {
+      "w": 1200,
+      "h": 605
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 605
+    },
+    "src": "/plate-references/originals/ak-grizzly-bear.jpg",
+    "sha256": "db3c6048693d974eedae775c38ade614d10f2944d59e3f87e38fa30b69a3ec8d",
+    "sourceSha256": "04d43c6164a479d2244dda69cde9a25fce5da152445f154806d9ebc3dcd046c2",
+    "credit": "Plate Shack, issued Alaska photograph"
+  },
+  "AK-CELEBRATING-THE-ARTS": {
+    "source": "https://www.plateshack.com/y2k/Alaska3/ak2024arts.jpg",
+    "image": {
+      "w": 1200,
+      "h": 605
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 605
+    },
+    "src": "/plate-references/originals/ak-celebrating-the-arts.jpg",
+    "sha256": "99ed82ec3916bfe03fa165869e3a3907228bd5e97423130ea994c2ea0bbcbdc2",
+    "sourceSha256": "feb12ee9ca38aca487a5f7c676215a1868e925e4df0a16266cb171ba2b324015",
+    "credit": "Plate Shack, Alaska artistic plate photograph"
+  },
+  "GA-PEACH": {
+    "source": "https://mvd.dor.ga.gov/motor/plates/images/2004/A1_Large.jpg",
+    "image": {
+      "w": 434,
+      "h": 224
+    },
+    "plate": {
+      "x": 7,
+      "y": 7,
+      "w": 419,
+      "h": 207
+    },
+    "src": "/plate-references/originals/ga-peach.jpg",
+    "sha256": "3db01df2f561058f141d319292f196e8abc08ae0d6e6dc886f60e634da76ff7e",
+    "sourceSha256": "ccf7a4095048788591ca8f085d80b1f1455483e44da16bc7522585354e7a72f2",
+    "credit": "Georgia Department of Revenue"
+  },
+  "GA-AMERICA-250": {
+    "source": "https://dor.georgia.gov/sites/dor.georgia.gov/files/styles/flexheight/public/2025-12/SBAmerica250_plate.jpg?itok=tPKSU1ci",
+    "image": {
+      "w": 1000,
+      "h": 499
+    },
+    "plate": {
+      "x": 20,
+      "y": 21,
+      "w": 960,
+      "h": 456
+    },
+    "src": "/plate-references/originals/ga-america-250.jpg",
+    "sha256": "611f7b50629251e1c8d607774e523613b5cd6aad8a019e5ef506cc03ac38040f",
+    "sourceSha256": "f40066ebee91c5f9c650b84cb622851b717e2b4636dcca17de5d72d4ec532e2f",
+    "credit": "Georgia Department of Revenue"
+  },
+  "NC-FIRST-IN-FREEDOM": {
+    "source": "https://www.plateshack.com/y2k/North_Carolina4/nc2022first.jpg",
+    "image": {
+      "w": 1200,
+      "h": 605
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 605
+    },
+    "src": "/plate-references/originals/nc-first-in-freedom.jpg",
+    "sha256": "b1c671a2c8d6dd7af66d410e536181de5227ef8e95b6d7bb1dc5195bb8988e5a",
+    "sourceSha256": "e9d750da77a69c63b04ef31319405018ff26e4c21481648f7389c2479b2da37f",
+    "credit": "Plate Shack, issued North Carolina photograph"
+  },
+  "NC-NATIONAL-AND-STATE-MOTTO": {
+    "source": "https://i.ebayimg.com/images/g/tFwAAeSwUAlo4bIR/s-l1200.webp",
+    "image": {
+      "w": 1200,
+      "h": 875
+    },
+    "plate": {
+      "x": 108,
+      "y": 185,
+      "w": 977,
+      "h": 497
+    },
+    "src": "/plate-references/originals/nc-national-and-state-motto.jpg",
+    "sha256": "fe9d5f10a89d26ac28bbcb42883da168ddf989e655d730f2a98be085988ef9a3",
+    "sourceSha256": "9d0d618759dcfc6dc181eff656e9ba0790727dbc4df7efc21d9fd87ea738b4af",
+    "credit": "North Carolina motto plate photograph via eBay"
+  },
+  "FL-IN-GOD-WE-TRUST": {
+    "source": "https://www.flhsmv.gov/wp-content/uploads/plate2-1.jpg",
+    "image": {
+      "w": 300,
+      "h": 147
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 300,
+      "h": 147
+    },
+    "src": "/plate-references/originals/fl-in-god-we-trust.jpg",
+    "sha256": "a478ee7dad4abbabefaeee64049270499c4756f1bfbb5c1a3f84f31c0e63e1ff",
+    "sourceSha256": "c6b107aa0772a4c9e28f8618e9ca121268e16ad0f6f57cf318100d3f2d6847c9",
+    "credit": "Florida Highway Safety and Motor Vehicles"
+  },
+  "FL-COUNTY": {
+    "source": "https://www.flhsmv.gov/wp-content/uploads/plate3-1.jpg",
+    "image": {
+      "w": 300,
+      "h": 148
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 300,
+      "h": 148
+    },
+    "src": "/plate-references/originals/fl-county.jpg",
+    "sha256": "0b05d793c38899b7d2f767679d81c47e1c75b91a4f704a0ed8ea7f8c3d492e52",
+    "sourceSha256": "1e4ba5d716d5ec4e66e65573283f21c7c8bdd00b929acb7873f9d238d3d67000",
+    "credit": "Florida Highway Safety and Motor Vehicles"
+  },
+  "MN-BLACKOUT": {
+    "source": "/plate-references/originals/mn-blackout.jpg",
+    "image": {
+      "w": 346,
+      "h": 176
+    },
+    "plate": {
+      "x": 4,
+      "y": 7,
+      "w": 337,
+      "h": 162
+    },
+    "src": "/plate-references/originals/mn-blackout.jpg",
+    "sha256": "eb331611e1998ab2feaa9300f9de8e405592450dbdcbae950aa1bcb4377338f0",
+    "sourceSha256": "983f6db56c2f7572b603e7e2536d213d59103d3555ec0553093dd7e555554586",
+    "credit": "Minnesota DVS, special plate brochure, page 3",
+    "page": "https://assets.dps.mn.gov/files/dvs/dvs-special-license-plates-brochure.pdf",
+    "preparation": {
+      "source": "https://assets.dps.mn.gov/files/dvs/dvs-special-license-plates-brochure.pdf",
+      "page": 3,
+      "extractedImage": {
+        "w": 346,
+        "h": 176,
+        "sha256": "159539a041fe682b985c03f816ad150a4e83ef6d0efcab9ad3cac752c81dc775",
+        "index": 3
+      },
+      "crop": {
+        "left": 4,
+        "top": 7,
+        "width": 337,
+        "height": 162
+      }
+    }
+  },
+  "MA-GREEN": {
+    "source": "/plate-references/originals/ma-green.jpg",
+    "image": {
+      "w": 773,
+      "h": 393
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 773,
+      "h": 393
+    },
+    "src": "/plate-references/originals/ma-green.jpg",
+    "sha256": "3543b67add006561cc44290da2d0ccb58569d8316b2cf7ae701b86507acdb106",
+    "sourceSha256": "552f053a7007a063a9752c7268c5caa38b5efc0adce9fe83cd7b47c0d643bd1f",
+    "credit": "Massachusetts RMV, passenger plates manual, page 9",
+    "page": "https://www.mass.gov/doc/passenger-plates-manual-0/download",
+    "preparation": {
+      "source": "https://www.mass.gov/doc/passenger-plates-manual-0/download",
+      "page": 9,
+      "extractedImage": {
+        "w": 773,
+        "h": 393,
+        "sha256": "e14a4f40eb9f21169c65c617fca7c4ad69c406babcfa5241c7d14502a89f52d0",
+        "index": 1
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 773,
+        "height": 393
+      }
+    }
   }
 }
