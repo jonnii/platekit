@@ -1,29 +1,51 @@
 "use client";
 
 import BaselinePlate, { PLATE_SANS } from "../internal/BaselinePlate.js";
+import stampedSerial, { ROUNDED_DIES } from "../internal/StampedSerial.js";
 import type { PlateProps } from "../types.js";
-import { ROBOTO_CONDENSED_700 } from "../internal/registrationGlyphs.js";
+import { ROBOTO_CONDENSED_700, type RegistrationFace } from "../internal/registrationGlyphs.js";
 
-/** Reference-guided artwork; source and design caveats are in plate-compare/references.ts. */
+const TEAL = "#22536b";
+const DESERT = "#522256";
+const DISTANT_CACTI = [[444, 432, 39], [480, 433, 21], [493, 436, 66], [510, 435, 30], [666, 448, 28], [969, 459, 76]] as const;
+const ARIZONA_DIES: RegistrationFace = {
+  id: "arizona-dies",
+  glyphs: {
+    ...ROUNDED_DIES.glyphs,
+    7: [420, "M83 -625V-666H337V-641L173 -34"],
+    M: [420, "M83 -34V-666L210 -317L337 -666V-34"],
+  },
+};
+
 export default function ArizonaPlate(props: PlateProps) {
   return (
     <BaselinePlate {...props} registrationFace={ROBOTO_CONDENSED_700} state={props.state ?? "Arizona"}
-      rim={11}
       name="Arizona"
-      colors={["#349fbb", "#f6f9f4", "#fffff9", "#e89943"]}
-      stops={[0, 0.34, 0.60, 0.9]}
+      frame={false}
+      rim={17}
+      colors={["#61b0d5", "#92cbe7", "#fffefd", "#fffefd", "#ffefc1", "#ffdb35", "#f2991c"]}
+      stops={[0, .105, .32, .65, .76, .89, 1]}
       heading="ARIZONA"
-      headingStyle={{ color: "#e4f5f7", font: PLATE_SANS, size: 66 }}
-      ink="#053e27"
-      serial={{ x: 560, width: 790 }}
-      footer=""
-      footerStyle={{ color: "#063a25", y: 423, size: 32 }}
+      headingStyle={{ x: 497, y: 88, color: "#227da4", font: PLATE_SANS, size: 59, length: 483, weight: 900,
+        stroke: "#fff", strokeWidth: 5, letterSpacing: 2 }}
+      ink={TEAL}
+      serial={{ x: 538, width: 800, custom: stampedSerial({ plate: props.plate, ink: TEAL, face: ARIZONA_DIES,
+        left: 297, right: 699, width: 348, baseline: 364, size: 323, weight: 26,
+        separator: <circle cx="500" cy="251" r="14" stroke="none" fill={TEAL} /> }) }}
     >
-      <text x="735" y="423" textAnchor="middle" fontSize="33" fontFamily={PLATE_SANS} fill="#063a25">GRAND CANYON STATE</text>
-      <circle cx="398" cy="433" r="46" fill="#fffbe3" />
-      <path d="M0 466 L35 460 57 426 92 431 112 412 146 377 171 393 189 371 212 387 240 364 258 384 278 377 300 400 332 418 362 430 390 434 422 444 460 449 520 446 550 451 620 452 674 457 726 454 752 460 820 460 865 458 925 463 1000 459 V500 H0Z" fill="#301237" />
-      <path aria-label="Saguaro cactus" transform="translate(6 3)" d="m134 392h-1l-12 11h-2l-6 3-8 1v51l-1 1v24h4v-75l1-1h25Zm-31-5l-1 2v51-39l1-1Zm26-86v13l-1 1v16l-1 1v12l-1 1v12l-1 1 1-1v-9l1-1-1-1 1-1v-11l1-1v-14l1-1Zm-34-87l-2 2h-1l-2 4v11l-1 1v44l-1 1v49l-1 1v26l-3 4h-2l-1 1h-1l-3-3v-3l-1-1v-71l-1-1v-15 56l-1 1-1-1v-16l-1-1v-27l-1-1v-15l-1-1v-4l-2-2-2 1-4 8v59l1 1v30l1 1v15l1 2 2 1h8l1-1 3 1 3 3v3l1 1v12l-1 1v17h3l1 1 1 74h9l1-1v-22l1-1v-32l1-1v-33l1-1v-22l2-2 3 3 4 7 3 2h5l2-2 2-4v-4l1-1v-10l1-1 1-32 1-1v-16l1-1v-18l1-1v-8l-1-2h-3v1l-2 2-1 6-1 1v11l-1 1v11l-1 1v11l-1 1v11l-1 1v10l-1 1v8l-2 3h-4l-5-5-2-4 1-2 1 1v-18 10l-1 1-1-1v-18l-1-1v-97l-1-1v-6Z" fill="#301237" fillRule="evenodd" />
-      {[420,480,492,982].map((x,i)=><path key={x} d={`M${x} 479 v-${70+i%2*28} m0 52 q-11 0 -11 -14 v-25 m11 21 q10 0 10 -14 v-20`} fill="none" stroke="#301237" strokeWidth="4" />) }
+      <rect x="17" y="22" width="965" height="457" rx="23" fill="none" stroke="#85795e" strokeOpacity=".12" strokeWidth="6" />
+      <text x="745" y="419" textAnchor="middle" fontSize="46" fontFamily={PLATE_SANS} fontWeight="600"
+        textLength="328" lengthAdjust="spacingAndGlyphs" fill={TEAL}>GRAND CANYON STATE</text>
+      <circle cx="418" cy="433" r="48" fill="#fffefb" />
+      <g fill={DESERT}>
+        <path d="M0 458L39 457L58 450L73 442L89 428L111 418L133 412L158 396L181 377H188L205 396L212 401L222 394L227 383L242 369H247L252 377L269 391L283 386L293 374L300 378L313 396L324 394L334 381L345 384L351 395L364 397L384 413Q412 436 459 428L485 434L512 433L532 440L583 441L601 446L622 444L653 447L673 446L691 450L704 446L748 450L772 449L800 451L812 449L832 454L853 452L878 454L891 451L911 455L938 454L951 457L961 453L1000 455V500H0Z" />
+        <path aria-label="Saguaro cactus" d="M79 445L80 378Q80 368 72 371Q62 374 62 362L61 263Q61 249 68 249Q74 249 74 263V348Q74 357 80 357Q86 357 86 347L88 221Q88 209 95 209Q103 209 102 222L101 343Q101 355 111 358L118 285Q119 275 125 276Q129 276 128 289L122 365Q120 387 109 379L100 368L98 442Z" />
+      </g>
+      <g fill="none" stroke={DESERT} strokeLinecap="round">
+        {DISTANT_CACTI.map(([x, y, height]) =>
+          <path key={x} transform={`translate(${x} ${y}) scale(${height / 66})`} strokeWidth="3.5"
+            d="M0 0L-1 -66M0 -25Q-6 -25 -6 -31L-7 -55M0 -28Q6 -28 6 -34V-46" />)}
+      </g>
     </BaselinePlate>
   );
 }

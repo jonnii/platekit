@@ -7,8 +7,9 @@ import * as WORDMARKS from "../../src/internal/wordmarks.js";
 import { registrationRuns } from "./registration.js";
 
 describe("refined plate lettering", () => {
-  it.each(["CA", "FL"])("scopes the reflective field and raised ink to each %s instance", state => {
-    const html = renderToString(<><LicensePlate state={state} plate="ABC234" /><LicensePlate state={state} plate="1ABC234" /></>);
+  it.each(["CA", "FL", "MA", "RI", "VT", "AZ", "AK"])("scopes the reflective field and raised ink to each %s instance", state => {
+    const second = state === "CA" || state === "FL" ? "1ABC234" : "123ABC";
+    const html = renderToString(<><LicensePlate state={state} plate="ABC234" /><LicensePlate state={state} plate={second} /></>);
     const ids = new Set<string>();
     for (const [svg] of html.matchAll(/<svg\b[\s\S]*?<\/svg>/g)) {
       for (const resource of [/filter="url\(#([^)]+)\)"/, /fill="url\(#([^)]+)\)"/]) {
@@ -20,6 +21,34 @@ describe("refined plate lettering", () => {
       }
     }
     expect(ids.size).toBe(4);
+  });
+
+  it.each([
+    ["MA", "215-bg2", 480, 520],
+    ["RI", "570 184", 465, 511],
+    ["VT", "HBP245", 440, 545],
+    ["AZ", "875MCA", 486, 514],
+    ["AK", "KAS976", 431, 567],
+  ] as const)("keeps %s groups clear of the center on standard and masked plates", (state, sample, left, right) => {
+    for (const plate of [sample, "abc–*99", "ABCDEF", "GHIJKL", "MNOPQR", "STUVWX", "YZ0123", "456789"]) {
+      const html = renderToString(<LicensePlate state={state} plate={plate} />);
+      const clean = plate.replace(/[ –-]/g, "").toUpperCase();
+      const runs = registrationRuns(html);
+      expect(runs.map(run => run.text)).toEqual([clean.slice(0, 3), clean.slice(3)]);
+      expect(runs[0]!.right).toBeLessThan(left);
+      expect(runs[1]!.left).toBeGreaterThan(right);
+    }
+  });
+
+  it.each(["MA", "RI", "VT", "AZ", "AK"])("keeps %s custom inputs on the proportional face", state => {
+    for (const plate of ["", "A", "ABC!23", "ABC1234", "CUSTOM12345"]) {
+      const html = renderToString(<LicensePlate state={state} plate={plate} />);
+      const runs = registrationRuns(html);
+      expect(runs.map(run => run.text).join("")).toBe(plate);
+      expect(html).not.toContain('-dies"');
+      if (state === "AK" && plate.length < 5) expect(runs[0]!.right).toBeLessThan(431);
+      if (state === "AZ") expect(runs[0]!.left).toBeGreaterThan(130);
+    }
   });
 
   it("keeps each Florida die in its own slot, clear of the citrus", () => {
@@ -46,10 +75,12 @@ describe("refined plate lettering", () => {
     }
   });
 
-  it("allows spaced mottos without changing the existing automatic width", () => {
+  it("allows exact heading and motto lengths without changing automatic widths", () => {
     const props = { plate: "ABC123", state: "TN", name: "Tennessee", registrationFace: BEBAS_NEUE_400, colors: ["#fff"], heading: "TENNESSEE", footer: "MOTTO", footerStyle: { size: 20 } };
     const automatic = renderToString(<BaselinePlate {...props} />);
-    const spaced = renderToString(<BaselinePlate {...props} footerStyle={{ size: 20, length: 300 }} />);
+    const spaced = renderToString(<BaselinePlate {...props} headingStyle={{ length: 600 }} footerStyle={{ size: 20, length: 300 }} />);
+    expect(automatic).not.toMatch(/textLength="600"[^>]*>TENNESSEE</);
+    expect(spaced).toMatch(/textLength="600"[^>]*>TENNESSEE</);
     expect(automatic).toMatch(/textLength="64"[^>]*>MOTTO</);
     expect(spaced).toMatch(/textLength="300"[^>]*>MOTTO</);
   });

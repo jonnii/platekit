@@ -28,11 +28,16 @@ export type TextStyle = {
   font?: string;
   weight?: number;
   italic?: boolean;
+  /** Tracking for live text, before fitting it to the requested length. */
+  letterSpacing?: number;
   stroke?: string;
+  strokeWidth?: number;
 };
 
 /** Registration placement; a separator splits the registration around a fixed symbol of that width. */
 export type SerialLayout = {
+  /** Use a design-specific layout when available, falling back to the standard run. */
+  custom?: ReactNode;
   x?: number;
   y?: number;
   width?: number;
@@ -106,17 +111,17 @@ export default function BaselinePlate({
           {rimWidth > 0 && <rect x={rimWidth / 2} y={rimWidth / 2} width={1000 - rimWidth} height={500 - rimWidth} rx={PLATE_OUTLINE.rx} fill="none" stroke="#f5f5f2" strokeWidth={rimWidth} />}
           {typeof heading === "object" && "paths" in heading ? <TracedLettering {...heading} fill={h.color} />
             : typeof heading === "string"
-            ? <text x={h.x} y={h.y} textAnchor="middle" fill={h.color} stroke={h.stroke} strokeWidth={h.stroke ? 12 : undefined} paintOrder="stroke" strokeLinejoin="round" fontFamily={h.font} fontWeight={h.weight} fontStyle={h.italic ? "italic" : undefined} fontSize={h.size} textLength={Math.min(h.width, heading.length * h.size * .83)} lengthAdjust="spacingAndGlyphs">{heading}</text>
-            : <Lettering run={heading} x={h.x} y={h.y} textAnchor="middle" fill={h.color} stroke={h.stroke} strokeWidth={h.stroke ? 12 : undefined} paintOrder="stroke" strokeLinejoin="round" fontSize={h.size} textLength={Math.min(h.width, heading.text.length * h.size * .83)} />}
-          <g fill={ink} stroke={s.stroke} paintOrder="stroke">
+            ? <text x={h.x} y={h.y} textAnchor="middle" fill={h.color} stroke={h.stroke} strokeWidth={h.stroke ? h.strokeWidth ?? 12 : undefined} paintOrder="stroke" strokeLinejoin="round" fontFamily={h.font} fontWeight={h.weight} letterSpacing={h.letterSpacing} fontStyle={h.italic ? "italic" : undefined} fontSize={h.size} textLength={h.length ?? Math.min(h.width, heading.length * h.size * .83)} lengthAdjust="spacingAndGlyphs">{heading}</text>
+            : <Lettering run={heading} x={h.x} y={h.y} textAnchor="middle" fill={h.color} stroke={h.stroke} strokeWidth={h.stroke ? h.strokeWidth ?? 12 : undefined} paintOrder="stroke" strokeLinejoin="round" fontSize={h.size} textLength={h.length ?? Math.min(h.width, heading.text.length * h.size * .83)} />}
+          {s.custom ?? <g fill={ink} stroke={s.stroke} paintOrder="stroke">
             {split ? <>
               <Registration face={registrationFace} text={cleaned.slice(0, cut)} x={leftCenter} y={baselineY} fontSize={size} textAnchor="middle" width={Math.min(leftGroupWidth, cut * 116)} strokeWidth={s.stroke ? 3 : undefined} />
               <Registration face={registrationFace} text={cleaned.slice(cut)} x={rightCenter} y={baselineY} fontSize={size} textAnchor="middle" width={Math.min(rightGroupWidth, (cleaned.length - cut) * 116)} strokeWidth={s.stroke ? 3 : undefined} />
             </> : <Registration face={registrationFace} text={cleaned} x={s.x} y={baselineY} fontSize={size} textAnchor="middle" width={textWidth} strokeWidth={s.stroke ? 3 : undefined} />}
-          </g>
-          {typeof footer === "string" && <text x="500" y={f.y} textAnchor="middle" fill={f.color} fontFamily={f.font} fontWeight={f.weight} fontStyle={f.italic ? "italic" : undefined} stroke={f.stroke} strokeWidth={f.stroke ? 4 : undefined} paintOrder="stroke" strokeLinejoin="round" fontSize={f.size} textLength={f.length ?? Math.min(f.width, footer.length * f.size * .64)} lengthAdjust="spacingAndGlyphs">{footer}</text>}
+          </g>}
+          {typeof footer === "string" && <text x="500" y={f.y} textAnchor="middle" fill={f.color} fontFamily={f.font} fontWeight={f.weight} letterSpacing={f.letterSpacing} fontStyle={f.italic ? "italic" : undefined} stroke={f.stroke} strokeWidth={f.stroke ? f.strokeWidth ?? 4 : undefined} paintOrder="stroke" strokeLinejoin="round" fontSize={f.size} textLength={f.length ?? Math.min(f.width, footer.length * f.size * .64)} lengthAdjust="spacingAndGlyphs">{footer}</text>}
           {footer && typeof footer === "object" && "paths" in footer && <TracedLettering {...footer} fill={f.color} />}
-          {footer && typeof footer === "object" && !("paths" in footer) && <Lettering run={footer} x={500} y={f.y} textAnchor="middle" fill={f.color} stroke={f.stroke} strokeWidth={f.stroke ? 4 : undefined} paintOrder="stroke" strokeLinejoin="round" fontSize={f.size} textLength={f.length ?? Math.min(f.width, footer.text.length * f.size * .64)} />}
+          {footer && typeof footer === "object" && !("paths" in footer) && <Lettering run={footer} x={500} y={f.y} textAnchor="middle" fill={f.color} stroke={f.stroke} strokeWidth={f.stroke ? f.strokeWidth ?? 4 : undefined} paintOrder="stroke" strokeLinejoin="round" fontSize={f.size} textLength={f.length ?? Math.min(f.width, footer.text.length * f.size * .64)} />}
         </g>
       </PlateSvg>
     </PlateFrame>

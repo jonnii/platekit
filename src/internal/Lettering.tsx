@@ -34,7 +34,7 @@ function round(value: number, places = 2) {
 }
 
 /** Words traced from reference artwork, in plate units. A path without a fill takes the group's. */
-export type TracedRun = { text: string; paths: { d: string; fill?: string }[] };
+export type TracedRun = { text: string; paths: { d: string; fill?: string }[]; transform?: string };
 
 /** Lettering traced from reference artwork; its paths are already in plate units, with potrace's even-odd counters. */
 export function TracedLettering({ text, paths, ...props }: SVGProps<SVGGElement> & TracedRun) {

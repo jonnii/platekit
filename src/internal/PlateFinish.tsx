@@ -14,9 +14,9 @@ export function ReflectiveSheet({ id }: { id: string }) {
   );
 }
 
-export function EmbossedInk({ id }: { id: string }) {
+export function EmbossedInk({ id, topPadding = 5 }: { id: string; topPadding?: number }) {
   return (
-    <filter id={id} x="-5%" y="-5%" width="110%" height="115%">
+    <filter id={id} x="-5%" y={`-${topPadding}%`} width="110%" height={`${110 + topPadding}%`}>
       <feDropShadow dx=".6" dy="3.5" stdDeviation="2.1" floodColor="#42484a" floodOpacity=".42" />
     </filter>
   );
