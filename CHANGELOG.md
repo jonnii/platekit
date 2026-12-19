@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 — 2026-12-19
 
-- [Visual release preview](site/public/releases/v0.4.0/release-notes.md) with before and after images, package and component sizes, upgrade guidance and commit history.
+- [Visual release notes](site/public/releases/v0.4.0/release-notes.md) with before and after images, package and component sizes, upgrade guidance and commit history.
 - Updated the artwork and registration rendering for all 50 states and DC. Added New York’s Empire Gold and Empire Blue and White designs, `variant`, `getPlateVariants` and `PLATE_VARIANT_LOADERS`.
 - Added a coverage map, public release timelines and a local commit player in the workshop.
 - Added `PLATE_LOADERS`, one dynamic import per state for `React.lazy`.

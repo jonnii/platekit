@@ -1,8 +1,8 @@
-# Platekit v0.4.0 preview
+# Platekit v0.4.0
 
 Updated 51 standard plates. Added two New York designs and on-demand loading.
 
-[Plate comparison](https://jonnii.github.io/platekit/releases/v0.4.0/) · [Download measurements](https://jonnii.github.io/platekit/releases/v0.4.0/report.json) · [Compare commits](https://github.com/jonnii/platekit/compare/v0.3.0...19d3d7aac93e1024a920ad4b2be8db50e0dbefe0)
+[Plate comparison](https://jonnii.github.io/platekit/releases/v0.4.0/) · [Download measurements](https://jonnii.github.io/platekit/releases/v0.4.0/report.json) · [Compare commits](https://github.com/jonnii/platekit/compare/v0.3.0...286f4f7a090bab23cd4a5140d8b4dc00264703f3)
 
 v0.3.0 | v0.4.0
 ---|---
@@ -34,14 +34,14 @@ v0.3.0 | v0.4.0
 
 | Measure | v0.3.0 | v0.4.0 | Change |
 |---|---:|---:|---:|
-| Package download | 477.3 KiB | 612.3 KiB | +28.3% |
-| Installed files | 1143.3 KiB | 1610.1 KiB | +40.8% |
+| Package download | 477.3 KiB | 612.6 KiB | +28.3% |
+| Installed files | 1143.3 KiB | 1610.7 KiB | +40.9% |
 | Font binaries | 650.3 KiB | 285.8 KiB | −56.1% |
 | All designs · JS gzip | 140.0 KiB | 416.4 KiB | +197.5% |
-| Lazy entry · JS gzip | — | 917 B | New |
+| Lazy entry · JS gzip | — | 914 B | New |
 | Median JS gzip | 2,971 B | 13,741 B | +362.5% |
 | Median SVG elements | 30 | 44 | +46.7% |
-| Median Server render | 0.114 ms | 0.142 ms | +24.8% |
+| Median Server render | 0.106 ms | 0.147 ms | +38.9% |
 
 npm pack estimates, Bun 1.3.14, minified browser JS with React external, gzip level 9. The lazy entry excludes deferred artwork. The render measurement uses seven warm server renders per design on darwin arm64. Timings vary by machine.
 
@@ -684,8 +684,9 @@ Gzip | 6,518 B | 13,018 B | +6,500 B (+99.7%)
 
 </details>
 
-<details><summary>All 37 commits</summary>
+<details><summary>All 38 commits</summary>
 
+- [286f4f7](https://github.com/jonnii/platekit/commit/286f4f7a090bab23cd4a5140d8b4dc00264703f3) Add visual release notes, plate history and a shared DMV theme
 - [19d3d7a](https://github.com/jonnii/platekit/commit/19d3d7aac93e1024a920ad4b2be8db50e0dbefe0) Add New York Empire Gold and Empire Blue and White plate variants
 - [4201f7c](https://github.com/jonnii/platekit/commit/4201f7c240a4f3c05e41b526aaa911f5f673f30f) Refine Wisconsin, Minnesota and North Dakota artwork and registration lettering
 - [1851555](https://github.com/jonnii/platekit/commit/185155543eae7672255dce91a0b99a641338fc06) Refine Wyoming, Michigan, Kansas and Nevada plates and replace three retail references
