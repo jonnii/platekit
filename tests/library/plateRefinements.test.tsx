@@ -7,9 +7,9 @@ import * as WORDMARKS from "../../src/internal/wordmarks.js";
 import { registrationRuns } from "./registration.js";
 
 describe("refined plate lettering", () => {
-  it.each(["CA", "FL", "MA", "RI", "VT", "AZ", "AK"])("scopes the reflective field and raised ink to each %s instance", state => {
-    const second = state === "CA" || state === "FL" ? "1ABC234" : "123ABC";
-    const html = renderToString(<><LicensePlate state={state} plate="ABC234" /><LicensePlate state={state} plate={second} /></>);
+  it.each(["CA", "FL", "MA", "RI", "VT", "AZ", "AK", "CT", "CO"])("scopes the reflective field and raised ink to each %s instance", state => {
+    const [first, second] = state === "CT" ? ["AB12345", "XY54321"] : ["ABC234", state === "CA" || state === "FL" ? "1ABC234" : "123ABC"];
+    const html = renderToString(<><LicensePlate state={state} plate={first} /><LicensePlate state={state} plate={second} /></>);
     const ids = new Set<string>();
     for (const [svg] of html.matchAll(/<svg\b[\s\S]*?<\/svg>/g)) {
       for (const resource of [/filter="url\(#([^)]+)\)"/, /fill="url\(#([^)]+)\)"/]) {
@@ -29,6 +29,7 @@ describe("refined plate lettering", () => {
     ["VT", "HBP245", 440, 545],
     ["AZ", "875MCA", 486, 514],
     ["AK", "KAS976", 431, 567],
+    ["CO", "DIA J37", 482, 518],
   ] as const)("keeps %s groups clear of the center on standard and masked plates", (state, sample, left, right) => {
     for (const plate of [sample, "abc–*99", "ABCDEF", "GHIJKL", "MNOPQR", "STUVWX", "YZ0123", "456789"]) {
       const html = renderToString(<LicensePlate state={state} plate={plate} />);
@@ -40,7 +41,20 @@ describe("refined plate lettering", () => {
     }
   });
 
-  it.each(["MA", "RI", "VT", "AZ", "AK"])("keeps %s custom inputs on the proportional face", state => {
+  it.each([
+    ["CT", "aa-67001", "AA", "67001", 301, 339],
+    ["CT", "AB **123", "AB", "**123", 301, 339],
+    ["MT", "6 68450B", "6", "68450B", 275, 324],
+    ["MT", "*–2345A", "*", "2345A", 275, 324],
+    ["MT", "mt*99x", "M", "T*99X", 275, 324],
+  ] as const)("keeps %s registration %s clear of its offset symbol", (state, plate, prefix, suffix, left, right) => {
+    const runs = registrationRuns(renderToString(<LicensePlate state={state} plate={plate} />));
+    expect(runs.map(run => run.text)).toEqual([prefix, suffix]);
+    expect(runs[0]!.right).toBeLessThan(left);
+    expect(runs[1]!.left).toBeGreaterThan(right);
+  });
+
+  it.each(["MA", "RI", "VT", "AZ", "AK", "CT", "MT", "CO"])("keeps %s custom inputs on the proportional face", state => {
     for (const plate of ["", "A", "ABC!23", "ABC1234", "CUSTOM12345"]) {
       const html = renderToString(<LicensePlate state={state} plate={plate} />);
       const runs = registrationRuns(html);

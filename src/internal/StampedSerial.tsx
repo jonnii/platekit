@@ -48,38 +48,49 @@ export const ROUNDED_DIES: RegistrationFace = {
   },
 };
 
-type Layout = {
-  plate: string;
+type StampStyle = {
   ink: string;
-  /** Centers of the three-character groups and the width of each group. */
-  left: number;
-  right: number;
-  width: number;
   baseline: number;
   size: number;
   weight: number;
+  cap?: "square" | "round";
   separator?: ReactNode;
   face?: RegistrationFace;
 };
 
+type Layout = StampStyle & {
+  plate: string;
+  /** Centers of the three-character groups and the width of each group. */
+  left: number;
+  right: number;
+  width: number;
+};
+
 /** Only standard three-plus-three registrations use the dies and separator.
  * Preserve the plate's proportional face and custom layout for other inputs. */
-export default function stampedSerial(layout: Layout) {
-  const text = cleanRegistration(layout.plate);
-  return /^[A-Z0-9*]{6}$/.test(text) ? <Stamp {...layout} plate={text} /> : null;
+export default function stampedSerial({ plate, left, right, width, ...style }: Layout) {
+  const text = cleanRegistration(plate);
+  if (!/^[A-Z0-9*]{6}$/.test(text)) return null;
+  return <StampedGroups {...style}
+    left={{ x: left, width, text: text.slice(0, 3) }}
+    right={{ x: right, width, text: text.slice(3) }} />;
 }
 
-function Stamp({ plate, ink, left, right, width, baseline, size, weight, separator, face = ROUNDED_DIES }: Layout) {
+type Group = { x: number; width: number; text: string };
+
+/** The caller supplies two cleaned runs supported by the selected dies. */
+export function StampedGroups({ ink, left, right, baseline, size, weight, separator, cap = "round", face = ROUNDED_DIES }:
+  StampStyle & { left: Group; right: Group }) {
   const id = useId();
-  const run = { face, width, fontSize: size, y: baseline, strokeWidth: weight, textAnchor: "middle" as const };
+  const run = { face, fontSize: size, y: baseline, strokeWidth: weight, textAnchor: "middle" as const };
   return (
     <>
       {/* Filter bounds follow the centerlines. Leave space for the full stroke above them. */}
       <defs><EmbossedInk id={`stamp-${id}`} topPadding={8} /></defs>
-      <g filter={`url(#stamp-${id})`} fill="none" stroke={ink} strokeLinecap="round" strokeLinejoin="round">
-        <Registration {...run} x={left} text={plate.slice(0, 3)} />
+      <g filter={`url(#stamp-${id})`} fill="none" stroke={ink} strokeLinecap={cap} strokeLinejoin="round">
+        <Registration {...run} {...left} />
         {separator}
-        <Registration {...run} x={right} text={plate.slice(3)} />
+        <Registration {...run} {...right} />
       </g>
     </>
   );
