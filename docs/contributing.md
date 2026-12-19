@@ -43,6 +43,10 @@ The workshop uses React and Vite with a small server middleware for `/api/compar
 
 The workshop uses `/compare`, `/contact-sheet`, and `/font-probe`. Previous `/dev/plate-compare` URLs remain aliases within the workshop only. `bun run capture-plates` targets port 3002 by default.
 
+Open [Before & after](http://localhost:3002/before-after) to compare the latest stable release with your working tree, including uncommitted edits. Both sides use the same registration. Filter by state, enter a custom registration, hide it, or switch to the draggable slider. The URL preserves these settings, for example [New York in slider view](http://localhost:3002/before-after?state=NY&view=slider).
+
+The workshop reads the highest local stable `vX.Y.Z` tag and caches its source and bundled fonts under `.platekit-dev/releases/` by commit. Run `git fetch --tags` and restart the workshop after a new release or if your clone has no tags.
+
 ## GitHub Pages
 
 The public docs are a static site and can be hosted on GitHub Pages. The workshop requires its local server and is not deployed.

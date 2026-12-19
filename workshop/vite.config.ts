@@ -4,10 +4,11 @@ import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "node:url";
 import { workshopApi } from "./server/api.ts";
 import { componentSizes } from "./server/component-sizes.ts";
+import { plateRelease } from "./server/release.ts";
 
 export default defineConfig({
   root: fileURLToPath(new URL(".", import.meta.url)),
-  plugins: [react(), tailwindcss(), workshopApi(), componentSizes()],
+  plugins: [react(), tailwindcss(), workshopApi(), componentSizes(), plateRelease()],
   server: {
     host: "127.0.0.1",
     port: Number(process.env.PORT ?? 3002),
