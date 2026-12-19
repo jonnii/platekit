@@ -23,6 +23,10 @@ for (const ref of PLATE_REFERENCES) {
   const original = originalReference(ref);
   const entry = manifest[state as keyof typeof manifest];
   const record = cleanupRecord(ref);
+  if (!record && original?.replaces && original.replaces === entry?.source) {
+    console.error(`${state}: archived cleanup belongs to the previous source. Skipping.`);
+    continue;
+  }
   if (!original || !entry || !record) throw new Error(`Missing reference for ${state}`);
   const cleanup = "serialCleanup" in entry ? entry.serialCleanup : entry.optionalFeatureCleanup;
   const serial = PLATE_PROFILES[state].textRects.filter(r => r.y <= height / 2 && r.y + r.height >= height / 2);

@@ -2,6 +2,7 @@
 import { readFile, writeFile, rename } from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
+import { PLATE_REFERENCES } from "../references";
 import { ARTWORK_STATES, PLATE_METADATA } from "../metadata";
 import { comparisonFingerprint } from "../comparison/store";
 import { scoresFromReport } from "../comparison/data";
@@ -31,16 +32,12 @@ const session = action === "start" ? String(Date.now()) : previous.session!;
 const dir = sessionPath(state, session);
 const component = path.join("src/plates", PLATE_METADATA[state].file);
 const report = (name: string) => Bun.file(path.join(dir, name, state.toLowerCase() + "-plate-report.json")).json();
-const referenceSerial: Record<string, string> = {
-  GA: "ANYTEXT", NY: "ABC1234", SC: "999AAA", IL: "DC20314", MD: "7DC0657", CO: "DIAJ37",
-};
-
 if (action === "start" || action === "try") {
   const start = action === "start";
   const name = start ? "baseline" : values.name;
   if (!name || !validName(name) || (!start && name === "baseline")) throw new Error("Supply a new --name with 1–48 lowercase letters, digits or hyphens");
   const output = path.join(dir, name);
-  const plate = start ? values.plate ?? referenceSerial[state] ?? PLATE_METADATA[state].sample : previous.trials[0].plate;
+  const plate = start ? values.plate ?? PLATE_REFERENCES.find(ref => ref.state === state)!.serial : previous.trials[0].plate;
   if (!/^[A-Za-z0-9* -]{1,20}$/.test(plate)) throw new Error("Invalid sample registration");
   console.log(`Capturing ${state} / ${name} in ${output}`);
   const child = Bun.spawn([process.execPath, "run", "plate-evidence", `--state=${state}`, `--output-dir=${output}`,

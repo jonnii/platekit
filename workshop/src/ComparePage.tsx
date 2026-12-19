@@ -5,8 +5,8 @@ import { PLATES, PLATE_STATES, type PlateState } from "../../src/registry";
 import ComparisonOverview from "./components/ComparisonOverview";
 import ArtworkDetails from "./components/ArtworkDetails";
 import ReferencePlate from "./components/ReferencePlate";
-import { displayReference, originalReference } from "../../tools/artwork/reference-assets";
-import { PLATE_REFERENCES } from "../../tools/artwork/references";
+import { cleanedReferenceSource, displayReference, originalReference } from "../../tools/artwork/reference-assets";
+import { PLATE_REFERENCES, type PlateReference } from "../../tools/artwork/references";
 import { useState } from "react";
 
 // Card-grid width and plate-page width. Kept narrow enough that a reference and
@@ -15,6 +15,7 @@ import { useState } from "react";
 
 export default function ComparePage({ state, plate }: { state?: string; plate?: string }) {
   const [hideSerial, setHideSerial] = useState(false);
+  const [matchSerial, setMatchSerial] = useState(false);
   const [mountingHoles, setMountingHoles] = useState<false | "slots" | "round">(false);
   const [registrationStickerAreas, setRegistrationStickerAreas] = useState(false);
   const features = { mountingHoles, registrationStickerAreas };
@@ -92,10 +93,19 @@ export default function ComparePage({ state, plate }: { state?: string; plate?: 
             <p className="mt-1 max-w-2xl text-xs text-zinc-500">{ref.notes}</p>
           ) : null}
 
-          <label className="mt-4 flex items-center gap-2 text-sm">
-            <input type="checkbox" name="hideSerial" checked={hideSerial} onChange={event => setHideSerial(event.target.checked)} />
-            Hide registration on all references (may show reconstructed artwork)
-          </label>
+          <ReferenceCredit reference={ref} />
+          <div className="mt-4 flex flex-wrap gap-4 text-sm">
+            <label className="flex items-center gap-2">
+              <input type="checkbox" name="matchSerial" checked={matchSerial}
+                onChange={event => { setMatchSerial(event.target.checked); setHideSerial(false); }} />
+              Match reference registration ({ref.serial})
+            </label>
+            {(cleanedReferenceSource(ref) || displayReference(ref, true).masks) && <label className="flex items-center gap-2">
+              <input type="checkbox" name="hideSerial" checked={hideSerial}
+                onChange={event => { setHideSerial(event.target.checked); setMatchSerial(false); }} />
+              Hide registration where available (may show reconstructed artwork)
+            </label>}
+          </div>
           <ArtworkDetails reference={ref} hideSerial={hideSerial} />
 
           {WIDTHS.map((width) => (
@@ -111,9 +121,9 @@ export default function ComparePage({ state, plate }: { state?: string; plate?: 
                   <ReferencePlate reference={ref} width={width} hideSerial={hideSerial} />
                 </div>
                 <div>
-                  <div className="mb-1 text-[10px] uppercase tracking-wider text-zinc-400">ours — no registration</div>
-                  <div style={{ width }} data-preview={width === 460 ? "blank" : undefined}>
-                    <LicensePlate plate="" state={ref.state} {...features} />
+                  <div className="mb-1 text-[10px] uppercase tracking-wider text-zinc-400">Ours — {matchSerial ? ref.serial : "no registration"}</div>
+                  <div style={{ width }} data-review-width={width} data-preview={width === 460 && !matchSerial ? "blank" : undefined}>
+                    <LicensePlate plate={matchSerial ? ref.serial : ""} state={ref.state} {...features} />
                   </div>
                 </div>
               </div>
@@ -139,4 +149,14 @@ export default function ComparePage({ state, plate }: { state?: string; plate?: 
       ))}
     </div>
   );
+}
+
+function ReferenceCredit({ reference }: { reference: PlateReference }) {
+  const original = originalReference(reference);
+  if (!original?.credit) return null;
+  return <p className="mt-1 text-xs text-zinc-600">
+    Cropped from <a className="underline" href={original.page ?? reference.src}>{original.credit}</a>
+    {original.license && <> · <a className="underline" href={original.license}>License</a></>}
+    {original.replaces && " · New baseline. The earlier retail comparison used a different image."}
+  </p>;
 }

@@ -24,6 +24,18 @@ it("draws one outline per character, falling back for unknown glyphs", () => {
   expect(cleanRegistration(" ab–12-3 ")).toBe("AB123");
 });
 
+it("centers a narrow character without moving the following die in fixed-pitch runs", () => {
+  const draw = (text: string) => renderToStaticMarkup(
+    <svg><Registration face={face} text={text} x={500} y={380} textAnchor="middle" fontSize={280} fixedPitch /></svg>
+  );
+  const narrow = draw("W1W");
+  const wide = draw("WWW");
+  expect(registrationRuns(narrow)[0]!.left).toBe(registrationRuns(wide)[0]!.left);
+  const offsets = (html: string) => [...html.matchAll(/<path transform="translate\(([\d.]+) 0\)/g)].map(m => Number(m[1]));
+  expect(offsets(narrow)[0]).toBeGreaterThan(offsets(wide)[0]);
+  expect(offsets(narrow)[1]).toBe(offsets(wide)[1]);
+});
+
 it.each(PLATE_STATES)("draws %s registrations in its measured face", (state) => {
   const expected = FONT_PROBE_SELECTIONS[`${state.toLowerCase()}-registration`]?.candidate ?? "bebas-neue-400";
   const html = renderToStaticMarkup(<LicensePlate state={state} plate="ABC1234" />);

@@ -14,6 +14,8 @@
 export type PlateReference = {
   state: string;
   label: string;
+  /** Transcription of the scoring crop, excluding decorative separators. */
+  serial: string;
   src: string;
   /** The source image's natural size, in pixels. */
   image: { w: number; h: number };
@@ -35,7 +37,7 @@ export const SPEC_SCORED_STATES = [] as const;
 
 export const PLATE_REFERENCES: PlateReference[] = [
   {
-    state: "NY",
+    state: "NY", serial: "ABC1234",
     label: "New York — Excelsior (2020–)",
     src: "https://dmv.ny.gov/sites/default/files/styles/wysiwyg/public/images/2021-11/excelsior_embossed_plate_3d_master.jpg?itok=KFMjdJB0",
     image: { w: 660, h: 343 },
@@ -46,7 +48,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
       "Official NY DMV Excelsior reference. Niagara's uneven spillway, pale Adirondack ridges, Liberty's raised torch, the navy skyline, and Montauk's beacon follow the lower edge. State name is a high-contrast serif; motto is an outlined Clarendon-style slab. Compare the inset border, mounting slots, and embossed serial as well as the scenery.",
   },
   {
-    state: "CA",
+    state: "CA", serial: "7TRR812",
     label: "California — white base (1998–)",
     src: "https://upload.wikimedia.org/wikipedia/commons/b/b0/California_2018_license_plate_%28USA%29.jpg",
     image: { w: 3507, h: 1777 },
@@ -55,7 +57,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Issued 2018 white script plate photograph, replacing the novelty product image. Vehicle-specific decals and screws remain.",
   },
   {
-    state: "NJ",
+    state: "NJ", serial: "SAMPLE",
     label: "New Jersey — Garden State (yellow fade)",
     src: "https://upload.wikimedia.org/wikipedia/commons/d/d0/New_Jersey_sample_license_plate%2C_2019.png",
     image: { w: 3530, h: 1768 },
@@ -64,7 +66,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "NJ MVC 2019 sample artwork via Wikimedia Commons. Original gradient and state separator retained.",
   },
   {
-    state: "PA",
+    state: "PA", serial: "HJG7985",
     label: "Pennsylvania — visitPA.com",
     src: "https://upload.wikimedia.org/wikipedia/commons/1/16/2010_Pennsylvania_license_plate_-_HJG-7895.jpg",
     image: { w: 3642, h: 1832 },
@@ -73,34 +75,34 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "2010 visitPA.com issued plate scan; keystone, dated decal and wear retained.",
   },
   {
-    state: "MA",
+    state: "MA", serial: "215BG2",
     label: "Massachusetts — Spirit of America",
-    src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/w-custom-massachusetts-license-plate.jpg?v=1575473284&width=1946",
-    image: {"w": 1200, "h": 1200},
-    plate: {"x": 95, "y": 347, "w": 1011, "h": 505},
+    src: "https://upload.wikimedia.org/wikipedia/commons/a/af/Massachusetts_2011_license_plate.png",
+    image: { w: 1656, h: 842 },
+    plate: { x: 16, y: 14, w: 1621, h: 815 },
     samples: ["1ABC23", "MA*99X", "CUSTOM12345"],
-    notes: "Novelty photo reference; sample typography and seller watermarks differ from issued plates. Red serial with narrower blue italic serif lettering for the state name and Spirit of America motto. County/month/year decals remain unassigned. The reference’s FEB and dated sticker are vehicle-specific, so the app leaves them unassigned.",
+    notes: "2011 issued plate. February and year stickers, screws and mounting holes are excluded.",
   },
   {
-    state: "CT",
+    state: "CT", serial: "AA67001",
     label: "Connecticut — Constitution State",
-    src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/connecticut-any-text-license-plate.jpg?v=1588160969&width=1946",
-    image: {"w": 1200, "h": 1200},
-    plate: {"x": 95, "y": 347, "w": 1011, "h": 505},
+    src: "https://upload.wikimedia.org/wikipedia/commons/1/19/2015_to_Present_Connecticut_license_plate.jpg",
+    image: { w: 431, h: 213 },
+    plate: { x: 0, y: 0, w: 431, h: 213 },
     samples: ["AB12345", "CT*99X", "CUSTOM12345"],
-    notes: "Novelty photo reference; sample typography and seller watermarks differ from issued plates. Blue-to-white fade, navy rule and Connecticut outline, with regular-weight serif lettering and separately fitted state-name and motto widths. County/month/year decals remain unassigned.",
+    notes: "Issued blue fade plate, 2015 series. Small source limits detail. The center dot and registration relief are excluded.",
   },
   {
-    state: "VT",
+    state: "VT", serial: "HBP245",
     label: "Vermont — Green Mountain State",
-    src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/vermont-custom-license-plate.jpg?v=1588872449&width=1946",
-    image: {"w": 1200, "h": 1200},
-    plate: {"x": 94, "y": 346, "w": 1011, "h": 505},
+    src: "https://upload.wikimedia.org/wikipedia/commons/1/18/Vermont_2017_License_Plate.jpg",
+    image: { w: 780, h: 402 },
+    plate: { x: 7, y: 5, w: 766, h: 390 },
     samples: ["ABC123", "VT*99X", "CUSTOM12345"],
-    notes: "Green Mountain State base with a silver-white serial frame, branched sugar maple, serif wordmark and pressed motto panel. The novelty photo's reflective grain, seller marks and sample lettering differ from issued plates; the SVG preserves editable artwork and does not copy photographic surface noise or assign vehicle decals.",
+    notes: "2017 issued plate with the tree and stripes. The pale rectangle around the motto is part of the photograph.",
   },
   {
-    state: "NH",
+    state: "NH", serial: "ANYTEXT",
     label: "New Hampshire — Old Man of the Mountain",
     src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/files/custom-text-new-hampshire-novelty-flat-license-plate.jpg?v=1718202049&width=1946",
     image: {"w": 1200, "h": 1200},
@@ -109,16 +111,16 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Old Man of the Mountain base with a stepped brow, nose, lips and chin, irregular granite fissures and pale strata. The split New / Hampshire footer has broader script and taller serif lettering. The source-specific serial masks preserve the profile between groups. LIVE FREE OR DIE and the New / Hampshire lockup are traced from this reference (tools/artwork/traces/nh.ts); fine granite texture remains simplified.",
   },
   {
-    state: "RI",
+    state: "RI", serial: "570184",
     label: "Rhode Island — Wave / Ocean State",
-    src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/rhode-island-custom-license-plate-any-text.jpg?v=1588871005&width=1946",
-    image: {"w": 1200, "h": 1200},
-    plate: {"x": 94, "y": 346, "w": 1011, "h": 505},
+    src: "https://upload.wikimedia.org/wikipedia/commons/7/77/Rhode_Island_2013_License_Plate.jpg",
+    image: { w: 783, h: 398 },
+    plate: { x: 6, y: 5, w: 772, h: 388 },
     samples: ["AB123", "RI*99X", "CUSTOM12345"],
-    notes: "Wave / Ocean State base with a connected curling wave, a detailed anchor and an empty lower-right decal well. State and motto use tall regular-weight serif lettering. The full wave curl is exposed by the source-specific serial masks. Novelty reference lettering and reflective texture differ from issued plates.",
+    notes: "2013 issued single-wave design. The July sticker and separator are excluded.",
   },
   {
-    state: "IL",
+    state: "IL", serial: "DC20314",
     label: "Illinois — Land of Lincoln",
     src: "https://upload.wikimedia.org/wikipedia/commons/b/b4/2017_Illinois_License_Plate.png",
     image: { w: 3800, h: 1954 },
@@ -127,7 +129,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "2017 issued plate scan. The registration obscures much of Lincoln’s face, the windmill and the dome. Those parts of the drawing are inferred. Check the visible landmarks and lettering against the original.",
   },
   {
-    state: "OH",
+    state: "OH", serial: "ANYTEXT",
     label: "Ohio — Birthplace of Aviation",
     src: "https://signsandtagsonline.com/cdn/shop/files/custom-text-new-ohio-license-plate-any-text.jpg?v=1690472426&width=1946",
     image: { w: 1200, h: 1200 },
@@ -136,7 +138,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Sunrise in Ohio: periwinkle sky and sunbeams, skyline, rolling hills, river, wheat, and an oak with a swing, child, and dog. A Wright Flyer trails the folded red slogan ribbon beside the Ohio outline. The reference's ANY TEXT lettering is excluded from artwork scoring.",
   },
   {
-    state: "GA",
+    state: "GA", serial: "ANYTEXT",
     label: "Georgia — Peach State",
     src: "https://signsandtagsonline.com/cdn/shop/files/custom-text-georgia-peach-state-novelty-license-plate.jpg?v=1700498500&width=1946",
     image: { w: 1200, h: 1200 },
@@ -145,7 +147,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Peach Orchard base. The Georgia Department of Revenue AA sample confirms the script, tree forks and overlapping fruit. The lettering follows contours from the larger retail source shown here. The optional county decal stays blank. Scoring excludes the reference registration and county lettering.",
   },
   {
-    state: "MD",
+    state: "MD", serial: "7DC0657",
     label: "Maryland — Maryland Proud",
     src: "https://upload.wikimedia.org/wikipedia/commons/4/41/Maryland_2016_License_Plate.jpg",
     image: { w: 787, h: 402 },
@@ -154,7 +156,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Maryland Proud issued plate, 2016 series. The registration partially obscures the upper flag and the mounting holes interrupt its lower edge.",
   },
   {
-    state: "VA",
+    state: "VA", serial: "SAMPLE",
     label: "Virginia — Virginia is for Lovers",
     src: "https://www.dmv.virginia.gov/sites/default/files/images/va4loversplate-thumb.jpg",
     image: { w: 1280, h: 639 },
@@ -163,7 +165,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Official Virginia DMV media sample for Virginia is for Lovers. Outer rim is clipped; sample serial uses serif lettering.",
   },
   {
-    state: "MI",
+    state: "MI", serial: "DNJ0955",
     label: "Michigan — Pure Michigan",
     src: "https://upload.wikimedia.org/wikipedia/commons/5/56/2017_Michigan_state_license_plate%2C_DNJ-0955.jpg",
     image: { w: 3890, h: 1946 },
@@ -172,7 +174,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "2017 issued Pure Michigan plate scan; dated decal and central security wave retained.",
   },
   {
-    state: "FL",
+    state: "FL", serial: "AU86HS",
     label: "Florida — Sunshine State (2019–)",
     src: "https://upload.wikimedia.org/wikipedia/commons/4/48/Fl_Plate_2023.jpg",
     image: { w: 3050, h: 1512 },
@@ -181,7 +183,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Issued 2023 Sunshine State plate photograph. Side edges are clipped; screws and dated decal remain.",
   },
   {
-    state: "LA",
+    state: "LA", serial: "868HDM",
     label: "Louisiana — Sportsman's Paradise (pelican)",
     src: "https://upload.wikimedia.org/wikipedia/commons/b/b7/Louisiana_2026_license_plate.jpg",
     image: { w: 3304, h: 1631 },
@@ -190,7 +192,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Issued pelican plate photographed in 2026. The screws and dated decal remain. The right registration group obscures part of the wing.",
   },
   {
-    state: "MO",
+    state: "MO", serial: "MO2021",
     label: "Missouri — Bicentennial (2018–)",
     src: "https://upload.wikimedia.org/wikipedia/commons/0/02/Missouri_2021_Bicentennial_License_Plate.png",
     image: { w: 900, h: 512 },
@@ -199,16 +201,16 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Missouri Bicentennial (2018–), replacing the bluebird reference by user decision. State Historical Society of Missouri artwork via Wikimedia Commons. White base with a solid red wave and four thin red wave lines along the top, mirrored navy waves along the bottom, MISSOURI over BICENTENNIAL at top centre, 1821 ★ 2021 at bottom centre and a faint Great Seal (rope ring, motto band, 24 stars, helmet, bear supporters, quartered shield, scroll) behind the 3/3 serial. The printed month corner (AUG) stays an unassigned decal area; mounting holes are optional overlays. The source's blurred vertical rectangle between the serial halves is not drawn. Cleaned seal details behind the serial are inferred; use the original for evidence.",
   },
   {
-    state: "MT",
+    state: "MT", serial: "668450B",
     label: "Montana — Treasure State (blue)",
-    src: "https://signsandtagsonline.com/cdn/shop/products/montana-any-text-license-plate2.jpg?width=1946",
-    image: { w: 1200, h: 1200 },
-    plate: { x: 95, y: 347, w: 1010, h: 507 },
+    src: "https://upload.wikimedia.org/wikipedia/commons/c/c6/Montana_2010-present_standard_plate_%28new_font%29.jpg",
+    image: { w: 1200, h: 592 },
+    plate: { x: 0, y: 0, w: 1200, h: 592 },
     samples: ["123456A", "MT*99X", "BIGSKY123"],
-    notes: "Blue 2010 base: white Montana outline with its irregular Idaho border, buffalo-skull separator, TREASURE STATE header, and MONTANA - 10 footer. Shaded mounting slots and an unassigned upper-right decal well complete the rim. The novelty reference uses ANY TEXT; registrations retain their supplied characters.",
+    notes: "Issued blue base with the newer serial style. The first digit is separated from the rest by a bison skull.",
   },
   {
-    state: "NV",
+    state: "NV", serial: "0932C6",
     label: "Nevada — Home Means Nevada",
     src: "https://upload.wikimedia.org/wikipedia/commons/2/2a/Nevada_2016_License_Plate.png",
     image: { w: 2274, h: 1166 },
@@ -217,7 +219,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Issued 2016 plate photograph. Perspective and reflective security wave remain; state separator retained.",
   },
   {
-    state: "TX",
+    state: "TX", serial: "ABC1234",
     label: "Texas — Texas Classic (2012–)",
     src: "https://upload.wikimedia.org/wikipedia/commons/8/8f/2012_Texas_license_plate_ABC_1234.png",
     image: { w: 3348, h: 1622 },
@@ -226,7 +228,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Higher-resolution 2012 Texas sample scan. The scan clips the outer rim; security waves and barcode remain.",
   },
   {
-    state: "AL",
+    state: "AL", serial: "ANYTEXT",
     label: "Alabama — Beach sunrise (2022)",
     src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/files/custom-text-alabama-novelty-license-plate-1.jpg?v=1690476081",
     image: {"w": 1200, "h": 1200},
@@ -235,25 +237,25 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Beach sunrise base with layered Gulf clouds, dunes, sea oats and Heart of Dixie. The bright sun is restored above the water and the travel URL has a wider italic setting. Cloud banks have irregular rounded edges, pale highlights and rose shadows, with warm sky between the rising plumes. Novelty photo typography and reflective grain differ from issued plates.",
   },
   {
-    state: "AK",
+    state: "AK", serial: "KAS976",
     label: "Alaska — Gold / The Last Frontier",
-    src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/personalized-alaska-license-plate.jpg?v=1588159105",
-    image: {"w": 1200, "h": 1200},
-    plate: {"x": 95, "y": 347, "w": 1012, "h": 506},
+    src: "https://upload.wikimedia.org/wikipedia/commons/e/e4/Alaska_2020_License_Plate.jpg",
+    image: { w: 773, h: 384 },
+    plate: { x: 0, y: 0, w: 773, h: 384 },
     samples: ["ABC123", "AK*99X", "CUSTOM12345"],
-    notes: "Novelty photo reference; sample typography and seller watermarks differ from issued plates. Gold field with a blue flag and eight star cutouts, redrawn as editable contours at the reference proportions and position. County/month/year decals remain unassigned.",
+    notes: "2020 issued gold plate. Both embossed groups are masked separately to keep the flag visible.",
   },
   {
-    state: "AZ",
+    state: "AZ", serial: "875MCA",
     label: "Arizona — Grand Canyon State",
-    src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/61UoA24pjML._SL1200.jpg?v=1588097759",
-    image: {"w": 1200, "h": 1200},
-    plate: {"x": 95, "y": 347, "w": 1012, "h": 506},
+    src: "https://upload.wikimedia.org/wikipedia/commons/0/0a/2005_Arizona_License_Plate.png",
+    image: { w: 1873, h: 921 },
+    plate: { x: 2, y: 3, w: 1867, h: 915 },
     samples: ["ABC1234", "AZ*99X", "CUSTOM12345"],
-    notes: "Novelty photo reference; sample typography and seller watermarks differ from issued plates. Turquoise-to-sunset field, purple desert mountains and a saguaro with reference-guided arms and trunk contours. Fine background details and lettering remain approximate. County/month/year decals remain unassigned.",
+    notes: "2005 issued desert plate. September and year stickers and the center separator are excluded. Check the sun, silhouettes and outlined header against the original.",
   },
   {
-    state: "AR",
+    state: "AR", serial: "ANYTEXT",
     label: "Arkansas — The Natural State / diamond",
     src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/arkansas-custom-text-license-plate.jpg?v=1588159643",
     image: {"w": 1200, "h": 1200},
@@ -262,7 +264,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Natural State diamond base with a centered, faceted silver gem, restrained facet gradients and recessed mounting slots. The Arkansas wordmark and The Natural State are traced from this reference (tools/artwork/traces/ar.ts); registration groups and the gem are placed at their measured positions. Complete source wordmark and serial masks expose the gem between groups. Vehicle decals remain unassigned.",
   },
   {
-    state: "CO",
+    state: "CO", serial: "DIAJ37",
     label: "Colorado — Green mountain base",
     src: "https://upload.wikimedia.org/wikipedia/commons/8/8a/Colorado_2018_License_Plate.jpg",
     image: { w: 2586, h: 1288 },
@@ -271,7 +273,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Issued 2018 plate photo. The reflective white field appears blue-gray under this lighting, which strongly lowers pixel agreement. Check mountain contours and lettering separately from the background color.",
   },
   {
-    state: "DE",
+    state: "DE", serial: "SAMPLE",
     label: "Delaware — The First State",
     src: "https://services.dmv.de.gov/VehicleServices/tags/specialty-plates/images/PNG/Sample.png",
     image: { w: 3597, h: 1796 },
@@ -280,7 +282,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Official Delaware DMV sample artwork; gold/navy colors and sticker box retained.",
   },
   {
-    state: "DC",
+    state: "DC", serial: "FN9713",
     label: "District of Columbia — End Taxation Without Representation",
     src: "https://upload.wikimedia.org/wikipedia/commons/b/b5/Washington%2C_D.C._license_plate%2C_2017.png",
     image: { w: 433, h: 214 },
@@ -289,7 +291,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "2017 End Taxation Without Representation plate. Low-resolution source with a more neutral field. Lower mounting holes interrupt the slogan.",
   },
   {
-    state: "HI",
+    state: "HI", serial: "ANYTEXT",
     label: "Hawaii — Rainbow / Aloha State",
     src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/hawaii-any-text-custom-license-plate.jpg?v=1588173008",
     image: {"w": 1200, "h": 1200},
@@ -298,7 +300,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Novelty photo reference; sample typography differs from issued plates. Soft magenta, yellow and blue circular rainbow arcs fitted to the visible printed colors, with recessed mounting slots. Lettering is reviewed separately in the browser. County/month/year decals remain unassigned.",
   },
   {
-    state: "ID",
+    state: "ID", serial: "IDAHO",
     label: "Idaho — Scenic Idaho / Famous Potatoes",
     src: "https://itd.idaho.gov/wp-content/uploads/2025/03/Idaho_Sample-High-Res.jpeg",
     image: { w: 5054, h: 2643 },
@@ -307,7 +309,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Official Idaho Transportation Department physical sample. The source clips portions of the outer rim; SAMP and barcode are retained.",
   },
   {
-    state: "IN",
+    state: "IN", serial: "ANYTEXT",
     label: "Indiana — Covered bridge",
     src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/customized-indiana-state-license-plate.jpg?v=1588176156",
     image: {"w": 1200, "h": 1200},
@@ -316,7 +318,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Covered bridge base with blue sky, layered foliage and an unassigned county decal. The taller, narrower Indiana name and raised registration leave more room for the bridge and river. The bridge has a pale overhanging roof, open trusses, siding, dark windows and stone piers. Split rail fences, creek ripples, tree branches and two birds complete the scene. Novelty sample lettering and the numbered decal are excluded from scoring.",
   },
   {
-    state: "IA",
+    state: "IA", serial: "ANYTEXT",
     label: "Iowa — Skyline and fields",
     src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/iowa-state-custom-license-plate-any-text.jpg?v=1588883957",
     image: {"w": 1200, "h": 1200},
@@ -325,7 +327,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Novelty photo reference; sample typography and seller watermarks differ from issued plates. Urban and rural skyline, wind turbine and grass. Refined inset cyan/green frame, skyline field and grass height. Fine skyline details remain simplified. County/month/year decals remain unassigned.",
   },
   {
-    state: "KS",
+    state: "KS", serial: "038ADQ2",
     label: "Kansas — To the Stars (2024)",
     src: "https://www.ksrevenue.gov/img/newplate.png",
     image: {"w": 1643, "h": 833},
@@ -334,7 +336,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Official Kansas DOR To the Stars sample. State-shaped charcoal frame, blue-to-gold field, Capitol dome with Ad Astra archer, circular mounting holes and blank decal panels. Condensed heading and serial, with the registration kept clear of the Capitol; script motto uses the app's closest available font. County/month/year decals remain unassigned.",
   },
   {
-    state: "KY",
+    state: "KY", serial: "ANYTEXT",
     label: "Kentucky — Bluegrass State",
     src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/custom-text-kentucky-bluegrass-state-novelty-licesnse-plate.jpg?v=1617136296",
     image: {"w": 1200, "h": 1200},
@@ -343,7 +345,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Novelty photo reference; sample typography and seller watermarks differ from issued plates. State silhouette and layered green hills. Refined state outline, soft layered hills, blank county well and asymmetric white rim. Scenic edge F1 remains below the saved baseline despite improved similarity and SSIM. County/month/year decals remain unassigned.",
   },
   {
-    state: "ME",
+    state: "ME", serial: "ANYTEXT",
     label: "Maine — Chickadee / Vacationland",
     src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/maine-any-text-custom-license-plate.jpg?v=1588178917",
     image: {"w": 1200, "h": 1200},
@@ -356,7 +358,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Novelty photo reference; sample typography and seller watermarks differ from issued plates. The chickadee has a buff flank, tapered wing shading and no exterior photo halo. The pinecone’s overlapping buff and orange scales follow the reference positions, with curved lips and restrained outlines. Both pixel and shape agreement improve over the first simplification pass. Inspect the close-ups as well as card sizes. Lettering and fine feather detail remain approximations; county/month/year decals remain unassigned.",
   },
   {
-    state: "MN",
+    state: "MN", serial: "ANYTEXT",
     label: "Minnesota — Explore Minnesota / 10,000 lakes",
     src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/minnesota-customized-license-plate.jpg?v=1588180106",
     image: {"w": 1200, "h": 1200},
@@ -365,7 +367,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Novelty photo reference; sample typography and seller watermarks differ from issued plates. Lake, northern trees and state outline. Refined lake shore, distant trees, canoe and state separator. Registrations reserve the off-center symbol; fine tree details remain simplified. County/month/year decals remain unassigned.",
   },
   {
-    state: "MS",
+    state: "MS", serial: "ABC000",
     label: "Mississippi — Magnolia (2024)",
     src: "https://www.dor.ms.gov/sites/default/files/news/2024%20License%20Plate%202.png",
     image: { w: 2159, h: 1113 },
@@ -374,7 +376,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Official Mississippi DOR 2024 magnolia artwork. OKTIBBEHA is source sample county text, not supplied vehicle data.",
   },
   {
-    state: "NE",
+    state: "NE", serial: "ANYTEXT",
     label: "Nebraska — Genius of Creative Energy (2023)",
     src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/files/custom-text-nebraska-novelty-license-plate-1.jpg?v=1714485289",
     image: {"w": 1200, "h": 1200},
@@ -383,7 +385,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Creative Energy mosaic base with a seated figure, lightning, flowing drapery and curling waves in pale silver inks. The navy outline follows the inset mural panel, with a gap beneath the bold state name. Nebraska DMV's 2023–2029 series sheet confirms the selected mural base. The novelty reference's year and serial are excluded; vehicle decals remain unassigned.",
   },
   {
-    state: "NM",
+    state: "NM", serial: "ANYTXT",
     label: "New Mexico — Turquoise centennial / Zia",
     src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/files/custom-text-new-mexico-centennial-blue-nvelty-license-plate-1.jpg?v=1690566169",
     image: {"w": 1200, "h": 1200},
@@ -392,7 +394,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Novelty photo reference; the source serial says ANY TXT. Turquoise Centennial base with connected, rounded Zia rays, a red center and a raised yellow rim. Comparison masks expose the complete Zia while excluding the six serial glyphs and their relief. Lettering remains approximate. County/month/year decals remain unassigned.",
   },
   {
-    state: "NC",
+    state: "NC", serial: "ANYTEXT",
     label: "North Carolina — First in Flight",
     src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/files/personalized-text-north-carolina-first-in-flight-licesne-plate.jpg?v=1683838709",
     image: {"w": 1200, "h": 1200},
@@ -401,7 +403,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "First in Flight base with the existing Wright Flyer bracing, windblown grass and sand. Taller red heading and state lettering, plus a lightly outlined blue serial, better match the reference proportions at browser sizes. Artwork is retained; novelty typography and photographic relief remain approximation limits.",
   },
   {
-    state: "ND",
+    state: "ND", serial: "ANYTEXT",
     label: "North Dakota — Legendary / bison sunset",
     src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/custom-text-north-dakota-peace-garden-state-license-plate.jpg?v=1617234167",
     image: {"w": 1200, "h": 1200},
@@ -410,7 +412,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Badlands sunrise, layered rock faces, shaded bison, wheat and outlined North Dakota heading; Peace Garden State sits at bottom left. Cross-checked against NDDOT's official sample. The scored novelty photo has different mounting slots, surface grain and sample lettering; its unassigned sticker panel is retained without copying a vehicle's decal. Refined western sunset shadows over the Badlands, wheat and bison. Fine fur and lettering remain approximate.",
   },
   {
-    state: "OK",
+    state: "OK", serial: "ABC123",
     label: "Oklahoma — Imagine That (2024)",
     src: "https://oklahoma.gov/ltgovpinnell/newsroom/2024/august/lt--governor-pinnell-and-service-oklahoma-announce-new-license-p/_jcr_content/responsivegrid/image_1418973381.coreimg.png/1723150079989/plate-final.png",
     image: {"w": 1024, "h": 519},
@@ -419,7 +421,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Red Imagine That base with a white star and 46, bison, wind turbine, scissortail, oil derricks and rancher silhouettes. The small crescent, stars and motto emblem complete the footer. Registration groups leave the central star clear. Month/year decals remain unassigned; the photo is a novelty sample.",
   },
   {
-    state: "OR",
+    state: "OR", serial: "000BBB",
     label: "Oregon — Douglas fir",
     src: "/plate-references/originals/or.jpg",
     image: { w: 4120, h: 2070 },
@@ -428,7 +430,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Official Oregon DMV Passenger (Tree) artwork extracted from the plate manual. Preserved raster is the local source; upstream document is recorded in the manifest.",
   },
   {
-    state: "SC",
+    state: "SC", serial: "999AAA",
     label: "South Carolina — Revolutionary War (2026)",
     src: "https://dmv.sc.gov/sites/scdmv/files/inline-images/RP4%20Plate.png",
     image: {"w": 1065, "h": 538},
@@ -438,7 +440,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Official SCDMV sample. The slogan, state name and LIBERTY inscription follow the agency artwork. The soldier and flag are hand drawn. The printer barcode and sample labels are excluded from scoring.",
   },
   {
-    state: "SD",
+    state: "SD", serial: "ANYTEXT",
     label: "South Dakota — Mount Rushmore",
     src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/south-dakota-custom-state-license-plate.jpg?v=1588870851",
     image: {"w": 1200, "h": 1200},
@@ -447,7 +449,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Great Faces. Great Places. base with four distinct Rushmore profiles and irregular granite planes in three restrained inks. Condensed footer lettering and a narrower script state name preserve the selected scenic design. The source-specific masks exclude the complete novelty serial and footer without hiding the faces between the groups. Fine rock texture is simplified.",
   },
   {
-    state: "TN",
+    state: "TN", serial: "ANYTEXT",
     label: "Tennessee — Blue / Volunteer State (2022)",
     src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/files/custom-text-new-tennessee-license-plate-any-text2.jpg?v=1690207980",
     image: {"w": 1200, "h": 1200},
@@ -456,7 +458,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Blue Volunteer State base with an accurately inset rim, Tennessee outline, repositioned tristar medallion and blank county panel. The narrower state name and spaced travel URL fit their printed fields. Source-specific masks exclude the complete serial, optional curved motto, county and seller marks while exposing the state outline and medallion. County remains unassigned.",
   },
   {
-    state: "UT",
+    state: "UT", serial: "T815HL",
     label: "Utah — Delicate Arch / Life Elevated",
     src: "https://upload.wikimedia.org/wikipedia/commons/3/39/UTnewfont.png",
     image: { w: 2573, h: 1283 },
@@ -465,7 +467,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Life Elevated arch plate photograph. Occluded arch facets are inferred in the display cleanup.",
   },
   {
-    state: "WA",
+    state: "WA", serial: "ANYTEXT",
     label: "Washington — Mount Rainier / Evergreen State",
     src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/files/custom-text-washington-state-replica-license-plate.jpg?v=1683902177",
     image: {"w": 1200, "h": 1200},
@@ -474,7 +476,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Evergreen State base with broken Mount Rainier snowfields and connected blue ridges. The red state name is left-aligned and the footer is wider; a continuous lower blue field prevents reference lettering from becoming snow cutouts. The novelty sample's serial and lettering relief are excluded from scoring.",
   },
   {
-    state: "WV",
+    state: "WV", serial: "ANYTEXT",
     label: "West Virginia — Wild, Wonderful",
     src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/wes-virginia-custom-license-plate.jpg?v=1589303125",
     image: {"w": 1200, "h": 1200},
@@ -483,7 +485,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Novelty photo reference; sample typography and seller watermarks differ from issued plates. Navy header, gold rules and faint central seal. Refined rounded navy header, gold/navy footer rules and seal placement. Seal details remain simplified. County/month/year decals remain unassigned.",
   },
   {
-    state: "WI",
+    state: "WI", serial: "ANYTEXT",
     label: "Wisconsin — America’s Dairyland",
     src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/wisconsin-custom-license-plate-any-text.jpg?v=1588875276",
     image: {"w": 1200, "h": 1200},
@@ -492,7 +494,7 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "America's Dairyland base with a condensed italic red state name and motto, tree-covered hills and a compact barn vignette above the navy rule. The original physical border and slots remain. The novelty photo's serial, typography and reflective grain differ from issued plates.",
   },
   {
-    state: "WY",
+    state: "WY", serial: "0P0000",
     label: "Wyoming — Flag / bucking horse (2025)",
     src: "https://dot.state.wy.us/files/live/sites/wydot/files/shared/Motor%20Vehicle%20Services/2025%20Plate%20images/2025-4-DIGIT-PASS.jpg",
     image: {"w": 846, "h": 430},
@@ -501,3 +503,16 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Official agency sample. Flag border, corrected bison silhouette, seal engraving and reference-guided bucking horse and rider contours. The seal remains simplified where obscured by the sample serial. Vehicle-specific decals remain unassigned; typography is reviewed separately in the browser.",
   },
 ];
+
+export function sourceKind(state: string) {
+  const ref = PLATE_REFERENCES.find(item => item.state === state);
+  if (!ref) return "Unknown";
+  if (state === "OR") return "Agency PDF";
+  const host = new URL(ref.src, "https://localhost").hostname;
+  if (host.endsWith(".gov") || host === "dot.state.wy.us" || state === "NJ") return "Agency sample";
+  if (["cdn.shopify.com", "signsandtagsonline.com", "m.media-amazon.com"].includes(host)) return "Retail sample";
+  if (["IL", "MI", "PA"].includes(state)) return "Issued scan";
+  if (state === "TX") return "Sample scan";
+  if (["AK", "AZ", "CT", "MA", "MT", "RI", "VT", "CA", "CO", "FL", "LA", "MD", "NV", "DC", "MO", "UT"].includes(state)) return "Plate photo";
+  return "Other reference";
+}

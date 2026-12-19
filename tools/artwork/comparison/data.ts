@@ -48,7 +48,12 @@ export const comparisonReportSchema = z.object({
 
 export type ComparisonEntry = z.infer<typeof comparisonEntrySchema>;
 export type ComparisonReport = z.infer<typeof comparisonReportSchema>;
+export const browserReviewSchema = z.object({
+  fingerprint: z.string(), serial: z.string(), fonts: z.array(z.string()),
+  sizes: z.array(z.object({ width: z.number(), lettering: optionalPercent, registration: optionalPercent, rim: optionalPercent })),
+});
 export type ComparisonRow = Omit<ComparisonEntry, "status"> & {
+  browser?: z.infer<typeof browserReviewSchema>;
   status: ComparisonEntry["status"] | "not-run" | "stale";
 };
 

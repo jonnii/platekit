@@ -75,49 +75,64 @@
     }
   },
   "MA": {
-    "source": "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/w-custom-massachusetts-license-plate.jpg?v=1575473284&width=1946",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/a/af/Massachusetts_2011_license_plate.png",
     "image": {
-      "w": 1200,
-      "h": 1200
+      "w": 1656,
+      "h": 842
     },
     "plate": {
-      "x": 95,
-      "y": 347,
-      "w": 1011,
-      "h": 505
+      "x": 16,
+      "y": 14,
+      "w": 1621,
+      "h": 815
     },
     "src": "/plate-references/originals/ma.jpg",
-    "sha256": "79efae5fff0d2f9b2f80f3617e65399e2be269bc4495a40aa371003228d5644a"
+    "sha256": "eb793781a53a6a2f70102cdcfc2986973972ef6ea3643319d3545276b2281dce",
+    "replaces": "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/w-custom-massachusetts-license-plate.jpg?v=1575473284&width=1946",
+    "sourceSha256": "ad27e543ca9f02c9273a12298ffd9bff12fadc0e655fc0b2728742644e86cf90",
+    "credit": "Zcarstvnz, original photograph by Dickelbers, CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Massachusetts_2011_license_plate.png",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   "CT": {
-    "source": "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/connecticut-any-text-license-plate.jpg?v=1588160969&width=1946",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/1/19/2015_to_Present_Connecticut_license_plate.jpg",
     "image": {
-      "w": 1200,
-      "h": 1200
+      "w": 431,
+      "h": 213
     },
     "plate": {
-      "x": 95,
-      "y": 347,
-      "w": 1011,
-      "h": 505
+      "x": 0,
+      "y": 0,
+      "w": 431,
+      "h": 213
     },
     "src": "/plate-references/originals/ct.jpg",
-    "sha256": "8f507270eec5bced6b95f3c7e497a89d89a1189eea1d14b38853c098f8ea15d8"
+    "sha256": "f45c27e4a347c0619b59cce0a7034dec5d333ddfb06c8e054e97f8d5b07eb9db",
+    "replaces": "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/connecticut-any-text-license-plate.jpg?v=1588160969&width=1946",
+    "sourceSha256": "a9eddc379d9239fce75f6622c3e38094920b6f8e8ac5d2e912047399092fa6a9",
+    "credit": "David Nicholson, CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2015_to_Present_Connecticut_license_plate.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   "VT": {
-    "source": "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/vermont-custom-license-plate.jpg?v=1588872449&width=1946",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/1/18/Vermont_2017_License_Plate.jpg",
     "image": {
-      "w": 1200,
-      "h": 1200
+      "w": 780,
+      "h": 402
     },
     "plate": {
-      "x": 94,
-      "y": 346,
-      "w": 1011,
-      "h": 505
+      "x": 7,
+      "y": 5,
+      "w": 766,
+      "h": 390
     },
     "src": "/plate-references/originals/vt.jpg",
-    "sha256": "f521ad50552344d7db6a41bd3af356638c06e34d54cde251e3ba16b8e4cbdc14"
+    "sha256": "6996f7c8f42c990440342a2c0a9fc163583dbeb8adaace2a6467af81d48aae3c",
+    "replaces": "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/vermont-custom-license-plate.jpg?v=1588872449&width=1946",
+    "sourceSha256": "552d9397f5cb4667edb2fcab779f1aea65063ea0bc3779f6ea7789b56f821c68",
+    "credit": "Zcarstvnz, CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Vermont_2017_License_Plate.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   "NH": {
     "source": "https://cdn.shopify.com/s/files/1/0267/1643/8599/files/custom-text-new-hampshire-novelty-flat-license-plate.jpg?v=1718202049&width=1946",
@@ -135,19 +150,24 @@
     "sha256": "62f67f72b867783f0d0e7aa9f46fe829fef866348b4df3e76cbb19a4fc80da21"
   },
   "RI": {
-    "source": "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/rhode-island-custom-license-plate-any-text.jpg?v=1588871005&width=1946",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/7/77/Rhode_Island_2013_License_Plate.jpg",
     "image": {
-      "w": 1200,
-      "h": 1200
+      "w": 783,
+      "h": 398
     },
     "plate": {
-      "x": 94,
-      "y": 346,
-      "w": 1011,
-      "h": 505
+      "x": 6,
+      "y": 5,
+      "w": 772,
+      "h": 388
     },
     "src": "/plate-references/originals/ri.jpg",
-    "sha256": "f9e5bdc70b7e32dab2becbcfed45a9d2906edd96a543b3588b15da1b527181b3"
+    "sha256": "922056eb36aee5d111607ac8ebd1183be85c8be801202a0f9a993949044e1bf2",
+    "replaces": "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/rhode-island-custom-license-plate-any-text.jpg?v=1588871005&width=1946",
+    "sourceSha256": "7e05ee63e1c680c140974a1dbf429d3b20b2406c2436c473038fcd8ee4869e42",
+    "credit": "Zcarstvnz, CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Rhode_Island_2013_License_Plate.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   "IL": {
     "source": "https://upload.wikimedia.org/wikipedia/commons/b/b4/2017_Illinois_License_Plate.png",
@@ -306,19 +326,24 @@
     "sourceSha256": "0035c03bf12071ce531cf67b976a19d532606f61aa590672574bbcc4043769ab"
   },
   "MT": {
-    "source": "https://signsandtagsonline.com/cdn/shop/products/montana-any-text-license-plate2.jpg?width=1946",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Montana_2010-present_standard_plate_%28new_font%29.jpg",
     "image": {
       "w": 1200,
-      "h": 1200
+      "h": 592
     },
     "plate": {
-      "x": 95,
-      "y": 347,
-      "w": 1010,
-      "h": 507
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 592
     },
     "src": "/plate-references/originals/mt.jpg",
-    "sha256": "698ce1aa321d5cfe56f78b5357860744c178426841a6268a160d93abfb222e8e"
+    "sha256": "7d9c86f333f84043089ae39e9fdd3b2fd8d458947c79f723dc4ca89287918efd",
+    "replaces": "https://signsandtagsonline.com/cdn/shop/products/montana-any-text-license-plate2.jpg?width=1946",
+    "sourceSha256": "837f5959561575ee88dbd65eab716578f7335ff9455fa01f83bb83fb621a8ee8",
+    "credit": "Broz1014, CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Montana_2010-present_standard_plate_%28new_font%29.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   "NV": {
     "source": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Nevada_2016_License_Plate.png",
@@ -376,34 +401,44 @@
     "sha256": "2ad3808cbf76f9cf49f44860e654b8ca73356a21a2b052fc267148dc562b1796"
   },
   "AK": {
-    "source": "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/personalized-alaska-license-plate.jpg?v=1588159105",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Alaska_2020_License_Plate.jpg",
     "image": {
-      "w": 1200,
-      "h": 1200
+      "w": 773,
+      "h": 384
     },
     "plate": {
-      "x": 95,
-      "y": 347,
-      "w": 1012,
-      "h": 506
+      "x": 0,
+      "y": 0,
+      "w": 773,
+      "h": 384
     },
     "src": "/plate-references/originals/ak.jpg",
-    "sha256": "c89218867b69d164f57ba6264a786316f308d6086700343de7d0ef00ac1adfbc"
+    "sha256": "5d550e33bcc163a05ebb83c84dc46ab9eb0a2b1dba1edae2f45fc6d8009f07d1",
+    "replaces": "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/personalized-alaska-license-plate.jpg?v=1588159105",
+    "sourceSha256": "4cccc842104e9890ab56f4ecc010bf933ca367ec64ac782a670c731e5b92c3b7",
+    "credit": "Zcarstvnz, CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Alaska_2020_License_Plate.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   "AZ": {
-    "source": "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/61UoA24pjML._SL1200.jpg?v=1588097759",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/0/0a/2005_Arizona_License_Plate.png",
     "image": {
-      "w": 1200,
-      "h": 1200
+      "w": 1873,
+      "h": 921
     },
     "plate": {
-      "x": 95,
-      "y": 347,
-      "w": 1012,
-      "h": 506
+      "x": 2,
+      "y": 3,
+      "w": 1867,
+      "h": 915
     },
     "src": "/plate-references/originals/az.jpg",
-    "sha256": "e0fcc66b45a89e8aa1d5a330f4d3b5467534d2800cb414014848adfd5de7c36a"
+    "sha256": "1e624e95a1e8a90e08ac2b878c81bacd6e7618c2aa215462ab168731efe8fd8d",
+    "replaces": "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/61UoA24pjML._SL1200.jpg?v=1588097759",
+    "sourceSha256": "8480a99f05d05921b48cb0b33bb473d36d0c7cb3473eb65f0bb8f8e2ca35930a",
+    "credit": "Dax44, CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2005_Arizona_License_Plate.png",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
   },
   "AR": {
     "source": "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/arkansas-custom-text-license-plate.jpg?v=1588159643",

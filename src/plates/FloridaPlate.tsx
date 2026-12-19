@@ -1,5 +1,6 @@
 "use client";
 
+import { EmbossedInk, ReflectiveSheet } from "../internal/PlateFinish.js";
 import PlateFrame from "../internal/PlateFrame.js";
 import PlateSvg, { PLATE_OUTLINE } from "../internal/PlateSvg.js";
 import { useId } from "react";
@@ -80,14 +81,7 @@ export default function FloridaPlate({ plate, state = "Florida", className, styl
         <title>Florida</title>
         <defs>
           {/* Rolled upper lip and a lightly shaded reflective white field. */}
-          <linearGradient id={`flSheet-${id}`} x1="0" x2="0" y1="0" y2="1">
-            <stop stopColor="#c6c6cc" />
-            <stop offset=".02" stopColor="#e0e0e6" />
-            <stop offset=".32" stopColor="#f1f2f7" />
-            <stop offset=".70" stopColor="#f7f8fa" />
-            <stop offset=".97" stopColor="#f4f4f7" />
-            <stop offset="1" stopColor="#e6e6eb" />
-          </linearGradient>
+          <ReflectiveSheet id={`flSheet-${id}`} />
           <radialGradient id={`flFruit-${id}`} cx=".27" cy=".29" r=".82">
             <stop stopColor="#ff894f" />
             <stop offset=".58" stopColor="#f56320" />
@@ -101,9 +95,7 @@ export default function FloridaPlate({ plate, state = "Florida", className, styl
           <linearGradient id={`flRim-${id}`} x1="0" y1="0" x2="0" y2="1">
             <stop stopColor="#acaab0" /><stop offset="0.5" stopColor="#dddde2" /><stop offset="1" stopColor="#d3d3d8" />
           </linearGradient>
-          <filter id={`flEmboss-${id}`} x="-5%" y="-5%" width="110%" height="115%">
-            <feDropShadow dx=".6" dy="3.5" stdDeviation="2.1" floodColor="#42484a" floodOpacity=".42" />
-          </filter>
+          <EmbossedInk id={`flEmboss-${id}`} />
         </defs>
         <rect {...PLATE_OUTLINE} fill={`url(#flSheet-${id})`} stroke={`url(#flRim-${id})`} strokeWidth="4" />
         <rect x="9" y="10" width="982" height="480" rx="25" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="2" />

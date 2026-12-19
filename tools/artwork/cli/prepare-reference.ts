@@ -56,7 +56,7 @@ async function main() {
   if (srcArg) {
     const src = srcArg.slice("--src=".length);
     console.log(`Reading ${src}`);
-    input = await sharp(src).toBuffer();
+    input = await readFile(src);
   } else if (ref.src.startsWith("/plate-references/")) {
     // Some official artwork is preserved as an extracted document raster.
     input = await readFile(referencePath(ref.src));
@@ -69,6 +69,9 @@ async function main() {
     input = Buffer.from(await res.arrayBuffer());
   }
 
+  if (!srcArg && preserved?.sourceSha256 && createHash("sha256").update(input).digest("hex") !== preserved.sourceSha256) {
+    throw new Error(`${state}: downloaded source changed. Check the design and crop before replacing the reference.`);
+  }
   const meta = await sharp(input).metadata();
   if (meta.width !== ref.image.w || meta.height !== ref.image.h) {
     // Recorded bounds are in source pixels, so a different source size means the

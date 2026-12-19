@@ -10,6 +10,9 @@ type SourceGeometry = {
 
 type OriginalReference = SourceGeometry & {
   src: string; sha256: string;
+  sourceSha256?: string; credit?: string; page?: string; license?: string;
+  /** Old source URL, identifying the archived reconstruction for this state. */
+  replaces?: string;
   /** Stored size when the crop was downscaled for the repository (scoring resizes to 1000 × 500 anyway). */
   stored?: { w: number; h: number };
 };

@@ -1,4 +1,5 @@
 import type { PlateState } from "../../src/registry";
+import { PLATE_REFERENCES, sourceKind } from "./references";
 import { ARTWORK_STATES, PLATE_METADATA } from "./metadata";
 
 export type FontCandidate = {
@@ -51,25 +52,16 @@ export const WORDMARK_PROBES: FontProbe[] = [
   wordmark("CA", "name", "California", { x: 225, y: 10, w: 600, h: 130 }, scripts, "The existing separate trailing swash stays visible. Check its connection to each candidate."),
 ];
 
-/** Transcribed from the preserved original images, not the development samples. */
-const referenceSerials: Partial<Record<PlateState, string>> = {
-  CA: "1234567890", CO: "DIAJ37", DC: "FN9713", FL: "AU86HS", ID: "IDAHO", IL: "DC20314",
-  KS: "038ADQ2", LA: "868HDM", MD: "7DC0657", MI: "BOBSTRUCK",
-  MS: "ANYTXT", NM: "ANYTXT", NY: "ABC1234", OK: "ABC123", SC: "999AAA",
-  TX: "LHD8448", VA: "1234567890", WY: "0P0000",
-};
 export const REGISTRATION_PROBES: FontProbe[] = ARTWORK_STATES.map((state) => ({
   id: `${state.toLowerCase()}-registration`, state, kind: "registration", label: `${PLATE_METADATA[state].name} · registration`,
-  text: referenceSerials[state] ?? "ANYTEXT", crop: { x: 20, y: 130, w: 960, h: 270 }, candidates: REGISTRATION_CANDIDATES,
+  text: PLATE_REFERENCES.find(ref => ref.state === state)!.serial, crop: { x: 20, y: 130, w: 960, h: 270 }, candidates: REGISTRATION_CANDIDATES,
   note: "Compare A/R/M, curved digits, stroke ends and counters. Preview preserves the component’s grouping and separator positions; reference sample spacing can differ. Candidate glyph height is matched to the current render, not fitted to the photograph.",
 }));
 export const FONT_PROBES = [...WORDMARK_PROBES, ...REGISTRATION_PROBES];
 
 /** Explicit provenance avoids treating vendor samples as issued lettering. */
 export function fontReferenceKind(state: PlateState) {
-  if (["NY", "KS", "OK", "SC", "WY", "ID"].includes(state)) return "Official agency sample";
-  if (["TX", "LA", "MD", "DC", "FL", "CO", "IL"].includes(state)) return "Issued plate photograph";
-  return "Novelty reference — issued lettering needs verification";
+  return sourceKind(state);
 }
 
 export function candidateStylesheet(candidates: FontCandidate[]) {

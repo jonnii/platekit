@@ -4,6 +4,20 @@ import type { Rect } from "./profiles";
  * Exclude optional hardware from artwork scoring; never score reconstructed pixels.
  */
 export function optionalFeatureRects(state: string): Rect[] {
+  // The issued photos have punched holes, sometimes with large screw heads.
+  const centers: Record<string, number[]> = {
+    AK: [207, 790, 57, 444], AZ: [205, 784, 58, 444], CT: [211, 796, 53, 449],
+    MA: [213, 794, 58, 445], MT: [208, 788, 55, 445], RI: [205, 788, 52, 444],
+    VT: [206, 788, 56, 438],
+  };
+  if (centers[state]) {
+    const [left, right, top, bottom] = centers[state];
+    const r = state === "MA" ? 26 : 20;
+    const holes = [left, right].flatMap(x => [top, bottom].map(y => ({
+      x: x - r, y: y - r, width: 2 * r, height: 2 * r,
+    })));
+    return [...holes, ...(STICKER_AREAS[state] ?? [])];
+  }
   // Large screw heads on the issued Louisiana plate extend beyond the standard slot bounds.
   if (state === "LA") {
     const screws = [200, 786].flatMap(cx => [58, 455].map(cy => ({
@@ -43,6 +57,7 @@ export function referenceCleanupRects(state: string): Rect[] {
 
 // Include photo-only decals too: the runtime deliberately does not invent their values.
 const STICKER_AREAS: Record<string, Rect[]> = {
+  AZ: [{ x: 14, y: 20, width: 145, height: 113 }, { x: 831, y: 13, width: 153, height: 132 }],
   AR: [{ x: 25, y: 20, width: 130, height: 117 }, { x: 844, y: 20, width: 134, height: 117 }],
   DC: [{ x: 18, y: 18, width: 127, height: 84 }, { x: 857, y: 18, width: 126, height: 84 }],
   FL: [{ x: 833, y: 10, width: 148, height: 112 }],
@@ -51,13 +66,13 @@ const STICKER_AREAS: Record<string, Rect[]> = {
   KS: [{ x: 47, y: 33, width: 138, height: 129 }, { x: 815, y: 33, width: 139, height: 129 }],
   KY: [{ x: 245, y: 377, width: 508, height: 86 }],
   LA: [{ x: 823, y: 387, width: 146, height: 97 }],
-  MA: [{ x: 20, y: 15, width: 140, height: 85 }, { x: 845, y: 12, width: 124, height: 113 }],
+  MA: [{ x: 37, y: 16, width: 162, height: 93 }, { x: 809, y: 4, width: 147, height: 130 }],
   MO: [{ x: 10, y: 15, width: 145, height: 75 }],
-  MT: [{ x: 857, y: 23, width: 120, height: 84 }],
+  MT: [{ x: 810, y: 20, width: 148, height: 97 }],
   ND: [{ x: 840, y: 22, width: 110, height: 78 }],
   NV: [{ x: 844, y: 21, width: 134, height: 105 }],
   OK: [{ x: 34, y: 30, width: 116, height: 63 }, { x: 853, y: 30, width: 115, height: 63 }],
-  RI: [{ x: 847, y: 385, width: 129, height: 103 }],
+  RI: [{ x: 820, y: 382, width: 150, height: 111 }],
   SC: [{ x: 828, y: 378, width: 136, height: 96 }],
   TN: [{ x: 251, y: 396, width: 496, height: 95 }, { x: 825, y: 45, width: 146, height: 100 }],
   WY: [{ x: 6, y: 12, width: 116, height: 74 }],

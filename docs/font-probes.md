@@ -4,6 +4,10 @@ Start the workshop with `mise run dev:workshop`, then open [the wordmark queue](
 
 ## Comparing candidates
 
+The registration text comes from the scoring crop's `serial` in `tools/artwork/references.ts`. After a reference change, recapture the glyphs before comparing fonts. Earlier rankings used the old source. Use `bun run review-plates --states=CA` to check spacing and the rendered result separately from isolated glyph shapes.
+
+California's earlier whole-run probe used placeholder digits. With the issued `7TRR812` sample, all seven glyphs separate. Comparing the six bundled outlines with the glyph scorer gave Barlow Condensed 500 a mean of 70.8 and Teko 500 a mean of 61.4. The adopted layout centers characters in equal slots for canonical serials. Custom text retains proportional spacing.
+
 The reference is the preserved original crop, normalized to the plate's 1000×500 coordinates. Cleaned references are never used for lettering. Each candidate renders inside the real React plate component; the trial changes only the selected text while preserving fitted widths, baselines, outlines, artwork, and registration grouping. Wordmark close-ups omit the runtime serial for visibility, while full-plate previews retain it.
 
 Candidates load on demand from Google Fonts. A row only becomes selectable once its named font face loads. The current implementation remains a candidate.

@@ -39,6 +39,7 @@
     "benchmark-plates": "bun run tools/artwork/cli/benchmark.ts",
     "compare-plates": "bun run tools/artwork/cli/compare-all.ts",
     "capture-plates": "bun run tools/artwork/cli/capture.ts",
+    "review-plates": "bun run tools/artwork/cli/capture.ts --review",
     "compare-fonts": "bun run tools/artwork/cli/compare-fonts.ts",
     "plate-evidence": "bun run tools/artwork/cli/evidence.ts",
     "experiment": "bun run tools/artwork/cli/experiment.ts",

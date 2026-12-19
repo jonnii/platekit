@@ -1,21 +1,19 @@
 "use client";
 
 import PlateFrame from "../internal/PlateFrame.js";
+import { EmbossedInk, ReflectiveSheet } from "../internal/PlateFinish.js";
 import PlateSvg, { PLATE_OUTLINE } from "../internal/PlateSvg.js";
 import { useId } from "react";
 import { PlateProps } from "../types.js";
 import Registration, { cleanRegistration } from "../internal/Registration.js";
-import { TEKO_500 } from "../internal/registrationGlyphs.js";
+import { BARLOW_CONDENSED_500 } from "../internal/registrationGlyphs.js";
 import { TracedLettering } from "../internal/Lettering.js";
 import { CA_NAME, CA_URL } from "../internal/traces/ca.js";
 
 export default function CaliforniaPlate({ plate, state = "California", className, style, ...rest }: PlateProps) {
   const id = useId().replace(/:/g, "");
-  // Sampled from a photo of a real plate rather than picked by eye: the script
-  // is a dark brick red and the serial nearly black-navy, both a long way from
-  // the bright #D32F2F / #003399 they replaced.
-  const red = "#a21110";
-  const blue = "#050a60";
+  const red = "#d93c39";
+  const blue = "#263f75";
   const ca = formatCaPlate(plate);
 
   return (
@@ -31,19 +29,33 @@ export default function CaliforniaPlate({ plate, state = "California", className
         style={{ width: "100%", height: "auto" }}
       >
         <title>California</title>
-        <rect {...PLATE_OUTLINE} fill="#fff" stroke="#c9cbcd" strokeWidth="2.5" />
-        {/* Stamped ridge about 32 units inside the edge on the issued plate. */}
-        <rect x="32" y="32" width="936" height="436" rx="22" fill="none" stroke="#d5d6d8" strokeWidth="2" />
+        <defs>
+          <ReflectiveSheet id={`caSheet-${id}`} />
+          <EmbossedInk id={`caInk-${id}`} />
+          <linearGradient id={`caRidge-${id}`} x1="0" y1="0" x2="0" y2="1">
+            <stop stopColor="#bfc1c4" />
+            <stop offset=".28" stopColor="#e9eaf0" />
+            <stop offset="1" stopColor="#fff" />
+          </linearGradient>
+        </defs>
+        <rect {...PLATE_OUTLINE} fill={`url(#caSheet-${id})`} stroke="#c9cbcd" strokeWidth="5" />
+        <rect x="32" y="32" width="936" height="436" rx="22" fill="none"
+          stroke={`url(#caRidge-${id})`} strokeWidth="3" />
 
         {/* Traced in place from the issued-plate reference; the script sits above the registration. */}
         <TracedLettering text="California" fill={red} paths={[{ d: CA_NAME }]} />
 
         {/* Measured on the issued-plate reference: glyphs 200–412 tall across x 82–920, with no spaces between groups. */}
-        {ca.isCanonical ? (
-          <Registration face={TEKO_500} text={`${ca.leftDigit}${ca.midLetters}${ca.rightDigits}`} id={`registration-${id}`} x={501} y={410} textAnchor="middle" fill={blue} fontSize={304} width={838} letterSpacing={2} />
-        ) : (
-          <Registration face={TEKO_500} text={ca.centered} x={500} y={410} textAnchor="middle" fill={blue} fontSize={Math.min(304, 2150 / Math.max(ca.centered.length, 1))} letterSpacing={6} width={900} />
-        )}
+        <g fill={blue} filter={`url(#caInk-${id})`}>
+          {ca.isCanonical ? (
+            <Registration face={BARLOW_CONDENSED_500} text={`${ca.leftDigit}${ca.midLetters}${ca.rightDigits}`}
+              id={`registration-${id}`} x={501} y={410} textAnchor="middle" fontSize={303}
+              width={859} fixedPitch />
+          ) : (
+            <Registration face={BARLOW_CONDENSED_500} text={ca.centered} x={500} y={410} textAnchor="middle"
+              fontSize={Math.min(304, 2150 / Math.max(ca.centered.length, 1))} letterSpacing={6} width={900} />
+          )}
+        </g>
 
         <TracedLettering text="dmv.ca.gov" fill={red} paths={[{ d: CA_URL }]} />
       </PlateSvg>

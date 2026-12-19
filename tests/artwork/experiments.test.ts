@@ -24,6 +24,8 @@ it("reports source and alignment caveats independently of scoring", () => {
   const white = { r: 242, g: 240, b: 239 };
   const aligned = { dx: 0, dy: 0, mae: 12 };
   expect(sourceKind("GA")).toBe("Retail sample");
+  expect(diagnose("GA", aligned, agreement, 70, 0, 2, [], white).review).toBe("Reference");
+  expect(sourceKind("AZ")).toBe("Plate photo");
   expect(sourceKind("WY")).toBe("Agency sample");
   expect(diagnose("NY", aligned, agreement, 70, 1, 0, [], white).review).toBe("Typography");
   const warning = diagnose("GA", { ...aligned, dx: 8 }, agreement, 61, 0, 2, [], { ...white, b: 165 });

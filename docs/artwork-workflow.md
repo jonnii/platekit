@@ -2,6 +2,27 @@
 
 From the repository root, run `mise run dev:workshop`, then open http://localhost:3002/compare. The gallery is at `/`. The workshop includes priorities, original and registration-free views, 340px/460px pairs, close-ups, canonical/anonymized/custom registrations, a contact sheet, and a font probe. `PORT` changes the local port. Pass `--url=http://localhost:PORT` to browser capture when needed.
 
+## Check the measurement before choosing artwork
+
+Refresh the artwork table and the separate browser checks with the workshop running.
+
+```sh
+bun run compare-plates
+bun run review-plates
+# After changing one plate
+bun run review-plates --states=CA
+```
+
+Filter the workshop by issued plates and agency samples, retail references or live lettering. **Match reference registration** puts the original serial on the component at both widths. Each entry in `tools/artwork/references.ts` supplies that transcription to the workshop, font probes and new experiments. Decorative separators belong to the design. Check their placement visually. Use `--plate` with `experiment start` for a different sample.
+
+**Browser checks** shows the active fonts Chrome reported for live SVG text, plus separate readings for 340 and 460 pixels. The tool renders the actual component at each width, downsamples the verified original to that width, then resizes both to the engine's 1000 × 500 coordinates. It compares edge placement in the fixed lettering and serial windows and color agreement in the outer 35 units. These measurements include neighboring scenery and photo lighting. They provide layout clues, with no alignment correction or effect on artwork rank. A dash can mean an unavailable measurement, a stale capture or too few edges. Review the screenshots before selecting a change. The rim reading alone cannot establish embossing quality.
+
+Captures and JSON live in `.plate-comparisons/browser/`. A custom `--output-dir` keeps a run separate from the dashboard. Re-run after changing Chrome, local fonts or operating systems. The cache checks the source, reference, review code and stylesheet, but cannot detect every environment change.
+
+When a photo replaces a retail sample, record its file page, author, license, source and crop checksums, dimensions and `replaces` URL in `references/original-references.json`. Check the serial, masks, mounting holes and decals on the new crop. Keep historical cleanups under their original source geometry. The cleanup audit skips archived pairs, and the workshop disables the hide option until a matching display aid exists. Start a fresh baseline on the replacement source. Scores across that switch cannot establish an artwork improvement.
+
+For depth trials on reflective white plates, `src/internal/PlateFinish.tsx` provides opt-in SVG definitions for the sheet and raised ink. Scope both IDs with `useId()`. Apply the filter only to raised details. Inspect counters and joins at both widths, including narrow characters and masked registrations. Use `fixedPitch` on a registration run only when the source shows even die spacing.
+
 ## Iterate on a plate
 
 Keep the workshop running. Start a session from the accepted working tree, including any uncommitted artwork. Capture one change at a time.

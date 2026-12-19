@@ -14,7 +14,7 @@ export const FONT_COMPARISON_SETTINGS = { version: 1, glyphWidth: 64, glyphHeigh
 export type BrowserGlyphs = { id: string; font: string; images: { text: string; png: string }[]; whole?: string };
 type Ink = "dark" | "blue" | "green" | "red" | "white" | "gold";
 const inks: Partial<Record<string, Ink>> = {
-  AK: "blue", AZ: "green", CA: "blue", CO: "green", CT: "blue", DC: "blue", DE: "gold", FL: "green",
+  AK: "blue", AZ: "blue", CA: "blue", CO: "green", CT: "dark", DC: "blue", DE: "gold", FL: "green",
   IL: "red", IN: "blue", KY: "blue", MA: "red", MI: "blue", MO: "blue", MS: "blue", MT: "white",
   NC: "blue", NE: "blue", NH: "green", NM: "gold", NY: "blue", OH: "blue", OK: "white", OR: "blue",
   PA: "blue", RI: "blue", TN: "white", UT: "blue", VA: "blue", VT: "white", WA: "blue", WV: "blue", WY: "white",

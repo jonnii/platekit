@@ -23,18 +23,22 @@ type Props = Omit<SVGProps<SVGGElement>, "x" | "y" | "width"> & {
   width?: number;
   textAnchor?: "start" | "middle" | "end";
   letterSpacing?: number;
+  /** Center each character in a slot as wide as the widest advance in this run. */
+  fixedPitch?: boolean;
 };
 
 /** Registration lettering drawn from outlines, so its size never depends on a loaded font. */
-export default function Registration({ text, face, x, y, fontSize, width = Infinity, textAnchor = "start", letterSpacing = 0, strokeWidth, ...props }: Props) {
+export default function Registration({ text, face, x, y, fontSize, width = Infinity, textAnchor = "start", letterSpacing = 0, fixedPitch = false, strokeWidth, ...props }: Props) {
   const scale = fontSize / UNITS_PER_EM;
   const spacing = letterSpacing / scale;
   const chars = [...text];
+  const pitch = fixedPitch ? chars.reduce((max, char) => Math.max(max, glyph(face, char)[0]), 0) : 0;
   const offsets: number[] = [];
   let natural = 0;
   for (const char of chars) {
-    offsets.push(natural);
-    natural += glyph(face, char)[0] + spacing;
+    const advance = glyph(face, char)[0];
+    offsets.push(natural + (fixedPitch ? (pitch - advance) / 2 : 0));
+    natural += (pitch || advance) + spacing;
   }
   natural = Math.max(0, natural - (chars.length ? spacing : 0));
   const drawn = Math.min(width, natural * scale);

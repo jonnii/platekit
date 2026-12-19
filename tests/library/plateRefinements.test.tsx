@@ -7,6 +7,21 @@ import * as WORDMARKS from "../../src/internal/wordmarks.js";
 import { registrationRuns } from "./registration.js";
 
 describe("refined plate lettering", () => {
+  it.each(["CA", "FL"])("scopes the reflective field and raised ink to each %s instance", state => {
+    const html = renderToString(<><LicensePlate state={state} plate="ABC234" /><LicensePlate state={state} plate="1ABC234" /></>);
+    const ids = new Set<string>();
+    for (const [svg] of html.matchAll(/<svg\b[\s\S]*?<\/svg>/g)) {
+      for (const resource of [/filter="url\(#([^)]+)\)"/, /fill="url\(#([^)]+)\)"/]) {
+        const id = svg.match(resource)?.[1];
+        expect(id).toBeTruthy();
+        expect(svg).toContain(`id="${id}"`);
+        expect(ids.has(id!)).toBe(false);
+        ids.add(id!);
+      }
+    }
+    expect(ids.size).toBe(4);
+  });
+
   it("keeps each Florida die in its own slot, clear of the citrus", () => {
     for (const plate of ["ABCDEF", "GHIJKL", "MNOPQR", "STUVWX", "YZ0123", "456789", "ZO**99"]) {
       const html = renderToString(<LicensePlate plate={plate} state="FL" />);

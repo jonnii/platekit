@@ -6,10 +6,14 @@ import path from "node:path";
 import { PLATE_REFERENCES } from "../references.ts";
 import { displayReference, originalReference } from "../reference-assets.ts";
 import { FONT_PROBES } from "../font-probes.ts";
+import { COMPARISON_WIDTHS } from "../config.ts";
+import { prepareBrowserReview } from "../comparison/browser.ts";
+import { comparisonFingerprint, reviewDirectory, reviewFingerprint } from "../comparison/store.ts";
 
 const args = process.argv.slice(2);
 const option = (name: string, fallback: string) => args.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback;
-const states = option("states", "FL,CA").toUpperCase().split(",");
+const review = args.includes("--review");
+const states = option("states", review ? PLATE_REFERENCES.map(ref => ref.state).join(",") : "FL,CA").toUpperCase().split(",");
 const plate = option("plate", "");
 const fontProbe = option("page", "compare") === "font-probe";
 const probeIds = option("probes", "").split(",");
@@ -24,12 +28,15 @@ const mountingHoles = option("mounting-holes", "none");
 const stickerAreas = args.includes("--registration-sticker-areas");
 const hideSerial = args.includes("--hide-reference-registration");
 const origin = option("url", "http://localhost:3002");
-const directory = path.resolve(option("output-dir", "/tmp/plate-browser"));
+const directory = path.resolve(option("output-dir", review ? reviewDirectory : "/tmp/plate-browser"));
 const chrome = option("chrome", process.env.CHROME_BIN ?? (process.platform === "darwin"
   ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" : "google-chrome"));
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function main() {
+  if (review && (plate || fontProbe || mountingHoles !== "none" || stickerAreas || hideSerial)) {
+    throw new Error("Browser review requires the original crop and its registration without optional features");
+  }
   if (!targets.length) throw new Error("No matching capture targets");
   if (fontProbe && probeIds[0] && probeIds[0] !== "all" && probeIds.some((id) => !FONT_PROBES.some((probe) => probe.id === id))) throw new Error("Unknown font probe ID");
   if (fontProbe && (mountingHoles !== "none" || stickerAreas || hideSerial)) throw new Error("Hardware and reference options apply to --page=compare");
@@ -83,9 +90,14 @@ async function main() {
       return (result.result as { value: T }).value;
     };
     await call("Page.enable");
+    if (review) {
+      await call("DOM.enable");
+      await call("CSS.enable");
+    }
     await call("Emulation.setDeviceMetricsOverride", { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
     for (const { state, name, route } of targets) {
       const started = performance.now();
+      const fingerprint = review ? await reviewFingerprint(await comparisonFingerprint(state)) : undefined;
       await call("Page.navigate", { url: new URL(route, origin).href });
       let ready = false;
       for (let attempt = 0; attempt < 80; attempt++) {
@@ -94,13 +106,14 @@ async function main() {
         await delay(250);
       }
       if (!ready) throw new Error(`${state}: comparison page did not load. Check the local server.`);
+      if (review) await evaluate(`document.querySelector('#plate-detail input[name="matchSerial"]').click()`);
       if (mountingHoles !== "none" || stickerAreas || hideSerial) {
         await evaluate(`(() => {
           const select = document.querySelector('select[aria-label="Mounting holes"]');
           select.value = ${JSON.stringify(mountingHoles)};
           select.dispatchEvent(new Event('change', { bubbles: true }));
           if (${stickerAreas}) document.querySelector('fieldset input[type="checkbox"]').click();
-          if (${hideSerial}) document.querySelector('#plate-detail input[name="hideSerial"]').click();
+          if (${hideSerial}) document.querySelector('#plate-detail input[name="hideSerial"]')?.click();
           return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         })()`);
         if (mountingHoles !== "none") {
@@ -162,15 +175,9 @@ async function main() {
           continue;
         }
       }
-      // The asynchronously loaded priorities table sits above the plate. Wait
-      // for it before measuring the screenshot crop so it cannot shift below us.
-      let comparisonsReady = fontProbe;
-      for (let attempt = 0; !comparisonsReady && attempt < 80; attempt++) {
-        comparisonsReady = await evaluate<boolean>(`!!document.querySelector('#priorities tbody tr')`);
-        if (comparisonsReady) break;
-        await delay(250);
-      }
-      if (!comparisonsReady) throw new Error(`${state}: comparison table did not finish loading`);
+      // Keep asynchronous ranking changes above the capture from shifting
+      // the SVG by fractional pixels between otherwise identical snapshots.
+      if (!fontProbe) await evaluate(`document.getElementById("priorities").style.display = "none"`);
       await evaluate(`document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))`);
       const bounds = await evaluate<{ x: number; y: number; width: number; height: number }>(`(() => {
         const rect = document.querySelector('${selector}').getBoundingClientRect();
@@ -207,6 +214,38 @@ async function main() {
       await writeFile(path.join(directory, `${name}.png`), Buffer.from(shot.data as string, "base64"));
       await writeFile(path.join(directory, `${name}-text.json`), `${JSON.stringify(textBounds, null, 2)}\n`);
       await writeFile(path.join(directory, `${name}-fonts.json`), `${JSON.stringify(fontStatus, null, 2)}\n`);
+      if (review) {
+        const score = await prepareBrowserReview(reference);
+        const sizes = [];
+        const fonts = new Set<string>();
+        const root = (await call("DOM.getDocument")).root as { nodeId: number };
+        for (const width of COMPARISON_WIDTHS) {
+          const preview = `#plate-detail [data-review-width="${width}"] svg`;
+          const clip = await evaluate(`(() => {
+            const svg = document.querySelector('${preview}');
+            const runs = Array.from(svg.querySelectorAll('[data-registration]'), n => n.dataset.registration.replace(/\\s/g, ''));
+            const expected = ${JSON.stringify(reference.serial)};
+            if (runs.join('') !== expected && !(runs.length > 1 && runs.every(text => text === expected))) {
+              throw new Error("Registration mismatch: " + runs.join(''));
+            }
+            const r = svg.getBoundingClientRect();
+            if (r.width !== ${width} || r.height !== ${width / 2}) throw new Error("Unexpected plate layout");
+            return { x: r.x + scrollX, y: r.y + scrollY, width: r.width, height: r.height, scale: 1 };
+          })()`);
+          const { nodeIds } = await call("DOM.querySelectorAll", { nodeId: root.nodeId, selector: preview + " text" });
+          for (const nodeId of nodeIds as number[]) {
+            const result = await call("CSS.getPlatformFontsForNode", { nodeId });
+            for (const font of result.fonts as { familyName: string; glyphCount: number }[]) {
+              if (font.glyphCount) fonts.add(font.familyName);
+            }
+          }
+          const capture = await call("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip });
+          sizes.push(await score(Buffer.from(capture.data as string, "base64"), width));
+        }
+        if (fingerprint !== await reviewFingerprint(await comparisonFingerprint(state))) throw new Error("Source changed during review");
+        const row = { fingerprint, serial: reference.serial, fonts: [...fonts], sizes };
+        await writeFile(path.join(directory, name + ".json"), JSON.stringify(row, null, 2) + "\n");
+      }
       if (plate && !fontProbe) {
         for (const variant of ["blank", "sample"]) {
           const clip = await evaluate(`(() => {
@@ -222,7 +261,9 @@ async function main() {
     await call("Browser.close");
   } finally {
     socket?.close();
-    browser.kill("SIGTERM");
+    // Chrome helpers can inherit the diagnostic pipe after Browser.close.
+    browser.stderr?.destroy();
+    if (browser.exitCode === null) browser.kill("SIGTERM");
   }
 }
 

@@ -7,6 +7,11 @@ import { FONT_PROBE_SELECTIONS } from "../../tools/artwork/font-selections";
 
 it("provides a registration probe backed by an unchanged original for every jurisdiction", () => {
   expect(REGISTRATION_PROBES.map((probe) => probe.state).sort()).toEqual([...ARTWORK_STATES].sort());
+  for (const probe of REGISTRATION_PROBES) {
+    expect(probe.text).toBe(PLATE_REFERENCES.find(ref => ref.state === probe.state)!.serial);
+    expect(probe.text).toMatch(/^[A-Z0-9]+$/);
+  }
+  expect(REGISTRATION_PROBES.find(probe => probe.state === "CA")!.text).toBe("7TRR812");
   for (const probe of FONT_PROBES) {
     const reference = PLATE_REFERENCES.find((entry) => entry.state === probe.state)!;
     expect(originalReference(reference)?.src).toContain("/originals/");

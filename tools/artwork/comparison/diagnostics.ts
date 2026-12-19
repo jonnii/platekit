@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PLATE_REFERENCES } from "../references.ts";
+import { PLATE_REFERENCES, sourceKind } from "../references.ts";
 import { cleanupRecord } from "../reference-assets.ts";
 import type { Rect } from "../profiles/index.tsx";
 import { rectangleMask } from "./masks.ts";
@@ -37,18 +37,7 @@ export const diagnosticsSchema = z.object({
 
 export type Diagnostics = z.infer<typeof diagnosticsSchema>;
 
-export function sourceKind(state: string) {
-  const ref = PLATE_REFERENCES.find(item => item.state === state);
-  if (!ref) return "Unknown";
-  if (state === "OR") return "Agency PDF";
-  const host = new URL(ref.src, "https://localhost").hostname;
-  if (host.endsWith(".gov") || host === "dot.state.wy.us" || state === "NJ") return "Agency sample";
-  if (["cdn.shopify.com", "signsandtagsonline.com", "m.media-amazon.com"].includes(host)) return "Retail sample";
-  if (["IL", "MI", "PA"].includes(state)) return "Issued scan";
-  if (state === "TX") return "Sample scan";
-  if (["CA", "CO", "FL", "LA", "MD", "NV", "DC", "MO", "UT"].includes(state)) return "Plate photo";
-  return "Other reference";
-}
+export { sourceKind } from "../references.ts";
 
 export function diagnose(state: string, alignment: { dx: number; dy: number; mae: number },
   agreement: { pixelAgreement: number | null; shapeAgreement: number | null; colorAgreement: number | null; coveragePct: number },
@@ -68,9 +57,10 @@ export function diagnose(state: string, alignment: { dx: number; dy: number; mae
     flags.push("Check lighting and palette");
   }
   if (coveragePct < 30 || pixelAgreement == null) flags.push("Limited artwork coverage");
-  const investigate = flags.length > 0;
   if (source === "Retail sample") flags.push("Verify against issued design");
+  const investigate = flags.length > 0;
   const ref = PLATE_REFERENCES.find(item => item.state === state);
+  if (ref && ref.plate.w < 500) flags.push("Low-resolution source");
   const cleanup = ref && cleanupRecord(ref);
   if (cleanup?.rejected) flags.push("Reconstruction rejected");
   if (ref?.notes?.match(/obscur|inferred|clipped|occlud/i)) flags.push("Source partly obscured");

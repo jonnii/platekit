@@ -10,7 +10,7 @@ import { cleanedReferenceSource } from "../../tools/artwork/reference-assets";
 import cleanedManifest from "../../references/cleaned-references.json";
 
 describe("portable reference assets", () => {
-  it("includes intact original scoring crops and cleaned display copies for every reference", async () => {
+  it("verifies every scoring crop and keeps archived cleanups out of replacement references", async () => {
     for (const ref of PLATE_REFERENCES) {
       const original = originalReference(ref)!;
       expect(original).toBeDefined();
@@ -21,10 +21,20 @@ describe("portable reference assets", () => {
       expect([meta.width, meta.height]).toEqual([stored.w, stored.h]);
       // A downscaled crop keeps the crop's proportions.
       expect(Math.abs(stored.w / stored.h - ref.plate.w / ref.plate.h)).toBeLessThan(.005);
-      const record = cleanupRecord(ref)!;
-      const cleaned = record.src;
-      expect(cleanedReferenceSource(ref)).toBe(record.rejected ? undefined : cleaned);
       const entry = cleanedManifest[ref.state as keyof typeof cleanedManifest];
+      const record = cleanupRecord(ref);
+      if (original.replaces) {
+        expect(entry.source).toBe(original.replaces);
+        expect(original.credit).toBeTruthy();
+        expect(original.page).toStartWith("https://commons.wikimedia.org/wiki/File:");
+        expect(original.license).toStartWith("https://creativecommons.org/licenses/");
+        expect(record).toBeUndefined();
+        expect(cleanedReferenceSource(ref)).toBeUndefined();
+      } else {
+        expect(record).toBeDefined();
+        expect(cleanedReferenceSource(ref)).toBe(record!.rejected ? undefined : record!.src);
+      }
+      const cleaned = entry.src;
       const cleanup = "serialCleanup" in entry ? entry.serialCleanup : entry.optionalFeatureCleanup;
       expect(cleanup.inputSha256).toMatch(/^[a-f0-9]{64}$/);
       expect(createHash("sha256").update(await readFile(referencePath(cleaned))).digest("hex")).toBe(cleanup.sha256);

@@ -31,6 +31,9 @@ for (const probe of probes) {
     const captured: BrowserGlyphs[] = JSON.parse(await readFile(path.join(input, `${probe.id}-glyphs.json`), "utf8"));
     const results = [];
     for (const candidate of captured) {
+      if (candidate.images.map(image => image.text).join("") !== probe.text) {
+        throw new Error("Captured text differs from the current reference. Recapture browser glyphs.");
+      }
       const glyphs = await candidateGlyphs(candidate, probe.kind, ref.comparison);
       if (glyphs.length !== ref.glyphs.length) throw new Error("Candidate glyph count differs from reference");
       const metrics = glyphs.map((glyph, index) => glyphAgreement(ref.glyphs![index], glyph));

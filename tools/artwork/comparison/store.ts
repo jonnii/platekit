@@ -5,12 +5,22 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { PLATE_METADATA, ARTWORK_STATES } from "../metadata.ts";
 import type { PlateState } from "../../../src/registry.ts";
-import { comparisonReportSchema, rankComparisons, type ComparisonReport, type ComparisonRow } from "./data.ts";
+import { browserReviewSchema, comparisonReportSchema, rankComparisons, type ComparisonReport, type ComparisonRow } from "./data.ts";
 import { PLATE_REFERENCES, SPEC_SCORED_STATES } from "../references.ts";
 import { originalReference } from "../reference-assets.ts";
 
 export const comparisonDirectory = path.join(process.cwd(), ".plate-comparisons");
 export const comparisonReportPath = path.join(comparisonDirectory, "latest.json");
+export const reviewDirectory = path.join(comparisonDirectory, "browser");
+
+export async function reviewFingerprint(fingerprint: string) {
+  const hash = createHash("sha256").update(fingerprint);
+  for (const file of ["tools/artwork/comparison/browser.ts", "tools/artwork/cli/capture.ts", "workshop/src/ComparePage.tsx",
+    "workshop/src/styles.css", "src/fonts.css", "src/LicensePlate.tsx"]) {
+    hash.update(await readFile(file));
+  }
+  return hash.digest("hex");
+}
 
 /** Every state the dashboard scores: bespoke components plus the spec-driven ones. */
 export const SCORED_STATES: string[] = [...ARTWORK_STATES, ...SPEC_SCORED_STATES];
@@ -67,6 +77,14 @@ export async function loadComparisons(): Promise<{ generatedAt?: string; rows: C
     if (!entry) return { state, status: "not-run" };
     if (entry.status === "ready" && entry.fingerprint !== await comparisonFingerprint(state)) {
       return { ...entry, status: "stale" };
+    }
+    if (entry.status === "ready" && entry.fingerprint) {
+      try {
+        const browser = browserReviewSchema.parse(JSON.parse(await readFile(path.join(reviewDirectory, state + ".json"), "utf8")));
+        if (browser.fingerprint === await reviewFingerprint(entry.fingerprint)) return { ...entry, browser };
+      } catch {
+        // A missing or incomplete optional browser review cannot invalidate artwork measurements.
+      }
     }
     return entry;
   }));
