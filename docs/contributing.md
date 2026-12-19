@@ -49,7 +49,16 @@ The workshop reads the highest local stable `vX.Y.Z` tag and caches its source a
 
 Open [Plate history](http://localhost:3002/history?state=NY) with a full, trusted clone. The player uses committed source through HEAD, including changes to imported helpers and fonts. Choose a design, enter a registration if desired, then use Play, the scrubber or a commit in the list. Filter to changes in rendered markup or fonts to skip source-only edits. This filter compares markup and font inputs, so some steps can look identical. [Tagged releases](http://localhost:3002/history?state=GA&mode=tags) retains every version containing the design. The first version uses system font fallbacks. The server reports failed renders separately.
 
-The [homepage inventory](http://localhost:3001/#progress) counts default designs with agency samples, agency PDFs, issued scans or plate photos. Other sources include retail samples and sample scans. This is a measure of source coverage. Run `bun run release:coverage` after changing sources and commit `site/src/coverage.json`. Only jurisdiction codes reach the public map. See [visual release notes](publishing.md#visual-release-notes) for the static timeline generator.
+## Design catalog and coverage
+
+The [coverage map](http://localhost:3001/#progress) and [plate catalog](http://localhost:3001/#states) track individual designs. The denominator is the union of registered designs and named targets. It grows as we identify plates seen on the road. A design counts as available as soon as Platekit can render it, regardless of artwork detail.
+
+- Add a named target under its category in [site/src/designCatalog.ts](../site/src/designCatalog.ts). Choose a stable lowercase ID unique within the state. Broad categories stay outside the count until individual designs are identified.
+- When implementing a target, register the same state and ID in `src/registry.ts`. Keep the target so its category carries forward. The catalog will use the registry name and switch it to **Available** automatically. Follow the [artwork workflow](artwork-workflow.md) for references, metadata and checks.
+- A state with a single component uses its label from `singleNames`. When adding the first variant, give the existing component the first entry in the registry’s variant list. Keep its artwork and default behavior intact.
+- Run `bun test tests/site` and check the filters in the local catalog. Planned IDs belong only to the site until registered.
+
+The **References** map tracks a separate measure for default designs. It groups agency samples, agency PDFs, issued scans and plate photos together. Other sources include retail samples and sample scans. Run `bun run release:coverage` after changing sources and commit `site/src/coverage.json`. See [visual release notes](publishing.md#visual-release-notes) for the static timeline generator.
 
 ## GitHub Pages
 

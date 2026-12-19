@@ -116,7 +116,7 @@ Use Bun 1.3.14. Reference images under `references/` and `docs/history/` are Git
 
 Open http://localhost:3001 for the public documentation site: setup, live examples, API reference, fonts, and a searchable gallery. Build it with `bun run build:site`; the static output is in `site/dist/`.
 
-Choose a jurisdiction on the [coverage map](https://jonnii.github.io/platekit/#progress) to follow its design across releases. The visual release notes include before and after images, downloadable comparisons, migration details and per-design sizes.
+Choose a jurisdiction on the [coverage map](https://jonnii.github.io/platekit/#progress) to see its available and planned designs. Search the [catalog](https://jonnii.github.io/platekit/#states) by state or design, then select an available plate to preview it. The References view links to each jurisdiction’s release history. The visual release notes include before and after images, downloadable comparisons, migration details and per-design sizes.
 
 The docs can deploy to GitHub Pages using the included workflow. See [GitHub Pages setup](docs/contributing.md#github-pages).
 

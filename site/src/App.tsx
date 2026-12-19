@@ -1,10 +1,11 @@
 import { PublicHeader } from "../Brand.tsx";
 import Progress, { showcase } from "./Progress.tsx";
-import { useState } from "react";
-import { getPlateVariants, LicensePlate, PLATES, PLATE_STATES, type PlateState, type PlateVariant } from "../../src/index.ts";
+import Catalog from "./Catalog.tsx";
+import { allDesigns, availableCount, samplePlate, states } from "./designCatalog.ts";
+import { useCallback, useState } from "react";
+import { getPlateVariants, LicensePlate, PLATES, type PlateState, type PlateVariant } from "../../src/index.ts";
 import CodeBlock from "./CodeBlock.tsx";
 
-const states = [...PLATE_STATES].sort((a, b) => PLATES[a].name.localeCompare(PLATES[b].name));
 const links = [["progress", "Coverage"], ["get-started", "Installation"], ["playground", "Plate preview"], ["usage", "Usage"], ["props", "API reference"], ["fonts", "Fonts"], ["states", "All plates"]] as const;
 const variables = [
   ["--font-plate-ny", "Condensed headings", "sans-serif"],
@@ -12,7 +13,6 @@ const variables = [
   ["--font-geist-sans", "Sans-serif lettering", "Arial, sans-serif"],
 ];
 
-const designCount = states.reduce((total, state) => total + Math.max(1, getPlateVariants(state).length), 0);
 
 function DesignPicker({ state, variant, onChange }: {
   state: PlateState;
@@ -26,37 +26,20 @@ function DesignPicker({ state, variant, onChange }: {
   </select></label>;
 }
 
-// Fit the examples to the artwork until the visitor supplies their own registration.
-function samplePlate(state: PlateState, variant?: PlateVariant) {
-  if (state === "FL") return "ABC123";
-  if (!variant || variant === getPlateVariants(state)[0]?.id) return "ABC1234";
-  if (state === "UT") return variant === "skier" ? "A123BC" : "1234A";
-  if (state === "MT" && variant !== "1989") return "123456A";
-  if (state === "NM") return variant === "chile" ? "ABCD12" : "123ABC";
-  if (state === "NY" || state === "NC" || state === "PA" || variant === "peach" || variant === "no-tree") return "ABC1234";
-  return "ABC123";
-}
-
-function GalleryPlate({ code }: { code: PlateState }) {
-  const [variant, setVariant] = useState<PlateVariant>();
-  return <article>
-    <div className="state-preview"><LicensePlate state={code} variant={variant} plate={samplePlate(code, variant)} /></div>
-    <h3>{PLATES[code].name}<span>{code}</span></h3>
-    <DesignPicker state={code} variant={variant} onChange={setVariant} />
-  </article>;
-}
-
 export default function App() {
   const [state, setState] = useState<PlateState>("NY");
   const [variant, setVariant] = useState<PlateVariant>();
+  const preview = useCallback((code: PlateState, id?: PlateVariant) => {
+    setState(code);
+    setVariant(id);
+  }, []);
   const [registration, setPlate] = useState<string>();
   const plate = registration ?? samplePlate(state, variant);
   const [countyName, setCountyName] = useState("");
   const showCounty = state === "FL" && variant === "county";
-  const [search, setSearch] = useState("");
+  const [filters, setFilters] = useState(allDesigns);
   const [mountingHoles, setMountingHoles] = useState<false | "slots" | "round">(false);
   const [registrationStickerAreas, setRegistrationStickerAreas] = useState(false);
-  const shown = states.filter((code) => `${code} ${PLATES[code].name}`.toLowerCase().includes(search.toLowerCase().trim()));
   const example = `<LicensePlate\n  state=${JSON.stringify(state)}${variant ? `\n  variant="${variant}"` : ""}${showCounty && countyName ? `\n  countyName=${JSON.stringify(countyName)}` : ""}\n  plate=${JSON.stringify(plate)}${mountingHoles ? `\n  mountingHoles="${mountingHoles}"` : ""}${registrationStickerAreas ? "\n  registrationStickerAreas" : ""}\n  style={{ width: 400 }}\n/>`;
   return <>
     <PublicHeader release={showcase} />
@@ -77,7 +60,7 @@ export default function App() {
           <figcaption>New York · Excelsior</figcaption>
         </figure>
       </section>
-      <Progress designs={designCount} />
+      <Progress browse={(code, planned) => setFilters({ ...allDesigns, query: code ?? "", status: planned ? "Planned" : "All" })} />
       <div className="docs-layout">
         <aside className="sidebar">
           <p className="eyebrow">Documentation</p>
@@ -97,7 +80,7 @@ export default function App() {
           <p>Select a state and enter a registration to generate the component code.</p>
           <div className="playground">
             <div className="playground-controls">
-              <label>State<select value={state} onChange={(event) => { setState(event.target.value as PlateState); setVariant(undefined); }}>{states.map((code) => <option key={code} value={code}>{PLATES[code].name}</option>)}</select></label>
+              <label>State<select value={state} onChange={event => preview(event.target.value as PlateState)}>{states.map((code) => <option key={code} value={code}>{PLATES[code].name}</option>)}</select></label>
               <label>Registration<input value={plate} onChange={(event) => setPlate(event.target.value)} maxLength={20} spellCheck={false} /></label>
               <DesignPicker state={state} variant={variant} onChange={setVariant} />
               {showCounty && <label>County name<input value={countyName} onChange={event => setCountyName(event.target.value)} /></label>}
@@ -113,10 +96,10 @@ export default function App() {
         <section id="usage" className="doc-section">
           <h2>Usage</h2>
           <h3>State selection</h3>
-          <p><code>LicensePlate</code> accepts a state code or full name, ignoring case and surrounding whitespace. Unknown states render a generic plate. The dispatcher imports all {designCount} designs.</p>
+          <p><code>LicensePlate</code> accepts a state code or full name, ignoring case and surrounding whitespace. Unknown states render a generic plate. The dispatcher imports all {availableCount} designs.</p>
           <CodeBlock>{`<LicensePlate state="California" plate="1ABC234" />\n<LicensePlate state="ny" plate="ABC1234" />`}</CodeBlock>
           <h3>Plate designs</h3>
-          <p>Use the Design menu in the playground or gallery to try alternatives. <code>getPlateVariants("NY")</code> lists New York’s designs with the default first. States with a single design return an empty list.</p>
+          <p>Choose a design in the catalog or use the Design menu in the preview. <code>getPlateVariants("NY")</code> lists New York’s designs with the default first. States with a single design return an empty list.</p>
           <CodeBlock>{`<LicensePlate state="NY" variant="empire-gold" plate="FAA4563" />
 <LicensePlate state="CA" variant="legacy-1960s" plate="ABC123" />
 <LicensePlate state="FL" variant="county" countyName="Orange" plate="ABC123" />`}</CodeBlock>
@@ -161,12 +144,7 @@ export default function App() {
           <CodeBlock label="css">{`.profile-plate {\n  --font-plate-ny: "Your Condensed Font", sans-serif;\n  --font-plate-script: "Your Script Font", cursive;\n}`}</CodeBlock>
         </section>
 
-        <section id="states" className="doc-section">
-          <div className="section-heading"><h2>All plates</h2><span className="count">{shown.length} / {states.length}</span></div>
-          <label className="search-label">Search by state<input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="State name or code" /></label>
-          <div className="state-grid">{shown.map(code => <GalleryPlate key={code} code={code} />)}</div>
-          {!shown.length && <p role="status">No matches for “{search}”.</p>}
-        </section>
+        <Catalog filters={filters} setFilters={setFilters} preview={preview} />
 
         <footer className="site-footer"><span className="brand">platekit</span><p>React components · ESM · TypeScript</p><a href="https://github.com/jonnii/platekit/blob/main/LICENSE">MIT license ↗</a></footer>
         </div>
