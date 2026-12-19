@@ -14,13 +14,13 @@ export default function ArkansasPlate(props: PlateProps) {
       name="Arkansas"
       colors={["#a4d1e4", "#eff0ef"]}
       stops={[0, 0.62]}
-      heading={{ text: "Arkansas", paths: [{ d: AR_NAME }] }}
+      heading={{ text: "Arkansas", paths: [{ d: AR_NAME() }] }}
       headingStyle={{ color: "#69080c" }}
 
       rim={12}
       serial={{ stroke: "#f8f8f2", y: 384, separator: { x: 440.5, width: 97 } }}
       ink="#080d0b"
-      footer={{ text: "The Natural State", paths: [{ d: AR_MOTTO }] }}
+      footer={{ text: "The Natural State", paths: [{ d: AR_MOTTO() }] }}
       footerStyle={{ color: "#6d1416" }}
     >
       <defs>

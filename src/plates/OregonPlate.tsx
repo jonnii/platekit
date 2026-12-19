@@ -15,7 +15,7 @@ export default function OregonPlate(props: PlateProps) {
     <BaselinePlate {...props} registrationFace={BEBAS_NEUE_400} state={props.state ?? "Oregon"}
       name="Oregon"
       colors={["#b3d7f1"]}
-      heading={{ text: "Oregon", paths: [{ d: OR_NAME }] }}
+      heading={{ text: "Oregon", paths: [{ d: OR_NAME() }] }}
       ink="#182b69"
       serial={{ separator: { width: 250 } }}
       frame={false}

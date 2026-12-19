@@ -37,7 +37,7 @@ export default function ConnecticutPlate(props: PlateProps) {
       name="Connecticut"
       colors={["#125688", "#0c73b8", "#6398c6", "#aec1d1", "#e5e4e1", "#dedbd6"]}
       stops={[0, .08, .32, .58, .84, 1]}
-      heading={{ text: "Connecticut", paths: [{ d: CT_NAME }], transform: "translate(0 10) scale(1 .96)" }}
+      heading={{ text: "Connecticut", paths: [{ d: CT_NAME() }], transform: "translate(0 10) scale(1 .96)" }}
       ink={NAVY}
       serial={{ custom: connecticutSerial(props.plate) }}
       footer="Constitution State"
@@ -47,7 +47,7 @@ export default function ConnecticutPlate(props: PlateProps) {
       <rect x="10" y="9" width="980" height="482" rx="29" fill="none" stroke="#dad8d5" strokeWidth="22" />
       <rect x="28" y="22" width="950" height="456" rx="18" fill="none" stroke="#182746" strokeWidth="11" />
       <path d="M34 461V44Q34 29 48 29H952" fill="none" stroke="#fff" strokeOpacity=".43" strokeWidth="3" />
-      <path d={CT_STATE} transform="translate(42 18) scale(.86)" fill={NAVY} fillRule="evenodd" />
+      <path d={CT_STATE()} transform="translate(42 18) scale(.86)" fill={NAVY} fillRule="evenodd" />
     </BaselinePlate>
   );
 }

@@ -43,7 +43,7 @@ export default function CaliforniaPlate({ plate, state = "California", className
           stroke={`url(#caRidge-${id})`} strokeWidth="3" />
 
         {/* Traced in place from the issued-plate reference; the script sits above the registration. */}
-        <TracedLettering text="California" fill={red} paths={[{ d: CA_NAME }]} />
+        <TracedLettering text="California" fill={red} paths={[{ d: CA_NAME() }]} />
 
         {/* Measured on the issued-plate reference: glyphs 200–412 tall across x 82–920, with no spaces between groups. */}
         <g fill={blue} filter={`url(#caInk-${id})`}>
@@ -57,7 +57,7 @@ export default function CaliforniaPlate({ plate, state = "California", className
           )}
         </g>
 
-        <TracedLettering text="dmv.ca.gov" fill={red} paths={[{ d: CA_URL }]} />
+        <TracedLettering text="dmv.ca.gov" fill={red} paths={[{ d: CA_URL() }]} />
       </PlateSvg>
     </PlateFrame>
   );

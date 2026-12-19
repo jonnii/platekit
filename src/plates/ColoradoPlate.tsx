@@ -32,7 +32,7 @@ export default function ColoradoPlate(props: PlateProps) {
     <BaselinePlate {...props} registrationFace={BARLOW_CONDENSED_500} state={props.state ?? "Colorado"}
       name="Colorado"
       colors={["#f4f5f1"]}
-      heading={{ text: "COLORADO", paths: [{ d: CO_NAME }] }}
+      heading={{ text: "COLORADO", paths: [{ d: CO_NAME() }] }}
       frame={false}
       rim={19}
       ink={GREEN}

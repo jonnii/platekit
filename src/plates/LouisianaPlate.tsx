@@ -80,7 +80,7 @@ export default function LouisianaPlate({ plate, state = "Louisiana", className, 
         <rect x="22" y="27" width="956" height="457" rx={PLATE_INSET_RADIUS} fill="none" stroke="#989b9b" strokeWidth="4" />
         <rect x="26" y="31" width="948" height="449" rx={PLATE_INSET_RADIUS} fill="none" stroke="#f4f3ee" strokeWidth="3" />
         {registrationStickerAreas && <g data-plate-registration-sticker-area=""><rect x="830" y="392" width="130" height="85" rx="3" fill="none" stroke={`url(#laWell-${id})`} strokeWidth="2" opacity="0.75" /></g>}
-        <TracedLettering text="Louisiana" paths={[{ d: LA_NAME }]} fill="#b83c44" filter={`url(#laEmboss-${id})`} />
+        <TracedLettering text="Louisiana" paths={[{ d: LA_NAME() }]} fill="#b83c44" filter={`url(#laEmboss-${id})`} />
         <g fill="#080c09">
           {split ? <>
             <Registration face={BEBAS_NEUE_400} text={cleaned.slice(0, 3)} x={420} y={367} fontSize={300} textAnchor="end" width={365} />

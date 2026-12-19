@@ -115,14 +115,14 @@ export default function IllinoisPlate({ plate, state = "Illinois", className, st
         <rect x="29" y="27" width="940" height="442" rx="25" fill="none" stroke={`url(#${id}-bevel)`} strokeWidth="5" />
         <rect {...PLATE_OUTLINE} fill="none" stroke="#f6f6f2" strokeWidth="9" />
 
-        <TracedLettering text="ILLINOIS" fill="#1b2f5a" paths={[{ d: IL_NAME }]} />
+        <TracedLettering text="ILLINOIS" fill="#1b2f5a" paths={[{ d: IL_NAME() }]} />
 
         <g>
           <Registration face={BARLOW_CONDENSED_500} text={cleaned} x={525} y={371} fontSize={325} textAnchor="middle" fill="#707571" stroke="#707571" strokeWidth={4} opacity="0.5" width={serialWidth} />
           <Registration face={BARLOW_CONDENSED_500} text={cleaned} x={522} y={368} fontSize={325} textAnchor="middle" fill="#7a2f4f" stroke="#f8f8f3" strokeWidth={3} paintOrder="stroke" width={serialWidth} />
         </g>
 
-        <TracedLettering text="Land of Lincoln" fill="#32302e" paths={[{ d: IL_MOTTO }]} />
+        <TracedLettering text="Land of Lincoln" fill="#32302e" paths={[{ d: IL_MOTTO() }]} />
       </PlateSvg>
     </PlateFrame>
   );

@@ -201,9 +201,9 @@ export default function GeorgiaPlate({ plate, state = "Georgia", className, styl
         </g>
 
         <g fill={INK}>
-          <TracedLettering text="Peach State" paths={[{ d: GA_MOTTO }]}
+          <TracedLettering text="Peach State" paths={[{ d: GA_MOTTO() }]}
             fill="#fffefa" stroke={INK} strokeWidth={7.8} strokeLinejoin="round" paintOrder="stroke" />
-          <TracedLettering text="GEORGIA" paths={[{ d: GA_NAME }]} stroke={INK} strokeWidth={0.4} />
+          <TracedLettering text="GEORGIA" paths={[{ d: GA_NAME() }]} stroke={INK} strokeWidth={0.4} />
           <Registration face={BARLOW_CONDENSED_500} text={cleaned} x={500} y={367} textAnchor="middle" fontSize={serialSize} width={Math.min(886, cleaned.length * 126)} />
         </g>
         <rect x="18" y="18" width="964" height="464" rx={PLATE_INSET_RADIUS} fill="none" stroke="#ffffff" strokeWidth="1.5" opacity="0.75" />

@@ -11,7 +11,7 @@ export default function NewYorkRegistration({ plate, empire = false }: { plate: 
     return <>
       <Registration face={ANTONIO_600} text={text.slice(0, 3)} x={382} y={y} textAnchor="end"
         fontSize={fontSize} width={empire ? 301 : 284} fixedPitch={empire} />
-      <path d={NY_STATE} transform={empire ? "translate(38 28) scale(.91)" : undefined} />
+      <path d={NY_STATE()} transform={empire ? "translate(38 28) scale(.91)" : undefined} />
       <Registration face={ANTONIO_600} text={text.slice(3)} x={524} y={y}
         fontSize={fontSize} width={empire ? 386 : 374} fixedPitch={empire} />
     </>;

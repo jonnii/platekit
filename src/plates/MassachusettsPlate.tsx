@@ -16,12 +16,12 @@ export default function MassachusettsPlate(props: PlateProps) {
       colors={["#c7c6c0", "#d9d8d8", "#e2e2e7", "#e7e8eb", "#dddde0"]}
       stops={[0, .08, .48, .92, 1]}
       frame={false}
-      heading={{ text: "Massachusetts", paths: [{ d: MA_NAME }], transform: "translate(-42 3) scale(1.09 1.24)" }}
+      heading={{ text: "Massachusetts", paths: [{ d: MA_NAME() }], transform: "translate(-42 3) scale(1.09 1.24)" }}
       headingStyle={{ color: "#12559b" }}
       ink={RED}
       serial={{ custom: stampedSerial({ plate: props.plate, ink: RED, left: 256, right: 737,
         width: 420, baseline: 375, size: 333, weight: 22 }) }}
-      footer={{ text: "The Spirit of America", paths: [{ d: MA_MOTTO }], transform: "translate(-3 12) scale(.992 .945)" }}
+      footer={{ text: "The Spirit of America", paths: [{ d: MA_MOTTO() }], transform: "translate(-3 12) scale(.992 .945)" }}
       footerStyle={{ color: "#0d5794" }}
     >
       <rect x="13" y="19" width="968" height="461" rx="23" fill="none" stroke="#99999a" strokeOpacity=".4" strokeWidth="5" />

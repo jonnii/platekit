@@ -37,7 +37,7 @@ export default function NewJerseyPlate({ plate, state = "New Jersey", className,
           </linearGradient>
           {/* Traced in place: the symbol's viewBox and its use share the outline's plate-unit bounds. */}
           <symbol id={`${id}-njState`} viewBox="466.5 186.9 66.5 125.1">
-            <path d={NJ_STATE} fill={textColor} fillRule="evenodd" />
+            <path d={NJ_STATE()} fill={textColor} fillRule="evenodd" />
           </symbol>
         </defs>
 
@@ -48,7 +48,7 @@ export default function NewJerseyPlate({ plate, state = "New Jersey", className,
           <rect x="24" y="23" width="950" height="453" rx="18" fill={`url(#${id}-njBg)`} stroke="#8f8b7c" strokeWidth="1.2" />
         </g>
 
-        <TracedLettering text="New Jersey" fill={textColor} paths={[{ d: NJ_NAME }]} />
+        <TracedLettering text="New Jersey" fill={textColor} paths={[{ d: NJ_NAME() }]} />
 
         <g>
           {nj.isCanonical ? (
@@ -62,7 +62,7 @@ export default function NewJerseyPlate({ plate, state = "New Jersey", className,
           )}
         </g>
 
-        <TracedLettering text="Garden State" fill={textColor} paths={[{ d: NJ_MOTTO }]} />
+        <TracedLettering text="Garden State" fill={textColor} paths={[{ d: NJ_MOTTO() }]} />
       </PlateSvg>
     </PlateFrame>
   );

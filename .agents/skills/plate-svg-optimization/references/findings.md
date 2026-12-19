@@ -1,5 +1,23 @@
 # Measured findings
 
+## On-demand trace packing — December 19, 2026
+
+The retained implementation decodes and caches each path on its first use. All 30 designs using traces got smaller. With Bun 1.3.14, a consumer importing `LicensePlate` and `PLATES` from the built package went from 1,100,244 to 616,382 minified bytes and 426,401 to 291,477 gzip bytes. The npm archive went from 627,300 to 492,361 bytes including fonts.
+
+| Design | Minified ESM bytes before → after | Gzip bytes before → after | Gzip reduction |
+| --- | ---: | ---: | ---: |
+| NH | 85,649 → 47,824 | 33,693 → 23,810 | 29.3% |
+| OH | 89,334 → 40,583 | 31,376 → 19,290 | 38.5% |
+| ID | 79,333 → 41,802 | 31,368 → 20,650 | 34.2% |
+| SC | 69,366 → 38,879 | 27,236 → 17,775 | 34.7% |
+| NY | 61,040 → 33,899 | 25,384 → 18,438 | 27.4% |
+
+All 64 built trace exports reproduced their original strings on first and repeated reads. Of 29 generated modules, 26 regenerated from pinned originals. AR and NH returned different checksums and TN denied the download. Those three used the previous generated paths. No pins changed.
+
+The separate Ohio scenery syntax change removed 20,635 path characters and 268 SVG gzip bytes with unchanged path and node counts. The other 52 canonical SVGs stayed byte-identical. All 53 outlined rasters matched at 340, 460 and 1000 px. All 30 affected designs had identical decoded Chrome screenshots, bounds and reference metrics.
+
+In one local run of 13 fresh Node 24 processes per version, median import times for the minified registry were 12.3 ms originally, 35.0 ms with eager decoding and 11.3 ms with on-demand decoding. Corresponding heap increases after GC were 1.24, 8.79 and 1.99 MB. First server renders of the five designs above together took 3.0 ms originally and 10.9 ms with on-demand decoding. Repeat renders took 1.0 and 1.2 ms. Timings vary with machine load. Measure the consumer's first render as well as transfer size.
+
 ## Reversible trace packing trial — December 19, 2026
 
 `bun run size-opportunities --top=all` found 30 smaller standalone bundles among 53 designs on Bun 1.3.14. The remaining 23 had no eligible traces. All 64 path exports in 29 generated modules round-tripped exactly. The table ranks the five largest original bundles by gzip. Figures include the trial decoder and exclude React and fonts. These are experiments, with no production artwork changes.

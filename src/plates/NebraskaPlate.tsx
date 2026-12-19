@@ -11,7 +11,7 @@ export default function NebraskaPlate(props: PlateProps) {
     <BaselinePlate {...props} registrationFace={BEBAS_NEUE_400} state={props.state ?? "Nebraska"}
       name="Nebraska"
       colors={["#ededed"]}
-      heading={{ text: "NEBRASKA", paths: [{ d: NE_NAME }] }}
+      heading={{ text: "NEBRASKA", paths: [{ d: NE_NAME() }] }}
       ink="#19385c"
       frame={false}
 

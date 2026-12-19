@@ -13,9 +13,9 @@ export default function SouthCarolinaPlate(props: PlateProps) {
     <BaselinePlate {...props} registrationFace={BARLOW_CONDENSED_700} state={props.state ?? "South Carolina"}
       name="South Carolina"
       colors={["#fff"]}
-      heading={{ text: "Where the Revolutionary War Was Won", paths: [{ d: SC_MOTTO }] }}
+      heading={{ text: "Where the Revolutionary War Was Won", paths: [{ d: SC_MOTTO() }] }}
       ink="#030303"
-      footer={{ text: "South Carolina", paths: [{ d: SC_NAME }] }}
+      footer={{ text: "South Carolina", paths: [{ d: SC_NAME() }] }}
       serial={{ x: 635, y: 357, width: 650 }}
       frame={false}
       rim={10}
@@ -64,7 +64,7 @@ export default function SouthCarolinaPlate(props: PlateProps) {
         <path stroke="white" strokeDasharray="1.6 3" strokeWidth="1.5" d="M196 283L204 300M185 284L192 298" />
         <rect x="53" y="152.5" width="225.5" height="225.5" fill="none" stroke="#1f52a1" strokeWidth="2" />
       </g>
-      <TracedLettering text="LIBERTY" paths={[{ d: SC_LIBER }, { d: SC_TY }]} fill="white" />
+      <TracedLettering text="LIBERTY" paths={[{ d: SC_LIBER() }, { d: SC_TY() }]} fill="white" />
     </BaselinePlate>
   );
 }

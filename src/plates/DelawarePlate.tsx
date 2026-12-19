@@ -31,9 +31,9 @@ export default function DelawarePlate({ plate, state = "Delaware", className, st
             <tspan x="918.5" y="411">PLACE</tspan><tspan x="918.5" y="436">STICKER</tspan><tspan x="918.5" y="461">HERE</tspan>
           </text>
         </g>}
-        <TracedLettering text="THE FIRST STATE" fill={GOLD} paths={[{ d: DE_MOTTO }]} />
+        <TracedLettering text="THE FIRST STATE" fill={GOLD} paths={[{ d: DE_MOTTO() }]} />
         <Registration face={BARLOW_CONDENSED_500} text={cleaned} x={499} y={355 - (346 - size) * .35} textAnchor="middle" fill={GOLD} fontSize={size} width={Math.min(790, cleaned.length * 135)} />
-        <TracedLettering text="DELAWARE" fill={GOLD} paths={[{ d: DE_NAME }]} />
+        <TracedLettering text="DELAWARE" fill={GOLD} paths={[{ d: DE_NAME() }]} />
       </PlateSvg>
     </PlateFrame>
   );

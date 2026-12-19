@@ -175,12 +175,12 @@ Run `bun run size-opportunities` for the five largest standalone components by g
 
 ```sh
 run_dir=$(mktemp -d /tmp/platekit-size.XXXXXX)
-bun run size-opportunities --top=all --output-dir="$run_dir/report"
+bun run size-opportunities --top=all --from-unpacked --output-dir="$run_dir/report"
 ```
 
-The command copies the working artwork into a temporary directory and runs the shared audit before and after packing generated traces. It encodes the differences between successive coordinates as integers in tenths of a plate unit. A decoder restores the original path strings at module load. Each path must round-trip exactly. The command checks complete sample SVG markup and outlined pixels at 340, 460 and 1000 px. A design with no eligible traces can still have other opportunities.
+The command copies the working artwork into a temporary directory and runs the shared audit before and after packing generated traces. The default baseline uses the current components and marks existing optimizations as **already packed**. Use `--from-unpacked` to reconstruct plain paths in the copy before ranking. This measures existing savings against equivalent plain path accessors, so results can differ from historical builds. The command checks complete sample SVG markup and outlined pixels at 340, 460 and 1000 px. A design with no eligible traces can still have other opportunities.
 
-Use a fresh output directory to keep `opportunities.json`, `before/` and `after/` audits and the experimental modules under `trial/src/internal/traces/`. Without this option the command discards the snapshots. The trial measures each bundle including its decoder. Shared helpers count in each row. Measure startup costs separately before adopting a runtime decoder. The trial uses checked-in or locally edited paths and runs offline. For production changes, regenerate from pinned sources and run the full reference and browser checks with `plate-evidence --require-identical`.
+Use a fresh output directory to keep `opportunities.json`, `before/` and `after/` audits and the experimental modules under `trial/src/internal/traces/`. Without this option the command discards the snapshots. The trial measures each bundle including its decoder. Shared helpers count in each row. Measure first-use costs separately from warm rendering. The trial uses checked-in or locally edited paths and runs offline. For production changes, regenerate from pinned sources and run the full reference and browser checks with `plate-evidence --require-identical`.
 
 ### Capture browser and SVG evidence
 
@@ -224,6 +224,8 @@ Source code uses the repository's MIT license. The npm package excludes referenc
 See [contributing](contributing.md) for repository boundaries and the React development workflow. Shared display widths are in `tools/artwork/config.ts`; development samples and source filenames are in `tools/artwork/metadata.ts`.
 
 ## Traced lettering
+
+The trace generator stores coordinate differences in integer tenths of a plate unit. It keeps plain SVG syntax for paths that cannot be reconstructed exactly or would grow. Each export is a function returning the original path string. Call it at render time, for example `d={NY_STATE()}`. The first call decodes the path and subsequent calls reuse the cached string. Use the generated preview SVG to inspect the underlying curves.
 
 Where a state publishes clean, high-resolution artwork (official state art, or public-domain/CC0 scans), its fixed lettering and small emblems are traced instead of typeset. Each state has a config in `tools/artwork/traces/<st>.ts` with the source URL, its SHA-256, where the scoring reference's plate sits in the source, and the colour test and plate-unit box for each shape. Sources are fetched and checksum-pinned at generation time; no image is committed. A config may export several sources when a state's lettering comes from different images (pass `--source=N` to the align and preview tools).
 

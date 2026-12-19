@@ -24,8 +24,8 @@ export default function NewYorkEmpireGoldPlate(props: PlateProps) {
       <rect width="1000" height="500" fill={`url(#gold-${id})`} />
       <path d={`${arch} V0 H0Z M0 482H1000V500H0Z`} fill={navy} />
       <path d={`${arch} M0 465H1000`} transform="translate(0 8)" fill="none" stroke={navy} strokeWidth="3" />
-      <TracedLettering text="NEW YORK" paths={[{ d: GOLD_NAME }]} fill="#efa627" />
-      <TracedLettering text="EMPIRE STATE" paths={[{ d: GOLD_MOTTO }]} fill={navy} />
+      <TracedLettering text="NEW YORK" paths={[{ d: GOLD_NAME() }]} fill="#efa627" />
+      <TracedLettering text="EMPIRE STATE" paths={[{ d: GOLD_MOTTO() }]} fill={navy} />
       <rect x="15" y="18" width="970" height="464" rx={PLATE_INSET_RADIUS}
         fill="none" stroke="#070c22" strokeOpacity=".18" strokeWidth="5" />
       <rect x="18" y="21" width="964" height="458" rx={PLATE_INSET_RADIUS}

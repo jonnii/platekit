@@ -36,7 +36,7 @@ export default function TexasPlate({ plate, state = "Texas", className, style, .
         <title>{`Texas license plate: ${plate}`}</title>
         <defs>
           {/* Plate units; the separator sits slightly higher on the sample scan than on issued plates. */}
-          <symbol id={`txState-${id}`}><path d={TX_STATE} /></symbol>
+          <symbol id={`txState-${id}`}><path d={TX_STATE()} /></symbol>
           <clipPath id={`txClip-${id}`}><rect x="7" y="7" width="986" height="486" rx={PLATE_OUTLINE.rx} /></clipPath>
         </defs>
         {/* The sheeting runs flat to the edge (the scan clips the pressed rim); a hairline keeps the blank on light pages. */}
@@ -45,8 +45,8 @@ export default function TexasPlate({ plate, state = "Texas", className, style, .
         <g clipPath={`url(#txClip-${id})`} fill="none" stroke="#cdcecb" strokeWidth="1.8">
           {BRAIDS.map((d, i) => <path key={i} d={d} />)}
         </g>
-        <path d={TX_STAR} fill={INK} fillRule="evenodd" />
-        <TracedLettering text="TEXAS" fill={INK} paths={[{ d: TX_NAME }]} />
+        <path d={TX_STAR()} fill={INK} fillRule="evenodd" />
+        <TracedLettering text="TEXAS" fill={INK} paths={[{ d: TX_NAME() }]} />
         <g id={`registration-${id}`} fill={INK}>
           <Registration face={BEBAS_NEUE_400} text={tx.left} x={363} y={388 - (300 - size) * 0.35} fontSize={size} textAnchor="end"
             width={Math.min(308, tx.left.length * 103)} />
@@ -54,7 +54,7 @@ export default function TexasPlate({ plate, state = "Texas", className, style, .
           <Registration face={BEBAS_NEUE_400} text={tx.right} x={487} y={388 - (300 - size) * 0.35} fontSize={size}
             width={Math.min(445, tx.right.length * 111)} />
         </g>
-        <TracedLettering text="The Lone Star State" fill={INK} paths={[{ d: TX_MOTTO }]} />
+        <TracedLettering text="The Lone Star State" fill={INK} paths={[{ d: TX_MOTTO() }]} />
       </PlateSvg>
     </PlateFrame>
   );

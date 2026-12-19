@@ -111,7 +111,7 @@ export default function FloridaPlate({ plate, state = "Florida", className, styl
           L604 491L591 497L589 494L597 493L604 486Z"
           fill={`url(#flHalftone-${id})`} />
 
-        <TracedLettering text="MYFLORIDA.COM" fill={green} paths={[{ d: FL_URL }]} />
+        <TracedLettering text="MYFLORIDA.COM" fill={green} paths={[{ d: FL_URL() }]} />
 
         <g stroke={citrusInk} strokeWidth="2.1" strokeLinejoin="round">
           <circle cx="552" cy="233" r="60.5" fill="#ef6120" />
@@ -149,7 +149,7 @@ export default function FloridaPlate({ plate, state = "Florida", className, styl
             fontSize={Math.min(320, 2050 / Math.max(fl.centered.length, 1))} letterSpacing={6} width={900} />
         )}
 
-        <TracedLettering text="SUNSHINE STATE" fill={serialGreen} filter={`url(#flEmboss-${id})`} paths={[{ d: FL_MOTTO }]} />
+        <TracedLettering text="SUNSHINE STATE" fill={serialGreen} filter={`url(#flEmboss-${id})`} paths={[{ d: FL_MOTTO() }]} />
       </PlateSvg>
     </PlateFrame>
   );

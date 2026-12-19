@@ -11,7 +11,7 @@ Optimize the existing editable React/SVG artwork. Preserve the user's chosen des
 
 For file size reviews, start with `bun run size-opportunities`. It ranks by standalone JavaScript gzip and trials reversible trace packing for the five heaviest designs in a temporary copy. Use `--top=all` to find smaller designs with large savings or `--by=svg` to prioritize heavy SVGs. See [the command and report](../../../docs/artwork-workflow.md#find-size-savings).
 
-Report the decoder's module-load tradeoff and distinguish measured trials from shipped savings. The command checks exact path reconstruction, full sample SVG equality and outlined pixels. It leaves SVG size unchanged. Inspect generated geometry separately for large SVGs and use the reference and browser checks below before retaining an optimization.
+The trace generator packs paths by default and each path decodes once on first use. Use `--from-unpacked` to measure existing savings against reconstructed plain paths. Report first-use costs separately from warm renders and distinguish shipped savings from remaining opportunities. The command checks exact path reconstruction, full sample SVG equality and outlined pixels. It leaves SVG size unchanged. Inspect generated geometry separately for large SVGs and use the reference and browser checks below before retaining an optimization.
 
 Run Bun from the active Platekit checkout root. Discover components through `src/registry.ts` and samples through `tools/artwork/metadata.ts`; include helper artwork such as `MaineIllustration.tsx`. Source file length is misleading because loops expand into hundreds of nodes or long coordinate strings.
 

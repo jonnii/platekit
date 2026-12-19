@@ -72,7 +72,7 @@ export default function PennsylvaniaPlate({ plate, state = "Pennsylvania", class
           <rect y="381" width="1000" height="119" fill={YELLOW} />
         </g>
         <rect x="27" y="27" width="947" height="449" rx="18" fill="none" stroke={NAVY} strokeWidth="6" />
-        <TracedLettering text="PENNSYLVANIA" fill="#ffffff" paths={[{ d: PA_NAME }]} />
+        <TracedLettering text="PENNSYLVANIA" fill="#ffffff" paths={[{ d: PA_NAME() }]} />
 
         {split ? (
           <>
@@ -84,7 +84,7 @@ export default function PennsylvaniaPlate({ plate, state = "Pennsylvania", class
           <Registration face={BARLOW_CONDENSED_500} text={left} x={500} y={362} textAnchor="middle" fill={SERIAL} fontSize={size} letterSpacing={4} width={900} />
         )}
 
-        <TracedLettering text="visitPA.com" fill="#111111" paths={[{ d: PA_URL }]} />
+        <TracedLettering text="visitPA.com" fill="#111111" paths={[{ d: PA_URL() }]} />
       </PlateSvg>
     </PlateFrame>
   );

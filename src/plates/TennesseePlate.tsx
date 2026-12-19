@@ -13,7 +13,7 @@ export default function TennesseePlate(props: PlateProps) {
     <BaselinePlate {...props} registrationFace={BARLOW_CONDENSED_500} state={props.state ?? "Tennessee"}
       name="Tennessee"
       colors={["#172652"]}
-      heading={{ text: "TENNESSEE", paths: [{ d: TN_NAME }] }}
+      heading={{ text: "TENNESSEE", paths: [{ d: TN_NAME() }] }}
       headingStyle={{ color: "#fff" }}
       ink="#fff"
       footer="TNVACATION.COM"
@@ -29,7 +29,7 @@ export default function TennesseePlate(props: PlateProps) {
       <circle cx="437" cy="264" r="57" fill="none" stroke="#e43358" strokeWidth="7" />
       <circle cx="437" cy="264" r="53" fill="none" stroke="#fff" strokeWidth="4" />
       <Star x={419} y={243} size={44} fill="#fff" /><Star x={426} y={285} size={44} fill="#fff" /><Star x={460} y={256} size={44} fill="#fff" />
-      <TracedLettering text="THE VOLUNTEER STATE" paths={[{ d: TN_MOTTO }]} fill="#fff" />
+      <TracedLettering text="THE VOLUNTEER STATE" paths={[{ d: TN_MOTTO() }]} fill="#fff" />
       {props.registrationStickerAreas && <g data-plate-registration-sticker-area=""><rect x="259" y="404" width="480" height="70" fill="#f2f2ee" /></g>}
     </BaselinePlate>
   );

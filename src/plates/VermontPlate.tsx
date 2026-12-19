@@ -69,10 +69,10 @@ export default function VermontPlate({ plate, state = "Vermont", className, styl
             const y = 48 + Math.sin(angle) * 37 * radius;
             return <path key={i} transform={`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${i * 47 % 360})`} d="M0 -3 1 -1 3 -2 2 0 3 1 1 2 0 3 -1 1 -3 1 -2 -1 -1 -1Z" fill={WHITE} opacity={.55 + (i % 4) * .12} />;
           })}
-          <TracedLettering text="Vermont" transform="translate(-7 -2)" paths={[{ d: VT_NAME }]} fill={WHITE} />
+          <TracedLettering text="Vermont" transform="translate(-7 -2)" paths={[{ d: VT_NAME() }]} fill={WHITE} />
           {stampedSerial({ plate, face: VERMONT_DIES, ink: WHITE, left: 249, right: 734, width: 360, baseline: 365, size: 326, weight: 24 }) ??
             <Registration face={BARLOW_CONDENSED_500} text={cleaned} x={500} y={373 - (329 - size) * .35} textAnchor="middle" fill={WHITE} fontSize={size} width={Math.min(858, cleaned.length * 122)} />}
-          <TracedLettering text="Green Mountain State" transform="translate(-5 -6)" paths={[{ d: VT_SLOGAN }]} fill={WHITE} />
+          <TracedLettering text="Green Mountain State" transform="translate(-5 -6)" paths={[{ d: VT_SLOGAN() }]} fill={WHITE} />
         </g>
       </PlateSvg>
     </PlateFrame>

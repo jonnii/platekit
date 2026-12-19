@@ -69,7 +69,7 @@ export default function MichiganPlate({ plate, state = "Michigan", className, st
         </g>
         <rect x="16" y="19" width="969" height="463" rx={PLATE_INSET_RADIUS} fill="none" stroke={`url(#miRim-${id})`} strokeWidth="2.7" />
 
-        <TracedLettering text="PURE MICHIGAN" fill={BLUE} paths={[{ d: MI_NAME }]} />
+        <TracedLettering text="PURE MICHIGAN" fill={BLUE} paths={[{ d: MI_NAME() }]} />
 
         {/^[A-Z*]{3}[0-9*]{4}$/.test(cleaned) ?
           <StampedGroups face={MICHIGAN_DIES} ink="#0a3484" weight={23} baseline={377} size={325} cap="square"
@@ -77,7 +77,7 @@ export default function MichiganPlate({ plate, state = "Michigan", className, st
             right={{ x: 734, width: 449, text: cleaned.slice(3) }} />
           : <Registration face={TEKO_500} text={cleaned} x={500} y={368} textAnchor="middle" fill={BLUE} fontSize={serialSize} filter={`url(#miEmboss-${id})`} letterSpacing={5} width={900} />}
 
-        <TracedLettering text="michigan.org" fill="#ffffff" paths={[{ d: MI_URL }]} />
+        <TracedLettering text="michigan.org" fill="#ffffff" paths={[{ d: MI_URL() }]} />
       </PlateSvg>
     </PlateFrame>
   );

@@ -14,7 +14,7 @@ export default function MississippiPlate(props: PlateProps) {
     <BaselinePlate {...props} registrationFace={BARLOW_CONDENSED_500} state={props.state ?? "Mississippi"}
       name="Mississippi"
       colors={["#ffffff"]}
-      heading={{ text: "MISSISSIPPI", paths: [{ d: MS_NAME }] }}
+      heading={{ text: "MISSISSIPPI", paths: [{ d: MS_NAME() }] }}
       headingStyle={{ color: NAVY }}
       ink={NAVY}
       serial={{ inset: 26, y: 356, separator: { x: 489, width: 214 } }}

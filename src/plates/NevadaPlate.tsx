@@ -78,7 +78,7 @@ export default function NevadaPlate({ plate, state = "Nevada", className, style,
             stroke="#112d60" strokeWidth="5" strokeDasharray="2 2" fill="none" opacity=".11" />
         </g>
         {registrationStickerAreas && <g data-plate-registration-sticker-area=""><rect x="852" y="29" width="118" height="89" rx="2" fill="none" stroke="#c0dae0" strokeWidth="1.5" opacity="0.7" /></g>}
-        <TracedLettering text="NEVADA" fill="#080b0c" paths={[{ d: NV_NAME }]} />
+        <TracedLettering text="NEVADA" fill="#080b0c" paths={[{ d: NV_NAME() }]} />
         {stampedSerial({ plate, face: NEVADA_DIES, ink: INK, left: 246, right: 774, width: 372,
           baseline: 383, size: 294, weight: 21, cap: "square",
           separator: <path aria-label="Nevada separator" fill={INK} stroke="none" d="M494 242 H537.5 V304 L533 309 L494 274 Z" /> }) ??

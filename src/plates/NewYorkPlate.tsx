@@ -151,7 +151,7 @@ export default function NewYorkPlate({ plate, state = "New York", className, sty
         </g>
 
         <g id={`wordmark-${id}`}>
-          <TracedLettering text="NEW YORK" fill={navy} paths={[{ d: NY_NAME }]} />
+          <TracedLettering text="NEW YORK" fill={navy} paths={[{ d: NY_NAME() }]} />
         </g>
 
         <g id={`registration-${id}`} fill={navy} filter={`url(#emboss-${id})`}>
@@ -160,9 +160,9 @@ export default function NewYorkPlate({ plate, state = "New York", className, sty
 
         <g id={`motto-${id}`} transform="translate(0.5 0.5)">
           {/* White separates the gold face from the navy outline even over the mountains. */}
-          <TracedLettering text="EXCELSIOR" paths={[{ d: NY_MOTTO_FILL }]} fill="#ffa719"
+          <TracedLettering text="EXCELSIOR" paths={[{ d: NY_MOTTO_FILL() }]} fill="#ffa719"
             stroke="#fff" strokeWidth={3} strokeLinejoin="round" paintOrder="stroke" />
-          <path d={NY_MOTTO_OUTLINE} fill={navy} stroke={navy} strokeWidth={0.25} strokeLinejoin="round" fillRule="evenodd" />
+          <path d={NY_MOTTO_OUTLINE()} fill={navy} stroke={navy} strokeWidth={0.25} strokeLinejoin="round" fillRule="evenodd" />
         </g>
 
         <rect {...inset} fill="none" stroke="#091b45" strokeWidth="3.5" />

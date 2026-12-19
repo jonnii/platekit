@@ -114,7 +114,7 @@ export default function MarylandPlate({ plate, state = "Maryland", className, st
             <MarylandFlag folds={`url(#mdFolds-${id})`} />
           </g>
         </g>
-        <TracedLettering text="Maryland" fill="#a53540" transform="translate(-2 -1) scale(1.004 1)" paths={[{ d: MD_NAME }]} />
+        <TracedLettering text="Maryland" fill="#a53540" transform="translate(-2 -1) scale(1.004 1)" paths={[{ d: MD_NAME() }]} />
         <Registration face={TEKO_500} text={cleaned} x={500} y={374} textAnchor="middle" fill="#060907"
           fontSize={Math.min(334, 2338 / Math.max(cleaned.length, 1))} width={Math.min(890, cleaned.length * 127)}
           filter={`url(#mdEmboss-${id})`} />

@@ -11,8 +11,6 @@ import { OH_NAME, OH_RIBBON_AVIATION, OH_RIBBON_BIRTHPLACE, OH_STATE } from "../
 
 const SERIAL = "#25274f";
 const RIBBON = "#9d484b";
-// The traced outline's outer contour comes first; alone it is the state's filled silhouette.
-const OH_SILHOUETTE = OH_STATE.slice(0, OH_STATE.indexOf("M", 1));
 
 /** Repeatable irregularity keeps the illustration stable across server/client renders. */
 function variation(n: number) {
@@ -22,7 +20,7 @@ function variation(n: number) {
 const grain = Array.from({ length: 8 }, (_, n) => {
   const y = 34 + n * 4.5;
   return `M10 ${y} Q1 ${y - 1} 3 ${y - 8} Q10 ${y - 6} 10 ${y} M10 ${y} Q19 ${y - 1} 17 ${y - 8} Q10 ${y - 6} 10 ${y}`;
-}).join(" ");
+}).join("");
 
 // Batch fine foliage into five reusable paths instead of hundreds of SVG nodes.
 const canopy = Array.from({ length: 5 }, (_, shade) =>
@@ -34,14 +32,18 @@ const canopy = Array.from({ length: 5 }, (_, shade) =>
     const y = 169 + Math.sin(angle) * radius * 96;
     const size = 3 + variation(n) * 4;
     return `M${x - size} ${y} q${-size / 3} ${-size} ${size / 2} ${-size} q${size / 2} ${-size} ${size} ${-size / 3} q${size} ${-size / 2} ${size} ${size / 2} q${size / 2} ${size} ${-size / 2} ${size} q${-size / 2} ${size} ${-size} ${size / 2} Z`
-      .replace(/-?\d+\.\d+/g, (value) => Number(value).toFixed(1));
-  }).join(" "),
+      .replace(/-?\d+\.\d+/g, (value) => Number(value).toFixed(1))
+      .replace(/\.0\b| (?=[qZ-])/g, "");
+  }).join(""),
 );
 
 /** The illustrated Sunrise in Ohio base, retaining its skyline, river and farm scene. */
 export default function OhioPlate({ plate, state = "Ohio", className, style, ...rest }: PlateProps) {
   const id = useId();
   const cleaned = cleanRegistration(plate);
+  // The traced outline's first contour is the filled silhouette.
+  const outline = OH_STATE();
+  const silhouette = outline.slice(0, outline.indexOf("M", 1));
   return (
     <PlateFrame className={className} style={{ userSelect: "none", display: "flex", position: "relative", alignItems: "stretch", justifyContent: "center", ...style }}
       aria-label={`License plate ${plate} from ${state}`} {...rest}>
@@ -96,8 +98,8 @@ export default function OhioPlate({ plate, state = "Ohio", className, style, ...
                 d={Array.from({ length: 35 }, (_, col) => {
                   const x = col * 29 + variation(row * 35 + col) * 20;
                   const y = 253 + row * 12 + variation(col * 3 + row) * 12;
-                  return `M${x} ${y} q8 -7 18 -2 l9 2 -3 4 -13 -1 -5 4 -12 -2 Z`;
-                }).join(" ")} />
+                  return `M${x} ${y}q8-7 18-2l9 2-3 4-13-1-5 4-12-2Z`;
+                }).join("")} />
             ))}
           </g>
 
@@ -114,8 +116,8 @@ export default function OhioPlate({ plate, state = "Ohio", className, style, ...
               d={Array.from({ length: 40 }, (_, col) => {
                 const x = 160 - row * 14 + col * (22 + row * 0.3) + variation(col * 7 + row) * 13;
                 const y = 324 + row * 9 + variation(col + row * 13) * 7;
-                return `M${x} ${y} q4 -5 11 -3 l9 3 -2 3 -9 -2 -6 2 Z`;
-              }).join(" ")} />
+                return `M${x} ${y}q4-5 11-3l9 3-2 3-9-2-6 2Z`;
+              }).join("")} />
           ))}
           <g>
             {Array.from({ length: 55 }, (_, n) => {
@@ -158,11 +160,11 @@ export default function OhioPlate({ plate, state = "Ohio", className, style, ...
           <path d="M496 49 Q562 30 596 27 Q621 25 628 34 L610 51 Q569 52 497 76 Z" fill={RIBBON} />
           <path d="M608 43 Q629 42 626 34 L608 51 L609 65 L625 59 Z" fill="#713a40" />
           <path d="M608 50 Q654 36 711 27 L747 34 L730 48 L751 67 Q704 56 648 76 Q615 85 608 71 Z" fill={RIBBON} />
-          <path d={OH_SILHOUETTE} fill="#fffdf0" />
-          <path d={OH_STATE} fill="#bc343b" fillRule="evenodd" />
+          <path d={silhouette} fill="#fffdf0" />
+          <path d={outline} fill="#bc343b" fillRule="evenodd" />
         </g>
-        <TracedLettering text="OhiO" fill="#434745" paths={[{ d: OH_NAME }]} />
-        <TracedLettering text="Birthplace of Aviation" fill="#fff3df" paths={[{ d: OH_RIBBON_BIRTHPLACE }, { d: OH_RIBBON_AVIATION }]} />
+        <TracedLettering text="OhiO" fill="#434745" paths={[{ d: OH_NAME() }]} />
+        <TracedLettering text="Birthplace of Aviation" fill="#fff3df" paths={[{ d: OH_RIBBON_BIRTHPLACE() }, { d: OH_RIBBON_AVIATION() }]} />
         <Registration face={BARLOW_CONDENSED_500} text={cleaned} x={500} y={400} textAnchor="middle" fill={SERIAL}
           fontSize={Math.min(331, 2317 / Math.max(cleaned.length, 1))} width={Math.min(886, cleaned.length * 126)} />
         <rect x="13" y="13" width="974" height="474" rx={PLATE_INSET_RADIUS} fill="none" stroke={RIBBON} strokeWidth="3.5" />
