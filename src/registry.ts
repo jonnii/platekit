@@ -45,6 +45,8 @@ import MissouriPlate from "./plates/MissouriPlate.js";
 import MontanaPlate from "./plates/MontanaPlate.js";
 import NevadaPlate from "./plates/NevadaPlate.js";
 import NewJerseyPlate from "./plates/NewJerseyPlate.js";
+import NewYorkEmpireGoldPlate from "./plates/NewYorkEmpireGoldPlate.js";
+import NewYorkEmpireBlueAndWhitePlate from "./plates/NewYorkEmpireBlueAndWhitePlate.js";
 import NewYorkPlate from "./plates/NewYorkPlate.js";
 import OhioPlate from "./plates/OhioPlate.js";
 import PennsylvaniaPlate from "./plates/PennsylvaniaPlate.js";
@@ -100,7 +102,15 @@ export const PLATES = {
   MT: { name: "Montana", component: MontanaPlate },
   NJ: { name: "New Jersey", component: NewJerseyPlate },
   NV: { name: "Nevada", component: NevadaPlate },
-  NY: { name: "New York", component: NewYorkPlate },
+  NY: {
+    name: "New York",
+    component: NewYorkPlate,
+    variants: [
+      { id: "excelsior", name: "Excelsior", component: NewYorkPlate },
+      { id: "empire-gold", name: "Empire Gold", component: NewYorkEmpireGoldPlate },
+      { id: "empire-blue-and-white", name: "Empire Blue and White", component: NewYorkEmpireBlueAndWhitePlate },
+    ],
+  },
   OH: { name: "Ohio", component: OhioPlate },
   PA: { name: "Pennsylvania", component: PennsylvaniaPlate },
   TX: { name: "Texas", component: TexasPlate },
@@ -108,3 +118,11 @@ export const PLATES = {
 
 export type PlateState = keyof typeof PLATES;
 export const PLATE_STATES = Object.keys(PLATES) as PlateState[];
+
+/** Named designs, default first. Single-design states have no picker. */
+export function getPlateVariants(state: PlateState) {
+  const entry = PLATES[state];
+  return entry && "variants" in entry ? entry.variants : [] as const;
+}
+
+export type PlateVariant = ReturnType<typeof getPlateVariants>[number]["id"];

@@ -1,5 +1,5 @@
 import type { ComponentPropsWithRef } from "react";
-import type { PlateState } from "./registry.js";
+import type { PlateState, PlateVariant } from "./registry.js";
 
 /** Props for an individual state plate. DOM props target the wrapping div. */
 export type PlateProps = Omit<ComponentPropsWithRef<"div">, "children"> & {
@@ -13,4 +13,8 @@ export type PlateProps = Omit<ComponentPropsWithRef<"div">, "children"> & {
 };
 
 /** The dispatcher requires a state code or full state name. Codes autocomplete; any string renders. */
-export type LicensePlateProps = PlateProps & { state: PlateState | (string & {}) };
+export type LicensePlateProps = PlateProps & {
+  state: PlateState | (string & {});
+  /** Omit to render the state's default design. */
+  variant?: PlateVariant;
+};

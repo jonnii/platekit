@@ -1,11 +1,10 @@
 import RefreshComparisons from "./RefreshComparisons";
 import { useState } from "react";
 import Diagnostics from "./Diagnostics";
-import { PLATE_METADATA } from "../../../tools/artwork/metadata";
-import type { PlateState } from "../../../src/registry";
+import { PLATE_METADATA, type ArtworkKey } from "../../../tools/artwork/metadata";
 import { useComparisons } from "../useComparisons";
 
-const scoredStateName = (state: string) => PLATE_METADATA[state as PlateState]?.name ?? state;
+const scoredStateName = (state: string) => PLATE_METADATA[state as ArtworkKey]?.name ?? state;
 
 const labels = {
   ready: "Measured", stale: "Outdated — refresh", "not-run": "Not measured",

@@ -1,4 +1,4 @@
-// Photo references for the plate redraws, one entry per state.
+// Photo references for the plate redraws, one entry per artwork key.
 //
 // Development-only sources with preserved scoring crops and cleaned display copies
 // in references/. The manifests record source geometry, checksums and cleanup history.
@@ -46,6 +46,25 @@ export const PLATE_REFERENCES: PlateReference[] = [
     details: [{ label: "Manhattan skyline", x: 804, y: 352, w: 156, h: 122 }],
     notes:
       "Official NY DMV Excelsior reference. Niagara's uneven spillway, pale Adirondack ridges, Liberty's raised torch, the navy skyline, and Montauk's beacon follow the lower edge. State name is a high-contrast serif; motto is an outlined Clarendon-style slab. Compare the inset border, mounting slots, and embossed serial as well as the scenery.",
+  },
+  {
+    state: "NY-EMPIRE-GOLD", serial: "FAA4563",
+    label: "New York — Empire Gold (2010–2020)",
+    src: "https://upload.wikimedia.org/wikipedia/commons/a/af/New_York_Empire_Gold_License_Plate.jpg",
+    image: { w: 810, h: 411 },
+    plate: { x: 0, y: 0, w: 810, h: 411 },
+    samples: ["FAA4563", "ABC1234", "NY*1"],
+    notes: "Issued plate with a curved navy header and fine rules. The scan is darker than the reflective gold in daylight. Wear and slot edges are visible.",
+  },
+  {
+    state: "NY-EMPIRE-BLUE-AND-WHITE", serial: "ATA3659",
+    label: "New York — Empire Blue and White (2001–2010)",
+    src: "https://i.ebayimg.com/images/g/Wv4AAOSwKH5gYTPX/s-l1200.jpg",
+    image: { w: 1125, h: 1118 },
+    plate: { x: 29, y: 23, w: 1064, h: 533 },
+    samples: ["ATA3659", "ABC1234", "NY*1"],
+    details: [{ label: "Niagara Falls", x: 18, y: 44, w: 210, h: 108 }, { label: "Manhattan", x: 757, y: 15, w: 226, h: 132 }],
+    notes: "Upper plate in a photographed pair. Warm lighting, wear and reflections lighten the lower band. Fine waterfall lines and skyline windows are simplified.",
   },
   {
     state: "CA", serial: "7TRR812",
@@ -511,8 +530,8 @@ export function sourceKind(state: string) {
   const host = new URL(ref.src, "https://localhost").hostname;
   if (host.endsWith(".gov") || host === "dot.state.wy.us" || state === "NJ") return "Agency sample";
   if (["cdn.shopify.com", "signsandtagsonline.com", "m.media-amazon.com"].includes(host)) return "Retail sample";
-  if (["IL", "MI", "MN", "PA"].includes(state)) return "Issued scan";
+  if (["IL", "MI", "MN", "PA", "NY-EMPIRE-GOLD"].includes(state)) return "Issued scan";
   if (state === "TX") return "Sample scan";
-  if (["AK", "AZ", "CT", "MA", "MT", "RI", "VT", "CA", "CO", "FL", "LA", "MD", "NV", "DC", "MO", "UT", "WI"].includes(state)) return "Plate photo";
+  if (["NY-EMPIRE-BLUE-AND-WHITE", "AK", "AZ", "CT", "MA", "MT", "RI", "VT", "CA", "CO", "FL", "LA", "MD", "NV", "DC", "MO", "UT", "WI"].includes(state)) return "Plate photo";
   return "Other reference";
 }

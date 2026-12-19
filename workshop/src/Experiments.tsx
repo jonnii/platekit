@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
-import { ARTWORK_STATES, PLATE_METADATA } from "../../tools/artwork/metadata";
+import { ARTWORK_KEYS, PLATE_METADATA } from "../../tools/artwork/metadata";
 import type { History, Trial } from "../../tools/artwork/experiments/store";
 import Diagnostics, { percent } from "./components/Diagnostics";
 
@@ -22,7 +22,7 @@ export default function Experiments({ state, session }: { state: string; session
     <div className="flex flex-wrap items-center gap-3">
       <h1 className="mr-3 text-2xl font-semibold tracking-tight">Plate experiments</h1>
       <select className={control} aria-label="State" value={state} onChange={event => location.assign("/experiments?state=" + event.target.value)}>
-        {ARTWORK_STATES.map(code => <option key={code} value={code}>{PLATE_METADATA[code].name}</option>)}
+        {ARTWORK_KEYS.map(code => <option key={code} value={code}>{PLATE_METADATA[code].name}</option>)}
       </select>
       {data?.session && <select aria-label="Session" className={control} value={data.session}
         onChange={event => location.assign(base + "&session=" + event.target.value)}>

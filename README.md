@@ -25,7 +25,21 @@ Mounting holes and registration sticker areas are hidden by default. Use `mounti
 <LicensePlate state="FL" plate="ABC123" mountingHoles="round" registrationStickerAreas />
 ```
 
-Import individual components to include only the states you need:
+### New York designs
+
+New York defaults to Excelsior. Set the optional `variant` on `LicensePlate` to choose either earlier design. A variant that the selected state does not support falls back to its default plate.
+
+```tsx
+<LicensePlate state="NY" plate="ABC1234" />
+<LicensePlate state="NY" plate="FAA4563" variant="empire-gold" />
+<LicensePlate state="New York" plate="ATA3659" variant="empire-blue-and-white" />
+```
+
+`getPlateVariants("NY")` returns `PLATES.NY.variants`, an ordered list of `{ id, name, component }` entries starting with `excelsior`. States with a single design return an empty list. Use the exported `PlateVariant` type for a design ID.
+
+### Individual imports and lazy loading
+
+Import individual components to include only the designs you need:
 
 ```tsx
 import NewYorkPlate from "platekit/plates/NewYorkPlate";
@@ -33,7 +47,9 @@ import NewYorkPlate from "platekit/plates/NewYorkPlate";
 <NewYorkPlate plate="ABC1234" style={{ width: 340 }} />
 ```
 
-To pick the state at runtime without bundling all 51 designs, `PLATE_LOADERS` maps each state code to a dynamic import of its component. Importing the map loads no artwork, so bundlers emit one chunk per plate:
+The other New York components are available from `platekit/plates/NewYorkEmpireGoldPlate` and `platekit/plates/NewYorkEmpireBlueAndWhitePlate`.
+
+`PLATE_LOADERS` maps each state code to a dynamic import of its default component. Importing the map loads no artwork, so bundlers emit one chunk per plate:
 
 ```tsx
 import { lazy, Suspense } from "react";
@@ -43,6 +59,8 @@ const Plate = lazy(PLATE_LOADERS[state as PlateState]);
 
 <Suspense fallback={null}><Plate plate="ABC1234" /></Suspense>
 ```
+
+For a specific design use `lazy(PLATE_VARIANT_LOADERS.NY["empire-gold"])`. Import `PLATE_VARIANT_LOADERS` from `platekit`.
 
 `LicensePlateProps`, `PlateProps`, `PlateState`, `PlateLoader`, `PLATES`, `PLATE_STATES`, and `PLATE_LOADERS` are also exported from the package root. The dispatcher's `state` prop autocompletes the 51 codes and still accepts any string. Individual components infer their state; an optional `state` overrides the accessible state label. The dispatcher includes all states; individual imports avoid loading the full registry. Components support server rendering and carry Next.js client boundaries for their React hooks.
 

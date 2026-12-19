@@ -51,7 +51,7 @@ p code, td code, th code { background: #edeee6; padding: 2px 4px; border-radius:
 pre { overflow-x: auto; margin: 0; padding: 22px; font-size: 13px; line-height: 1.85; tab-size: 2; }
 .copy-status { position: absolute; top: 14px; right: 62px; font-size: 10px; color: #b5c895; }
 .playground { border: 1px solid #d8dccf; border-radius: 8px; background: #f1f2e9; overflow: hidden; margin-top: 24px; }
-.playground-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 20px; border-bottom: 1px solid #dce0d2; }
+.playground-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 20px; border-bottom: 1px solid #dce0d2; }
 label { display: grid; gap: 8px; font-size: 11px; font-weight: 600; color: #636d58; }
 input, select { width: 100%; min-width: 0; border: 1px solid #d3d8c8; border-radius: 5px; color: #2f392a; background: #fcfcf8; padding: 10px 12px; font-size: 13px; }
 .playground-preview { display: flex; align-items: center; justify-content: center; padding: 38px 25px; min-height: 270px; background-image: radial-gradient(#a8b19340 1px, transparent 1px); background-size: 14px 14px; }
@@ -71,6 +71,7 @@ td { color: #68725d; }
 .state-grid article { background: #fdfdf9; border: 1px solid #dce0d3; border-radius: 6px; padding: 18px; }
 .state-preview { padding: 6px 0 14px; }
 .state-grid h3 { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: "DM Sans", sans-serif; font-size: 11px; margin: 0; font-weight: 500; }
+.state-grid label { margin-top: 12px; grid-template-columns: minmax(0, 1fr); }
 .state-grid h3 span { color: #8a937e; font-family: ui-monospace, monospace; font-size: 10px; }
 .site-footer { margin-top: 70px; padding: 30px 0 45px; border-top: 1px solid #d9dece; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 10px; color: #7a856f; }
 .site-footer .brand { font-size: 18px; color: #394731; }

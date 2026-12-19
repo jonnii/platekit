@@ -6,12 +6,11 @@ import { components } from "./artwork/bitmap.ts";
 import { fetchSource, loadSources, sourceImage } from "./artwork/traces/source.ts";
 import { compactPathSyntax } from "./artwork/path-compaction.ts";
 
-// Fixed lettering traced from full-resolution official artwork, where a font cannot match the plate.
-// Each state's source is configured in tools/artwork/traces/<state>.ts, fetched and checksum-pinned here; no image
-// is committed. Usage: bun run tools/trace-lettering.ts [--states=NY,TX]
+// Fixed lettering from checksum-pinned artwork in tools/artwork/traces/<artwork-key>.ts.
+// Usage: bun run tools/trace-lettering.ts [--states=NY,NY-EMPIRE-GOLD,TX]
 const only = process.argv.find((arg) => arg.startsWith("--states="))?.slice(9).toLowerCase().split(",");
-const configs = (await readdir(new URL("./artwork/traces/", import.meta.url))).filter((file) => /^[a-z]{2}\.ts$/.test(file))
-  .map((file) => file.slice(0, 2)).filter((state) => !only || only.includes(state));
+const configs = (await readdir(new URL("./artwork/traces/", import.meta.url))).filter((file) => /^[a-z]{2}(-[a-z]+)*\.ts$/.test(file))
+  .map((file) => file.slice(0, -3)).filter((state) => !only || only.includes(state));
 
 const images = process.argv.filter(arg => arg.startsWith("--image=")).map(arg => arg.slice(8));
 const output = process.argv.find(arg => arg.startsWith("--output-dir="))?.slice(13);

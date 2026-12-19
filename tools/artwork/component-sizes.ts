@@ -1,20 +1,19 @@
 import { gzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
-import type { PlateState } from "../../src/registry.ts";
-import { ARTWORK_STATES, PLATE_METADATA } from "./metadata.ts";
+import { ARTWORK_KEYS, PLATE_METADATA, type ArtworkKey } from "./metadata.ts";
 
 export type ComponentSize = { bytes: number; gzipBytes: number };
-export type ComponentSizes = Record<PlateState, ComponentSize>;
+export type ComponentSizes = Record<ArtworkKey, ComponentSize>;
 
 /** Standalone production ESM bundles; shared helpers are counted in each plate. */
-export async function measureComponentSizes<T extends PlateState = PlateState>(states?: readonly T[]) {
+export async function measureComponentSizes<T extends ArtworkKey = ArtworkKey>(states?: readonly T[]) {
   const root = fileURLToPath(new URL("../../", import.meta.url));
   const inputs = new Set<string>();
   const sizes = {} as ComponentSizes;
   // Separate builds are essential: Bun's multi-entry build retains exports used
   // by other entries, even with splitting disabled, inflating standalone sizes.
-  await Promise.all((states ?? ARTWORK_STATES).map(async state => {
+  await Promise.all((states ?? ARTWORK_KEYS).map(async state => {
     const build = await Bun.build({
       entrypoints: [resolve(root, "src/plates", PLATE_METADATA[state].file)],
       target: "browser",

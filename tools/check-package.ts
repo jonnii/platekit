@@ -34,11 +34,14 @@ for (const file of [...metadata, "dist/index.js", "dist/index.d.ts", "dist/types
   assert(files.has(file), `Missing published file: ${file}`);
 }
 const plates = [...files].filter((file) => /^dist\/plates\/[A-Za-z]+Plate\.js$/.test(file));
-assert.equal(plates.length, 51, "Every state must have a public component");
+assert.equal(plates.length, 53, "Expected 51 default designs and two New York alternatives");
+for (const design of ["NewYork", "NewYorkEmpireGold", "NewYorkEmpireBlueAndWhite"]) {
+  assert(files.has(`dist/plates/${design}Plate.js`), `Missing ${design} component`);
+}
 for (const file of plates) assert(files.has(file.replace(/\.js$/, ".d.ts")), `Missing declaration for ${file}`);
 for (const file of files) {
   if (file.startsWith("dist/plates/")) assert(/\/[A-Za-z]+Plate\.(?:js|d\.ts)$/.test(file), `Internal module in public plate exports: ${file}`);
 }
 assert(!files.has("dist/plates/BaselinePlate.js"), "BaselinePlate must stay internal");
 assert((await readFile("dist/index.js", "utf8")).startsWith('"use client";'), "Preserve the React client boundary");
-console.log(`${pack.name}@${pack.version}: ${files.size} package files, ${plates.length} state components, ${(pack.size / 1024).toFixed(1)} KiB packed. No development assets included.`);
+console.log(`${pack.name}@${pack.version}: ${files.size} package files, ${plates.length} plate components, ${(pack.size / 1024).toFixed(1)} KiB packed. No development assets included.`);

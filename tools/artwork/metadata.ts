@@ -1,7 +1,7 @@
-import type { PlateState } from "../../src/registry.ts";
+import type { PlateState, PlateVariant } from "../../src/registry.ts";
 
 /** Development samples and source locations; never part of the public package. */
-export const PLATE_METADATA = {
+const defaults = {
   AK: { name: "Alaska", file: "AlaskaPlate.tsx", sample: "ABC123" },
   AL: { name: "Alabama", file: "AlabamaPlate.tsx", sample: "1AB2345" },
   AR: { name: "Arkansas", file: "ArkansasPlate.tsx", sample: "ABC12D" },
@@ -55,4 +55,19 @@ export const PLATE_METADATA = {
   WY: { name: "Wyoming", file: "WyomingPlate.tsx", sample: "112345" },
 } as const satisfies Record<PlateState, { name: string; file: string; sample: string }>;
 
-export const ARTWORK_STATES = Object.keys(PLATE_METADATA) as PlateState[];
+export const ARTWORK_STATES = Object.keys(defaults) as PlateState[];
+
+// A comparison key identifies one drawing. State codes alone always mean the default.
+const alternatives = {
+  "NY-EMPIRE-GOLD": { state: "NY", variant: "empire-gold", name: "New York — Empire Gold", file: "NewYorkEmpireGoldPlate.tsx", sample: "FAA4563" },
+  "NY-EMPIRE-BLUE-AND-WHITE": { state: "NY", variant: "empire-blue-and-white", name: "New York — Empire Blue and White", file: "NewYorkEmpireBlueAndWhitePlate.tsx", sample: "ATA3659" },
+} as const satisfies Record<string, { state: PlateState; variant: PlateVariant; name: string; file: string; sample: string }>;
+
+export const PLATE_METADATA = { ...defaults, ...alternatives };
+export type ArtworkKey = keyof typeof PLATE_METADATA;
+export const ARTWORK_KEYS = Object.keys(PLATE_METADATA) as ArtworkKey[];
+
+export function artworkProps(key: string): { state: string; variant?: PlateVariant } {
+  const entry = PLATE_METADATA[key as ArtworkKey];
+  return entry && "variant" in entry ? { state: entry.state, variant: entry.variant } : { state: key };
+}

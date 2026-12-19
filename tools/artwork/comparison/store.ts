@@ -3,8 +3,7 @@ import { referencePath } from "../paths.ts";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { PLATE_METADATA, ARTWORK_STATES } from "../metadata.ts";
-import type { PlateState } from "../../../src/registry.ts";
+import { PLATE_METADATA, ARTWORK_KEYS, type ArtworkKey } from "../metadata.ts";
 import { browserReviewSchema, comparisonReportSchema, rankComparisons, type ComparisonReport, type ComparisonRow } from "./data.ts";
 import { PLATE_REFERENCES, SPEC_SCORED_STATES } from "../references.ts";
 import { originalReference } from "../reference-assets.ts";
@@ -23,15 +22,15 @@ export async function reviewFingerprint(fingerprint: string) {
 }
 
 /** Every state the dashboard scores: bespoke components plus the spec-driven ones. */
-export const SCORED_STATES: string[] = [...ARTWORK_STATES, ...SPEC_SCORED_STATES];
+export const SCORED_STATES: string[] = [...ARTWORK_KEYS, ...SPEC_SCORED_STATES];
 
 /** The display name for a scored state. */
 export function scoredStateName(state: string): string {
-  return PLATE_METADATA[state as PlateState]?.name ?? state;
+  return PLATE_METADATA[state as ArtworkKey]?.name ?? state;
 }
 
 export async function comparisonFingerprint(state: string, component?: Buffer): Promise<string> {
-  const artwork = await plateInputs(state as PlateState, process.cwd(), component);
+  const artwork = await plateInputs(state as ArtworkKey, process.cwd(), component);
   const files = [
     "tools/artwork/plate-inputs.ts",
     "tools/artwork/metadata.ts",

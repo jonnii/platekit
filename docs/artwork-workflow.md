@@ -2,6 +2,23 @@
 
 From the repository root, run `mise run dev:workshop`, then open http://localhost:3002/compare. The gallery is at `/`. The workshop includes priorities, original and registration-free views, 340px/460px pairs, close-ups, canonical/anonymized/custom registrations, a contact sheet, and a font probe. `PORT` changes the local port. Pass `--url=http://localhost:PORT` to browser capture when needed.
 
+### Compare a New York design
+
+Select **Design** in the workshop gallery or on the [New York comparison](http://localhost:3002/compare?state=NY). The CLI, reference manifest, comparison cache and experiments use a separate artwork key for each design.
+
+| Design | Artwork key |
+| --- | --- |
+| Excelsior | `NY` |
+| Empire Gold | `NY-EMPIRE-GOLD` |
+| Empire Blue and White | `NY-EMPIRE-BLUE-AND-WHITE` |
+
+```sh
+bun run review-plates --states=NY,NY-EMPIRE-GOLD,NY-EMPIRE-BLUE-AND-WHITE
+bun run plate-evidence --state=NY-EMPIRE-GOLD --output-dir="$(mktemp -d)/gold"
+```
+
+Use `state="NY"` and the optional `variant` prop in React. Both Empire designs use original reference crops without reconstructed display copies. The Gold lettering trace uses the full, checksum-pinned scan.
+
 ## Check the measurement before choosing artwork
 
 Refresh the artwork table and the separate browser checks with the workshop running.
@@ -90,7 +107,7 @@ bun run compare-plate --state=GA --reference="$run_dir/ga-plate-reference.jpg" -
 bun run compare-plate:check --baseline="$run_dir/before/ga-plate-report.json" --candidate="$run_dir/after/ga-plate-report.json"
 ```
 
-The individual prepare and compare commands still default to shared filenames under `/tmp` and can overwrite files. The dashboard reuses a pool of Bun processes for changed plates. Each worker reads a verified original crop directly and returns scores in memory. New profiles without a preserved crop still use the reference preparation command in a private temporary directory. `compare-plates` refreshes all 51 jurisdictions, publishing progress to `.plate-comparisons/latest.json`. The workshop refresh button runs the same batch. Check each relevant row and compare it with the fresh direct report. A successful batch can contain failed rows. Only fresh ready rows with numeric scores participate in the ranking. Frame-only coverage can leave a ready state unranked.
+The individual prepare and compare commands still default to shared filenames under `/tmp` and can overwrite files. The dashboard reuses a pool of Bun processes for changed plates. Each worker reads a verified original crop directly and returns scores in memory. New profiles without a preserved crop still use the reference preparation command in a private temporary directory. `compare-plates` refreshes all designs across 51 jurisdictions, publishing progress to `.plate-comparisons/latest.json`. The workshop refresh button runs the same batch. Check each relevant row and compare it with the fresh direct report. A successful batch can contain failed rows. Only fresh ready rows with numeric scores participate in the ranking. Frame-only coverage can leave a ready state unranked.
 
 The dashboard fingerprint includes transitive local artwork inputs. The regression comparison key tracks the original reference pixels, sample registration, masks, scoring code and settings. Keep crop, thresholds, calibration, alignment options and exclusions fixed. If the setup was wrong, remeasure both versions after correction. If changing the type of lettering changes coverage, report the new baseline separately and compare matched close-ups. Avoid a numeric improvement claim across different keys.
 
@@ -178,7 +195,7 @@ Pass mise flags after `--`, for example `mise run plate-evidence -- --state=GA -
 ## Reference material and history
 
 - `tools/artwork/references.ts`: selected designs, source URLs, original dimensions, crop bounds, samples, notes, and close-ups.
-- `references/originals/`: 51 preserved scoring crops, including replacements from official samples and issued-plate photographs. `original-references.json` records provenance and checksums.
+- `references/originals/`: 53 preserved scoring crops, including replacements from official samples and issued-plate photographs. `original-references.json` records provenance and checksums.
 - `references/cleaned/`: 51 reconstructions, including two rejected copies retained for auditing. The manifest records provenance and display restrictions.
 - `references/masters/`: unmodified higher-resolution artwork for visual inspection.
 - `workshop/public/ny-plate-bg.svg`: legacy New York background asset.

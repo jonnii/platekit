@@ -1,7 +1,7 @@
 import { expect, it } from "bun:test";
 import { gzipSync } from "node:zlib";
 import { measureComponentSizes } from "../../tools/artwork/component-sizes.ts";
-import { ARTWORK_STATES } from "../../tools/artwork/metadata.ts";
+import { ARTWORK_KEYS } from "../../tools/artwork/metadata.ts";
 
 it("reports the cost of importing one plate without retaining other plates' glyphs", async () => {
   const { sizes } = await measureComponentSizes();
@@ -13,6 +13,6 @@ it("reports the cost of importing one plate without retaining other plates' glyp
   });
   expect(standalone.success).toBe(true);
   const bytes = Buffer.from(await standalone.outputs[0].arrayBuffer());
-  expect(Object.keys(sizes).sort()).toEqual([...ARTWORK_STATES].sort());
+  expect(Object.keys(sizes).sort()).toEqual([...ARTWORK_KEYS].sort());
   expect(sizes.MO).toEqual({ bytes: bytes.length, gzipBytes: gzipSync(bytes, { level: 9 }).length });
 });

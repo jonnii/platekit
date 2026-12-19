@@ -1,3 +1,4 @@
+import { artworkProps } from "../../tools/artwork/metadata";
 import { referencePath } from "../../tools/artwork/paths";
 import { describe, expect, it } from "bun:test";
 import { createHash } from "node:crypto";
@@ -23,6 +24,13 @@ describe("portable reference assets", () => {
       expect(Math.abs(stored.w / stored.h - ref.plate.w / ref.plate.h)).toBeLessThan(.005);
       const entry = cleanedManifest[ref.state as keyof typeof cleanedManifest];
       const record = cleanupRecord(ref);
+      if (!entry) {
+        expect(artworkProps(ref.state).variant).toBeDefined();
+        expect(original.sourceSha256).toMatch(/^[a-f0-9]{64}$/);
+        expect(original.credit).toBeTruthy();
+        expect(cleanedReferenceSource(ref)).toBeUndefined();
+        continue;
+      }
       if (original.replaces) {
         expect(entry.source).toBe(original.replaces);
         expect(original.credit).toBeTruthy();

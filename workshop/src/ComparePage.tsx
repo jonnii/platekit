@@ -1,4 +1,5 @@
-import { PLATE_METADATA } from "../../tools/artwork/metadata";
+import DesignPicker from "./components/DesignPicker";
+import { ARTWORK_KEYS, artworkProps, PLATE_METADATA } from "../../tools/artwork/metadata";
 import { COMPARISON_WIDTHS as WIDTHS } from "../../tools/artwork/config";
 import LicensePlate from "../../src/LicensePlate";
 import { PLATES, PLATE_STATES, type PlateState } from "../../src/registry";
@@ -20,6 +21,8 @@ export default function ComparePage({ state, plate }: { state?: string; plate?: 
   const [registrationStickerAreas, setRegistrationStickerAreas] = useState(false);
   const features = { mountingHoles, registrationStickerAreas };
   const selected = state?.toUpperCase();
+  const selectedKey = ARTWORK_KEYS.find(key => key === selected);
+  const jurisdiction = selectedKey ? artworkProps(selectedKey).state : selected;
   const custom = PLATE_STATES.includes(selected as PlateState)
     ? PLATES[selected as PlateState] : undefined;
   const shown = selected
@@ -50,11 +53,11 @@ export default function ComparePage({ state, plate }: { state?: string; plate?: 
         >
           All
         </a>
-        {PLATE_REFERENCES.map((r) => (
+        {PLATE_REFERENCES.filter(r => !artworkProps(r.state).variant).map((r) => (
           <a
             key={r.state}
             href={`/compare?state=${r.state}`}
-            className={`rounded px-2 py-1 ${selected === r.state ? "bg-zinc-800 text-white" : "bg-zinc-200 hover:bg-zinc-300"}`}
+            className={`rounded px-2 py-1 ${jurisdiction === r.state ? "bg-zinc-800 text-white" : "bg-zinc-200 hover:bg-zinc-300"}`}
           >
             {r.state}
           </a>
@@ -66,6 +69,14 @@ export default function ComparePage({ state, plate }: { state?: string; plate?: 
           </a>
         ))}
       </nav>
+
+      {selectedKey && <div className="mt-4">
+        <DesignPicker selected={selectedKey} onChange={key => {
+          const url = new URL(window.location.href);
+          url.searchParams.set("state", key);
+          window.location.assign(url);
+        }} />
+      </div>}
 
       {shown.length === 0 && custom ? (
         <section id="plate-detail" className="mt-8 scroll-mt-6">
@@ -123,7 +134,7 @@ export default function ComparePage({ state, plate }: { state?: string; plate?: 
                 <div>
                   <div className="mb-1 text-[10px] uppercase tracking-wider text-zinc-400">Ours — {matchSerial ? ref.serial : "no registration"}</div>
                   <div style={{ width }} data-review-width={width} data-preview={width === 460 && !matchSerial ? "blank" : undefined}>
-                    <LicensePlate plate={matchSerial ? ref.serial : ""} state={ref.state} {...features} />
+                    <LicensePlate plate={matchSerial ? ref.serial : ""} {...artworkProps(ref.state)} {...features} />
                   </div>
                 </div>
               </div>
@@ -140,7 +151,7 @@ export default function ComparePage({ state, plate }: { state?: string; plate?: 
               {[...new Set([...ref.samples, "AB***34", "CUSTOM12345", ...(plate ? [plate] : [])])].map((sample) => (
                 <figure key={sample}>
                   <figcaption className="mb-1 text-xs text-zinc-500">{sample} — {width}px</figcaption>
-                  <div style={{ width }} data-preview={width === 460 && sample === plate ? "sample" : undefined}><LicensePlate plate={sample} state={ref.state} {...features} /></div>
+                  <div style={{ width }} data-preview={width === 460 && sample === plate ? "sample" : undefined}><LicensePlate plate={sample} {...artworkProps(ref.state)} {...features} /></div>
                 </figure>
               ))}
             </div>

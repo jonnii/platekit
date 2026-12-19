@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import type { PlateState } from "./registry.js";
+import type { PlateState, PlateVariant } from "./registry.js";
 import type { PlateProps } from "./types.js";
 
 export type PlateLoader = () => Promise<{ default: ComponentType<PlateProps> }>;
@@ -61,3 +61,12 @@ export const PLATE_LOADERS: Record<PlateState, PlateLoader> = {
   PA: () => import("./plates/PennsylvaniaPlate.js"),
   TX: () => import("./plates/TexasPlate.js"),
 };
+
+/** Like PLATE_LOADERS, with one dynamic entry per named design. */
+export const PLATE_VARIANT_LOADERS = {
+  NY: {
+    excelsior: PLATE_LOADERS.NY,
+    "empire-gold": () => import("./plates/NewYorkEmpireGoldPlate.js"),
+    "empire-blue-and-white": () => import("./plates/NewYorkEmpireBlueAndWhitePlate.js"),
+  },
+} satisfies Partial<Record<PlateState, Partial<Record<PlateVariant, PlateLoader>>>>;

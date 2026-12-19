@@ -1,6 +1,6 @@
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
-import { ARTWORK_STATES } from "../metadata.ts";
+import { ARTWORK_KEYS } from "../metadata.ts";
 import type { scoresFromReport } from "../comparison/data.ts";
 import type { ComponentSize } from "../component-sizes.ts";
 
@@ -23,7 +23,7 @@ export function validName(name: string) {
 }
 
 export function sessionPath(state: string, session: string) {
-  if (!ARTWORK_STATES.some(code => code === state) || !/^\d{13}$/.test(session)) throw new Error("Invalid experiment");
+  if (!ARTWORK_KEYS.some(code => code === state) || !/^\d{13}$/.test(session)) throw new Error("Invalid experiment");
   return path.resolve(".platekit-dev/experiments", state, session);
 }
 

@@ -4,6 +4,9 @@ import type { Rect } from "./profiles";
  * Exclude optional hardware from artwork scoring; never score reconstructed pixels.
  */
 export function optionalFeatureRects(state: string): Rect[] {
+  if (state === "NY-EMPIRE-GOLD" || state === "NY-EMPIRE-BLUE-AND-WHITE") {
+    return [167, 757].flatMap(x => [34, 423].map(y => ({ x, y, width: 70, height: 47 })));
+  }
   // NDDOT's digital sample has a decal but no mounting holes.
   if (state === "ND") return STICKER_AREAS.ND;
   // The issued photos have punched holes, sometimes with large screw heads.

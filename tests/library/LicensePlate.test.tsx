@@ -3,6 +3,7 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 import { BASELINE_PLATE_STATES } from "../../tools/artwork/profiles/initial-states.js";
 import { PLATES } from "../../src/registry.js";
+import { ARTWORK_KEYS } from "../../tools/artwork/metadata";
 import { PLATE_REFERENCES } from "../../tools/artwork/references";
 import LicensePlate from "../../src/LicensePlate.js";
 import { registrationRuns } from "./registration.js";
@@ -91,7 +92,7 @@ describe("LicensePlate component", () => {
 
   it("provides nationwide custom dispatch and references", () => {
     expect(Object.keys(PLATES)).toHaveLength(51);
-    expect(new Set(PLATE_REFERENCES.map((ref) => ref.state)).size).toBe(51);
+    expect(PLATE_REFERENCES.map(ref => ref.state).sort()).toEqual([...ARTWORK_KEYS].sort());
     for (const code of BASELINE_PLATE_STATES) {
       const ref = PLATE_REFERENCES.find((entry) => entry.state === code);
       expect(ref).toBeDefined();

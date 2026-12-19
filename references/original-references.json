@@ -14,6 +14,26 @@
     "src": "/plate-references/originals/ny.jpg",
     "sha256": "fba4060f2b450ffbea974ecf6bccb0cb6da101b6bb5bb610831c9840c7124254"
   },
+  "NY-EMPIRE-GOLD": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/a/af/New_York_Empire_Gold_License_Plate.jpg",
+    "image": { "w": 810, "h": 411 },
+    "plate": { "x": 0, "y": 0, "w": 810, "h": 411 },
+    "src": "/plate-references/originals/ny-empire-gold.jpg",
+    "sha256": "3fee865534a44a10daf0e495e635d27a2ddbf5152fb01b8259d02165f7a9f966",
+    "sourceSha256": "92808a9c7754069f7e0c1dcd7b824625017316aefbb80a28edbd4aa6c1c97eaf",
+    "credit": "BuickCenturyDriver, Wikimedia Commons (public domain)",
+    "page": "https://commons.wikimedia.org/wiki/File:New_York_Empire_Gold_License_Plate.jpg"
+  },
+  "NY-EMPIRE-BLUE-AND-WHITE": {
+    "source": "https://i.ebayimg.com/images/g/Wv4AAOSwKH5gYTPX/s-l1200.jpg",
+    "image": { "w": 1125, "h": 1118 },
+    "plate": { "x": 29, "y": 23, "w": 1064, "h": 533 },
+    "src": "/plate-references/originals/ny-empire-blue-and-white.jpg",
+    "sha256": "2a4e717ec14a9a766702fc7a1ea5fb11e4b0fb3b7c3a9e04e904650833abdb8c",
+    "sourceSha256": "783e3237493fd8a17bcaa62a23401e0c8e652651f3391a1e1c28eb218c426192",
+    "credit": "2001 Base New York Niagara Skyline pair, eBay listing 326456685086",
+    "page": "https://www.ebay.com/itm/326456685086"
+  },
   "CA": {
     "source": "https://upload.wikimedia.org/wikipedia/commons/b/b0/California_2018_license_plate_%28USA%29.jpg",
     "image": {

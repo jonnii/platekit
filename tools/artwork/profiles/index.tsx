@@ -1,6 +1,8 @@
 import { PLATES } from "../../../src/registry";
 import { BASELINE_PLATE_STATES } from "./initial-states";
 import { PLATE_REFERENCES } from "../references";
+import NewYorkEmpireGoldPlate from "../../../src/plates/NewYorkEmpireGoldPlate";
+import NewYorkEmpireBlueAndWhitePlate from "../../../src/plates/NewYorkEmpireBlueAndWhitePlate";
 import NewYorkPlate from "../../../src/plates/NewYorkPlate";
 import FloridaPlate from "../../../src/plates/FloridaPlate";
 import CaliforniaPlate from "../../../src/plates/CaliforniaPlate";
@@ -340,6 +342,37 @@ export const PLATE_PROFILES: Record<string, PlateProfile> = {
     render: (plate) => <PennsylvaniaPlate plate={plate} state="Pennsylvania" />,
   },
 
+  "NY-EMPIRE-GOLD": {
+    slug: "ny-empire-gold-plate",
+    label: "New York (Empire Gold)",
+    stateProp: "New York",
+    defaultPlate: "FAA4563",
+    render: (plate) => <NewYorkEmpireGoldPlate plate={plate} />,
+    topEnd: 148, bottomStart: 396, scenicCore: { y0: 30, y1: 146 },
+    features: { wordmark: [{ x: 242, y: 28, width: 520, height: 76 }] },
+    textRects: [
+      { x: 242, y: 28, width: 520, height: 76 },
+      { x: 75, y: 148, width: 840, height: 250 },
+      { x: 242, y: 399, width: 520, height: 64 },
+    ],
+    whitePatches: [], calibrate: false, alignmentAnchor: FRAME_ANCHOR,
+  },
+  "NY-EMPIRE-BLUE-AND-WHITE": {
+    slug: "ny-empire-blue-and-white-plate",
+    label: "New York (Empire Blue and White)",
+    stateProp: "New York",
+    defaultPlate: "ATA3659",
+    render: (plate) => <NewYorkEmpireBlueAndWhitePlate plate={plate} />,
+    topEnd: 143, bottomStart: 401, scenicCore: { y0: 16, y1: 141 },
+    features: { wordmark: [{ x: 242, y: 32, width: 515, height: 103 }] },
+    textRects: [
+      { x: 242, y: 32, width: 515, height: 103 },
+      { x: 90, y: 148, width: 815, height: 248 },
+      { x: 244, y: 414, width: 510, height: 55 },
+    ],
+    // Faded plate photographed under warm light, with no neutral white patch.
+    whitePatches: [], calibrate: false, alignmentAnchor: FRAME_ANCHOR,
+  },
   NY: {
     slug: "ny-plate",
     label: "New York (Excelsior)",

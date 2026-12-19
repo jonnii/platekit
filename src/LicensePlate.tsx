@@ -2,7 +2,7 @@
 
 import BaselinePlate from "./internal/BaselinePlate.js";
 import { BEBAS_NEUE_400 } from "./internal/registrationGlyphs.js";
-import { PLATES, PLATE_STATES } from "./registry.js";
+import { getPlateVariants, PLATES, PLATE_STATES } from "./registry.js";
 import type { LicensePlateProps } from "./types.js";
 
 /**
@@ -25,11 +25,12 @@ function GenericPlate(props: LicensePlateProps) {
   );
 }
 
-export default function LicensePlate(props: LicensePlateProps) {
+export default function LicensePlate({ variant, ...props }: LicensePlateProps) {
   const normalized = props.state.trim().toUpperCase();
   const code = PLATE_STATES.find(
     (code) => code === normalized || PLATES[code].name.toUpperCase() === normalized,
   );
-  const Component = code ? PLATES[code].component : GenericPlate;
+  if (!code) return <GenericPlate {...props} />;
+  const Component = getPlateVariants(code).find(design => design.id === variant)?.component ?? PLATES[code].component;
   return <Component {...props} />;
 }

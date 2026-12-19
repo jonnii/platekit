@@ -2,10 +2,10 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import sharp from "sharp";
-import { PLATES, type PlateState } from "../../../src/registry.ts";
+import { PLATES, getPlateVariants, type PlateState } from "../../../src/registry.ts";
 import { measureComponentSizes, type ComponentSize } from "../component-sizes.ts";
 import { COMPARISON_WIDTHS } from "../config.ts";
-import { ARTWORK_STATES, PLATE_METADATA } from "../metadata.ts";
+import { ARTWORK_KEYS, PLATE_METADATA, artworkProps, type ArtworkKey } from "../metadata.ts";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
 import path from "node:path";
@@ -19,8 +19,8 @@ const baseline = option("baseline") && path.resolve(option("baseline")!);
 if (baseline === output) throw new Error("Baseline and output directories must differ.");
 if (args.includes("--require-identical") && !baseline) throw new Error("--require-identical needs --baseline.");
 const includeOutlines = args.includes("--include-outlines");
-const states = (option("states")?.toUpperCase().split(",") ?? ARTWORK_STATES) as PlateState[];
-if (new Set(states).size !== states.length || states.some(state => !PLATES[state])) throw new Error("Use distinct state codes from src/registry.ts.");
+const states = (option("states")?.toUpperCase().split(",") ?? ARTWORK_KEYS) as ArtworkKey[];
+if (new Set(states).size !== states.length || states.some(state => !ARTWORK_KEYS.includes(state))) throw new Error("Use distinct artwork keys from tools/artwork/metadata.ts.");
 const widths = [...new Set([...COMPARISON_WIDTHS, 1000])];
 await mkdir(output, { recursive: true });
 const { sizes } = await measureComponentSizes(states);
@@ -50,8 +50,11 @@ async function raster(svg: string, width: number) {
 const results = [];
 let changed = false;
 for (const state of states) {
-  const entry = PLATES[state];
-  const render = () => renderToStaticMarkup(createElement(entry.component, { plate: PLATE_METADATA[state].sample, state: entry.name }));
+  const design = artworkProps(state);
+  const code = design.state as PlateState;
+  const entry = PLATES[code];
+  const component = getPlateVariants(code).find(item => item.id === design.variant)?.component ?? entry.component;
+  const render = () => renderToStaticMarkup(createElement(component, { plate: PLATE_METADATA[state].sample, state: entry.name }));
   const html = render();
   // Warm standalone server renders. Keep noisy wall-clock timings out of gates.
   const renderMs = Array.from({ length: 7 }, () => {

@@ -4,17 +4,14 @@ import PlateFrame from "../internal/PlateFrame.js";
 import PlateSvg, { PLATE_INSET_RADIUS, PLATE_OUTLINE } from "../internal/PlateSvg.js";
 import { useId } from "react";
 import { PlateProps } from "../types.js";
-import Registration, { cleanRegistration } from "../internal/Registration.js";
+import NewYorkRegistration from "../internal/NewYorkRegistration.js";
 import { TracedLettering } from "../internal/Lettering.js";
-import { NY_MOTTO_FILL, NY_MOTTO_OUTLINE, NY_NAME, NY_STATE } from "../internal/traces/ny.js";
-import { ANTONIO_600 } from "../internal/registrationGlyphs.js";
+import { NY_MOTTO_FILL, NY_MOTTO_OUTLINE, NY_NAME } from "../internal/traces/ny.js";
 
 export default function NewYorkPlate({ plate, state = "New York", className, style, ...rest }: PlateProps) {
   const id = useId();
   const navy = "#092b60";
   const inset = { x: 24, y: 23.5, width: 952.5, height: 455, rx: PLATE_INSET_RADIUS };
-  const formatted = formatNyPlate(plate);
-  const combinedReg = `${formatted.left}${formatted.right}`;
 
   return (
     <PlateFrame
@@ -158,16 +155,7 @@ export default function NewYorkPlate({ plate, state = "New York", className, sty
         </g>
 
         <g id={`registration-${id}`} fill={navy} filter={`url(#emboss-${id})`}>
-          {formatted.isCanonical ? (
-            <>
-              <Registration face={ANTONIO_600} text={formatted.left} x={382} y={382} textAnchor="end" fontSize={310} width={284} />
-              <path d={NY_STATE} />
-              <Registration face={ANTONIO_600} text={formatted.right} x={524} y={382} fontSize={310} width={374} />
-            </>
-          ) : (
-            <Registration face={ANTONIO_600} text={combinedReg} x={500} y={382} textAnchor="middle"
-              fontSize={Math.min(310, 2200 / Math.max(combinedReg.length, 1))} letterSpacing={2} width={900} />
-          )}
+          <NewYorkRegistration plate={plate} />
         </g>
 
         <g id={`motto-${id}`} transform="translate(0.5 0.5)">
@@ -181,12 +169,4 @@ export default function NewYorkPlate({ plate, state = "New York", className, sty
       </PlateSvg>
     </PlateFrame>
   );
-}
-
-function formatNyPlate(input: string): { left: string; right: string; isCanonical: boolean } {
-  const cleaned = cleanRegistration(input);
-  // Only standard three-letter, four-digit registrations split around the state outline; anything else is drawn whole.
-  if (/^[A-Z*]{3}[0-9*]{4}$/.test(cleaned)) return { left: cleaned.slice(0, 3), right: cleaned.slice(3), isCanonical: true };
-  const mid = Math.ceil(cleaned.length / 2);
-  return { left: cleaned.slice(0, mid), right: cleaned.slice(mid), isCanonical: false };
 }

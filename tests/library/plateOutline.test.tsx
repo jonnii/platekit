@@ -2,7 +2,7 @@ import { expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import sharp from "sharp";
 import PlateSvg from "../../src/internal/PlateSvg.js";
-import { PLATES, PLATE_STATES } from "../../src/registry.js";
+import { PLATES, PLATE_STATES, getPlateVariants } from "../../src/registry.js";
 
 it("clips every state's artwork to the common silhouette", async () => {
   const alpha = async (markup: string) => {
@@ -16,16 +16,17 @@ it("clips every state's artwork to the common silhouette", async () => {
     </PlateSvg>,
   ));
   for (const state of PLATE_STATES) {
-    const Plate = PLATES[state].component;
-    const markup = renderToStaticMarkup(<Plate plate="ABC123" />);
-    const pixels = await alpha(markup);
-    let escaped = 0;
-    for (let i = 0; i < pixels.length; i++) {
-      if (silhouette[i] === 0 && pixels[i]! > 1) escaped++;
+    for (const { component: Plate } of [PLATES[state], ...getPlateVariants(state).slice(1)]) {
+      const markup = renderToStaticMarkup(<Plate plate="ABC123" />);
+      const pixels = await alpha(markup);
+      let escaped = 0;
+      for (let i = 0; i < pixels.length; i++) {
+        if (silhouette[i] === 0 && pixels[i]! > 1) escaped++;
+      }
+      expect({ state, escaped }).toEqual({ state, escaped: 0 });
+      expect(pixels[85 * 340 + 170]).toBe(255);
+      // Keep the SVG's accessible title outside the clipping group.
+      expect(markup).toMatch(/<svg\b[^>]*><title>/);
     }
-    expect({ state, escaped }).toEqual({ state, escaped: 0 });
-    expect(pixels[85 * 340 + 170]).toBe(255);
-    // Keep the SVG's accessible title outside the clipping group.
-    expect(markup).toMatch(/<svg\b[^>]*><title>/);
   }
 });

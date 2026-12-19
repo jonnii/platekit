@@ -1,6 +1,7 @@
 import sharp from "sharp";
 import { cleanupChanges } from "../cleanup-audit";
 import { ARTWORK_HEIGHT as height, ARTWORK_WIDTH as width } from "../config";
+import { artworkProps } from "../metadata";
 import { optionalFeatureRects, referenceCleanupRects } from "../optional-features";
 import { referencePath } from "../paths";
 import { PLATE_PROFILES } from "../profiles";
@@ -23,6 +24,7 @@ for (const ref of PLATE_REFERENCES) {
   const original = originalReference(ref);
   const entry = manifest[state as keyof typeof manifest];
   const record = cleanupRecord(ref);
+  if (original && !entry && artworkProps(state).variant) continue; // No reconstructed display copy.
   if (!record && original?.replaces && original.replaces === entry?.source) {
     console.error(`${state}: archived cleanup belongs to the previous source. Skipping.`);
     continue;

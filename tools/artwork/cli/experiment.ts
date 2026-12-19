@@ -3,7 +3,7 @@ import { readFile, writeFile, rename } from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { PLATE_REFERENCES } from "../references";
-import { ARTWORK_STATES, PLATE_METADATA } from "../metadata";
+import { ARTWORK_KEYS, PLATE_METADATA } from "../metadata";
 import { comparisonFingerprint } from "../comparison/store";
 import { scoresFromReport } from "../comparison/data";
 import { failedGates } from "../comparison/regression";
@@ -17,7 +17,7 @@ const { positionals, values } = parseArgs({
   },
 });
 const [action, code, choice] = positionals;
-const state = ARTWORK_STATES.find(item => item === code?.toUpperCase());
+const state = ARTWORK_KEYS.find(item => item === code?.toUpperCase());
 if (!state || !["start", "try", "compare", "accept", "sweep"].includes(action) ||
     positionals.length !== (action === "accept" ? 3 : 2)) {
   throw new Error("Usage: bun run experiment start GA | try GA --name=trial | compare GA | accept GA trial | sweep GA");

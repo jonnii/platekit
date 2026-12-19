@@ -1,3 +1,4 @@
+import { artworkProps } from "../../../tools/artwork/metadata";
 import LicensePlate from "../../../src/LicensePlate";
 import type { PlateReference } from "../../../tools/artwork/references";
 import ReferencePlate from "./ReferencePlate";
@@ -26,7 +27,7 @@ export default function ArtworkDetails({ reference, hideSerial }: { reference: P
                 <figcaption className="mb-1 text-xs text-zinc-600">Our artwork</figcaption>
                 <div className="relative overflow-hidden" style={{ width: detail.w * zoom, height: detail.h * zoom }}>
                   <div className="absolute" style={{ width: 1000 * zoom, left: -detail.x * zoom, top: -detail.y * zoom }}>
-                    <LicensePlate plate="" state={reference.state} />
+                    <LicensePlate plate="" {...artworkProps(reference.state)} />
                   </div>
                 </div>
               </figure>

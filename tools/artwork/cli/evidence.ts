@@ -3,7 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
-import { ARTWORK_STATES } from "../metadata.ts";
+import { ARTWORK_KEYS } from "../metadata.ts";
 import { plateInputs } from "../plate-inputs.ts";
 import { comparisonFingerprint } from "../comparison/store.ts";
 
@@ -19,7 +19,7 @@ const { values } = parseArgs({
     "require-identical": { type: "boolean" },
   },
 });
-const state = ARTWORK_STATES.find(code => code === values.state?.toUpperCase());
+const state = ARTWORK_KEYS.find(code => code === values.state?.toUpperCase());
 if (!state || !values["output-dir"]) {
   throw new Error("Usage: bun run plate-evidence --state=NY --output-dir=NEW_DIR [--baseline=DIR] [--url=ORIGIN | --no-browser] [--require-identical]");
 }
