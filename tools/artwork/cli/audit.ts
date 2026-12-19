@@ -7,7 +7,7 @@ import { measureComponentSizes, type ComponentSize } from "../component-sizes.ts
 import { COMPARISON_WIDTHS } from "../config.ts";
 import { ARTWORK_KEYS, PLATE_METADATA, artworkProps, type ArtworkKey } from "../metadata.ts";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
-import { gzipSync } from "node:zlib";
+import { medianRenderMs, metrics } from "../svg-metrics.ts";
 import path from "node:path";
 
 const args = process.argv.slice(2);
@@ -32,14 +32,6 @@ if (baseline) {
     for (const row of (await previous.json()).results) previousSizes.set(row.state, row.after.bundle);
   }
 }
-const metrics = (svg: string, bundle?: ComponentSize) => ({
-  bundle,
-  bytes: Buffer.byteLength(svg),
-  gzipBytes: gzipSync(svg).length,
-  elements: [...svg.matchAll(/<[a-zA-Z][\w:-]*\b/g)].length,
-  paths: [...svg.matchAll(/<path\b/g)].length,
-  pathCharacters: [...svg.matchAll(/\bd="([^"]*)"/g)].reduce((sum, match) => sum + match[1].length, 0),
-});
 async function raster(svg: string, width: number) {
   const outlined = svg.replace(/<text\b[\s\S]*?<\/text>/g, "");
   const input = includeOutlines ? outlined
@@ -57,11 +49,7 @@ for (const state of states) {
   const render = () => renderToStaticMarkup(createElement(component, { plate: PLATE_METADATA[state].sample, state: entry.name }));
   const html = render();
   // Warm standalone server renders. Keep noisy wall-clock timings out of gates.
-  const renderMs = Array.from({ length: 7 }, () => {
-    const start = performance.now();
-    render();
-    return performance.now() - start;
-  }).sort((a, b) => a - b)[3];
+  const renderMs = medianRenderMs(render);
   const svg = html.match(/<svg\b[\s\S]*?<\/svg>/)?.[0];
   if (!svg) throw new Error(`${state}: component did not render an SVG.`);
   const original = baseline ? await readFile(path.join(baseline, `${state}.svg`), "utf8") : undefined;

@@ -1,0 +1,58 @@
+{
+  "title": "Release notes",
+  "intro": "Updated 51 standard plates. Added two New York designs and on-demand loading.",
+  "highlights": {
+    "NY": "Increased the height of One World Trade Center. Revised the bridge cables and Excelsior lettering.",
+    "GA": "Redrew the orchard and horizon. Converted both inscriptions to SVG outlines.",
+    "FL": "Revised the citrus leaves, coastline and registration lettering.",
+    "WY": "Separated the county prefix and serial number at the rider. Moved the web address into the white strip.",
+    "MN": "Revised the shoreline and canoe. Repositioned the state outline between registration groups.",
+    "WI": "Redrew the barn and state name. Added raised registration lettering and a dash.",
+    "ND": "Adjusted the sky and sunset colors. Added a slashed zero.",
+    "SC": "Restored the Liberty flag and soldier. Outlined the state name.",
+    "MD": "Corrected the flag’s cross pattern and alternating colors.",
+    "NV": "Revised the mountain snow, security pattern and state-shaped separator."
+  },
+  "sections": [
+    {
+      "title": "Requirements and compatibility",
+      "items": [
+        "Requires React 19 and Node.js 20 or later. Existing state and plate props remain valid.",
+        "Registration spacing changed for long and masked values. Mounting holes and sticker areas remain off by default. Update visual snapshots after review.",
+        "Registrations and many inscriptions now use SVG paths. Text selectors and font rules no longer affect them. The optional platekit/fonts.css stylesheet applies to live text.",
+        "Playfair Display and Sanchez were removed. Supply your own fonts and values for --font-plate-place and --font-plate-motto if used."
+      ]
+    },
+    {
+      "title": "New York variants",
+      "items": [
+        "Excelsior remains the default. Set variant to empire-gold or empire-blue-and-white to select an earlier design. Unsupported variants use the state default.",
+        "getPlateVariants(\"NY\") returns all three designs. TypeScript now suggests state codes. Full state names remain valid."
+      ],
+      "code": "<LicensePlate state=\"NY\" variant=\"empire-gold\" plate=\"FAA4563\" />"
+    },
+    {
+      "title": "On-demand loading",
+      "items": [
+        "The full dispatcher is larger despite the reduction in font size. For one state, import its component directly.",
+        "For runtime selection, use PLATE_LOADERS with React.lazy. PLATE_VARIANT_LOADERS.NY includes the two additional designs."
+      ],
+      "code": "import { lazy } from \"react\";\nimport { PLATE_LOADERS, PLATE_VARIANT_LOADERS } from \"platekit\";\n\nconst Florida = lazy(PLATE_LOADERS.FL);\nconst Gold = lazy(PLATE_VARIANT_LOADERS.NY[\"empire-gold\"]);"
+    },
+    {
+      "title": "Development tools",
+      "items": [
+        "The workshop supports release comparisons, saved experiments, lettering checks, SVG audits and separate reviews of each New York design.",
+        "Several retail samples were replaced with official or issued plates. Scores use original crops. Replacing a reference resets its baseline.",
+        "Git LFS stores the reference images. The npm package excludes these images and the development tools. Contributor checks now include oxlint."
+      ]
+    },
+    {
+      "title": "Verification and limitations",
+      "items": [
+        "Type checks, lint, tests and package validation passed. Chrome rendered 53 designs for this release and 51 for each prior release.",
+        "System fonts can affect live text. Some reference images are retail samples or have obscured details. The comparisons show Platekit output only."
+      ]
+    }
+  ]
+}

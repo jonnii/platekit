@@ -7,8 +7,9 @@ export type ComponentSize = { bytes: number; gzipBytes: number };
 export type ComponentSizes = Record<ArtworkKey, ComponentSize>;
 
 /** Standalone production ESM bundles; shared helpers are counted in each plate. */
-export async function measureComponentSizes<T extends ArtworkKey = ArtworkKey>(states?: readonly T[]) {
-  const root = fileURLToPath(new URL("../../", import.meta.url));
+export async function measureComponentSizes<T extends ArtworkKey = ArtworkKey>(
+  states?: readonly T[], root = fileURLToPath(new URL("../../", import.meta.url)),
+) {
   const inputs = new Set<string>();
   const sizes = {} as ComponentSizes;
   // Separate builds are essential: Bun's multi-entry build retains exports used

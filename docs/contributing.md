@@ -47,6 +47,10 @@ Open [Before & after](http://localhost:3002/before-after) to compare the latest 
 
 The workshop reads the highest local stable `vX.Y.Z` tag and caches its source and bundled fonts under `.platekit-dev/releases/` by commit. Run `git fetch --tags` and restart the workshop after a new release or if your clone has no tags.
 
+Open [Plate history](http://localhost:3002/history?state=NY) with a full, trusted clone. The player uses committed source through HEAD, including changes to imported helpers and fonts. Choose a design, enter a registration if desired, then use Play, the scrubber or a commit in the list. Filter to changes in rendered markup or fonts to skip source-only edits. This filter compares markup and font inputs, so some steps can look identical. [Tagged releases](http://localhost:3002/history?state=GA&mode=tags) retains every version containing the design. The first version uses system font fallbacks. The server reports failed renders separately.
+
+The [homepage inventory](http://localhost:3001/#progress) counts default designs with agency samples, agency PDFs, issued scans or plate photos. Other sources include retail samples and sample scans. This is a measure of source coverage. Run `bun run release:coverage` after changing sources and commit `site/src/coverage.json`. Only jurisdiction codes reach the public map. See [visual release notes](publishing.md#visual-release-notes) for the static timeline generator.
+
 ## GitHub Pages
 
 The public docs are a static site and can be hosted on GitHub Pages. The workshop requires its local server and is not deployed.

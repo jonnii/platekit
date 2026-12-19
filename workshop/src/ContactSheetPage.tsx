@@ -10,7 +10,7 @@ export default function ContactSheetPage() {
         {PLATE_STATES.length} bespoke components — every jurisdiction the API emits.
       </p>
 
-      <div className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-5">
+      <div className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-5">
         {PLATE_STATES.map((code) => (
           <div key={code} className="rounded-lg bg-white p-3 shadow-sm">
             <div className="mb-2 flex items-baseline justify-between text-[10px] uppercase tracking-wider">

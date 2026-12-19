@@ -5,7 +5,29 @@ import { readFile, writeFile } from "node:fs/promises";
 
 export default defineConfig({
   root: fileURLToPath(new URL(".", import.meta.url)),
+  cacheDir: "../node_modules/.vite/platekit-site",
+  // Static release pages and the bundled homepage share this stylesheet.
+  build: {
+    rollupOptions: {
+      input: {
+        index: fileURLToPath(new URL("./index.html", import.meta.url)),
+        theme: fileURLToPath(new URL("./theme.css", import.meta.url)),
+      },
+      output: {
+        assetFileNames: asset => asset.names.includes("theme.css") ? "theme.css" : "assets/[name]-[hash][extname]",
+      },
+    },
+  },
   plugins: [react(), {
+    name: "release-directories",
+    configureServer(server) {
+      // Serve the exported directory URL exactly as GitHub Pages does.
+      server.middlewares.use((req, _res, next) => {
+        req.url = req.url?.replace(/(\/releases\/v[0-9][\w.-]*\/)(?=\?|$)/, "$1index.html");
+        next();
+      });
+    },
+  }, {
     name: "font-license-notices",
     async generateBundle() {
       const root = new URL("../src/fonts/", import.meta.url);

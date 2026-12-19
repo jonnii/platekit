@@ -1,7 +1,43 @@
 @import "tailwindcss";
 @source "./**/*.tsx";
 
-:root { font-family: "Geist", Arial, sans-serif; }
+/* Apply the shared palette to workshop controls. Keep diagnostic colors intact. */
+@theme inline {
+  --color-zinc-50: #f7fafb;
+  --color-zinc-100: var(--panel);
+  --color-zinc-200: #c9d5df;
+  --color-zinc-300: var(--rule);
+  --color-zinc-400: #566f83;
+  --color-zinc-500: var(--muted);
+  --color-zinc-600: #384f64;
+  --color-zinc-700: #28496a;
+  --color-zinc-800: var(--blue);
+  --color-zinc-900: var(--navy);
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
+}
 
-body { margin: 0; background: #f4f4f5; color: #18181b; }
+.workshop-header { position: relative; }
+.workshop-header > div { width: min(1500px, 94%); gap: 24px; }
+.workshop-header .brand span { font: 600 11px var(--mono); text-transform: uppercase; color: var(--navy); background: var(--gold); padding: 5px 7px; }
+.workshop-header nav { gap: clamp(14px, 2vw, 32px); text-underline-offset: 4px; }
+.font-notice { padding: 10px 3%; font-size: 12px; background: var(--panel); border-bottom: 1px solid var(--rule); }
+#root > .min-h-screen { background: var(--paper); }
+h1 { font: 400 clamp(36px, 4vw, 52px)/1.06 var(--font-plate-ny); letter-spacing: normal; }
 button, summary { cursor: pointer; }
+input, select { accent-color: var(--blue); }
+button.bg-zinc-900 { background: var(--blue); border-bottom: 3px solid var(--navy); }
+button.bg-zinc-900:hover:enabled { background: var(--navy); }
+
+@media (max-width: 1140px) {
+  .workshop-header > div { flex-direction: column; align-items: flex-start; height: auto; padding-block: 12px; gap: 12px; }
+  .workshop-header nav { width: 100%; justify-content: space-between; flex-wrap: wrap; row-gap: 8px; }
+}
+@media (max-width: 760px) {
+  .workshop-header > div { width: 90%; }
+  .workshop-header nav { justify-content: flex-start; }
+  .font-notice { padding-inline: 5%; }
+}

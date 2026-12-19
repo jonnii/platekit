@@ -95,9 +95,13 @@ Use Bun 1.3.14. Reference images under `references/` and `docs/history/` are Git
 
 Open http://localhost:3001 for the public documentation site: setup, live examples, API reference, fonts, and a searchable gallery. Build it with `bun run build:site`; the static output is in `site/dist/`.
 
+Choose a jurisdiction on the [coverage map](https://jonnii.github.io/platekit/#progress) to follow its design across releases. The visual release notes include before and after images, downloadable comparisons, migration details and per-design sizes.
+
 The docs can deploy to GitHub Pages using the included workflow. See [GitHub Pages setup](docs/contributing.md#github-pages).
 
 Run `bun run dev:workshop` (or `mise run dev:workshop`) separately for the internal artwork workshop at http://localhost:3002/compare. It includes reference pairs, scoring jobs, close-ups, registration samples, a contact sheet, and a font probe.
+
+With a full local Git history, [play New York’s evolution](http://localhost:3002/history?state=NY) or pick another design. Switch between individual commits and release tags, set the playback speed or step through changes manually.
 
 Both sites support React Fast Refresh and CSS hot updates. `PORT` overrides the port for either command. Both import the library's font stylesheet. The public site has no comparison API or reference photographs.
 

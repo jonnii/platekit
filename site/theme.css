@@ -1,0 +1,59 @@
+@import "../src/fonts.css";
+
+/* Use the same bundled fonts for the site, release archive and workshop. */
+:root {
+  --navy: #102e50;
+  --blue: #164c84;
+  --gold: #ffce53;
+  --paper: #faf8ef;
+  --rule: #a6b4bb;
+  --panel: #edf2f3;
+  --muted: #455766;
+  --focus: #bc4a22;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-family: var(--font-geist-sans);
+  color: var(--navy);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.page-width { width: min(1120px, 89%); margin-inline: auto; }
+.site-header { position: sticky; top: 0; z-index: 5; background: var(--navy); color: white; border-bottom: 5px solid var(--gold); }
+.site-header > div, .brand, .site-header nav { display: flex; align-items: center; }
+.site-header > div { justify-content: space-between; height: 76px; }
+.brand { font: 400 38px/1 var(--font-plate-ny); letter-spacing: 1.5px; text-decoration: none; gap: 12px; }
+.site-header nav { gap: clamp(18px, 3vw, 40px); font-size: 14px; font-weight: 550; }
+.site-header nav a { text-decoration: none; }
+.site-header nav [aria-current="page"], .site-header nav a:hover, .site-header nav a:focus-visible { color: var(--gold); text-decoration: underline; }
+.public-header nav a:last-child { padding-left: 24px; border-left: 1px solid #ffffff65; }
+
+.page-heading { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 32px 0; }
+.page-heading h1 { font: 400 clamp(44px, 5.1vw, 64px)/1 var(--font-plate-ny); margin: 0; }
+.page-heading p { font-size: 16px; line-height: 1.5; max-width: 74ch; margin: 8px 0 0; text-wrap: pretty; }
+.page-links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 20px; font-size: 14px; font-weight: 600; color: var(--blue); }
+.page-links a:hover { color: var(--navy); text-decoration-thickness: 2px; }
+.eyebrow, .map-label { font: 600 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: 1px; color: var(--blue); }
+:where(.page-width) h2 { font: 400 clamp(32px, 3vw, 40px)/1 var(--font-plate-ny); margin: 0 0 16px; }
+.site-header img { flex: none; }
+
+@media (max-width: 760px) {
+  .site-header > div { height: 64px; }
+  .brand { font-size: 30px; gap: 8px; }
+  .brand img { width: 40px; height: 40px; }
+  .site-header nav { gap: 16px; font-size: 12px; }
+  .public-header nav a:first-child { display: none; }
+  .public-header nav a:last-child { padding-left: 0; border: none; }
+  .page-heading { flex-direction: column; align-items: flex-start; gap: 20px; padding: 24px 0; }
+  .page-heading p { font-size: 15px; }
+  .page-links { gap: 8px 16px; margin-top: 14px; font-size: 13px; }
+}
+@media (max-width: 480px) {
+  .public-header nav a:nth-child(2) { display: none; }
+  .page-heading h1 { font-size: clamp(32px, 10.5vw, 44px); }
+  .eyebrow, .map-label { font-size: 10px; }
+}
+@media (max-width: 370px) {
+  .brand { font-size: 24px; gap: 6px; }
+  .brand img { width: 32px; height: 32px; }
+  .public-header nav { gap: 10px; font-size: 11px; }
+}

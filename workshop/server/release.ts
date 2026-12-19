@@ -1,10 +1,7 @@
-import { execFile } from "node:child_process";
-import { mkdir, mkdtemp, rename, stat } from "node:fs/promises";
+import { git, resolveCommit, snapshot } from "../../tools/artwork/history.ts";
 import path from "node:path";
-import { promisify } from "node:util";
 import type { Plugin } from "vite";
 
-const git = promisify(execFile);
 const moduleId = "virtual:plate-release";
 
 /** Git supplies numeric version ordering. Ignore previews and unrelated tags. */
@@ -15,22 +12,10 @@ export function stableTag(sortedTags: string) {
 // Keep the full source tree together so imports, artwork helpers and fonts all
 // resolve within the same commit. Never switch branches or touch the Git index.
 export async function releaseSnapshot(root: string) {
-  const { stdout } = await git("git", ["tag", "--list", "v*", "--sort=-version:refname"], { cwd: root });
-  const tag = stableTag(stdout);
+  const tag = stableTag(await git(root, "tag", "--list", "v*", "--sort=-version:refname"));
   if (!tag) return null;
-  const commit = (await git("git", ["rev-parse", `refs/tags/${tag}^{commit}`], { cwd: root })).stdout.trim();
-  const cache = path.join(root, ".platekit-dev", "releases");
-  const dest = path.join(cache, commit);
-  if (!(await stat(dest).catch(() => null))) {
-    const { stdout: tar } = await git("git", ["archive", "--format=tar", commit, "src"], {
-      cwd: root, encoding: "buffer", maxBuffer: 32 * 1024 * 1024,
-    });
-    await mkdir(cache, { recursive: true });
-    const temp = await mkdtemp(path.join(cache, "extract-"));
-    await new Bun.Archive(tar).extract(temp);
-    await rename(temp, dest);
-  }
-  return { tag, commit, src: path.join(dest, "src") };
+  const commit = await resolveCommit(root, tag);
+  return { tag, commit, src: await snapshot(root, commit) };
 }
 
 export function plateRelease(): Plugin {

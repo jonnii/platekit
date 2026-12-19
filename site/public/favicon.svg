@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#f7f6f2"/><g transform="rotate(-5 32 32)"><rect x="6" y="16" width="52" height="32" rx="6" fill="none" stroke="#1d2318" stroke-width="5"/><text x="32" y="41" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#1d2318">PK</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="30" fill="#102e50" stroke="#ffce53" stroke-width="2"/>
+  <circle cx="32" cy="32" r="25" stroke="#fff6dd" stroke-width="1.4" fill="none"/>
+  <path fill="#ffce53" d="M32 11l2.1 5.1 5.6.4-4.3 3.6 1.4 5.4-4.8-3-4.8 3 1.4-5.4-4.3-3.6 5.6-.4z"/>
+  <path fill="#fff6dd" d="M10 31h15L15 41zm44 0H39l10 10zM29 29h6l12 20q-15 11-30 0z"/>
+  <path stroke="#102e50" stroke-width="2" stroke-dasharray="4 3" d="M32 32v22"/>
+</svg>

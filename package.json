@@ -33,6 +33,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.dev.json",
     "lint": "oxlint src tools site workshop tests",
     "test": "bun test",
+    "release:showcase": "bun run tools/release/generate.ts",
+    "release:coverage": "bun run tools/release/progress.ts",
     "prepare-plate-reference": "bun run tools/artwork/cli/prepare-reference.ts",
     "compare-plate": "bun run tools/artwork/cli/compare.ts",
     "compare-plate:check": "bun run tools/artwork/cli/check-regression.ts",
