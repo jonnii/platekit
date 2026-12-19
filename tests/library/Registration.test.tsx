@@ -37,8 +37,10 @@ it("centers a narrow character without moving the following die in fixed-pitch r
 });
 
 it.each(PLATE_STATES)("draws %s registrations in its selected face", (state) => {
-  // Custom dies and workshop suggestions awaiting a separate runtime review.
-  const overrides: Record<string, string> = { KS: "kansas-serial", MI: "michigan-dies", MN: "bebas-neue-400" };
+  // Custom faces used for this seven-character sample.
+  const overrides: Record<string, string> = {
+    KS: "kansas-serial", MI: "michigan-dies", ND: "north-dakota-serial", WI: "wisconsin-dies",
+  };
   const expected = overrides[state] ?? FONT_PROBE_SELECTIONS[`${state.toLowerCase()}-registration`]?.candidate ?? "bebas-neue-400";
   const html = renderToStaticMarkup(<LicensePlate state={state} plate="ABC1234" />);
   const faces = [...html.matchAll(/data-registration="[^"]*" data-face="([^"]+)"/g)].map((match) => match[1]);

@@ -79,7 +79,7 @@ describe("LicensePlate component", () => {
     expect(registrationRuns(html).map((run) => run.text)).toEqual(["CUSTOM", "12345"]);
   });
 
-  it.each([["TN", 368.5, 503.5], ["MN", 398.5, 533.5], ["AK", 431, 567], ["OR", 375, 625]] as const)("reserves the %s symbol for every supported sample", (state, leftEdge, rightEdge) => {
+  it.each([["TN", 368.5, 503.5], ["MN", 459, 548], ["AK", 431, 567], ["OR", 375, 625]] as const)("reserves the %s symbol for every supported sample", (state, leftEdge, rightEdge) => {
     for (const plate of ["ABC123", `${state}*99X`, "CUSTOM12345"]) {
       const html = renderToString(<LicensePlate plate={plate} state={state} />);
       const parts = registrationRuns(html);

@@ -1,27 +1,59 @@
 "use client";
 
 import BaselinePlate, { PLATE_SANS } from "../internal/BaselinePlate.js";
+import { cleanRegistration } from "../internal/Registration.js";
+import { ROUNDED_DIES, StampedGroups } from "../internal/StampedSerial.js";
+import { BARLOW_CONDENSED_500, type RegistrationFace } from "../internal/registrationGlyphs.js";
 import type { PlateProps } from "../types.js";
-import { BARLOW_CONDENSED_500 } from "../internal/registrationGlyphs.js";
 
-/** Reference-guided artwork; source and design caveats are in plate-compare/references.ts. */
+const WISCONSIN_DIES: RegistrationFace = {
+  id: "wisconsin-dies",
+  glyphs: {
+    ...ROUNDED_DIES.glyphs,
+    A: [420, "M49 -34L195 -666H225L371 -34M76 -132H344"],
+    J: [420, "M371 -666V-154C371 8 49 8 49 -154V-176"],
+    2: [420, "M67 -580C98 -711 353 -691 353 -540C353 -323 67 -380 67 -99V-34H353"],
+    3: [420, "M68 -583C100 -708 353 -693 353 -537V-467Q353 -350 210 -350H179M210 -350Q353 -350 353 -220V-167C353 -3 90 10 67 -129"],
+    6: [420, "M294 -662Q67 -480 67 -267V-159C67 10 353 10 353 -159V-224C353 -393 67 -393 67 -224"],
+  },
+};
+
+/** Seven-character plates have a shorter group to the left of the stamped dash. */
 export default function WisconsinPlate(props: PlateProps) {
+  const text = cleanRegistration(props.plate);
+  const issued = /^[A-Z*]{3}[0-9*]{4}$/.test(text);
   return (
     <BaselinePlate {...props} registrationFace={BARLOW_CONDENSED_500} state={props.state ?? "Wisconsin"}
       name="Wisconsin"
-      colors={["#f5f5ef"]}
+      colors={["#c3c2bd", "#dfdfdc", "#d9dae2", "#e6e5e4", "#c7c6c3"]}
+      stops={[0, .08, .5, .93, 1]}
       heading="WISCONSIN"
-      headingStyle={{ font: PLATE_SANS, color: "#9c202c", size: 98, italic: true, weight: 800, width: 520, x: 302, y: 93 }}
-      ink="#080b08"
+      headingStyle={{ font: PLATE_SANS, color: "#921512", size: 102, italic: true, weight: 900,
+        length: 526, x: 282, y: 105, stroke: "#921512", strokeWidth: 3 }}
+      ink="#080809"
+      serial={{ custom: issued ? (
+        <StampedGroups face={WISCONSIN_DIES} ink="#080809" baseline={375} size={329} weight={28} cap="square"
+          left={{ x: 199, width: 318, letterSpacing: 51, text: text.slice(0, 3) }}
+          right={{ x: 729, width: 462, letterSpacing: 24, text: text.slice(3) }}
+          separator={<rect x="405" y="247" width="52" height="24" rx="3" stroke="none" fill="#080809" />} />
+      ) : undefined }}
       footer="America's Dairyland"
-      footerStyle={{ color: "#a3232d", size: 62, length: 522, font: "var(--font-plate-ny, sans-serif)", italic: true, weight: 400 }}
+      footerStyle={{ color: "#911b1a", y: 452, size: 61, length: 530, letterSpacing: 4, stroke: "#911b1a", strokeWidth: 2,
+        font: "Arial, sans-serif", italic: true, weight: 700 }}
     >
-      <path d="M26 109 H972" stroke="#193961" strokeWidth="5" />
-      <path transform="translate(3 -6)" aria-label="Dairyland hills" fill="#34816c" fillRule="evenodd" d="m977 98l2 1v-2Zm-41 0l12 1 1 1 18-1v-2l-3-1-1 1-10-3-11 1Zm-248-9v9l3 2 3-1h33l1 1h5l1-1 3 1 3-1 2 1 2-1 1 1 4-1 1 1h6l1-1h7l1 1h10l1-1h11l1 1h10l1-1 2 1 1-1 1 1 1-1 1 1 1-1h44l1 1h5l1-1 2 1 1-1h8l1 1h6l1-1h29l1 1 1-1 1 1 1-1h23v-1l-6-1-10-6-6 1-6 4h-6l-3-4-6-3h-5l-7 3-7 1-5-4-5-1-13 5-6-4h-5l-4 2h-7l-6-3h-8l-6 3h-4l-3-2-8-2-10 4-7-7-11-4h-14l-8 3-7 6h-3l-5-3h-7l-3 3-3-1v-4l6-7h7l11-8 7 1 4-4 7-4h7l6 2 4 5 5 3h9l5 2 5-6h6l8-8v-2l-2-1-2 1-3-1-3 1-1-1-1 1-29-1-5-6v-11l-7 1-3 3-3 1-8 9h-13l-3 1-5 5-2 5-3 3-1-1h-11l-5 2-7 6-3 6v7Z" />
-      <path transform="translate(3 -6)" aria-label="Barn roof and walls" fill="#9b2928" fillRule="evenodd" d="m923 81v-14l-2 1-5-1-4 1-9-1-2 1-3-3-1-4v-18l-1-1v-8l1-1-3-3h-11l-2 1v11l-2 2-14-8h-3l-4 2-3 3-4 1-4 4-3 7-4 4-9 2-12 13 6 2 2 2v5h23l1-1Zm-71-11l1 3-2 2-1-3Zm12-23l3 3-2 3-3-2v-2Z" />
-      <path d="M852 42 V87 M826 84 V69 H840 V89 M864 63 H878 V80 H864Z M889 90 V63 H899 V90" fill="#4b292a" stroke="#4b292a" strokeWidth="3" />
-      <path d="M617 97 L635 47 642 98Z" fill="#bd3b1e" /><path d="M615 93 A34 34 0 1 1 648 94 L642 38Z" fill="#c24b24" />
-      <path d="M673 29 l10 6 9 -9 M698 22 l9 5 11 -7 M918 80 h46 m-40 -8 v17 m29 -17 v17" fill="none" stroke="#243a61" strokeWidth="3" />
+      <rect x="19" y="20" width="962" height="459" rx="22" stroke="#b2b2b4" strokeWidth="4" fill="none" />
+      <rect x="21" y="23" width="958" height="453" rx="20" stroke="#fff" strokeOpacity=".46" strokeWidth="3" fill="none" />
+      <path d="M9 120H991" stroke="#16244d" strokeWidth="9" />
+      <path d="M576 105A37 37 0 1 1 634 105H619L630 57L600 105Z" fill="#cf581c" />
+      <g fill="#142345">
+        <path d="M646 52Q658 50 668 55L660 41Q670 43 672 55L681 58L664 57Z M682 49L704 42L717 45L726 53L710 48L699 50Z" />
+        <path d="M911 87V68H930V87ZM929 80H976V83H929ZM942 72H976V75H942ZM948 70H952V89H948ZM967 70H971V89H967Z" />
+      </g>
+      <path fill="#17845f" d="M679 102Q675 66 708 67Q715 51 732 56Q747 26 774 44Q785 54 798 41Q807 36 814 43L789 72L760 65L748 70L735 65L690 95Q720 75 733 83Q743 71 765 86Q794 74 808 90Q836 86 846 94Q862 88 881 94Q901 90 912 94Q923 90 939 98Q959 92 986 102Z" />
+      <path fill="#911719" d="M797 77L853 34L874 47V33Q888 26 897 33V65H928V88H810V77Z" />
+      <path stroke="#250f18" fill="none" strokeWidth="5" d="M795 78L852 36L878 53M812 88V73L847 46V88M878 56V34H893V86M896 68H929" />
+      <path fill="#24101a" d="M826 88V74H840V88ZM861 88V68H878V88ZM851 56H859V61H851Z" />
+      <path fill="#147859" d="M734 101Q748 88 771 96Q789 81 811 96Q840 78 854 97Q873 82 899 97Q921 84 934 97L971 101Z" />
     </BaselinePlate>
   );
 }

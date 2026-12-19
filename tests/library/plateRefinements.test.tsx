@@ -7,8 +7,10 @@ import * as WORDMARKS from "../../src/internal/wordmarks.js";
 import { registrationRuns } from "./registration.js";
 
 describe("refined plate lettering", () => {
-  it.each(["CA", "FL", "MA", "RI", "VT", "AZ", "AK", "CT", "CO"])("scopes the reflective field and raised ink to each %s instance", state => {
-    const [first, second] = state === "CT" ? ["AB12345", "XY54321"] : ["ABC234", state === "CA" || state === "FL" ? "1ABC234" : "123ABC"];
+  it.each(["CA", "FL", "MA", "RI", "VT", "AZ", "AK", "CT", "CO", "WI"])("scopes the reflective field and raised ink to each %s instance", state => {
+    const [first, second] = state === "WI" ? ["AJA6236", "ABC1234"]
+      : state === "CT" ? ["AB12345", "XY54321"]
+      : ["ABC234", state === "CA" || state === "FL" ? "1ABC234" : "123ABC"];
     const html = renderToString(<><LicensePlate state={state} plate={first} /><LicensePlate state={state} plate={second} /></>);
     const ids = new Set<string>();
     for (const [svg] of html.matchAll(/<svg\b[\s\S]*?<\/svg>/g)) {
@@ -31,6 +33,7 @@ describe("refined plate lettering", () => {
     ["AK", "KAS976", 431, 567],
     ["CO", "DIA J37", 482, 518],
     ["NV", "093-2C6", 494, 538],
+    ["MN", "457-MKZ", 459, 548],
   ] as const)("keeps %s groups clear of the center on standard and masked plates", (state, sample, left, right) => {
     for (const plate of [sample, "abc–*99", "ABCDEF", "GHIJKL", "MNOPQR", "STUVWX", "YZ0123", "456789"]) {
       const html = renderToString(<LicensePlate state={state} plate={plate} />);
@@ -53,6 +56,8 @@ describe("refined plate lettering", () => {
     ["WY", "custom-12345", "CUST", "OM12345", 284, 482],
     ["MI", "dnj–0955", "DNJ", "0955", 400, 507],
     ["MI", "AB* 1**4", "AB*", "1**4", 400, 507],
+    ["WI", "aja-6236", "AJA", "6236", 405, 457],
+    ["WI", "W** 12*4", "W**", "12*4", 405, 457],
   ] as const)("keeps %s registration %s clear of its offset symbol", (state, plate, prefix, suffix, left, right) => {
     const runs = registrationRuns(renderToString(<LicensePlate state={state} plate={plate} />));
     expect(runs.map(run => run.text)).toEqual([prefix, suffix]);
@@ -69,6 +74,26 @@ describe("refined plate lettering", () => {
       if (state === "AK" && plate.length < 5) expect(runs[0]!.right).toBeLessThan(431);
       if (state === "AZ") expect(runs[0]!.left).toBeGreaterThan(130);
     }
+  });
+
+  it.each(["WI", "MN", "ND"])("keeps %s custom registrations within the frame", state => {
+    for (const plate of ["", "A", "AB*9", "CUSTOM12345"]) {
+      const html = renderToString(<LicensePlate state={state} plate={plate} />);
+      const runs = registrationRuns(html);
+      expect(runs.map(run => run.text).join("")).toBe(plate);
+      if (state === "WI") expect(html).toContain('data-face="barlow-condensed-500"');
+      for (const run of runs) {
+        expect(run.left).toBeGreaterThanOrEqual(40);
+        expect(run.right).toBeLessThanOrEqual(960);
+      }
+    }
+  });
+
+  it("distinguishes North Dakota's slashed zero from the letter O", () => {
+    const html = renderToString(<LicensePlate state="ND" plate="0O" />);
+    const paths = [...html.split('data-registration="0O"')[1]!.split("</g>")[0]!.matchAll(/<path [^>]*d="([^"]+)"/g)];
+    expect(paths).toHaveLength(2);
+    expect(paths[0]![1]).not.toBe(paths[1]![1]);
   });
 
   it("keeps short Wyoming registrations east of the horse", () => {

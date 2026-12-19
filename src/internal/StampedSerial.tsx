@@ -76,7 +76,7 @@ export default function stampedSerial({ plate, left, right, width, ...style }: L
     right={{ x: right, width, text: text.slice(3) }} />;
 }
 
-type Group = { x: number; width: number; text: string };
+type Group = { x: number; width: number; text: string; letterSpacing?: number };
 
 /** The caller supplies two cleaned runs supported by the selected dies. */
 export function StampedGroups({ ink, left, right, baseline, size, weight, separator, cap = "round", face = ROUNDED_DIES }:
