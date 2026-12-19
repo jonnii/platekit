@@ -30,6 +30,7 @@ describe("refined plate lettering", () => {
     ["AZ", "875MCA", 486, 514],
     ["AK", "KAS976", 431, 567],
     ["CO", "DIA J37", 482, 518],
+    ["NV", "093-2C6", 494, 538],
   ] as const)("keeps %s groups clear of the center on standard and masked plates", (state, sample, left, right) => {
     for (const plate of [sample, "abc–*99", "ABCDEF", "GHIJKL", "MNOPQR", "STUVWX", "YZ0123", "456789"]) {
       const html = renderToString(<LicensePlate state={state} plate={plate} />);
@@ -47,6 +48,11 @@ describe("refined plate lettering", () => {
     ["MT", "6 68450B", "6", "68450B", 275, 324],
     ["MT", "*–2345A", "*", "2345A", 275, 324],
     ["MT", "mt*99x", "M", "T*99X", 275, 324],
+    ["WY", "0P 0000", "0P", "0000", 284, 482],
+    ["WY", "1-2345", "1", "2345", 284, 482],
+    ["WY", "custom-12345", "CUST", "OM12345", 284, 482],
+    ["MI", "dnj–0955", "DNJ", "0955", 400, 507],
+    ["MI", "AB* 1**4", "AB*", "1**4", 400, 507],
   ] as const)("keeps %s registration %s clear of its offset symbol", (state, plate, prefix, suffix, left, right) => {
     const runs = registrationRuns(renderToString(<LicensePlate state={state} plate={plate} />));
     expect(runs.map(run => run.text)).toEqual([prefix, suffix]);
@@ -62,6 +68,22 @@ describe("refined plate lettering", () => {
       expect(html).not.toContain('-dies"');
       if (state === "AK" && plate.length < 5) expect(runs[0]!.right).toBeLessThan(431);
       if (state === "AZ") expect(runs[0]!.left).toBeGreaterThan(130);
+    }
+  });
+
+  it("keeps short Wyoming registrations east of the horse", () => {
+    for (const plate of ["X", "AB12"]) {
+      const runs = registrationRuns(renderToString(<LicensePlate plate={plate} state="WY" />));
+      expect(runs).toHaveLength(1);
+      expect(runs[0]!.left).toBeGreaterThan(482);
+    }
+  });
+
+  it("keeps Kansas registrations clear of the Capitol and within the state outline", () => {
+    for (const plate of ["038ADQ2", "AAAAAAA", "custom–12345"]) {
+      const [run] = registrationRuns(renderToString(<LicensePlate plate={plate} state="KS" />));
+      expect(run!.left).toBeGreaterThan(180);
+      expect(run!.right).toBeLessThan(940);
     }
   });
 

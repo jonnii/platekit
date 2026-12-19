@@ -523,8 +523,6 @@ for (const code of BASELINE_PLATE_STATES) {
       ? [{ x: 295, y: 123, width: 679, height: 244 }]
       : code === "KS"
         ? [{ x: 190, y: 188, width: 734, height: 198 }]
-        : code === "ND"
-          ? [{ x: 61, y: 131, width: 341, height: 209 }, { x: 479, y: 131, width: 460, height: 209 }]
         : code === "VT"
           ? [{ x: 70, y: 125, width: 316, height: 252 }, { x: 509, y: 125, width: 421, height: 252 }]
         : code === "WY"
@@ -536,11 +534,8 @@ for (const code of BASELINE_PLATE_STATES) {
   const header: Rect = { x: 174, y: 8, width: 654, height: 114 };
   if (code === "KY") Object.assign(header, { x: 259, y: 28, width: 494, height: 106 });
   if (code === "KS") Object.assign(header, { x: 278, y: 32, width: 443, height: 106 });
-  if (code === "ND") Object.assign(header, { x: 235, y: 32, width: 545, height: 86 });
   if (code === "VT") Object.assign(header, { x: 290, y: 12, width: 411, height: 78 });
-  if (code === "WI") Object.assign(header, { x: 25, width: 561, height: 95 });
   if (code === "WA") Object.assign(header, { x: 45, y: 64, width: 713, height: 82 });
-  if (code === "MN") Object.assign(header, { x: 24, width: 862, height: 98 });
   if (code === "SC") Object.assign(header, { x: 140, y: 59, width: 748, height: 37 });
   if (code === "VA") Object.assign(header, { x: 260, y: 22, width: 485, height: 88 });
   if (code === "CO") Object.assign(header, { x: 240, y: 379, width: 528, height: 91 });
@@ -551,7 +546,6 @@ for (const code of BASELINE_PLATE_STATES) {
   if (code === "MA") extras.push({ x: 12, y: 0, width: 136, height: 118 }, { x: 844, y: 0, width: 151, height: 119 });
   if (code === "DC") extras.push({ x: 27, y: 15, width: 107, height: 93 }, { x: 869, y: 15, width: 107, height: 93 });
   if (code === "TN") extras.push({ x: 35, y: 33, width: 207, height: 80 });
-  if (code === "ND") extras.push({ x: 865, y: 18, width: 107, height: 85 });
   if (code === "WY") extras.push({ x: 8, y: 9, width: 132, height: 65 }, { x: 811, y: 422, width: 189, height: 70 });
   if (code === "OK") extras.push({ x: 24, y: 16, width: 101, height: 47 }, { x: 863, y: 16, width: 107, height: 47 }, { x: 469, y: 231, width: 64, height: 39 });
   if (code === "SC") extras.push(
@@ -566,7 +560,6 @@ for (const code of BASELINE_PLATE_STATES) {
   );
   const footer: Rect = { x: 225, y: 402, width: 568, height: 87 };
   if (code === "KS") Object.assign(footer, { x: 340, y: 404, width: 341, height: 74 });
-  if (code === "ND") Object.assign(footer, { x: 45, y: 447, width: 231, height: 29 });
   if (code === "VT") Object.assign(footer, { x: 237, y: 434, width: 526, height: 44 });
   if (code === "DC") Object.assign(footer, { x: 24, y: 407, width: 952, height: 81 });
   if (code === "NC") Object.assign(footer, { x: 76, y: 398, width: 848, height: 77 });
@@ -627,8 +620,10 @@ const reviewedTextMasks: Record<string, number[][]> = {
     [358, 215, 22, 37], [367, 199, 25, 23], [384, 185, 30, 23], [411, 179, 34, 21], [446, 182, 28, 22], [472, 192, 24, 26], [490, 211, 21, 40]],
   // Complete source serials, including relief; NM says ANY TXT and exposes the full Zia.
   NM: [[244, 43, 512, 44], [35, 122, 348, 237], [615, 122, 349, 237], [145, 358, 700, 65]],
-  MN: [[24, 8, 862, 98], [30, 146, 364, 243], [536, 146, 435, 243], [225, 402, 568, 87], [857, 453, 128, 33]],
-  WI: [[25, 8, 561, 95], [63, 136, 327, 244], [501, 136, 434, 244], [225, 402, 568, 87], [857, 453, 128, 33]],
+  // Keep the Minnesota separator, North Dakota wheat and Wisconsin farm visible.
+  MN: [[65, 30, 797, 86], [56, 130, 368, 250], [572, 130, 369, 250], [312, 397, 384, 60], [65, 470, 198, 18]],
+  ND: [[350, 30, 302, 28], [232, 58, 558, 65], [67, 129, 868, 222], [39, 450, 232, 31]],
+  WI: [[23, 22, 540, 90], [25, 133, 346, 256], [395, 234, 72, 48], [488, 132, 485, 259], [218, 397, 552, 75]],
   CO: [[62, 135, 371, 235], [570, 135, 370, 236], [473, 227, 52, 51], [252, 375, 490, 75]],
   DE: [[107, 100, 785, 261], [242, 35, 516, 62], [257, 387, 481, 83], [857, 364, 138, 116]],
   HI: [[356, 39, 286, 72], [49, 121, 409, 258], [510, 121, 443, 258], [266, 395, 467, 67]],

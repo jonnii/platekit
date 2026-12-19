@@ -623,19 +623,24 @@
     "sha256": "2d2506837af153d61f2964d3317c0493b4592c092ae5399077eab3a6a0c2d6cb"
   },
   "MN": {
-    "source": "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/minnesota-customized-license-plate.jpg?v=1588180106",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/8/85/Minnesota_2014_License_Plate.jpg",
     "image": {
-      "w": 1200,
-      "h": 1200
+      "w": 350,
+      "h": 175
     },
     "plate": {
-      "x": 95,
-      "y": 347,
-      "w": 1012,
-      "h": 506
+      "x": 0,
+      "y": 0,
+      "w": 350,
+      "h": 175
     },
     "src": "/plate-references/originals/mn.jpg",
-    "sha256": "bf8153b71a92ddf52ee168637bdc027b172add099e6088b144ed65185be4b2ef"
+    "sha256": "5213e28bda0e311215a8d02354afac0e2b069e29fbe67fc1319250cd07ee7fb3",
+    "replaces": "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/minnesota-customized-license-plate.jpg?v=1588180106",
+    "sourceSha256": "364ef6e3409e198f876b7b89b0b52b735f7cb5a508722ae0bd5b05e94c9ec6aa",
+    "credit": "www.theus50.com, CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Minnesota_2014_License_Plate.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   "MS": {
     "source": "https://www.dor.ms.gov/sites/default/files/news/2024%20License%20Plate%202.png",
@@ -703,19 +708,23 @@
     "sha256": "7db362a2db6246435cbb3ddf20a777a7f164381d542b9713303127e79266948b"
   },
   "ND": {
-    "source": "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/custom-text-north-dakota-peace-garden-state-license-plate.jpg?v=1617234167",
+    "source": "https://www.dot.nd.gov/sites/www/files/documents/Motor%20Vehicle%20Services/license-plates/nd-license-plate-sample.jpg",
     "image": {
-      "w": 1200,
-      "h": 1200
+      "w": 724,
+      "h": 358
     },
     "plate": {
-      "x": 95,
-      "y": 347,
-      "w": 1012,
-      "h": 506
+      "x": 0,
+      "y": 0,
+      "w": 724,
+      "h": 358
     },
     "src": "/plate-references/originals/nd.jpg",
-    "sha256": "efa9b94999a493ab7f55b774fdb09e414e1c4e30998d3c80d71d0b4ae011e7f5"
+    "sha256": "2202faa794ae81a18a8d65f763809f345e24f53ee7ec397bff2c06b33eac29b2",
+    "replaces": "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/custom-text-north-dakota-peace-garden-state-license-plate.jpg?v=1617234167",
+    "sourceSha256": "9a55552618388903c76b03a9523fd01394fcf1c006b649059d051d5ba088e493",
+    "credit": "North Dakota Department of Transportation",
+    "page": "https://www.dot.nd.gov/motor-vehicle/license-plates"
   },
   "OK": {
     "source": "https://oklahoma.gov/ltgovpinnell/newsroom/2024/august/lt--governor-pinnell-and-service-oklahoma-announce-new-license-p/_jcr_content/responsivegrid/image_1418973381.coreimg.png/1723150079989/plate-final.png",
@@ -864,19 +873,24 @@
     "sha256": "57a82aa351dfc02e1c7fa4cb8c4a57018fd5e18af9f8fd039361f6d4a7757227"
   },
   "WI": {
-    "source": "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/wisconsin-custom-license-plate-any-text.jpg?v=1588875276",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/6/64/WI_7digit_2017.jpg",
     "image": {
-      "w": 1200,
-      "h": 1200
+      "w": 3920,
+      "h": 1965
     },
     "plate": {
-      "x": 95,
-      "y": 347,
-      "w": 1012,
-      "h": 506
+      "x": 0,
+      "y": 0,
+      "w": 3920,
+      "h": 1965
     },
     "src": "/plate-references/originals/wi.jpg",
-    "sha256": "f3603cef91bda66de0cd2af0a11b0fb363ddc856fc479ef9ae7170f3523a8aba"
+    "sha256": "895d2398be20c6cd682c2f534f4a05892f6d24da2bef23d07e8fdfd27dd029f7",
+    "replaces": "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/wisconsin-custom-license-plate-any-text.jpg?v=1588875276",
+    "sourceSha256": "36105fbe2ae155c7d236133ad762cfbfb9b1240a5193914ac7a9eb997b794ffd",
+    "credit": "Jtplates, CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:WI_7digit_2017.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   "WY": {
     "source": "https://dot.state.wy.us/files/live/sites/wydot/files/shared/Motor%20Vehicle%20Services/2025%20Plate%20images/2025-4-DIGIT-PASS.jpg",

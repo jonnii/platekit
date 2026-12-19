@@ -90,7 +90,9 @@ export async function referenceGlyphs(probe: FontProbe) {
   if (probe.kind === "registration") {
     // Reject frame runs before choosing glyph components. The test is fixed by
     // source geometry, not by a candidate's result.
-    selected = selected.filter((c) => c.x > 40 && c.x + c.width < 960);
+    // Wisconsin's first A starts at 36 and its final 6 reaches 960.
+    const inset = probe.state === "WI" ? 25 : 40;
+    selected = selected.filter((c) => c.x > inset && c.x + c.width < 1000 - inset);
     selected = selected.filter((c) => c.height >= 90 && c.width >= 8 && c.width / c.height < 1.2 && c.points.length / (c.width * c.height) > .12);
     const heights = selected.map((c) => c.height).sort((a, b) => a - b);
     const median = heights[Math.floor(heights.length / 2)] ?? 0;

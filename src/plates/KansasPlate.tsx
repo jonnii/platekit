@@ -7,9 +7,21 @@ import type { PlateProps } from "../types.js";
 import Registration, { cleanRegistration } from "../internal/Registration.js";
 import Lettering from "../internal/Lettering.js";
 import { KS_MOTTO } from "../internal/wordmarks.js";
-import { BEBAS_NEUE_400 } from "../internal/registrationGlyphs.js";
+import { BEBAS_NEUE_400, type RegistrationFace } from "../internal/registrationGlyphs.js";
 
 const INK = "#334550";
+
+// Wider bowls, a low diagonal tail on Q and a straight-sided 2 on the flat printed base.
+const KANSAS_FACE: RegistrationFace = {
+  id: "kansas-serial",
+  glyphs: {
+    ...BEBAS_NEUE_400.glyphs,
+    A: [464, "M16 0L185 -700H279L448 0H336L303 -148H161L128 0ZM182 -246H282L232 -500Z"],
+    D: [438, "M42 0V-700H208Q398 -700 398 -512V-188Q398 0 208 0ZM152 -96H209Q288 -96 288 -187V-513Q288 -604 209 -604H152Z"],
+    Q: [476, "M34 -531C34 -768 403 -768 403 -531V-166Q403 -121 385 -91L454 -40L393 20L321 -27C212 49 34 -6 34 -166ZM144 -531V-166Q144 -77 240 -96L194 -130L254 -194L293 -162V-531C293 -634 144 -634 144 -531Z"],
+    2: [400, "M39 -500V-544C39 -762 366 -762 366 -544V-484Q366 -430 337 -380L160 -101H368V0H39V-100L231 -418Q256 -460 256 -500V-544C256 -633 149 -633 149 -544V-500Z"],
+  },
+};
 
 /** To the Stars: the Kansas outline and Capitol's Ad Astra statue. */
 export default function KansasPlate({ plate, state = "Kansas", className, style, registrationStickerAreas = false, ...rest }: PlateProps) {
@@ -48,8 +60,8 @@ export default function KansasPlate({ plate, state = "Kansas", className, style,
             <ellipse cx="129" cy="461" rx="7" ry="5" transform="rotate(33 129 461)" />
             <ellipse cx="168" cy="473" rx="6.5" ry="3.5" transform="rotate(57 168 473)" />
           </g>
-          <text x="500" y="133" textAnchor="middle" fill={INK} stroke={INK} strokeWidth="3" fontFamily="var(--font-plate-ny, sans-serif)" fontSize="135" textLength="438" lengthAdjust="spacingAndGlyphs">KANSAS</text>
-          <Registration face={BEBAS_NEUE_400} text={cleaned} x={558} y={383 - (270 - serialSize) * .35} textAnchor="middle" fill="#030404" fontSize={serialSize} width={Math.min(724, cleaned.length * 104)} />
+          <text x="509" y="133" textAnchor="middle" fill={INK} stroke={INK} strokeWidth="2" letterSpacing="14" fontFamily="var(--font-plate-ny, sans-serif)" fontSize="135" textLength="453" lengthAdjust="spacingAndGlyphs">KANSAS</text>
+          <Registration face={KANSAS_FACE} text={cleaned} x={557} y={381 - (270 - serialSize) * .35} textAnchor="middle" fill="#030404" fontSize={serialSize} width={Math.min(740, cleaned.length * 112)} />
           <Lettering run={KS_MOTTO} x={511} y={467} textAnchor="middle" fill={INK} fontSize={68} textLength={326} />
         </g>
       </PlateSvg>

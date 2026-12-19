@@ -4,11 +4,13 @@ import type { Rect } from "./profiles";
  * Exclude optional hardware from artwork scoring; never score reconstructed pixels.
  */
 export function optionalFeatureRects(state: string): Rect[] {
+  // NDDOT's digital sample has a decal but no mounting holes.
+  if (state === "ND") return STICKER_AREAS.ND;
   // The issued photos have punched holes, sometimes with large screw heads.
   const centers: Record<string, number[]> = {
     AK: [207, 790, 57, 444], AZ: [205, 784, 58, 444], CT: [211, 796, 53, 449],
     MA: [213, 794, 58, 445], MT: [208, 788, 55, 445], RI: [205, 788, 52, 444],
-    VT: [206, 788, 56, 438],
+    MN: [210, 792, 53, 447], VT: [206, 788, 56, 438], WI: [197, 788, 53, 449],
   };
   if (centers[state]) {
     const [left, right, top, bottom] = centers[state];
@@ -67,9 +69,10 @@ const STICKER_AREAS: Record<string, Rect[]> = {
   KY: [{ x: 245, y: 377, width: 508, height: 86 }],
   LA: [{ x: 823, y: 387, width: 146, height: 97 }],
   MA: [{ x: 37, y: 16, width: 162, height: 93 }, { x: 809, y: 4, width: 147, height: 130 }],
+  MN: [{ x: 42, y: 382, width: 136, height: 89 }, { x: 855, y: 380, width: 105, height: 92 }],
   MO: [{ x: 10, y: 15, width: 145, height: 75 }],
   MT: [{ x: 810, y: 20, width: 148, height: 97 }],
-  ND: [{ x: 840, y: 22, width: 110, height: 78 }],
+  ND: [{ x: 840, y: 18, width: 145, height: 94 }],
   NV: [{ x: 844, y: 21, width: 134, height: 105 }],
   OK: [{ x: 34, y: 30, width: 116, height: 63 }, { x: 853, y: 30, width: 115, height: 63 }],
   RI: [{ x: 820, y: 382, width: 150, height: 111 }],

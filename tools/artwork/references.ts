@@ -358,13 +358,13 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Novelty photo reference; sample typography and seller watermarks differ from issued plates. The chickadee has a buff flank, tapered wing shading and no exterior photo halo. The pinecone’s overlapping buff and orange scales follow the reference positions, with curved lips and restrained outlines. Both pixel and shape agreement improve over the first simplification pass. Inspect the close-ups as well as card sizes. Lettering and fine feather detail remain approximations; county/month/year decals remain unassigned.",
   },
   {
-    state: "MN", serial: "ANYTEXT",
+    state: "MN", serial: "457MKZ",
     label: "Minnesota — Explore Minnesota / 10,000 lakes",
-    src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/minnesota-customized-license-plate.jpg?v=1588180106",
-    image: {"w": 1200, "h": 1200},
-    plate: {"x": 95, "y": 347, "w": 1012, "h": 506},
+    src: "https://upload.wikimedia.org/wikipedia/commons/8/85/Minnesota_2014_License_Plate.jpg",
+    image: {"w": 350, "h": 175},
+    plate: {"x": 0, "y": 0, "w": 350, "h": 175},
     samples: ["ABC123", "MN*99X", "CUSTOM12345"],
-    notes: "Novelty photo reference; sample typography and seller watermarks differ from issued plates. Lake, northern trees and state outline. Refined lake shore, distant trees, canoe and state separator. Registrations reserve the off-center symbol; fine tree details remain simplified. County/month/year decals remain unassigned.",
+    notes: "Issued plate with 2014 tabs. The 350 × 175 scan shows the state separator, canoe and shoreline, but limits fine lettering and tree comparisons. The registration tabs are excluded from scoring.",
   },
   {
     state: "MS", serial: "ABC000",
@@ -403,13 +403,13 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "First in Flight base with the existing Wright Flyer bracing, windblown grass and sand. Taller red heading and state lettering, plus a lightly outlined blue serial, better match the reference proportions at browser sizes. Artwork is retained; novelty typography and photographic relief remain approximation limits.",
   },
   {
-    state: "ND", serial: "ANYTEXT",
+    state: "ND", serial: "0SAMPLE",
     label: "North Dakota — Legendary / bison sunset",
-    src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/custom-text-north-dakota-peace-garden-state-license-plate.jpg?v=1617234167",
-    image: {"w": 1200, "h": 1200},
-    plate: {"x": 95, "y": 347, "w": 1012, "h": 506},
+    src: "https://www.dot.nd.gov/sites/www/files/documents/Motor%20Vehicle%20Services/license-plates/nd-license-plate-sample.jpg",
+    image: {"w": 724, "h": 358},
+    plate: {"x": 0, "y": 0, "w": 724, "h": 358},
     samples: ["123ABC", "ND*99X", "CUSTOM12345"],
-    notes: "Badlands sunrise, layered rock faces, shaded bison, wheat and outlined North Dakota heading; Peace Garden State sits at bottom left. Cross-checked against NDDOT's official sample. The scored novelty photo has different mounting slots, surface grain and sample lettering; its unassigned sticker panel is retained without copying a vehicle's decal. Refined western sunset shadows over the Badlands, wheat and bison. Fine fur and lettering remain approximate.",
+    notes: "Official NDDOT sample with a slashed zero followed by SAMPLE. The sky, Badlands, wheat and bison are visible without mounting holes. The sample decal in the top right is excluded from scoring.",
   },
   {
     state: "OK", serial: "ABC123",
@@ -485,13 +485,13 @@ export const PLATE_REFERENCES: PlateReference[] = [
     notes: "Novelty photo reference; sample typography and seller watermarks differ from issued plates. Navy header, gold rules and faint central seal. Refined rounded navy header, gold/navy footer rules and seal placement. Seal details remain simplified. County/month/year decals remain unassigned.",
   },
   {
-    state: "WI", serial: "ANYTEXT",
+    state: "WI", serial: "AJA6236",
     label: "Wisconsin — America’s Dairyland",
-    src: "https://cdn.shopify.com/s/files/1/0267/1643/8599/products/wisconsin-custom-license-plate-any-text.jpg?v=1588875276",
-    image: {"w": 1200, "h": 1200},
-    plate: {"x": 95, "y": 347, "w": 1012, "h": 506},
+    src: "https://upload.wikimedia.org/wikipedia/commons/6/64/WI_7digit_2017.jpg",
+    image: {"w": 3920, "h": 1965},
+    plate: {"x": 0, "y": 0, "w": 3920, "h": 1965},
     samples: ["ABC1234", "WI*99X", "CUSTOM12345"],
-    notes: "America's Dairyland base with a condensed italic red state name and motto, tree-covered hills and a compact barn vignette above the navy rule. The original physical border and slots remain. The novelty photo's serial, typography and reflective grain differ from issued plates.",
+    notes: "Issued seven-character plate with raised black lettering and a dash. Check the red italic heading, barn and navy rule against the photo. The embossed edges and lighting affect the apparent gray of the stock.",
   },
   {
     state: "WY", serial: "0P0000",
@@ -511,8 +511,8 @@ export function sourceKind(state: string) {
   const host = new URL(ref.src, "https://localhost").hostname;
   if (host.endsWith(".gov") || host === "dot.state.wy.us" || state === "NJ") return "Agency sample";
   if (["cdn.shopify.com", "signsandtagsonline.com", "m.media-amazon.com"].includes(host)) return "Retail sample";
-  if (["IL", "MI", "PA"].includes(state)) return "Issued scan";
+  if (["IL", "MI", "MN", "PA"].includes(state)) return "Issued scan";
   if (state === "TX") return "Sample scan";
-  if (["AK", "AZ", "CT", "MA", "MT", "RI", "VT", "CA", "CO", "FL", "LA", "MD", "NV", "DC", "MO", "UT"].includes(state)) return "Plate photo";
+  if (["AK", "AZ", "CT", "MA", "MT", "RI", "VT", "CA", "CO", "FL", "LA", "MD", "NV", "DC", "MO", "UT", "WI"].includes(state)) return "Plate photo";
   return "Other reference";
 }

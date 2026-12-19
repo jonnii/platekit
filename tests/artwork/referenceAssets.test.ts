@@ -3,7 +3,7 @@ import { describe, expect, it } from "bun:test";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import sharp from "sharp";
-import { PLATE_REFERENCES } from "../../tools/artwork/references";
+import { PLATE_REFERENCES, sourceKind } from "../../tools/artwork/references";
 import { cleanupRecord, originalReference } from "../../tools/artwork/reference-assets";
 import ny from "../../tools/artwork/traces/ny";
 import { cleanedReferenceSource } from "../../tools/artwork/reference-assets";
@@ -26,8 +26,14 @@ describe("portable reference assets", () => {
       if (original.replaces) {
         expect(entry.source).toBe(original.replaces);
         expect(original.credit).toBeTruthy();
-        expect(original.page).toStartWith("https://commons.wikimedia.org/wiki/File:");
-        expect(original.license).toStartWith("https://creativecommons.org/licenses/");
+        expect(original.sourceSha256).toMatch(/^[a-f0-9]{64}$/);
+        if (sourceKind(ref.state) === "Agency sample") {
+          expect(original.page).toStartWith("https://");
+          expect(new URL(original.page!).origin).toBe(new URL(original.source).origin);
+        } else {
+          expect(original.page).toStartWith("https://commons.wikimedia.org/wiki/File:");
+          expect(original.license).toStartWith("https://creativecommons.org/licenses/");
+        }
         expect(record).toBeUndefined();
         expect(cleanedReferenceSource(ref)).toBeUndefined();
       } else {

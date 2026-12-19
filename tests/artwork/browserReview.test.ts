@@ -18,6 +18,23 @@ it("keeps hardware, stickers, the registration and lettering in separate windows
   expect(at(10, 220)).toEqual([1, 0, 0, 1]);
 });
 
+it("preserves permanent artwork and excludes hardware in the replacement crops", () => {
+  const at = (state: string) => {
+    const { valid, serialMask, fixedMask } = reviewWindows(state);
+    return (x: number, y: number) => [valid, serialMask, fixedMask].map(mask => mask[y * 1000 + x]);
+  };
+  const mn = at("MN"), nd = at("ND"), wi = at("WI");
+  expect(mn(490, 250)).toEqual([1, 0, 0]); // State separator
+  expect(mn(110, 420)).toEqual([0, 0, 0]); // Month tab
+  expect(mn(900, 420)).toEqual([0, 0, 0]); // Year tab
+  expect(nd(188, 55)).toEqual([1, 0, 0]); // Wheat, no punched hole
+  expect(nd(910, 54)).toEqual([0, 0, 0]); // Sample decal
+  expect(nd(445, 250)).toEqual([1, 1, 0]); // Continuous registration
+  expect(wi(197, 53)).toEqual([0, 0, 0]); // Hole through heading
+  expect(wi(860, 65)).toEqual([1, 0, 0]); // Barn
+  expect(wi(431, 260)).toEqual([0, 0, 0]); // Embossed dash
+});
+
 it("measures both text regions on a frame-only plate without changing artwork coverage", async () => {
   const ref = PLATE_REFERENCES.find(r => r.state === "VA")!;
   const measure = await prepareBrowserReview(ref);

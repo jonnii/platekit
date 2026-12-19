@@ -8,7 +8,22 @@ import Registration, { cleanRegistration } from "../internal/Registration.js";
 import Lettering, { TracedLettering } from "../internal/Lettering.js";
 import { NV_MOTTO } from "../internal/wordmarks.js";
 import { NV_NAME } from "../internal/traces/nv.js";
-import { BEBAS_NEUE_400 } from "../internal/registrationGlyphs.js";
+import { BEBAS_NEUE_400, type RegistrationFace } from "../internal/registrationGlyphs.js";
+import stampedSerial, { ROUNDED_DIES } from "../internal/StampedSerial.js";
+
+const INK = "#080b13";
+const NEVADA_DIES: RegistrationFace = {
+  id: "nevada-dies",
+  glyphs: {
+    ...ROUNDED_DIES.glyphs,
+    0: [420, "M95 -613Q95 -666 144 -666H276Q325 -666 325 -613V-87Q325 -34 276 -34H144Q95 -34 95 -87Z"],
+    2: [420, "M107 -606C152 -712 322 -680 322 -548C322 -314 96 -373 96 -91V-34H316"],
+    3: [420, "M102 -666H316V-621L176 -412C332 -465 395 -102 99 -34"],
+    6: [420, "M322 -666Q105 -489 110 -229V-149C110 5 322 5 322 -149V-210C322 -370 110 -370 110 -210"],
+    9: [420, "M104 -34Q322 -188 322 -448V-547C322 -705 98 -705 98 -547V-479C98 -317 322 -317 322 -479"],
+    C: [420, "M320 -570C320 -694 109 -705 109 -538V-158C109 3 310 -1 310 -118"],
+  },
+};
 
 // Low-poly ranges traced from the issued plate in plate units: each [colour, path] layer covers every later
 // layer's area too, so facets meet without seams. Facets behind the motto and mounting holes are inferred.
@@ -33,29 +48,42 @@ const FACETS: [string, string][] = [["#cbd6e8", "m1000 318v27l-5 1h-16l-38-13-85
 export default function NevadaPlate({ plate, state = "Nevada", className, style, registrationStickerAreas = false, ...rest }: PlateProps) {
   const id = useId().replace(/:/g, "");
   const cleaned = cleanRegistration(plate);
-  const split = /^[A-Z0-9*]{6}$/.test(cleaned);
   return (
     <PlateFrame className={className} style={{ userSelect: "none", display: "flex", position: "relative", alignItems: "stretch", justifyContent: "center", ...style }} aria-label={`License plate ${plate} from ${state}`} {...rest}>
       <PlateSvg viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg" role="img" preserveAspectRatio="xMidYMid meet" style={{ width: "100%", height: "auto" }}>
         <title>{`Nevada license plate: ${plate}`}</title>
         <defs>
           <clipPath id={`nvClip-${id}`}><rect x="17" y="28" width="971" height="446" rx={PLATE_INSET_RADIUS} /></clipPath>
+          <linearGradient id={`nvSky-${id}`}>
+            <stop stopColor="#108ad3" /><stop offset=".5" stopColor="#228cd0" />
+            <stop offset="1" stopColor="#1492d9" />
+          </linearGradient>
+          <linearGradient id={`nvRim-${id}`} x2="0" y2="1">
+            <stop stopColor="#e7ebf0" /><stop offset=".055" stopColor="#d9e2ef" />
+            <stop offset=".92" stopColor="#d9e2ef" /><stop offset="1" stopColor="#e7ebf0" />
+          </linearGradient>
         </defs>
-        <rect {...PLATE_OUTLINE} fill="#f4f5f2" />
+        <rect {...PLATE_OUTLINE} fill={`url(#nvRim-${id})`} />
         <g clipPath={`url(#nvClip-${id})`}>
-          <rect width="1000" height="500" fill="#1993d9" />
+          <rect width="1000" height="500" fill={`url(#nvSky-${id})`} />
           {FACETS.map(([fill, d], i) => <path key={i} fill={fill} fillRule="evenodd" d={d} />)}
+          {/* Continue the ridges through gaps left by the mounting holes and text. */}
+          <path d="M17 421L63 437L45 474H17Z M177 437L212 423L247 455L232 474H177Z" fill="#435f4b" />
+          <path d="M17 434L56 474H17Z M207 447L246 453L206 474H177Z" fill="#294f42" />
+          <path d="M466 448L506 428L547 463V474H466Z M770 465L809 431L855 474H770Z" fill="#bb7661" />
+          <path d="M471 474L504 444L524 474Z M815 474L861 439L885 474Z" fill="#df986f" />
+          <path d="M158 329L202 297L241 327L212 316L200 337L197 321L187 328L183 321Z M806 331L847 298L898 318L874 315L859 332L855 308L841 322L833 316Z"
+            fill="#edf4fb" opacity=".75" />
+          <path d="M508 28q34 33 0 66t0 66t0 66t0 66t0 66t0 66t0 66 M517 28q-34 33 0 66t0 66t0 66t0 66t0 66t0 66t0 66"
+            stroke="#112d60" strokeWidth="5" strokeDasharray="2 2" fill="none" opacity=".11" />
         </g>
         {registrationStickerAreas && <g data-plate-registration-sticker-area=""><rect x="852" y="29" width="118" height="89" rx="2" fill="none" stroke="#c0dae0" strokeWidth="1.5" opacity="0.7" /></g>}
         <TracedLettering text="NEVADA" fill="#080b0c" paths={[{ d: NV_NAME }]} />
-        <g fill="#080b0c">
-          {split ? <>
-            <Registration face={BEBAS_NEUE_400} text={cleaned.slice(0, 3)} x={422} y={384} fontSize={295} textAnchor="end" width={355} />
-            <path aria-label="Nevada separator" d="M494 242 H537.5 V304 L533 309 L494 274 Z" />
-            <Registration face={BEBAS_NEUE_400} text={cleaned.slice(3)} x={603} y={384} fontSize={295} width={345} />
-          </> : <Registration face={BEBAS_NEUE_400} text={cleaned} x={500} y={380} textAnchor="middle" fontSize={Math.min(300, 2050 / Math.max(cleaned.length, 1))} width={Math.min(880, cleaned.length * 122)} />}
-        </g>
-        <Lettering run={NV_MOTTO} x={500} y={466} textAnchor="middle" fill="#080a08" fontSize={55} textLength={510} />
+        {stampedSerial({ plate, face: NEVADA_DIES, ink: INK, left: 246, right: 774, width: 372,
+          baseline: 383, size: 294, weight: 21, cap: "square",
+          separator: <path aria-label="Nevada separator" fill={INK} stroke="none" d="M494 242 H537.5 V304 L533 309 L494 274 Z" /> }) ??
+          <Registration face={BEBAS_NEUE_400} text={cleaned} x={500} y={380} fill={INK} textAnchor="middle" fontSize={Math.min(300, 2050 / Math.max(cleaned.length, 1))} width={Math.min(880, cleaned.length * 122)} />}
+        <Lettering run={NV_MOTTO} x={510} y={466} textAnchor="middle" fill="#080a08" fontSize={49} textLength={539} />
       </PlateSvg>
     </PlateFrame>
   );
