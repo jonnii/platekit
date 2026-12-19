@@ -1,4 +1,26 @@
-# Measured findings: September 6, 2026
+# Measured findings
+
+## Reversible trace packing trial — December 19, 2026
+
+`bun run size-opportunities --top=all` found 30 smaller standalone bundles among 53 designs on Bun 1.3.14. The remaining 23 had no eligible traces. All 64 path exports in 29 generated modules round-tripped exactly. The table ranks the five largest original bundles by gzip. Figures include the trial decoder and exclude React and fonts. These are experiments, with no production artwork changes.
+
+| Design | Minified ESM bytes before → trial | Gzip bytes before → trial | Gzip reduction |
+| --- | ---: | ---: | ---: |
+| NH | 85,649 → 47,760 | 33,693 → 23,795 | 29.4% |
+| OH | 89,334 → 40,503 | 31,376 → 19,262 | 38.6% |
+| ID | 79,333 → 41,738 | 31,368 → 20,628 | 34.2% |
+| SC | 69,366 → 38,811 | 27,236 → 17,750 | 34.8% |
+| NY | 61,040 → 33,831 | 25,384 → 18,409 | 27.5% |
+
+Every canonical SVG was byte-identical, including path data, nodes and registrations. Outlined rasters matched at 340, 460 and 1000 px. For the five above, reference metrics, browser text bounds and decoded Chrome screenshots matched at the workshop widths. The plate lettering was outlined. Four of the five trace sources regenerated the original modules exactly. NH's CDN returned a different checksum, so the trial used the working paths and left the pin unchanged.
+
+The 30 smaller minified component pairs produced identical React markup for canonical, empty, single-character, long and anonymized samples (150 comparisons). A separate consumer bundling `LicensePlate` and `PLATES` together with all eligible modules packed fell from 1,100,244 to 616,180 minified bytes and 426,437 to 291,502 gzip bytes. Default renders matched for all 51 jurisdictions. This consumer measurement depends on the imports and bundler.
+
+The trial restores path strings once during module evaluation. Benchmark cold startup and retained memory before adopting it broadly, especially for the full registry. Warm server renders omit the decode step.
+
+Separately, removing redundant separators and trailing decimal zeros in Ohio's generated scenery reduced SVG bytes from 227,184 to 206,549 and SVG gzip from 41,491 to 41,223. The same 179 elements and 82 paths remained. Reference metrics and decoded browser and outlined pixels matched. The small gzip gain makes this primarily useful for uncompressed markup.
+
+## September 6, 2026
 
 These measurements describe the working artwork at the time of the first optimization pass. Rerun the audit before choosing new candidates. All sizes below are rendered standalone SVG bytes, not TSX source sizes or production JavaScript bundle sizes.
 

@@ -169,6 +169,21 @@ preserved 642 × 324 crop.
 
 ## Browser and complexity checks
 
+### Find size savings
+
+Run `bun run size-opportunities` for the five largest standalone components by gzipped JavaScript size. Use `--by=svg` to rank by gzipped SVG size. Both rankings test the same JavaScript optimization. Set `--top=10`, `--top=all` or supply a list of designs with `--states=NH,OH,ID,SC,NY`. An explicit list includes every requested design unless limited by `--top`.
+
+```sh
+run_dir=$(mktemp -d /tmp/platekit-size.XXXXXX)
+bun run size-opportunities --top=all --output-dir="$run_dir/report"
+```
+
+The command copies the working artwork into a temporary directory and runs the shared audit before and after packing generated traces. It encodes the differences between successive coordinates as integers in tenths of a plate unit. A decoder restores the original path strings at module load. Each path must round-trip exactly. The command checks complete sample SVG markup and outlined pixels at 340, 460 and 1000 px. A design with no eligible traces can still have other opportunities.
+
+Use a fresh output directory to keep `opportunities.json`, `before/` and `after/` audits and the experimental modules under `trial/src/internal/traces/`. Without this option the command discards the snapshots. The trial measures each bundle including its decoder. Shared helpers count in each row. Measure startup costs separately before adopting a runtime decoder. The trial uses checked-in or locally edited paths and runs offline. For production changes, regenerate from pinned sources and run the full reference and browser checks with `plate-evidence --require-identical`.
+
+### Capture browser and SVG evidence
+
 Use `capture-plates` for the real workshop page. Chrome is required. Override detection with `CHROME_BIN` or `--chrome=...`. Pass `--url` for a different workshop origin. For lettering trials, see [font probes](font-probes.md).
 
 ```sh

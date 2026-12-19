@@ -1,6 +1,6 @@
 ---
 name: plate-svg-optimization
-description: Reduce SVG element counts, repeated geometry, coordinate data, and render-time work in Platekit while preserving reference fidelity. Use for plate complexity audits and optimization passes; use plate-improvements for visual redraws.
+description: Rank Platekit designs by file size, test lossless JavaScript bundle savings, and reduce SVG geometry or render work while preserving reference fidelity. Use for plate complexity audits and optimization passes. Use plate-improvements for visual redraws.
 ---
 
 # Plate SVG Optimization
@@ -8,6 +8,10 @@ description: Reduce SVG element counts, repeated geometry, coordinate data, and 
 Optimize the existing editable React/SVG artwork. Preserve the user's chosen designs and accepted working-tree changes. An audit request calls for findings and temporary experiments; an implementation request authorizes retaining verified optimizations. Do not turn an optimization into a redraw.
 
 ## Find the actual cost
+
+For file size reviews, start with `bun run size-opportunities`. It ranks by standalone JavaScript gzip and trials reversible trace packing for the five heaviest designs in a temporary copy. Use `--top=all` to find smaller designs with large savings or `--by=svg` to prioritize heavy SVGs. See [the command and report](../../../docs/artwork-workflow.md#find-size-savings).
+
+Report the decoder's module-load tradeoff and distinguish measured trials from shipped savings. The command checks exact path reconstruction, full sample SVG equality and outlined pixels. It leaves SVG size unchanged. Inspect generated geometry separately for large SVGs and use the reference and browser checks below before retaining an optimization.
 
 Run Bun from the active Platekit checkout root. Discover components through `src/registry.ts` and samples through `tools/artwork/metadata.ts`; include helper artwork such as `MaineIllustration.tsx`. Source file length is misleading because loops expand into hundreds of nodes or long coordinate strings.
 

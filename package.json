@@ -47,6 +47,7 @@
     "experiment": "bun run tools/artwork/cli/experiment.ts",
     "trace-artwork": "bun run tools/trace-lettering.ts",
     "audit-plates": "bun run tools/artwork/cli/audit.ts",
+    "size-opportunities": "bun run tools/artwork/cli/size-opportunities.ts",
     "audit-cleanups": "bun run tools/artwork/cli/audit-cleanups.ts",
     "prepack": "bun run build",
     "check": "bun run typecheck && bun run lint && bun test",

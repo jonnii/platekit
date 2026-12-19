@@ -72,6 +72,10 @@ run = "bun run plate-evidence"
 description = "Measure SVG complexity; pass --output-dir=... and optionally --states=GA"
 run = "bun run audit-plates"
 
+[tasks.size-opportunities]
+description = "Rank plate sizes and trial lossless trace packing in isolation"
+run = "bun run size-opportunities"
+
 [tasks.check]
 description = "Typecheck and lint the package and development tools, then run tests"
 run = "bun run check"
