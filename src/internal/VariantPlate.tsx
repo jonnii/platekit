@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from "react";
 import type { PlateProps } from "../types.js";
-import PlateFrame from "./PlateFrame.js";
+import PlateFrame, { type MountingPoints } from "./PlateFrame.js";
 import PlateSvg, { PLATE_OUTLINE } from "./PlateSvg.js";
 import Registration, { cleanRegistration } from "./Registration.js";
 import { ROUNDED_DIES } from "./StampedSerial.js";
@@ -10,6 +10,7 @@ import { EmbossedInk } from "./PlateFinish.js";
 type FaceProps = PlateProps & {
   jurisdiction: string;
   background: string;
+  mountingPoints?: MountingPoints;
   children: ReactNode;
 };
 

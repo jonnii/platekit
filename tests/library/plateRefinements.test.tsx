@@ -33,6 +33,8 @@ describe("refined plate lettering", () => {
     ["AK", "KAS976", 431, 567],
     ["CO", "DIA J37", 482, 518],
     ["NV", "093-2C6", 494, 538],
+    ["CA-NS", "frp–490", 385, 615],
+    ["CA-NU", "000 524", 428, 565],
     ["MN", "457-MKZ", 459, 548],
   ] as const)("keeps %s groups clear of the center on standard and masked plates", (state, sample, left, right) => {
     for (const plate of [sample, "abc–*99", "ABCDEF", "GHIJKL", "MNOPQR", "STUVWX", "YZ0123", "456789"]) {

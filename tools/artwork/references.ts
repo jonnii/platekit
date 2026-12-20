@@ -232,7 +232,7 @@ const designReferences = {
   "MN-LOON": { serial: "AA000", notes: "Minnesota agency sample (images.dnr.state.mn.us). Small source. Fine detail is approximate." },
   "MN-MOOSE": { serial: "AA000", notes: "Minnesota agency sample (images.dnr.state.mn.us). Small source. Fine detail is approximate." },
   "MN-DEER": { serial: "6AA000", notes: "Minnesota agency sample (images.dnr.state.mn.us). Small source. Fine detail is approximate." },
-  "MN-POLLINATOR": { serial: "AA000", notes: "Minnesota agency sample (images.dnr.state.mn.us). Small source. Fine detail is approximate." },
+  "MN-POLLINATOR": { serial: "AAA000", notes: "Minnesota agency sample (images.dnr.state.mn.us). Small source. Fine detail is approximate." },
   "NV-LAKE-TAHOE": { serial: "00000", notes: "Nevada agency sample (dmv.nv.gov). The specimen-only SAMPLE mark is omitted. Small source. Fine detail is approximate." },
   "NV-CONSERVE-WILDLIFE": { serial: "0000", notes: "Nevada agency sample (dmv.nv.gov). The specimen-only SAMPLE mark is omitted. Small source. Fine detail is approximate." },
   "NV-GOLDEN-KNIGHTS": { serial: "1348", notes: "Plate Shack, issued plate photograph. The emblem is a simplified illustration." },

@@ -26,6 +26,14 @@ it.each([...PLATE_STATES, "UNKNOWN"])("adds optional hardware to %s without chan
   }
 });
 
+it("keeps printed lettering fixed when adding slots to Florida specialty plates", () => {
+  for (const { component: Plate } of PLATES.FL.variants) {
+    const plain = renderToStaticMarkup(<Plate plate="SAMPL" />);
+    const mounted = renderToStaticMarkup(<Plate plate="SAMPL" mountingHoles="slots" />);
+    expect(artwork(mounted)).toBe(artwork(plain));
+  }
+});
+
 it("supports optional features on direct imports and does not forward them to the DOM", () => {
   for (const state of PLATE_STATES) {
     const Component = PLATES[state].component;
