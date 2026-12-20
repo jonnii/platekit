@@ -1,17 +1,73 @@
 "use client";
 
+import { useId } from "react";
+import Registration, { cleanRegistration } from "../internal/Registration.js";
+import { BARLOW_CONDENSED_500 } from "../internal/registrationGlyphs.js";
+import { Legend } from "../internal/SeriesPlate.js";
+import VariantPlate, { Sticker } from "../internal/VariantPlate.js";
 import type { PlateProps } from "../types.js";
-import SeriesPlate, { Legend, Stack } from "../internal/SeriesPlate.js";
-import { Elk } from "../internal/Wildlife.js";
-import { Hills } from "../internal/Landscape.js";
+
+const INK = "#161614";
+const RIDGE = "M0 225L36 198L86 182L121 174L155 159L194 151L227 154L272 167L321 151L368 135L409 148L455 142L492 156L545 174L570 200L615 217L670 234L716 228L755 245L785 246L824 226L857 233L889 253L916 287L950 305L1000 319V500H0Z";
+const RACK = "M183 263C165 243 154 230 150 205M191 255C162 248 143 233 135 207M185 260C179 233 181 216 193 199C202 180 197 168 204 149M189 248C228 247 259 228 287 213C308 203 326 206 336 224M216 241C220 211 207 202 193 199M219 210C225 196 225 175 237 159M235 235C251 227 245 200 256 181M264 226C284 207 288 181 298 152M292 211C312 212 324 191 323 170";
 
 export default function WashingtonElkPlate(props: PlateProps) {
-  return <SeriesPlate {...props} jurisdiction="Washington" field={["#bbd4ec", "#fcfbfd", "#739291"]}
-    serial={{ ink: "#191821", start: 361, end: 951, top: 182, bottom: 395, weight: 22 }} wells={[[694,56,117,83],[811,56,117,83]]}>
-    <Hills y={261} ink="#bdcddf" />
-    <Elk x={12} y={139} size={239} ink="#835f43" />
-    <Stack code="WE" x={308} ink="#191821" size={83} />
-    <Legend y={134} width={546} size={77} ink="#191821" x={346}>WASHINGTON</Legend>
-    <Legend y={463} width={477} size={39} ink="#191821" font="sans">WASHINGTON’S WILDLIFE</Legend>
-  </SeriesPlate>;
+  const id = useId();
+  const sky = `${id}-sky`;
+  const snow = `${id}-snow`;
+  const body = `${id}-body`;
+  const mane = `${id}-mane`;
+  const mountain = `${id}-mountain`;
+
+  return (
+    <VariantPlate {...props} jurisdiction="Washington" background={`url(#${sky})`}>
+      <defs>
+        <linearGradient id={sky} x1="0" x2="0" y1="0" y2="1">
+          <stop stopColor="#bacad8" /><stop offset=".5" stopColor="#dce2e6" /><stop offset="1" stopColor="#b3bcae" />
+        </linearGradient>
+        <linearGradient id={snow} x1="0" x2=".3" y1="0" y2="1">
+          <stop stopColor="#edeef3" /><stop offset=".48" stopColor="#e2e5ed" /><stop offset=".77" stopColor="#f1f1f4" /><stop offset="1" stopColor="#a5a8b1" />
+        </linearGradient>
+        <radialGradient id={body} cx=".48" cy=".34" r=".74">
+          <stop stopColor="#e1b694" /><stop offset=".6" stopColor="#c78d6c" /><stop offset="1" stopColor="#845846" />
+        </radialGradient>
+        <linearGradient id={mane} x1=".17" y1=".2" x2=".75" y2=".9">
+          <stop stopColor="#6b4b39" /><stop offset=".55" stopColor="#42302b" /><stop offset="1" stopColor="#282526" />
+        </linearGradient>
+        <clipPath id={mountain}><path d={RIDGE} /></clipPath>
+      </defs>
+      <path d={RIDGE} fill={`url(#${snow})`} />
+      <g clipPath={`url(#${mountain})`}>
+        <path d="M0 207L117 170L167 148L136 189L109 202L82 223L66 218L49 241L32 232L0 263ZM222 179L284 178L330 155L367 142L401 149L366 179L344 173L310 196L305 188L272 214L240 209L198 241ZM449 146L491 156L536 183L559 206L601 229L631 250L678 266L698 288L646 283L600 272L572 248L547 243L521 222L493 215L480 195L454 197L465 177L431 169ZM788 244L824 225L867 237L875 251L904 265L909 294L938 305L951 329L917 315L899 304L871 307L863 286L842 284L851 260L827 253L817 263Z" fill="#b7c2d2" />
+        <path d="M0 269L33 235L70 221L56 248L93 229L68 268L15 300ZM141 258L171 215L193 223L167 244L151 276L126 281ZM284 218L308 201L330 206L310 228L289 231L269 253L279 234ZM302 267L335 219L350 223L342 239L370 224L375 248L407 233L395 260L371 272L351 294L329 309L311 332L270 350L250 380L212 388L244 354L225 355L259 330L266 301ZM430 275L465 248L485 253L476 269L512 266L535 297L584 297L579 313L605 336L555 333L523 350L478 346L459 329L424 344L411 323L382 315ZM616 318L637 282L646 300L666 308L697 291L722 305L749 296L772 311L786 340L802 340L779 370L755 360L722 387L697 391L660 379L643 390L624 374L584 391L600 348ZM827 288L845 295L835 317L858 324L878 309L892 329L910 319L928 349L953 353L938 376L916 384L887 373L866 397L837 387L817 402L808 373L791 364L814 337Z" fill="#b8c2d0" opacity=".68" />
+        <path d="M75 339L111 294L155 275L179 248L168 290L147 306L153 315L112 334L94 368L52 385ZM256 349L277 326L291 331L307 314L334 304L323 327L340 325L361 308L397 298L383 319L401 335L373 344L364 370L328 378L319 391L279 390L260 410L230 410ZM379 413L431 389L450 371L471 380L488 365L510 380L538 372L562 384L580 375L624 394L603 415L560 453L507 454L454 447L425 461L388 444L350 448Z" fill="#f5f5f7" opacity=".7" />
+        <path d="M241 439L289 409L325 416L350 404L378 418L400 412L431 434L467 424L507 443L544 438L576 424L610 435L656 420L700 437L730 420L779 415L822 407L871 432L925 426L1000 449V500H241Z" fill="#9fa3af" opacity=".55" />
+        <path d="M738 466L795 438L844 426L890 440L914 432L951 448L1000 458V500H806Z" fill="#92969f" opacity=".55" />
+      </g>
+      <path d="M0 202L15 190L17 198L34 190L45 193L49 180L55 189L69 176L74 182L89 169L94 173L101 163L103 187L112 180L113 191L131 185L102 207L74 218L55 220L31 238L0 242ZM0 295L13 302L26 338L29 369L18 413L39 435L29 454L50 474L101 483L132 475L190 482L228 487L241 500H0Z" fill="#7a8180" opacity=".7" />
+      <g aria-label="Bull elk">
+        <path d={RACK} fill="none" stroke="#5e463b" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={RACK} transform="translate(0 -3)" fill="none" stroke="#bda48b" strokeWidth="3.4" strokeLinecap="round" opacity=".85" />
+        <path d="M29 377Q27 407 39 437L35 461L42 497H57L55 468Q63 452 68 430L82 410ZM149 393L157 427Q169 454 161 480L157 499L173 499L181 472L185 438L190 414Z" fill="#45362c" />
+        <path d="M23 346C31 324 57 317 77 313Q112 309 144 302Q168 293 185 294C220 298 232 334 225 371C221 399 193 421 159 423Q116 428 80 412Q59 412 42 443Q35 418 25 388Q17 361 23 346Z" fill={`url(#${body})`} />
+        <path d="M29 352Q34 335 60 323L79 320L69 329L90 324L81 333L106 327Q101 338 78 347Q52 350 49 376L43 408L32 391Z" fill="#f4caa6" opacity=".44" />
+        <path d="M73 408Q119 419 150 414Q173 408 192 389L216 387L221 400Q209 425 202 453L196 490L188 500H174L180 479L183 447L182 425Q142 432 89 420L74 430Q68 455 48 477L45 499H32L29 480L42 450Q47 429 57 416Z" fill="#47342c" />
+        <path d="M170 259L146 244Q152 237 179 250L191 255Q202 246 215 244Q219 258 211 269C214 281 229 295 233 326Q237 367 211 399L194 413L192 397Q198 377 187 353Q177 338 173 320Q167 305 154 302Q135 293 136 280Q142 269 164 266Z" fill={`url(#${mane})`} />
+        <path d="M145 275L162 268L182 259L191 265Q182 275 181 286Q161 288 145 275Z" fill="#785746" />
+        <path d="M140 280Q153 284 157 291L153 299Q138 297 135 288Z" fill="#302726" />
+        <path d="M179 276Q185 270 193 273L194 277Q184 283 179 276Z" fill="#181817" />
+        <circle cx="189" cy="275" r="1.7" fill="#d0b79e" />
+        <path d="M184 254L160 243L173 254L185 261ZM198 261L211 248L207 262Z" fill="#94735e" />
+        <path d="M150 308L167 303M176 286Q185 293 195 292M208 276Q221 294 222 309M215 315Q229 346 213 371M180 316L187 338M38 368L39 395M85 385L102 396M114 399L136 401M153 397L174 390M198 432L194 457M53 444L48 458" fill="none" stroke="#f0c4a0" strokeWidth="2.2" strokeOpacity=".36" strokeLinecap="round" />
+      </g>
+      <path d="M10 497L16 474L21 492L25 468L28 492L37 477L34 499L48 485L48 498L60 478L69 488L86 477L90 489L98 480L101 494L124 477L123 492L136 484L139 497L153 484L156 493L168 481L170 495L185 482L181 500H9Z" fill="#6c7566" opacity=".82" />
+      <Legend x={333} y={144} width={551} size={89} weight={800} ink={INK}>WASHINGTON</Legend>
+      <Legend x={284} y={317} width={86} size={91} weight={850} ink={INK}>W</Legend>
+      <Legend x={285} y={432} width={48} size={90} weight={850} ink={INK}>E</Legend>
+      <Legend x={501} y={489} width={538} size={51} ink={INK} font="serif">WASHINGTON’S WILDLIFE</Legend>
+      {props.registrationStickerAreas && <g><Sticker x={694} y={56} width={117} height={83} color={INK} /><Sticker x={811} y={56} width={117} height={83} color={INK} /></g>}
+      <Registration text={cleanRegistration(props.plate)} face={BARLOW_CONDENSED_500} x={682} y={422}
+        width={616} fontSize={334} letterSpacing={5} textAnchor="middle" fill={INK} />
+    </VariantPlate>
+  );
 }

@@ -144,6 +144,28 @@ it("groups a seven-character Ohio registration after the third character", () =>
   }
 });
 
+it("leaves space for Delicate Arch and the manatee on custom registrations", () => {
+  for (const [state, variant, left, right] of [
+    ["UT", "centennial", 440, 560],
+    ["FL", "save-the-manatee", 400, 600],
+  ] as const) {
+    for (const plate of ["A", "B-2", "aBC–123", "CUSTOM12345"]) {
+      const runs = registrationRuns(render(<LicensePlate state={state} variant={variant} plate={plate} />));
+      expect(runs.every(run => run.right <= left || run.left >= right)).toBe(true);
+      if (plate === "aBC–123") expect(runs.map(run => run.text)).toEqual(["ABC", "123"]);
+    }
+  }
+});
+
+it("keeps Chesapeake Bay's CM outside the editable registration", () => {
+  const html = render(<LicensePlate state="MD" variant="chesapeake-bay" plate="A-12345" registrationStickerAreas />);
+  expect(html).toContain('data-lettering="CM"');
+  expect(html.match(/data-plate-registration-sticker-area/g)).toHaveLength(2);
+  const runs = registrationRuns(html);
+  expect(runs.map(run => run.text)).toEqual(["A12345"]);
+  expect(runs[0]!.right).toBeLessThan(850);
+});
+
 it("keeps Virginia's stacked DV separate from the editable serial and Michigan's DV in it", () => {
   const va = render(<LicensePlate state="VA" variant="disabled-veteran" plate="12345" registrationStickerAreas />);
   expect(va).toContain('data-lettering="DV"');

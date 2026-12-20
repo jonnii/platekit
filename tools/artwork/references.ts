@@ -204,7 +204,7 @@ const designReferences = {
   "DE-STAINLESS-STEEL": { serial: "27528", notes: "PlateHub listing." },
   "FL-ENDLESS-SUMMER": { serial: "SAMPL", notes: "Florida Highway Safety and Motor Vehicles, license plate brochure. Small source. Fine detail is approximate." },
   "FL-SEA-TURTLES": { serial: "SAMPLE", notes: "Florida Highway Safety and Motor Vehicles, license plate brochure. Small source. Fine detail is approximate." },
-  "FL-SAVE-THE-MANATEE": { serial: "SAMPL", notes: "Florida Highway Safety and Motor Vehicles, license plate brochure. Small source. Fine detail is approximate." },
+  "FL-SAVE-THE-MANATEE": { serial: "SAMPLE", notes: "Florida Highway Safety and Motor Vehicles, license plate brochure. Small source. Fine detail is approximate." },
   "FL-WILD-DOLPHINS": { serial: "SAMPL", notes: "Florida Highway Safety and Motor Vehicles, license plate brochure. Small source. Fine detail is approximate." },
   "FL-WALT-DISNEY-WORLD": { serial: "SAMPL", notes: "Florida Highway Safety and Motor Vehicles, license plate brochure. Small source. Fine detail is approximate." },
   "FL-UNIVERSITY-OF-FLORIDA": { serial: "SAMPL", notes: "Florida Highway Safety and Motor Vehicles, license plate brochure. The emblem is a simplified illustration. Small source. Fine detail is approximate." },
