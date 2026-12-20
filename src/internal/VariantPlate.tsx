@@ -95,8 +95,10 @@ export function Serial({ plate, ink, top = 145, bottom = 375, start = 50, end = 
       face={stamped ? ROUNDED_DIES : BARLOW_CONDENSED_500} textAnchor="middle"
       strokeWidth={stamped ? weight : undefined} letterSpacing={stamped ? 8 : 0} />;
   const twoRuns = gap && (reserveGap || chars.length >= 5);
+  // Filter percentages use the centerline bounds. Short runs need extra space for the stroke and shadow.
+  const sidePadding = chars.length <= 1 ? 40 : chars.length <= 3 ? 12 : 5;
   return <>
-    <defs><EmbossedInk id={id} topPadding={10} /></defs>
+    <defs><EmbossedInk id={id} topPadding={10} sidePadding={sidePadding} /></defs>
     <g fill={stamped ? "none" : ink} stroke={stamped ? ink : "none"} strokeLinecap={square ? "square" : "round"}
       strokeLinejoin="round" filter={`url(#${id})`}>
       {twoRuns && gap ? <>

@@ -13,20 +13,22 @@ type Props = PlateProps & {
   bottom?: number;
   marker?: "F" | "T";
   markerInk?: string;
+  markerY?: number;
+  serialWeight?: number;
   city?: boolean;
 };
 
 /** State artwork shares the three-letter, three-digit, one-letter passenger layout.
  * Mexico City's six-character series has a single divider and a wider left margin. */
 export default function MexicoPassenger({ jurisdiction, children, ink = "#19181c", field = "#faf9f7",
-  top = 143, bottom = 345, marker = "F", markerInk, city = false, ...props }: Props) {
+  top = 143, bottom = 345, marker = "F", markerInk, markerY = 96, serialWeight = 21, city = false, ...props }: Props) {
   const plate = cleanRegistration(props.plate);
-  const run = { ink, top, bottom, weight: 21 };
+  const run = { ink, top, bottom, weight: serialWeight };
   const mid = (top + bottom) / 2;
   return <VariantPlate {...props} jurisdiction={jurisdiction} background={field}>
     {children}
     <Bead opacity={.16} />
-    {marker && <Legend x={69} y={96} width={32} size={60} ink={markerInk ?? ink}>{marker}</Legend>}
+    <Legend x={69} y={markerY} width={32} size={60} ink={markerInk ?? ink}>{marker}</Legend>
     {city
       ? <Serial {...run} plate={plate} start={146} end={892} gap={[452, 535]}
           separator={<rect x="464" y={mid-9} width="58" height="18" rx="6" fill={ink} />} />

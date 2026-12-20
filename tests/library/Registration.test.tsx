@@ -5,6 +5,8 @@ import { FONT_PROBE_SELECTIONS } from "../../tools/artwork/font-selections.js";
 import { renderToStaticMarkup } from "react-dom/server";
 import Registration, { cleanRegistration } from "../../src/internal/Registration.js";
 import { registrationRuns } from "./registration.js";
+import sharp from "sharp";
+import { Serial } from "../../src/internal/VariantPlate.js";
 import { BARLOW_CONDENSED_500 as face } from "../../src/internal/registrationGlyphs.js";
 
 const run = (text: string, width?: number) =>
@@ -34,6 +36,18 @@ it("centers a narrow character without moving the following die in fixed-pitch r
   const offsets = (html: string) => [...html.matchAll(/<path transform="translate\(([\d.]+) 0\)/g)].map(m => Number(m[1]));
   expect(offsets(narrow)[0]).toBeGreaterThan(offsets(wide)[0]);
   expect(offsets(narrow)[1]).toBe(offsets(wide)[1]);
+});
+
+it("keeps the full stroke of a Mexican suffix when adding the embossed shadow", async () => {
+  const svg = renderToStaticMarkup(
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500">
+      <Serial plate="C" ink="#111" start={852} end={957} top={143} bottom={345} weight={21} />
+    </svg>,
+  );
+  const alpha = (source: string) => sharp(Buffer.from(source)).ensureAlpha().extractChannel(3).raw().toBuffer();
+  const [plain, raised] = await Promise.all([alpha(svg.replace(/ filter="[^"]+"/g, "")), alpha(svg)]);
+  expect(plain.some(pixel => pixel === 255)).toBe(true);
+  expect(plain.some((pixel, index) => pixel === 255 && raised[index]! < 250)).toBe(false);
 });
 
 it.each(PLATE_STATES)("draws %s registrations in its selected face", (state) => {
