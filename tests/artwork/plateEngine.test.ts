@@ -75,3 +75,22 @@ it("reuses a worker across states and isolates a bad reference checksum", async 
     expect(entry.scores).toEqual(scoresFromReport(await compare(), entry.state));
   }
 }, 20000);
+
+it("matches fresh regional scores after a local edit or threshold change on the same mask", async () => {
+  const drawing = (fill: string) => () => createElement("svg", {
+    xmlns: "http://www.w3.org/2000/svg", width: 1000, height: 500,
+  }, createElement("rect", { x: 36, y: 20, width: 145, height: 65, fill }));
+  const compare = await prepareComparison("NY", reference);
+  const settings = { align: false, calibrate: false };
+  const initial = await compare({ ...settings, render: drawing("#fff") });
+  const changed = { ...settings, render: drawing("#222") };
+  const edited = await compare(changed);
+  expect(edited.settings.comparisonKey).toBe(initial.settings.comparisonKey);
+  expect(edited.metrics.topBand).not.toEqual(initial.metrics.topBand);
+  expect(edited.metrics.bottomColumns).toEqual(initial.metrics.bottomColumns);
+  expect(edited.metrics).toEqual((await (await prepareComparison("NY", reference))(changed)).metrics);
+  const relaxed = { ...changed, threshold: 0.7 };
+  const rescored = await compare(relaxed);
+  expect(rescored.metrics.full).not.toEqual(edited.metrics.full);
+  expect(rescored.metrics).toEqual((await (await prepareComparison("NY", reference))(relaxed)).metrics);
+}, 15000);

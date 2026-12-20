@@ -149,7 +149,7 @@ function ProbeDetail({ probe, review, save }: { probe: FontProbe; review: Review
   const original = originalReference(reference);
   const ready = statuses[chosen] === "loaded";
   const samples = [...new Set([sample, PLATE_METADATA[probe.state].sample, "AB***34", "CUSTOM12345"])];
-  return <section id="font-probe-detail" className="mt-6 max-w-5xl" data-probe-id={probe.id}>
+  return <section id="font-probe-detail" className="mt-6" data-probe-id={probe.id}>
     <h2 className="text-xl font-semibold">{probe.label}</h2>
     <p className="mt-2 text-sm">{probe.note}</p>
     <p className="mt-3 max-w-3xl rounded border border-blue-200 bg-blue-50 p-3 text-sm"><strong>Fixed-reference result · September 12:</strong> {fontProbeFinding(probe.id)}</p>
@@ -160,7 +160,7 @@ function ProbeDetail({ probe, review, save }: { probe: FontProbe; review: Review
         : <p role="alert">Preserved original missing or stale. Update its provenance before judging lettering.</p>}
     </div>
     <p className="my-3 max-w-2xl text-xs text-zinc-600">Trials match the current render’s glyph height and retain its fitted width, baseline, outlines and artwork. These are visual comparisons; artwork scores exclude text. Remote candidates appear only after their font files load.</p>
-    <div className="max-w-[680px] space-y-3" data-font-candidates="">
+    <div className="grid grid-cols-[repeat(auto-fill,min(100%,680px))] gap-3" data-font-candidates="">
       {[undefined, ...probe.candidates].map((candidate) => {
         const id = candidate?.id ?? "current";
         const status = statuses[id] ?? "loading";

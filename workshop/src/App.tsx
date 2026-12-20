@@ -2,13 +2,13 @@ import { Masthead } from "../../site/Brand";
 import icon from "../../site/public/favicon.svg?url";
 import { lazy, Suspense } from "react";
 import HistoryPage from "./HistoryPage";
-import Gallery from "./Gallery";
 import ComparePage from "./ComparePage";
 import ContactSheetPage from "./ContactSheetPage";
 import FontProbePage from "./FontProbePage";
 import Experiments from "./Experiments";
 
 const BeforeAfterPage = lazy(() => import("./BeforeAfterPage"));
+const Gallery = lazy(() => import("./Gallery"));
 
 export default function App() {
   const url = new URL(window.location.href);
@@ -31,9 +31,11 @@ export default function App() {
         aria-current={route === href.split("?")[0] ? "page" : undefined}>{label}</a>)}
     </Masthead>
     {route !== "/before-after" && route !== "/history" && <p className="font-notice">Preview lettering uses Platekit’s bundled fonts. Import <code>platekit/fonts.css</code> in your app to reproduce it.</p>}
-    {route === "/" ? <Gallery initialPlate={plate} />
+    {route === "/" ? <Suspense fallback={<p className="p-8" role="status">Loading gallery…</p>}>
+      <Gallery initialPlate={plate} />
+    </Suspense>
       : route === "/history" ? <HistoryPage state={state} plate={plate} />
-      : route === "/compare" ? <ComparePage state={state} plate={plate} />
+      : route === "/compare" ? <ComparePage state={state} plate={plate} showAll={url.searchParams.get("view") === "all"} />
       : route === "/before-after" ? <Suspense fallback={<p className="p-8" role="status">Loading release plates…</p>}>
         <BeforeAfterPage state={state} plate={plate} slider={url.searchParams.get("view") === "slider"} blank={url.searchParams.get("blank") === "1"} />
       </Suspense>

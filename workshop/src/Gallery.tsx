@@ -11,7 +11,7 @@ const designs = [...ARTWORK_KEYS].sort((a, b) =>
 
 export default function Gallery({ initialPlate = "" }: { initialPlate?: string }) {
   const [plate, setPlate] = useState(initialPlate);
-  return <main className="mx-auto max-w-[1500px] px-6 py-10">
+  return <main className="px-6 py-10">
     <h1 className="text-4xl font-semibold tracking-tight">Plate gallery</h1>
     <p className="mt-2 text-zinc-600">50 states and Washington, DC. Preview a registration across every plate.</p>
     <div className="my-7 flex flex-wrap items-end gap-3">

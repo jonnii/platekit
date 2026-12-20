@@ -6,7 +6,7 @@ import { registrationRuns } from "./registration.js";
 
 it("keeps Excelsior as the default and falls back within the selected state", () => {
   expect(getPlateVariants("NY")).toEqual(PLATES.NY.variants);
-  expect(getPlateVariants("AL")).toEqual([]);
+  expect(getPlateVariants("AR")).toEqual([]);
   const standard = render(<LicensePlate state="NY" plate="ABC1234" />);
   expect(standard).toContain('data-lettering="EXCELSIOR"');
   expect(render(<LicensePlate state="NY" variant="excelsior" plate="ABC1234" />)).toBe(standard);
@@ -50,6 +50,25 @@ for (const { id, component: Plate } of PLATES.NY.variants) {
 it("selects the distinct historical New York bases by name", () => {
   expect(render(<LicensePlate state="NY" variant="empire-gold" plate="ABC1234" />)).toContain('data-lettering="EMPIRE STATE"');
   expect(render(<LicensePlate state="NY" variant="empire-blue-and-white" plate="ABC1234" />)).toContain('data-lettering="THE EMPIRE STATE"');
+});
+
+it("keeps the printed emblems between registration groups on previous issues", () => {
+  for (const [state, variant, plate, groups] of [
+    ["TX", "lone-star", "AB1C234", ["AB1", "C234"]],
+    ["WY", "green-river-lakes", "1234A", ["1", "234A"]],
+    ["WY", "tetons", "121234", ["12", "1234"]],
+  ] as const) {
+    const runs = registrationRuns(render(<LicensePlate state={state} variant={variant} plate={plate} />));
+    expect(runs.map(run => run.text)).toEqual([...groups]);
+    expect(runs[0].right).toBeLessThan(runs[1].left);
+  }
+});
+
+it("keeps the Oregon Wine Country program code separate from editable digits", () => {
+  const html = render(<LicensePlate state="OR" variant="wine-country" plate="12345" />);
+  expect(html).toContain(">W</text>");
+  expect(html).toContain(">C</text>");
+  expect(registrationRuns(html).map(run => run.text)).toEqual(["12345"]);
 });
 
 it("prints a supplied county only on Florida's county plate", () => {

@@ -32,6 +32,11 @@ async function main() {
     );
   }
   const state = stateArg.slice("--state=".length).toUpperCase();
+  const directory = argv.find((arg) => arg.startsWith("--output-dir="))?.slice("--output-dir=".length) ?? "/tmp";
+  await prepareReference(state, directory, srcArg?.slice("--src=".length), argv.includes("--fetch"));
+}
+
+export async function prepareReference(state: string, directory: string, src?: string, fetchSource = false) {
   const ref = PLATE_REFERENCES.find((r) => r.state === state);
   if (!ref) {
     throw new Error(
@@ -39,22 +44,20 @@ async function main() {
     );
   }
 
-  const directory = argv.find((arg) => arg.startsWith("--output-dir="))?.slice("--output-dir=".length) ?? "/tmp";
   await mkdir(directory, { recursive: true });
   const out = path.resolve(directory, `${state.toLowerCase()}-plate-reference.jpg`);
   let input: Buffer;
   const preserved = originalReference(ref);
-  if (!srcArg && preserved && (!argv.includes("--fetch") || ref.src === preserved.src)) {
+  if (src === undefined && preserved && (!fetchSource || ref.src === preserved.src)) {
     const cropped = await readFile(referencePath(preserved.src));
     if (createHash("sha256").update(cropped).digest("hex") !== preserved.sha256) {
       throw new Error(`${state}: preserved reference checksum changed. Update its provenance deliberately before scoring.`);
     }
     await writeFile(out, cropped);
     console.log(`Wrote ${out} from the preserved original scoring crop.`);
-    return;
+    return out;
   }
-  if (srcArg) {
-    const src = srcArg.slice("--src=".length);
+  if (src !== undefined) {
     console.log(`Reading ${src}`);
     input = await readFile(src);
   } else if (ref.src.startsWith("/plate-references/")) {
@@ -69,7 +72,7 @@ async function main() {
     input = Buffer.from(await res.arrayBuffer());
   }
 
-  if (!srcArg && preserved?.sourceSha256 && createHash("sha256").update(input).digest("hex") !== preserved.sourceSha256) {
+  if (src === undefined && preserved?.sourceSha256 && createHash("sha256").update(input).digest("hex") !== preserved.sourceSha256) {
     throw new Error(`${state}: downloaded source changed. Check the design and crop before replacing the reference.`);
   }
   const meta = await sharp(input).metadata();
@@ -104,9 +107,10 @@ async function main() {
 
   console.log(`Wrote ${out} (${ref.plate.w}x${ref.plate.h}, ${aspect.toFixed(3)}:1)`);
   console.log(`Next: bun run compare-plate --state=${state} --reference=${out}`);
+  return out;
 }
 
-main().catch((err) => {
+if (import.meta.main) await main().catch((err) => {
   console.error(err instanceof Error ? err.message : err);
   process.exit(1);
 });

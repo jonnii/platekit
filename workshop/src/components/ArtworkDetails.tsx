@@ -11,9 +11,6 @@ export default function ArtworkDetails({ reference, hideSerial }: { reference: P
   return (
     <details className="mt-5 rounded-lg border border-zinc-300 bg-white p-4" open>
       <summary className="cursor-pointer text-sm font-semibold">Artwork close-ups</summary>
-      <p className="mt-2 max-w-2xl text-xs text-zinc-600">
-        Check fine detail against the original, then compare the full plates at both sizes below.
-      </p>
       <div className="mt-4 flex flex-wrap gap-8">
         {reference.details.map((detail) => (
           <div key={detail.label}>

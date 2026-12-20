@@ -221,10 +221,101 @@ import MichiganWesternMichiganPlate from "./plates/MichiganWesternMichiganPlate.
 import MichiganDisabledVeteranPlate from "./plates/MichiganDisabledVeteranPlate.js";
 import MichiganWildlifeHabitatElkPlate from "./plates/MichiganWildlifeHabitatElkPlate.js";
 import MichiganUniversityOfMichiganBlueBandPlate from "./plates/MichiganUniversityOfMichiganBlueBandPlate.js";
+import AlabamaLakesPlate from "./plates/AlabamaLakesPlate.js";
+import AlabamaSweetHomePlate from "./plates/AlabamaSweetHomePlate.js";
+import IowaSkylinePlate from "./plates/IowaSkylinePlate.js";
+import IndianaBicentennialPlate from "./plates/IndianaBicentennialPlate.js";
+import KentuckyUnbridledSpiritPlate from "./plates/KentuckyUnbridledSpiritPlate.js";
+import MissouriBluebirdPlate from "./plates/MissouriBluebirdPlate.js";
+import MississippiGoldSealPlate from "./plates/MississippiGoldSealPlate.js";
+import MississippiGuitarPlate from "./plates/MississippiGuitarPlate.js";
+import NorthDakotaDiscoverTheSpiritPlate from "./plates/NorthDakotaDiscoverTheSpiritPlate.js";
+import NebraskaSowerPlate from "./plates/NebraskaSowerPlate.js";
+import NevadaSilverStatePlate from "./plates/NevadaSilverStatePlate.js";
+import SouthCarolinaTravelScPlate from "./plates/SouthCarolinaTravelScPlate.js";
+import SouthDakotaRushmoreGoldPlate from "./plates/SouthDakotaRushmoreGoldPlate.js";
+import SouthDakotaRushmoreBluePlate from "./plates/SouthDakotaRushmoreBluePlate.js";
+import TennesseeGreenHillsPlate from "./plates/TennesseeGreenHillsPlate.js";
+import UtahCentennialPlate from "./plates/UtahCentennialPlate.js";
+import UtahGreatestSnowPlate from "./plates/UtahGreatestSnowPlate.js";
+import WyomingGreenRiverLakesPlate from "./plates/WyomingGreenRiverLakesPlate.js";
+import WyomingTetonsPlate from "./plates/WyomingTetonsPlate.js";
+import NewJerseyBluePlate from "./plates/NewJerseyBluePlate.js";
+import CaliforniaBluePlate from "./plates/CaliforniaBluePlate.js";
+import CaliforniaGoldenStatePlate from "./plates/CaliforniaGoldenStatePlate.js";
+import CaliforniaBlockPlate from "./plates/CaliforniaBlockPlate.js";
+import CaliforniaSesquicentennialPlate from "./plates/CaliforniaSesquicentennialPlate.js";
+import CaliforniaScriptPlate from "./plates/CaliforniaScriptPlate.js";
+import NevadaBluePlate from "./plates/NevadaBluePlate.js";
+import PennsylvaniaStatePaUsPlate from "./plates/PennsylvaniaStatePaUsPlate.js";
+import TexasLoneStarPlate from "./plates/TexasLoneStarPlate.js";
+import TexasPanoramicPlate from "./plates/TexasPanoramicPlate.js";
+import LouisianaBicentennialPlate from "./plates/LouisianaBicentennialPlate.js";
+import VirginiaScenicAutumnPlate from "./plates/VirginiaScenicAutumnPlate.js";
+import VirginiaLighthousesPlate from "./plates/VirginiaLighthousesPlate.js";
+import VirginiaChesapeakeBayPlate from "./plates/VirginiaChesapeakeBayPlate.js";
+import VirginiaShenandoahPlate from "./plates/VirginiaShenandoahPlate.js";
+import VirginiaProtectPollinatorsPlate from "./plates/VirginiaProtectPollinatorsPlate.js";
+import VirginiaArmedForcesPlate from "./plates/VirginiaArmedForcesPlate.js";
+import VirginiaAnimalFriendlyPlate from "./plates/VirginiaAnimalFriendlyPlate.js";
+import VirginiaUnitedWeStandPlate from "./plates/VirginiaUnitedWeStandPlate.js";
+import VirginiaProtectSeaLifePlate from "./plates/VirginiaProtectSeaLifePlate.js";
+import VirginiaHorseEnthusiastPlate from "./plates/VirginiaHorseEnthusiastPlate.js";
+import VirginiaButterflyHeritagePlate from "./plates/VirginiaButterflyHeritagePlate.js";
+import VirginiaMarineCorpsPlate from "./plates/VirginiaMarineCorpsPlate.js";
+import VirginiaWallopsPlate from "./plates/VirginiaWallopsPlate.js";
+import ArizonaStateUniversityPlate from "./plates/ArizonaStateUniversityPlate.js";
+import ArizonaDiamondbacksPlate from "./plates/ArizonaDiamondbacksPlate.js";
+import ArizonaPetFriendlyPlate from "./plates/ArizonaPetFriendlyPlate.js";
+import ArizonaCardinalsPlate from "./plates/ArizonaCardinalsPlate.js";
+import ArizonaEducationPlate from "./plates/ArizonaEducationPlate.js";
+import ArizonaInGodWeTrustPlate from "./plates/ArizonaInGodWeTrustPlate.js";
+import MichiganAgriculturalHeritagePlate from "./plates/MichiganAgriculturalHeritagePlate.js";
+import MichiganBreastCancerPlate from "./plates/MichiganBreastCancerPlate.js";
+import MichiganLionsPlate from "./plates/MichiganLionsPlate.js";
+import MichiganTigersPlate from "./plates/MichiganTigersPlate.js";
+import MichiganDonateLifePlate from "./plates/MichiganDonateLifePlate.js";
+import MichiganLighthousesPlate from "./plates/MichiganLighthousesPlate.js";
+import MichiganPatrioticPlate from "./plates/MichiganPatrioticPlate.js";
+import MichiganWaterQualityPlate from "./plates/MichiganWaterQualityPlate.js";
+import OregonWineCountryPlate from "./plates/OregonWineCountryPlate.js";
+import OregonSmokeyBearPlate from "./plates/OregonSmokeyBearPlate.js";
+import OregonZooPlate from "./plates/OregonZooPlate.js";
+import OregonWatchForWildlifePlate from "./plates/OregonWatchForWildlifePlate.js";
+import OregonPollinatorsPlate from "./plates/OregonPollinatorsPlate.js";
+import WashingtonUniversityPlate from "./plates/WashingtonUniversityPlate.js";
+import WashingtonWashingtonStatePlate from "./plates/WashingtonWashingtonStatePlate.js";
+import WashingtonWesternWashingtonPlate from "./plates/WashingtonWesternWashingtonPlate.js";
+import WashingtonLighthousesPlate from "./plates/WashingtonLighthousesPlate.js";
+import WashingtonPetsPlate from "./plates/WashingtonPetsPlate.js";
+import WashingtonBaldEaglePlate from "./plates/WashingtonBaldEaglePlate.js";
+import WashingtonBlackBearPlate from "./plates/WashingtonBlackBearPlate.js";
+import WashingtonElkPlate from "./plates/WashingtonElkPlate.js";
+import WashingtonMusicPlate from "./plates/WashingtonMusicPlate.js";
+import FloridaAnimalFriendPlate from "./plates/FloridaAnimalFriendPlate.js";
+import FloridaConserveWildlifePlate from "./plates/FloridaConserveWildlifePlate.js";
+import FloridaStateParksPlate from "./plates/FloridaStateParksPlate.js";
+import FloridaGoFishingPlate from "./plates/FloridaGoFishingPlate.js";
+import FloridaBayPlate from "./plates/FloridaBayPlate.js";
+import FloridaSpringsPlate from "./plates/FloridaSpringsPlate.js";
+import FloridaSaveOurSeasPlate from "./plates/FloridaSaveOurSeasPlate.js";
+import FloridaPantherPlate from "./plates/FloridaPantherPlate.js";
+import FloridaWildflowerPlate from "./plates/FloridaWildflowerPlate.js";
+import FloridaSaveWildFloridaPlate from "./plates/FloridaSaveWildFloridaPlate.js";
+import FloridaMiamiDolphinsPlate from "./plates/FloridaMiamiDolphinsPlate.js";
+import FloridaDontTreadOnMePlate from "./plates/FloridaDontTreadOnMePlate.js";
 
 /** Components and names used by the public dispatcher. */
 export const PLATES = {
-  AL: { name: "Alabama", component: AlabamaPlate },
+  AL: {
+    name: "Alabama",
+    component: AlabamaPlate,
+    variants: [
+      { id: "beach", name: "Beach sunrise", component: AlabamaPlate },
+      { id: "lakes", name: "Lakes and mountains", component: AlabamaLakesPlate },
+      { id: "sweet-home", name: "Sweet Home Alabama · Gulf Coast", component: AlabamaSweetHomePlate },
+    ],
+  },
   AK: {
     name: "Alaska",
     component: AlaskaPlate,
@@ -244,6 +335,12 @@ export const PLATES = {
       { id: "freedom", name: "Military Support · Freedom", component: ArizonaFreedomPlate },
       { id: "first-responder", name: "First Responder", component: ArizonaFirstResponderPlate },
       { id: "veterans", name: "Veterans", component: ArizonaVeteransPlate },
+      { id: "arizona-state", name: "Arizona State University", component: ArizonaStateUniversityPlate },
+      { id: "diamondbacks", name: "Arizona Diamondbacks", component: ArizonaDiamondbacksPlate },
+      { id: "pet-friendly", name: "Pet Friendly", component: ArizonaPetFriendlyPlate },
+      { id: "cardinals", name: "Arizona Cardinals", component: ArizonaCardinalsPlate },
+      { id: "education", name: "Arizona Education", component: ArizonaEducationPlate },
+      { id: "in-god-we-trust", name: "In God We Trust", component: ArizonaInGodWeTrustPlate },
     ],
   },
   AR: { name: "Arkansas", component: ArkansasPlate },
@@ -299,6 +396,7 @@ export const PLATES = {
       { id: "covered-bridge", name: "Covered bridge", component: IndianaPlate },
       { id: "in-god-we-trust", name: "In God We Trust", component: IndianaInGodWeTrustPlate },
       { id: "blackout", name: "Blackout", component: IndianaBlackoutPlate },
+      { id: "bicentennial", name: "Indiana Bicentennial", component: IndianaBicentennialPlate },
     ],
   },
   IA: {
@@ -307,6 +405,7 @@ export const PLATES = {
     variants: [
       { id: "skyline-and-fields", name: "Skyline and fields", component: IowaPlate },
       { id: "blackout", name: "Blackout", component: IowaBlackoutPlate },
+      { id: "skyline", name: "Country and city skyline", component: IowaSkylinePlate },
     ],
   },
   KS: {
@@ -323,6 +422,7 @@ export const PLATES = {
     variants: [
       { id: "bluegrass-state", name: "Bluegrass State", component: KentuckyPlate },
       { id: "in-god-we-trust", name: "In God We Trust", component: KentuckyInGodWeTrustPlate },
+      { id: "unbridled-spirit", name: "Unbridled Spirit", component: KentuckyUnbridledSpiritPlate },
     ],
   },
   ME: {
@@ -355,8 +455,23 @@ export const PLATES = {
       { id: "pollinator", name: "Critical Habitat · Pollinator", component: MinnesotaPollinatorPlate },
     ],
   },
-  MS: { name: "Mississippi", component: MississippiPlate },
-  NE: { name: "Nebraska", component: NebraskaPlate },
+  MS: {
+    name: "Mississippi",
+    component: MississippiPlate,
+    variants: [
+      { id: "magnolia", name: "Magnolia", component: MississippiPlate },
+      { id: "gold-seal", name: "Gold state seal", component: MississippiGoldSealPlate },
+      { id: "guitar", name: "Blues guitar", component: MississippiGuitarPlate },
+    ],
+  },
+  NE: {
+    name: "Nebraska",
+    component: NebraskaPlate,
+    variants: [
+      { id: "genius", name: "Genius of Creative Energy", component: NebraskaPlate },
+      { id: "sower", name: "Sower · 1867–2017", component: NebraskaSowerPlate },
+    ],
+  },
   NH: {
     name: "New Hampshire",
     component: NewHampshirePlate,
@@ -383,7 +498,14 @@ export const PLATES = {
       { id: "national-and-state-motto", name: "National and State Motto", component: NorthCarolinaNationalMottoPlate },
     ],
   },
-  ND: { name: "North Dakota", component: NorthDakotaPlate },
+  ND: {
+    name: "North Dakota",
+    component: NorthDakotaPlate,
+    variants: [
+      { id: "legendary", name: "Legendary", component: NorthDakotaPlate },
+      { id: "discover-the-spirit", name: "Discover the Spirit", component: NorthDakotaDiscoverTheSpiritPlate },
+    ],
+  },
   OK: {
     name: "Oklahoma",
     component: OklahomaPlate,
@@ -402,6 +524,11 @@ export const PLATES = {
       { id: "pacific-wonderland", name: "Pacific Wonderland", component: OregonPacificWonderlandPlate },
       { id: "cultural-trust", name: "Cultural Trust", component: OregonCulturalTrustPlate },
       { id: "oregon-trail", name: "Oregon Trail", component: OregonTrailPlate },
+      { id: "wine-country", name: "Wine Country", component: OregonWineCountryPlate },
+      { id: "smokey-bear", name: "Keep Oregon Green · Smokey Bear", component: OregonSmokeyBearPlate },
+      { id: "zoo", name: "Oregon Zoo", component: OregonZooPlate },
+      { id: "watch-for-wildlife", name: "Watch for Wildlife", component: OregonWatchForWildlifePlate },
+      { id: "pollinators", name: "Pollinator Paradise", component: OregonPollinatorsPlate },
     ],
   },
   RI: {
@@ -418,9 +545,18 @@ export const PLATES = {
     variants: [
       { id: "revolutionary-war", name: "Revolutionary War", component: SouthCarolinaPlate },
       { id: "while-i-breathe-i-hope", name: "While I Breathe, I Hope", component: SouthCarolinaWhileIBreatheIHopePlate },
+      { id: "travel-sc", name: "Sunset · Travel2SC.com", component: SouthCarolinaTravelScPlate },
     ],
   },
-  SD: { name: "South Dakota", component: SouthDakotaPlate },
+  SD: {
+    name: "South Dakota",
+    component: SouthDakotaPlate,
+    variants: [
+      { id: "mount-rushmore", name: "Mount Rushmore", component: SouthDakotaPlate },
+      { id: "rushmore-gold", name: "Mount Rushmore · Gold", component: SouthDakotaRushmoreGoldPlate },
+      { id: "rushmore-blue", name: "Mount Rushmore · Blue", component: SouthDakotaRushmoreBluePlate },
+    ],
+  },
   TN: {
     name: "Tennessee",
     component: TennesseePlate,
@@ -428,6 +564,7 @@ export const PLATES = {
       { id: "travel-url", name: "Volunteer State · travel URL", component: TennesseePlate },
       { id: "in-god-we-trust", name: "In God We Trust", component: TennesseeInGodWeTrustPlate },
       { id: "blue-no-url", name: "Blue without travel URL", component: TennesseeBlueNoUrlPlate },
+      { id: "green-hills", name: "Green hills · Tennessee vacation", component: TennesseeGreenHillsPlate },
     ],
   },
   UT: {
@@ -438,6 +575,8 @@ export const PLATES = {
       { id: "skier", name: "Life Elevated Skier", component: UtahSkierPlate },
       { id: "in-god-we-trust", name: "In God We Trust", component: UtahInGodWeTrustPlate },
       { id: "historic-black-white", name: "Historic Black & White", component: UtahHistoricBlackWhitePlate },
+      { id: "centennial", name: "Centennial · Delicate Arch", component: UtahCentennialPlate },
+      { id: "greatest-snow", name: "Greatest Snow on Earth · Mountain", component: UtahGreatestSnowPlate },
     ],
   },
   VT: { name: "Vermont", component: VermontPlate },
@@ -452,6 +591,19 @@ export const PLATES = {
       { id: "in-god-we-trust", name: "In God We Trust", component: VirginiaInGodWeTrustPlate },
       { id: "great-seal", name: "Great Seal", component: VirginiaGreatSealPlate },
       { id: "disabled-veteran", name: "Disabled Veteran", component: VirginiaDisabledVeteranPlate },
+      { id: "scenic-autumn", name: "Scenic Autumn", component: VirginiaScenicAutumnPlate },
+      { id: "lighthouses", name: "Virginia Lighthouses", component: VirginiaLighthousesPlate },
+      { id: "chesapeake-bay", name: "Chesapeake Bay", component: VirginiaChesapeakeBayPlate },
+      { id: "shenandoah", name: "Shenandoah National Park", component: VirginiaShenandoahPlate },
+      { id: "protect-pollinators", name: "Protect Pollinators", component: VirginiaProtectPollinatorsPlate },
+      { id: "armed-forces", name: "Veteran · Armed Forces", component: VirginiaArmedForcesPlate },
+      { id: "animal-friendly", name: "Animal Friendly", component: VirginiaAnimalFriendlyPlate },
+      { id: "united-we-stand", name: "United We Stand", component: VirginiaUnitedWeStandPlate },
+      { id: "protect-sea-life", name: "Protect Sea Life", component: VirginiaProtectSeaLifePlate },
+      { id: "horse-enthusiast", name: "Horse Enthusiast", component: VirginiaHorseEnthusiastPlate },
+      { id: "butterfly-heritage", name: "Butterfly Heritage", component: VirginiaButterflyHeritagePlate },
+      { id: "marine-corps", name: "Marine Corps · Semper Fidelis", component: VirginiaMarineCorpsPlate },
+      { id: "wallops", name: "NASA Wallops Flight Facility", component: VirginiaWallopsPlate },
     ],
   },
   WA: {
@@ -462,6 +614,15 @@ export const PLATES = {
       { id: "orca", name: "Endangered Wildlife · Orca", component: WashingtonOrcaPlate },
       { id: "state-parks", name: "State Parks", component: WashingtonStateParksPlate },
       { id: "national-parks", name: "Preserve Our National Parks", component: WashingtonNationalParksPlate },
+      { id: "university-of-washington", name: "University of Washington", component: WashingtonUniversityPlate },
+      { id: "washington-state", name: "Washington State University", component: WashingtonWashingtonStatePlate },
+      { id: "western-washington", name: "Western Washington University", component: WashingtonWesternWashingtonPlate },
+      { id: "lighthouses", name: "Lighthouses", component: WashingtonLighthousesPlate },
+      { id: "pets", name: "Spay, Neuter and Adopt", component: WashingtonPetsPlate },
+      { id: "bald-eagle", name: "Wild on Washington · Bald Eagle", component: WashingtonBaldEaglePlate },
+      { id: "black-bear", name: "Washington’s Wildlife · Black Bear", component: WashingtonBlackBearPlate },
+      { id: "elk", name: "Washington’s Wildlife · Elk", component: WashingtonElkPlate },
+      { id: "music", name: "Music Matters", component: WashingtonMusicPlate },
     ],
   },
   WV: { name: "West Virginia", component: WestVirginiaPlate },
@@ -474,7 +635,15 @@ export const PLATES = {
       { id: "retro", name: "Retro", component: WisconsinRetroPlate },
     ],
   },
-  WY: { name: "Wyoming", component: WyomingPlate },
+  WY: {
+    name: "Wyoming",
+    component: WyomingPlate,
+    variants: [
+      { id: "flag", name: "Flag and bucking horse", component: WyomingPlate },
+      { id: "green-river-lakes", name: "Green River Lakes · Squaretop Mountain", component: WyomingGreenRiverLakesPlate },
+      { id: "tetons", name: "Teton Range", component: WyomingTetonsPlate },
+    ],
+  },
 
   CA: {
     name: "California",
@@ -486,6 +655,11 @@ export const PLATES = {
       { id: "yosemite", name: "Yosemite", component: CaliforniaYosemitePlate },
       { id: "lake-tahoe", name: "Lake Tahoe", component: CaliforniaLakeTahoePlate },
       { id: "kids", name: "Kids", component: CaliforniaKidsPlate },
+      { id: "blue", name: "Blue and gold", component: CaliforniaBluePlate },
+      { id: "golden-state", name: "The Golden State · Sunset", component: CaliforniaGoldenStatePlate },
+      { id: "block", name: "Block lettering", component: CaliforniaBlockPlate },
+      { id: "sesquicentennial", name: "Sesquicentennial · 150 Years", component: CaliforniaSesquicentennialPlate },
+      { id: "script", name: "Script without URL", component: CaliforniaScriptPlate },
     ],
   },
   FL: {
@@ -505,6 +679,18 @@ export const PLATES = {
       { id: "florida-state", name: "Florida State University", component: FloridaStatePlate },
       { id: "tampa-bay-buccaneers", name: "Tampa Bay Buccaneers", component: FloridaTampaBayBuccaneersPlate },
       { id: "veterans", name: "Veterans of the US Armed Forces", component: FloridaVeteransPlate },
+      { id: "animal-friend", name: "Animal Friend", component: FloridaAnimalFriendPlate },
+      { id: "conserve-wildlife", name: "Conserve Wildlife", component: FloridaConserveWildlifePlate },
+      { id: "state-parks", name: "Explore Our State Parks", component: FloridaStateParksPlate },
+      { id: "go-fishing", name: "Go Fishing", component: FloridaGoFishingPlate },
+      { id: "florida-bay", name: "Florida Bay Forever", component: FloridaBayPlate },
+      { id: "springs", name: "Protect Florida Springs", component: FloridaSpringsPlate },
+      { id: "save-our-seas", name: "Save Our Seas", component: FloridaSaveOurSeasPlate },
+      { id: "panther", name: "Protect the Panther", component: FloridaPantherPlate },
+      { id: "wildflower", name: "State Wildflower", component: FloridaWildflowerPlate },
+      { id: "save-wild-florida", name: "Save Wild Florida", component: FloridaSaveWildFloridaPlate },
+      { id: "miami-dolphins", name: "Miami Dolphins", component: FloridaMiamiDolphinsPlate },
+      { id: "dont-tread-on-me", name: "Don’t Tread on Me", component: FloridaDontTreadOnMePlate },
     ],
   },
   GA: {
@@ -517,7 +703,14 @@ export const PLATES = {
     ],
   },
   IL: { name: "Illinois", component: IllinoisPlate },
-  LA: { name: "Louisiana", component: LouisianaPlate },
+  LA: {
+    name: "Louisiana",
+    component: LouisianaPlate,
+    variants: [
+      { id: "sportsmans-paradise", name: "Sportsman’s Paradise", component: LouisianaPlate },
+      { id: "bicentennial", name: "Louisiana Bicentennial", component: LouisianaBicentennialPlate },
+    ],
+  },
   MD: {
     name: "Maryland",
     component: MarylandPlate,
@@ -554,9 +747,24 @@ export const PLATES = {
       { id: "disabled-veteran", name: "Disabled Veteran", component: MichiganDisabledVeteranPlate },
       { id: "wildlife-habitat-elk", name: "Wildlife Habitat · Elk", component: MichiganWildlifeHabitatElkPlate },
       { id: "university-of-michigan-blue-band", name: "University of Michigan · Blue band", component: MichiganUniversityOfMichiganBlueBandPlate },
+      { id: "agricultural-heritage", name: "Agricultural Heritage", component: MichiganAgriculturalHeritagePlate },
+      { id: "breast-cancer", name: "Breast Cancer Awareness", component: MichiganBreastCancerPlate },
+      { id: "lions", name: "Detroit Lions", component: MichiganLionsPlate },
+      { id: "tigers", name: "Detroit Tigers", component: MichiganTigersPlate },
+      { id: "donate-life", name: "Donate Life", component: MichiganDonateLifePlate },
+      { id: "lighthouses", name: "Lighthouse Preservation", component: MichiganLighthousesPlate },
+      { id: "patriotic", name: "Patriotic · Proud to Be an American", component: MichiganPatrioticPlate },
+      { id: "water-quality", name: "Water Quality · Protecting Our Waters", component: MichiganWaterQualityPlate },
     ],
   },
-  MO: { name: "Missouri", component: MissouriPlate },
+  MO: {
+    name: "Missouri",
+    component: MissouriPlate,
+    variants: [
+      { id: "bicentennial", name: "Bicentennial", component: MissouriPlate },
+      { id: "bluebird", name: "Bluebird · Show Me State", component: MissouriBluebirdPlate },
+    ],
+  },
   MT: {
     name: "Montana",
     component: MontanaPlate,
@@ -576,6 +784,7 @@ export const PLATES = {
       { id: "shore-to-please", name: "Shore to Please", component: NewJerseyShoreToPleasePlate },
       { id: "animal-friendly", name: "Animal Friendly", component: NewJerseyAnimalFriendlyPlate },
       { id: "liberty-state-park", name: "Liberty State Park", component: NewJerseyLibertyStateParkPlate },
+      { id: "blue", name: "Blue and buff", component: NewJerseyBluePlate },
     ],
   },
   NV: {
@@ -586,6 +795,8 @@ export const PLATES = {
       { id: "lake-tahoe", name: "Lake Tahoe", component: NevadaLakeTahoePlate },
       { id: "conserve-wildlife", name: "Conserve Wildlife", component: NevadaConserveWildlifePlate },
       { id: "golden-knights", name: "Vegas Golden Knights", component: NevadaGoldenKnightsPlate },
+      { id: "silver-state", name: "The Silver State", component: NevadaSilverStatePlate },
+      { id: "blue", name: "Blue and gold · County", component: NevadaBluePlate },
     ],
   },
   NY: {
@@ -612,6 +823,7 @@ export const PLATES = {
     variants: [
       { id: "visitpa", name: "visitPA.com", component: PennsylvaniaPlate },
       { id: "let-freedom-ring", name: "Let Freedom Ring", component: PennsylvaniaLetFreedomRingPlate },
+      { id: "state-pa-us", name: "Gradient · State website", component: PennsylvaniaStatePaUsPlate },
     ],
   },
   TX: {
@@ -622,6 +834,8 @@ export const PLATES = {
       { id: "classic-black", name: "Classic Black", component: TexasClassicBlackPlate },
       { id: "classic-black-silver", name: "Classic Black Silver", component: TexasClassicBlackSilverPlate },
       { id: "black-white-premium", name: "Black & White Premium Embossed", component: TexasBlackWhitePremiumPlate },
+      { id: "lone-star", name: "Lone Star Texas", component: TexasLoneStarPlate },
+      { id: "panoramic", name: "Panoramic Texas", component: TexasPanoramicPlate },
     ],
   },
   "CA-AB": { name: "Alberta", component: AlbertaPlate },

@@ -4297,5 +4297,1919 @@
     "sourceSha256": "90713750e65d0a7ece3026c6483adc6ccf27cdac6e68757107d74bce39e97cb9",
     "credit": "Plate Shack, issued Michigan plate photograph",
     "page": "https://www.plateshack.com/y2k/Michigan4/michigan4.html"
+  },
+  "AL-LAKES": {
+    "source": "https://www.plateshack.com/y2k/Alabama3/al2019.jpg",
+    "image": {
+      "w": 600,
+      "h": 300
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 600,
+      "h": 300
+    },
+    "src": "/plate-references/originals/al-lakes.jpg",
+    "sha256": "d6ecdc58477308a0c871b7a8721af51cd9b113e074fb35f131d2de71d74f06c2",
+    "sourceSha256": "eab40b3b9ab308a9ae12b698796a6d41b49adecbb243af62841f32e24ecf28f7",
+    "credit": "Plate Shack, issued Alabama plate photograph",
+    "page": "https://www.plateshack.com/y2k/Alabama3/alabama3.html"
+  },
+  "AL-SWEET-HOME": {
+    "source": "https://www.plateshack.com/y2k/Alabama3/al2013.jpg",
+    "image": {
+      "w": 1200,
+      "h": 595
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 595
+    },
+    "src": "/plate-references/originals/al-sweet-home.jpg",
+    "sha256": "ac739e92282d03409fe64bf46ba429fe24679b51d351698682f47e219d5904d7",
+    "sourceSha256": "a64bed80c4d38a3be9eb440775256b9a148f769a2769c4861d3623f4cadd4c98",
+    "credit": "Plate Shack, issued Alabama plate photograph",
+    "page": "https://www.plateshack.com/y2k/Alabama3/alabama3.html"
+  },
+  "IA-SKYLINE": {
+    "source": "https://www.plateshack.com/y2k/Iowa2/ia2016.jpg",
+    "image": {
+      "w": 1200,
+      "h": 600
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 600
+    },
+    "src": "/plate-references/originals/ia-skyline.jpg",
+    "sha256": "d3b8ec11026c868ecd891dbf4917f9c5907267acd9e0b5c0f7cd214440d6e300",
+    "sourceSha256": "a79d14d040b9a5fe98f18792ddaf53f586f5b110cd3bac08743a520664da5c0b",
+    "credit": "Plate Shack, issued Iowa plate photograph",
+    "page": "https://www.plateshack.com/y2k/Iowa2/iowa2.html"
+  },
+  "IN-BICENTENNIAL": {
+    "source": "https://www.plateshack.com/y2k/Indiana4/in2018oldbase.jpg",
+    "image": {
+      "w": 1200,
+      "h": 604
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 604
+    },
+    "src": "/plate-references/originals/in-bicentennial.jpg",
+    "sha256": "516232b72737e96b55fb0006a04fd036350ec86234edcff3a2aafb39850da0cb",
+    "sourceSha256": "11bcb25f3b98216670af955edfdad9840cb444faa63b9c0c549b006831b083a2",
+    "credit": "Plate Shack, issued Indiana plate photograph",
+    "page": "https://www.plateshack.com/y2k/Indiana4/indiana4.html"
+  },
+  "KY-UNBRIDLED-SPIRIT": {
+    "source": "https://www.plateshack.com/y2k/Kentucky3/ky2017.jpg",
+    "image": {
+      "w": 1200,
+      "h": 602
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 602
+    },
+    "src": "/plate-references/originals/ky-unbridled-spirit.jpg",
+    "sha256": "fa85b2db6d8f90425fa97d1989bb61e07b3992b99e1e4d7d132d37bfef3e04d5",
+    "sourceSha256": "41a9e77e5a64fdcc80c136409cf2546bab6abd3b0169d378c29142365d9452ac",
+    "credit": "Plate Shack, issued Kentucky plate photograph",
+    "page": "https://www.plateshack.com/y2k/Kentucky3/ky3y2k.html"
+  },
+  "MO-BLUEBIRD": {
+    "source": "https://www.plateshack.com/y2k/Missouri2/mo2016.jpg",
+    "image": {
+      "w": 1200,
+      "h": 601
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 601
+    },
+    "src": "/plate-references/originals/mo-bluebird.jpg",
+    "sha256": "88b4d24ef9edad03e10fdb81c2551a1a09ed529f85f59e8d4d24ed2a8758eebb",
+    "sourceSha256": "9a51b9b238280fe518e11cae8e68067335d84f5a14ad6d4e651a6c8342eb0611",
+    "credit": "Plate Shack, issued Missouri plate photograph",
+    "page": "https://www.plateshack.com/y2k/Missouri2/mo2y2k.html"
+  },
+  "MS-GOLD-SEAL": {
+    "source": "https://www.plateshack.com/y2k/Mississippi4/ms2020.jpg",
+    "image": {
+      "w": 1200,
+      "h": 603
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 603
+    },
+    "src": "/plate-references/originals/ms-gold-seal.jpg",
+    "sha256": "15b5cf930ed80fd667ad2b837472e483e489168caf86f6690c2f440be05861f0",
+    "sourceSha256": "c36d6e564bbca100100ec5bf45e772a4e576f8c33c16dd9448c93edf82db2ddb",
+    "credit": "Plate Shack, issued Mississippi plate photograph",
+    "page": "https://www.plateshack.com/y2k/Mississippi4/mississippi4.html"
+  },
+  "MS-GUITAR": {
+    "source": "https://www.plateshack.com/y2k/Mississippi4/ms2015.jpg",
+    "image": {
+      "w": 1200,
+      "h": 603
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 603
+    },
+    "src": "/plate-references/originals/ms-guitar.jpg",
+    "sha256": "93b1dcaed64cba66d9827abc7f0a5b61d5936d3036ddccc2eaec6fed16ac2dc5",
+    "sourceSha256": "d41ffda874f850c0af4f6020e3e5ed756d85da3be7ab55d586b85c806962f266",
+    "credit": "Plate Shack, issued Mississippi plate photograph",
+    "page": "https://www.plateshack.com/y2k/Mississippi4/mississippi4.html"
+  },
+  "ND-DISCOVER-THE-SPIRIT": {
+    "source": "https://www.plateshack.com/y2k/North_Dakota2/nd2014.jpg",
+    "image": {
+      "w": 1200,
+      "h": 600
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 600
+    },
+    "src": "/plate-references/originals/nd-discover-the-spirit.jpg",
+    "sha256": "bb83c83b9d27685d8849f4543d17ab5b6beaf6c7de31637f6e6f7e0167b1defd",
+    "sourceSha256": "e6a5de69f7a48f0f39521af3860bb258fc3df6eaabc8b57c1611aed11b109ff9",
+    "credit": "Plate Shack, issued North Dakota plate photograph",
+    "page": "https://www.plateshack.com/y2k/North_Dakota2/nd2y2k.html"
+  },
+  "NE-SOWER": {
+    "source": "https://www.plateshack.com/y2k/Nebraska2/ne2021.jpg",
+    "image": {
+      "w": 1200,
+      "h": 600
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 600
+    },
+    "src": "/plate-references/originals/ne-sower.jpg",
+    "sha256": "a2e35aa39f2b2b2312cb665eb045303351046ba2a200165226cb990a89390f5b",
+    "sourceSha256": "1b186e9e7c90cc16e740fadbabeb94730695c9e478f3d58bd42dd52ac46d2176",
+    "credit": "Plate Shack, issued Nebraska plate photograph",
+    "page": "https://www.plateshack.com/y2k/Nebraska2/neb2y2k.html"
+  },
+  "NV-SILVER-STATE": {
+    "source": "https://www.plateshack.com/y2k/Nevada3/nv2016.jpg",
+    "image": {
+      "w": 878,
+      "h": 439
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 878,
+      "h": 439
+    },
+    "src": "/plate-references/originals/nv-silver-state.jpg",
+    "sha256": "fd51d932b78ba6b920ec5b8924ff99879b52f6c68d9c734489cc6b380db0cfd3",
+    "sourceSha256": "d6c96991fde942bddaa93ec846dbf52cb4d1d2f9d13c79bcf899aa97c6b9483a",
+    "credit": "Plate Shack, issued Nevada plate photograph",
+    "page": "https://www.plateshack.com/y2k/Nevada3/nevada3.html"
+  },
+  "SC-TRAVEL-SC": {
+    "source": "https://www.plateshack.com/y2k/South_Carolina4/sc2019oldbase.jpg",
+    "image": {
+      "w": 1200,
+      "h": 602
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 602
+    },
+    "src": "/plate-references/originals/sc-travel-sc.jpg",
+    "sha256": "9143bb0fa6b2e88b6a57c8a84475e27fcb202a337bdc933bf0fef39332a7940a",
+    "sourceSha256": "47b36bf26a350bab81d221c155e5f50cfab1f1a0b1975954942f9556397043d9",
+    "credit": "Plate Shack, issued South Carolina plate photograph",
+    "page": "https://www.plateshack.com/y2k/South_Carolina4/sc4y2k.html"
+  },
+  "SD-RUSHMORE-GOLD": {
+    "source": "https://www.plateshack.com/y2k/South_Dakota2/sd2022.jpg",
+    "image": {
+      "w": 1200,
+      "h": 603
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 603
+    },
+    "src": "/plate-references/originals/sd-rushmore-gold.jpg",
+    "sha256": "f3cbc4905e4f2782eaa59f624c18900b1ed7a2c4d224d361061d65e6af5e5992",
+    "sourceSha256": "708a9e3717a89225236233caf154381ad3749f7f6509c7cafa493860d04cfe99",
+    "credit": "Plate Shack, issued South Dakota plate photograph",
+    "page": "https://www.plateshack.com/y2k/South_Dakota2/sdaky2k2.html"
+  },
+  "SD-RUSHMORE-BLUE": {
+    "source": "https://www.plateshack.com/y2k/South_Dakota2/sd2014.jpg",
+    "image": {
+      "w": 1200,
+      "h": 600
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 600
+    },
+    "src": "/plate-references/originals/sd-rushmore-blue.jpg",
+    "sha256": "1713506cf7e0cffef7b3c46c97e1a445be204eead99b22a4030586a28c2bdd85",
+    "sourceSha256": "804f74367d5ab54ef36fd1937863f61155cd86b2876819817761dfdb274492c1",
+    "credit": "Plate Shack, issued South Dakota plate photograph",
+    "page": "https://www.plateshack.com/y2k/South_Dakota2/sdaky2k2.html"
+  },
+  "TN-GREEN-HILLS": {
+    "source": "https://www.plateshack.com/y2k/Tennessee3/tn2021.jpg",
+    "image": {
+      "w": 1200,
+      "h": 596
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 596
+    },
+    "src": "/plate-references/originals/tn-green-hills.jpg",
+    "sha256": "f31d4e4befb5c7d329477729afb8e0c74cb5c08c0d19b82228c4d7a617d86b69",
+    "sourceSha256": "b8f1bdad688b903a1c22ff65c4cf9513820c6e4810f47bd659e2429f29e153cd",
+    "credit": "Plate Shack, issued Tennessee plate photograph",
+    "page": "https://www.plateshack.com/y2k/Tennessee3/tenn3.html"
+  },
+  "UT-CENTENNIAL": {
+    "source": "https://www.plateshack.com/y2k/Utah2/ut2016oldarches.jpg",
+    "image": {
+      "w": 1200,
+      "h": 604
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 604
+    },
+    "src": "/plate-references/originals/ut-centennial.jpg",
+    "sha256": "11b6db54b93b07efafa85eb568615a88080c8853f01f222de80e99388c6bc684",
+    "sourceSha256": "facbfb5810aec5a1da26bb4f5daf0966e6d511a260fc6c83a34300ffe4508e27",
+    "credit": "Plate Shack, issued Utah plate photograph",
+    "page": "https://www.plateshack.com/y2k/Utah2/ut2y2k.html"
+  },
+  "UT-GREATEST-SNOW": {
+    "source": "https://www.plateshack.com/y2k/Utah2/ut2015greatestsnow.jpg",
+    "image": {
+      "w": 1200,
+      "h": 600
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 600
+    },
+    "src": "/plate-references/originals/ut-greatest-snow.jpg",
+    "sha256": "fdb9723242e43f8445fa4da16e8841db2262806d7666da238f1e5cf4159e1991",
+    "sourceSha256": "48bfb80cef0cf7e04d13452fb80ccfb504ef2dc29df4642620d81a017961c492",
+    "credit": "Plate Shack, issued Utah plate photograph",
+    "page": "https://www.plateshack.com/y2k/Utah2/ut2y2k.html"
+  },
+  "WY-GREEN-RIVER-LAKES": {
+    "source": "https://www.plateshack.com/y2k/Wyoming2/wy2023.jpg",
+    "image": {
+      "w": 1200,
+      "h": 605
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 605
+    },
+    "src": "/plate-references/originals/wy-green-river-lakes.jpg",
+    "sha256": "5649cc5ee34575f3295c6460ed4f6822af6f786e6aec77cbfa3555eaea907b75",
+    "sourceSha256": "a347a19c06f72af917d213f7c81404fbd75f73a0b40dbd3948430fb6a0f8646e",
+    "credit": "Plate Shack, issued Wyoming plate photograph",
+    "page": "https://www.plateshack.com/y2k/Wyoming2/wyoming2.html"
+  },
+  "WY-TETONS": {
+    "source": "https://www.plateshack.com/y2k/Wyoming2/wy2016.jpg",
+    "image": {
+      "w": 1200,
+      "h": 601
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 601
+    },
+    "src": "/plate-references/originals/wy-tetons.jpg",
+    "sha256": "28c04f89bd30bcac27bfe791b6e98872840ec7d658da58a6671a4724de797556",
+    "sourceSha256": "049251fd548b5d1b89bb53a22ef1ea9309d7e2d4622eefde969e8757291da002",
+    "credit": "Plate Shack, issued Wyoming plate photograph",
+    "page": "https://www.plateshack.com/y2k/Wyoming2/wyoming2.html"
+  },
+  "NJ-BLUE": {
+    "source": "https://www.plateshack.com/y2k/New_Jersey4/nj2005onoldbase.jpg",
+    "image": {
+      "w": 1200,
+      "h": 604
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 604
+    },
+    "src": "/plate-references/originals/nj-blue.jpg",
+    "sha256": "54ef31aa06e5575c3b7aef1e8ff0cfa41c3f0bddf9019d7c06da1ff3b72909fc",
+    "sourceSha256": "1fa249a749d4c275fcb65bd40d51c766b9571dfa9ec611bfb26ea2d1e5402536",
+    "credit": "Plate Shack, issued New Jersey plate photograph (handwritten annotations omitted)",
+    "page": "https://www.plateshack.com/y2k/New_Jersey4/nj4.html"
+  },
+  "CA-BLUE": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/1/13/1981_California_license_plate_002_ZZZ.jpg",
+    "image": {
+      "w": 500,
+      "h": 250
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 500,
+      "h": 250
+    },
+    "src": "/plate-references/originals/ca-blue.jpg",
+    "sha256": "28c0d66f85b94f57c7155ef7f61dd2dc9ff321814baf583a19f486ffed9fa008",
+    "sourceSha256": "2e3de319b02489081a8efb392c95f723cf3826cffff739372f763e302dc219a7",
+    "credit": "Wikimedia Commons, 1981 California license plate 002 ZZZ.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:1981_California_license_plate_002_ZZZ.jpg"
+  },
+  "CA-GOLDEN-STATE": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/c/cb/California_Golden_State_license_plate_1982-1987_2GAT123.png",
+    "image": {
+      "w": 300,
+      "h": 153
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 300,
+      "h": 153
+    },
+    "src": "/plate-references/originals/ca-golden-state.jpg",
+    "sha256": "97f001c172fc960b5fcdcbacd09e884e195549b645ef19303640db1c89d58063",
+    "sourceSha256": "65df43e0614fb3d276febf5566d9f275f1b0c55183a65dee477a95d81beb6a38",
+    "credit": "Wikimedia Commons, California Golden State license plate 1982-1987 2GAT123.png",
+    "page": "https://commons.wikimedia.org/wiki/File:California_Golden_State_license_plate_1982-1987_2GAT123.png"
+  },
+  "CA-BLOCK": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/f/f6/California_license_plate%2C_1990.png",
+    "image": {
+      "w": 498,
+      "h": 249
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 498,
+      "h": 249
+    },
+    "src": "/plate-references/originals/ca-block.jpg",
+    "sha256": "42f4a2977c9844d7fb14ef391d64994f4d5fe5d08c6566090e58dc729c22c745",
+    "sourceSha256": "fdabcc02aacfca036ba6828ee233c59ea58cb603bed62301d9a32b53f47a59a3",
+    "credit": "Wikimedia Commons, California license plate, 1990.png",
+    "page": "https://commons.wikimedia.org/wiki/File:California_license_plate%2C_1990.png"
+  },
+  "CA-SESQUICENTENNIAL": {
+    "stored": {
+      "w": 1260,
+      "h": 624
+    },
+    "source": "https://upload.wikimedia.org/wikipedia/commons/f/f7/California_Sesquicentennial_License_Plate.jpg",
+    "image": {
+      "w": 3176,
+      "h": 1572
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 3176,
+      "h": 1572
+    },
+    "src": "/plate-references/originals/ca-sesquicentennial.jpg",
+    "sha256": "e11259dfff48eaa0355a9afeee9f0d7c254e53306ec1988e91c9444887c248b4",
+    "sourceSha256": "67eb696a31ec18ca54da779dafcfe3fe107fd87a1863abe8a5cdd611f2cf2eb5",
+    "credit": "Wikimedia Commons, California Sesquicentennial License Plate.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:California_Sesquicentennial_License_Plate.jpg"
+  },
+  "CA-SCRIPT": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/6/62/2009_Californian_license_plate.jpg",
+    "image": {
+      "w": 992,
+      "h": 517
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 992,
+      "h": 517
+    },
+    "src": "/plate-references/originals/ca-script.jpg",
+    "sha256": "d549b33713b4e4dabfcdcbe79c92073c7b1040052dc5e3b724f15d30603bb981",
+    "sourceSha256": "afb4e18c40e3ee439743bcafdf941718e93cec29ef540a0bcbe9b8e7d59a8d1a",
+    "credit": "Wikimedia Commons, 2009 Californian license plate.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2009_Californian_license_plate.jpg"
+  },
+  "NV-BLUE": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/5/5a/1984_Nevada_License_plate_Clark_County.png",
+    "image": {
+      "w": 570,
+      "h": 285
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 570,
+      "h": 285
+    },
+    "src": "/plate-references/originals/nv-blue.jpg",
+    "sha256": "568c025a72b30e8e1382988cbaab6e17429806f1fbcd71529e9a7db0849555cb",
+    "sourceSha256": "31e5e0924a231431e1f894054f445e3cad0f85fa93eb37d2f39e23e580feed19",
+    "credit": "Wikimedia Commons, 1984 Nevada License plate Clark County.png",
+    "page": "https://commons.wikimedia.org/wiki/File:1984_Nevada_License_plate_Clark_County.png"
+  },
+  "PA-STATE-PA-US": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/9/92/Pennsylvanian_license_plate%2C_2000.jpg",
+    "image": {
+      "w": 400,
+      "h": 200
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 400,
+      "h": 200
+    },
+    "src": "/plate-references/originals/pa-state-pa-us.jpg",
+    "sha256": "133767f4cc655c7c6f81d7c291a6c075c34830aec8b2490edb00c22e6eaab2be",
+    "sourceSha256": "901194a5552ebaa00704b796bbebc37c74e49940b00de2107de78a89a85f8d77",
+    "credit": "Wikimedia Commons, Pennsylvanian license plate, 2000.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pennsylvanian_license_plate%2C_2000.jpg"
+  },
+  "TX-LONE-STAR": {
+    "source": "https://www.txdmv.gov/assets/img/license-plates/lone-star-texas.png",
+    "image": {
+      "w": 237,
+      "h": 118
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 237,
+      "h": 118
+    },
+    "src": "/plate-references/originals/tx-lone-star.jpg",
+    "sha256": "b483fe75598837f8e692baec3fcb35f241538aa378dab58d67a6743927d6ee9d",
+    "sourceSha256": "ee14ce059bc65b4be969789f1776a5150afb19044fe1bad0f1de8661b191c90c",
+    "credit": "Texas DMV, previous general issues",
+    "page": "https://www.txdmv.gov/motorists/license-plates"
+  },
+  "TX-PANORAMIC": {
+    "source": "https://www.txdmv.gov/assets/img/license-plates/panoramic-texas.png",
+    "image": {
+      "w": 234,
+      "h": 116
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 234,
+      "h": 116
+    },
+    "src": "/plate-references/originals/tx-panoramic.jpg",
+    "sha256": "5ef49e25297268c111bca72d9696a958fe241f66916e46f8dffa806c2c5fb17c",
+    "sourceSha256": "9c7f349c4508312e179e6ffffa9ab4c06f69ffb52d5c1b722a78f37bc9741d12",
+    "credit": "Texas DMV, previous general issues",
+    "page": "https://www.txdmv.gov/motorists/license-plates"
+  },
+  "LA-BICENTENNIAL": {
+    "source": "https://www.plateshack.com/y2k/Louisiana2/la2014.jpg",
+    "image": {
+      "w": 1200,
+      "h": 600
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 600
+    },
+    "src": "/plate-references/originals/la-bicentennial.jpg",
+    "sha256": "894a89a4b204b4c5f2a7c854765f5ca5e2d71c5ae3e963264cc6a524c23b826f",
+    "sourceSha256": "93d6fd10b1eb53e7ebeb7098ca975b27387fef5e3ff1588fe9c6637f5bdaeb03",
+    "credit": "Plate Shack, issued Louisiana plate photograph",
+    "page": "https://www.plateshack.com/y2k/Louisiana2/louisiana2.html"
+  },
+  "VA-SCENIC-AUTUMN": {
+    "source": "https://www.dmv.virginia.gov/sites/default/files/images/snaut.jpg",
+    "image": {
+      "w": 216,
+      "h": 144
+    },
+    "plate": {
+      "x": 14,
+      "y": 23,
+      "w": 186,
+      "h": 93
+    },
+    "src": "/plate-references/originals/va-scenic-autumn.jpg",
+    "sha256": "bc1285eff30357e7364a2e8e5f6668d12f01ade701afe782dbc567c5e9c453a1",
+    "sourceSha256": "3eabaa9b956008cbf901506b466d2aaeb789d4f043756d1e8aac9122701a5e0f",
+    "credit": "Virginia DMV, Scenic Autumn",
+    "page": "https://www.dmv.virginia.gov/vehicles/license-plates/search/scenic-autumn"
+  },
+  "VA-LIGHTHOUSES": {
+    "source": "https://www.dmv.virginia.gov/sites/default/files/images/lighthouse.gif",
+    "image": {
+      "w": 216,
+      "h": 144
+    },
+    "plate": {
+      "x": 13,
+      "y": 24,
+      "w": 190,
+      "h": 95
+    },
+    "src": "/plate-references/originals/va-lighthouses.jpg",
+    "sha256": "fc9493867db91f73de72b79c67854335e3b4d788f1d68bcbeff2e67f4c316bc5",
+    "sourceSha256": "9389fca9d06e60a48af8e5d9f2b9a5a35bda1fd88e14b5960c30bea028f1d896",
+    "credit": "Virginia DMV, Virginia Lighthouses",
+    "page": "https://www.dmv.virginia.gov/vehicles/license-plates/search/lighthouses-virginia"
+  },
+  "VA-CHESAPEAKE-BAY": {
+    "source": "https://www.dmv.virginia.gov/sites/default/files/images/cb.jpg",
+    "image": {
+      "w": 216,
+      "h": 144
+    },
+    "plate": {
+      "x": 12,
+      "y": 26,
+      "w": 188,
+      "h": 94
+    },
+    "src": "/plate-references/originals/va-chesapeake-bay.jpg",
+    "sha256": "0054d318aabc8b7bd018bb876e22a757d18b174a6c0d34a04c3e711cb78d0f66",
+    "sourceSha256": "749969d77414da448367d6ab768055f651e6c9b0663acce683b8c054bf8b5c13",
+    "credit": "Virginia DMV, Chesapeake Bay",
+    "page": "https://www.dmv.virginia.gov/vehicles/license-plates/search/chesapeake-bay"
+  },
+  "VA-SHENANDOAH": {
+    "source": "https://www.dmv.virginia.gov/sites/default/files/images/snpt.jpg",
+    "image": {
+      "w": 216,
+      "h": 144
+    },
+    "plate": {
+      "x": 13,
+      "y": 26,
+      "w": 191,
+      "h": 95
+    },
+    "src": "/plate-references/originals/va-shenandoah.jpg",
+    "sha256": "539395d5cb795cd4990f59c55026af2b905ce4ecbda816fe3d69a1936e6e831a",
+    "sourceSha256": "582531e98192bc48c0d33121ad48e2a966b219003f91fd3cff7214bc8ea35fa4",
+    "credit": "Virginia DMV, Shenandoah National Park",
+    "page": "https://www.dmv.virginia.gov/vehicles/license-plates/search/shenandoah-national-park"
+  },
+  "VA-PROTECT-POLLINATORS": {
+    "source": "https://www.dmv.virginia.gov/sites/default/files/images/pp.jpg",
+    "image": {
+      "w": 217,
+      "h": 113
+    },
+    "plate": {
+      "x": 3,
+      "y": 4,
+      "w": 211,
+      "h": 105
+    },
+    "src": "/plate-references/originals/va-protect-pollinators.jpg",
+    "sha256": "ba3c8919a7ab19011babf30d2528a3276de7c121b39deaccde989895be1f978a",
+    "sourceSha256": "1c58cf9060e99b4a598f48d400dab40ddbe083a738162a83acc7e73537d7e2d0",
+    "credit": "Virginia DMV, Protect Pollinators",
+    "page": "https://www.dmv.virginia.gov/vehicles/license-plates/search/protect-pollinators"
+  },
+  "VA-ARMED-FORCES": {
+    "source": "https://www.dmv.virginia.gov/sites/default/files/images/vte.jpg",
+    "image": {
+      "w": 216,
+      "h": 144
+    },
+    "plate": {
+      "x": 12,
+      "y": 24,
+      "w": 193,
+      "h": 96
+    },
+    "src": "/plate-references/originals/va-armed-forces.jpg",
+    "sha256": "122e96b512f74b98f2f45496105acc9cda1b03956e3fc1a752b15ea0bb317723",
+    "sourceSha256": "1b0d7b85f0b875d44d485961fb30af228e95a18d74340bbb41bf372f021a06f0",
+    "credit": "Virginia DMV, Veteran · Armed Forces",
+    "page": "https://www.dmv.virginia.gov/vehicles/license-plates/search/veteran-armed-forces"
+  },
+  "VA-ANIMAL-FRIENDLY": {
+    "source": "https://www.dmv.virginia.gov/sites/default/files/images/afs.jpg",
+    "image": {
+      "w": 216,
+      "h": 144
+    },
+    "plate": {
+      "x": 12,
+      "y": 23,
+      "w": 187,
+      "h": 94
+    },
+    "src": "/plate-references/originals/va-animal-friendly.jpg",
+    "sha256": "c23bb4023bf590978bf16c4461c1bc96474a92984c5f547b1448098f2fedf36f",
+    "sourceSha256": "9b1fb51c54c25228e57de2435cc6c24a1725f849d4911e1177d1187f3b6af957",
+    "credit": "Virginia DMV, Animal Friendly",
+    "page": "https://www.dmv.virginia.gov/vehicles/license-plates/search/animal-friendly"
+  },
+  "VA-UNITED-WE-STAND": {
+    "source": "https://www.dmv.virginia.gov/sites/default/files/images/uws.jpg",
+    "image": {
+      "w": 216,
+      "h": 144
+    },
+    "plate": {
+      "x": 14,
+      "y": 25,
+      "w": 188,
+      "h": 94
+    },
+    "src": "/plate-references/originals/va-united-we-stand.jpg",
+    "sha256": "258568b04230fe8244a02df8d8d5c363d5d5cba3d729b598af7bcb0f8cf1b5b2",
+    "sourceSha256": "d4cdea0b03c5bc65d1bb2d7bb2026ee759462e3ee0abc7b5e98f86611430bd97",
+    "credit": "Virginia DMV, United We Stand",
+    "page": "https://www.dmv.virginia.gov/vehicles/license-plates/search/united-we-stand"
+  },
+  "VA-PROTECT-SEA-LIFE": {
+    "source": "https://www.dmv.virginia.gov/sites/default/files/images/psl.jpg",
+    "image": {
+      "w": 217,
+      "h": 113
+    },
+    "plate": {
+      "x": 3,
+      "y": 4,
+      "w": 211,
+      "h": 105
+    },
+    "src": "/plate-references/originals/va-protect-sea-life.jpg",
+    "sha256": "37044bedf4d6a595fc98aec4216030e5582b3e929291f660fa5a01cb0a60272b",
+    "sourceSha256": "037f4474ada7226624419d4cd9d379b15c7388a30744844267686b07ddcbebad",
+    "credit": "Virginia DMV, Protect Sea Life",
+    "page": "https://www.dmv.virginia.gov/vehicles/license-plates/search/protect-sea-life"
+  },
+  "VA-HORSE-ENTHUSIAST": {
+    "source": "https://www.dmv.virginia.gov/sites/default/files/images/horse.jpg",
+    "image": {
+      "w": 216,
+      "h": 144
+    },
+    "plate": {
+      "x": 11,
+      "y": 23,
+      "w": 194,
+      "h": 95
+    },
+    "src": "/plate-references/originals/va-horse-enthusiast.jpg",
+    "sha256": "3044475b9571fe040e79c2c7f21020055d6d0006a560fac34b7927717cf2cd0e",
+    "sourceSha256": "fbae0247af8d91ef55b2352c17a9c8eef6d4690b05fa8d4f5f8eaa8bd15ba029",
+    "credit": "Virginia DMV, Horse Enthusiast",
+    "page": "https://www.dmv.virginia.gov/vehicles/license-plates/search/horse-enthusiasts"
+  },
+  "VA-BUTTERFLY-HERITAGE": {
+    "source": "https://www.dmv.virginia.gov/sites/default/files/images/fly.jpg",
+    "image": {
+      "w": 216,
+      "h": 144
+    },
+    "plate": {
+      "x": 13,
+      "y": 24,
+      "w": 186,
+      "h": 93
+    },
+    "src": "/plate-references/originals/va-butterfly-heritage.jpg",
+    "sha256": "783c7b6489392f80ad5309f9424566b57a4f84e121a26b373bf8cae75cb6aa90",
+    "sourceSha256": "0b826b769a4475699537573876dc5aeed2770b12a483af0a3872e7fd3d7bbda5",
+    "credit": "Virginia DMV, Butterfly Heritage",
+    "page": "https://www.dmv.virginia.gov/vehicles/license-plates/search/butterfly-heritage"
+  },
+  "VA-MARINE-CORPS": {
+    "source": "https://www.dmv.virginia.gov/sites/default/files/images/mcorp.gif",
+    "image": {
+      "w": 216,
+      "h": 144
+    },
+    "plate": {
+      "x": 12,
+      "y": 24,
+      "w": 193,
+      "h": 96
+    },
+    "src": "/plate-references/originals/va-marine-corps.jpg",
+    "sha256": "fe92e86aeca597dcc58a2ad0adc1e025832906b5a145b200cabe8e343cc7b2f5",
+    "sourceSha256": "d16fa58c5a66eb328e5e3a1d9d2c659af3b1c41b8582565053c9a4ad3521c3db",
+    "credit": "Virginia DMV, Marine Corps · Semper Fidelis",
+    "page": "https://www.dmv.virginia.gov/vehicles/license-plates/search/marine-corps-semper-fidelis"
+  },
+  "VA-WALLOPS": {
+    "source": "https://www.dmv.virginia.gov/sites/default/files/images/wff.jpg",
+    "image": {
+      "w": 217,
+      "h": 113
+    },
+    "plate": {
+      "x": 3,
+      "y": 4,
+      "w": 211,
+      "h": 105
+    },
+    "src": "/plate-references/originals/va-wallops.jpg",
+    "sha256": "36d30cbbe709f203ba2b6ad4aaca2306531e1d06387ff38371473ab6c9ef8987",
+    "sourceSha256": "c71a60c9f2cbdbe7cef1d6e7532df914be9bd89a78a33d368622f7ab3049a711",
+    "credit": "Virginia DMV, NASA Wallops Flight Facility",
+    "page": "https://www.dmv.virginia.gov/vehicles/license-plates/search/nasa-wallops-flight-facility"
+  },
+  "AZ-ARIZONA-STATE": {
+    "source": "https://raw.githubusercontent.com/jonkeegan/us-license-plates/main/plates/AZ/asu-new.jpg",
+    "image": {
+      "w": 220,
+      "h": 120
+    },
+    "plate": {
+      "x": 3,
+      "y": 5,
+      "w": 215,
+      "h": 110
+    },
+    "src": "/plate-references/originals/az-arizona-state.jpg",
+    "sha256": "4bae3dbaa1baddfff7b2a4c13cb1c421057e0cb6734fcb79851f90663ed1fe86",
+    "sourceSha256": "0bc371ff5d00d88d52fb41e82399966847c9e1f77bf278c5b4d094c950d8768d",
+    "credit": "Arizona sample via Jon Keegan’s US License Plates archive",
+    "page": "https://github.com/jonkeegan/us-license-plates/tree/main/plates/AZ"
+  },
+  "AZ-DIAMONDBACKS": {
+    "source": "https://raw.githubusercontent.com/jonkeegan/us-license-plates/main/plates/AZ/dbacks-license-plate.jpg",
+    "image": {
+      "w": 300,
+      "h": 145
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 300,
+      "h": 145
+    },
+    "src": "/plate-references/originals/az-diamondbacks.jpg",
+    "sha256": "ac13f725fcb127e9dcfafcb53787d34071665c327ce3cddb3cea3fad68775eda",
+    "sourceSha256": "e3631fb875dd64e145bf5d8207f2cbcdd2b2d76fbdffd8cfb52042b3922fd7e5",
+    "credit": "Arizona sample via Jon Keegan’s US License Plates archive",
+    "page": "https://github.com/jonkeegan/us-license-plates/tree/main/plates/AZ"
+  },
+  "AZ-PET-FRIENDLY": {
+    "source": "https://raw.githubusercontent.com/jonkeegan/us-license-plates/main/plates/AZ/license-plate-pet-friendly.jpg",
+    "image": {
+      "w": 300,
+      "h": 150
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 300,
+      "h": 150
+    },
+    "src": "/plate-references/originals/az-pet-friendly.jpg",
+    "sha256": "05e21182f872b72addbbac831f550f33261e931e6af16e27ca0cdec4ae80b180",
+    "sourceSha256": "7cace4b9a5d62e79a7d168a96b872fa2aacc76c2b1e1abe0cff23ccebef9c93e",
+    "credit": "Arizona sample via Jon Keegan’s US License Plates archive",
+    "page": "https://github.com/jonkeegan/us-license-plates/tree/main/plates/AZ"
+  },
+  "AZ-CARDINALS": {
+    "source": "https://raw.githubusercontent.com/jonkeegan/us-license-plates/main/plates/AZ/license-plate-arizona-cardinals.jpg",
+    "image": {
+      "w": 300,
+      "h": 150
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 300,
+      "h": 150
+    },
+    "src": "/plate-references/originals/az-cardinals.jpg",
+    "sha256": "c84d8b210b726872ae9a4c3ab15695f3c89b07793547014803623fbb7f1ae2ee",
+    "sourceSha256": "b384e18b4cfcfa4aa7c70e8e638fee326b3e061a2eed6aea2749681fe3a2a13c",
+    "credit": "Arizona sample via Jon Keegan’s US License Plates archive",
+    "page": "https://github.com/jonkeegan/us-license-plates/tree/main/plates/AZ"
+  },
+  "AZ-EDUCATION": {
+    "source": "https://raw.githubusercontent.com/jonkeegan/us-license-plates/main/plates/AZ/license-plate-arizona-education_0.jpg",
+    "image": {
+      "w": 300,
+      "h": 150
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 300,
+      "h": 150
+    },
+    "src": "/plate-references/originals/az-education.jpg",
+    "sha256": "c072de32ee590db6c7785a13ca64c71d5b4adc3f5d1e33ffe1a7564fdfd28926",
+    "sourceSha256": "fd27a96912cfdd1114dbf0c1ad9f26aeac8d49426831212c5efeeeb52c3dd638",
+    "credit": "Arizona sample via Jon Keegan’s US License Plates archive",
+    "page": "https://github.com/jonkeegan/us-license-plates/tree/main/plates/AZ"
+  },
+  "AZ-IN-GOD-WE-TRUST": {
+    "source": "https://raw.githubusercontent.com/jonkeegan/us-license-plates/main/plates/AZ/license-plate-in-god-we-trust.jpg",
+    "image": {
+      "w": 300,
+      "h": 147
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 300,
+      "h": 147
+    },
+    "src": "/plate-references/originals/az-in-god-we-trust.jpg",
+    "sha256": "2e9039ad4cac22b8eb0fd4e6beb59fca8dc39a6ffe861679993108f51ed461e4",
+    "sourceSha256": "5ce10981d5dceb811c76252db8a252c3685b39a66e25aa7a05d9408c6732462a",
+    "credit": "Arizona sample via Jon Keegan’s US License Plates archive",
+    "page": "https://github.com/jonkeegan/us-license-plates/tree/main/plates/AZ"
+  },
+  "MI-AGRICULTURAL-HERITAGE": {
+    "source": "https://raw.githubusercontent.com/jonkeegan/us-license-plates/main/plates/MI/SpecialCause_AgriculturalHeritage.jpg",
+    "image": {
+      "w": 500,
+      "h": 250
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 500,
+      "h": 250
+    },
+    "src": "/plate-references/originals/mi-agricultural-heritage.jpg",
+    "sha256": "fb5bc960695c4a11af2eaa6a6f9157bf3dfede40536c3b2eb9589294ce6f8675",
+    "sourceSha256": "4c6f00f7ebb8bc01fbaba80f0e1be9e9b4014c81f6480f9e627337032e2f4729",
+    "credit": "Michigan sample via Jon Keegan’s US License Plates archive",
+    "page": "https://github.com/jonkeegan/us-license-plates/tree/main/plates/MI"
+  },
+  "MI-BREAST-CANCER": {
+    "source": "https://raw.githubusercontent.com/jonkeegan/us-license-plates/main/plates/MI/SpecialCause_BreastCancerAwareness.jpg",
+    "image": {
+      "w": 500,
+      "h": 250
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 500,
+      "h": 250
+    },
+    "src": "/plate-references/originals/mi-breast-cancer.jpg",
+    "sha256": "071efab3762c230957e04d6caecc6147a8a65279b36384a30f8c99a57fdbca71",
+    "sourceSha256": "fb007defab11e4ef17c65b37ce830f218a3491f96b5f9bac5805ff5cf138583b",
+    "credit": "Michigan sample via Jon Keegan’s US License Plates archive",
+    "page": "https://github.com/jonkeegan/us-license-plates/tree/main/plates/MI"
+  },
+  "MI-LIONS": {
+    "source": "https://raw.githubusercontent.com/jonkeegan/us-license-plates/main/plates/MI/SpecialCause_DetroitLions.jpg",
+    "image": {
+      "w": 500,
+      "h": 250
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 500,
+      "h": 250
+    },
+    "src": "/plate-references/originals/mi-lions.jpg",
+    "sha256": "cc1229e2fd5498ff1cb25bfd1bec106d8ddafe1bed765793ead59649b21fdbc4",
+    "sourceSha256": "53f64df74d8ed75fe1eb8ad90c5aa540a69ccf1ce20c6539a9c5e20297321966",
+    "credit": "Michigan sample via Jon Keegan’s US License Plates archive",
+    "page": "https://github.com/jonkeegan/us-license-plates/tree/main/plates/MI"
+  },
+  "MI-TIGERS": {
+    "source": "https://raw.githubusercontent.com/jonkeegan/us-license-plates/main/plates/MI/SpecialCause_DetroitTigers.jpg",
+    "image": {
+      "w": 500,
+      "h": 250
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 500,
+      "h": 250
+    },
+    "src": "/plate-references/originals/mi-tigers.jpg",
+    "sha256": "ec8ba5f2e9d185fef6e6d45b1b6dff84e7648483a4ccae425836e20385ee05bf",
+    "sourceSha256": "960f3ac63e9207323140434ca591233a481b319ecc6aba26954e31d473510829",
+    "credit": "Michigan sample via Jon Keegan’s US License Plates archive",
+    "page": "https://github.com/jonkeegan/us-license-plates/tree/main/plates/MI"
+  },
+  "MI-DONATE-LIFE": {
+    "source": "https://raw.githubusercontent.com/jonkeegan/us-license-plates/main/plates/MI/SpecialCause_DonateLife.jpg",
+    "image": {
+      "w": 500,
+      "h": 250
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 500,
+      "h": 250
+    },
+    "src": "/plate-references/originals/mi-donate-life.jpg",
+    "sha256": "181bfe4aa5f377e8ed55e2113edfc11a11905f85901f048497423ec42b46bf11",
+    "sourceSha256": "4f23ca703bed024f47f569aa83b72fac5174ce68dee5393a40dae9770694ae52",
+    "credit": "Michigan sample via Jon Keegan’s US License Plates archive",
+    "page": "https://github.com/jonkeegan/us-license-plates/tree/main/plates/MI"
+  },
+  "MI-LIGHTHOUSES": {
+    "source": "https://raw.githubusercontent.com/jonkeegan/us-license-plates/main/plates/MI/SpecialCause_LighthousePreservation.jpg",
+    "image": {
+      "w": 500,
+      "h": 250
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 500,
+      "h": 250
+    },
+    "src": "/plate-references/originals/mi-lighthouses.jpg",
+    "sha256": "56891660e0febb3011886075ca21452c98ca074628eaebc85d9fab15a96dda9c",
+    "sourceSha256": "5842e481d59b7b609b1b9281d53c7fb1b21af810bb7d8599e9b4f1ce072ef3ce",
+    "credit": "Michigan sample via Jon Keegan’s US License Plates archive",
+    "page": "https://github.com/jonkeegan/us-license-plates/tree/main/plates/MI"
+  },
+  "MI-PATRIOTIC": {
+    "source": "https://raw.githubusercontent.com/jonkeegan/us-license-plates/main/plates/MI/SpecialCause_Patriotic.jpg",
+    "image": {
+      "w": 500,
+      "h": 250
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 500,
+      "h": 250
+    },
+    "src": "/plate-references/originals/mi-patriotic.jpg",
+    "sha256": "cdc056229a5f48a7953972167b281bf929c9716ea8dd73ef714db9c6753ff7bf",
+    "sourceSha256": "8fadbeda595544f5c77282cd8a8d8285ae93c6ae92bf2a9057ebdd2081b74341",
+    "credit": "Michigan sample via Jon Keegan’s US License Plates archive",
+    "page": "https://github.com/jonkeegan/us-license-plates/tree/main/plates/MI"
+  },
+  "MI-WATER-QUALITY": {
+    "source": "https://raw.githubusercontent.com/jonkeegan/us-license-plates/main/plates/MI/SpecialCause_WaterQuality.jpg",
+    "image": {
+      "w": 500,
+      "h": 250
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 500,
+      "h": 250
+    },
+    "src": "/plate-references/originals/mi-water-quality.jpg",
+    "sha256": "9928c6dec345cb2aba1c481e85d961760d6b408f1030e3048f0510077406f20f",
+    "sourceSha256": "dc53ce7d768b7a13c986e84925f49c5b665af89ccec545c2fcf25a846c0bbe05",
+    "credit": "Michigan sample via Jon Keegan’s US License Plates archive",
+    "page": "https://github.com/jonkeegan/us-license-plates/tree/main/plates/MI"
+  },
+  "OR-WINE-COUNTRY": {
+    "source": "/plate-references/originals/or-wine-country.jpg",
+    "image": {
+      "w": 404,
+      "h": 203
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 404,
+      "h": 203
+    },
+    "src": "/plate-references/originals/or-wine-country.jpg",
+    "sha256": "6acf60f39ea51fdad571200e28c65fbf6ff9f28e96b44b8c2be8003afa54440f",
+    "sourceSha256": "56ccdbf8dbbcd39c2803308f255e7374998c1ab418893da8b3577ff2098bdd50",
+    "credit": "Oregon DMV, license plate manual",
+    "page": "https://www.oregon.gov/ODOT/Forms/DMV/6726.pdf#page=1",
+    "preparation": {
+      "source": "https://www.oregon.gov/ODOT/Forms/DMV/6726.pdf",
+      "page": 1,
+      "extractedImage": {
+        "w": 404,
+        "h": 203,
+        "sha256": "28fef3186004f4b2a864892694932cee69a14cbc322147dc5f0f5871295151ce",
+        "index": 2
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 404,
+        "height": 203
+      }
+    }
+  },
+  "OR-SMOKEY-BEAR": {
+    "source": "/plate-references/originals/or-smokey-bear.jpg",
+    "image": {
+      "w": 404,
+      "h": 202
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 404,
+      "h": 202
+    },
+    "src": "/plate-references/originals/or-smokey-bear.jpg",
+    "sha256": "e2db279731f5efbcd79078784952244a38ad3b6573bda41b963f2027823afb80",
+    "sourceSha256": "56ccdbf8dbbcd39c2803308f255e7374998c1ab418893da8b3577ff2098bdd50",
+    "credit": "Oregon DMV, license plate manual",
+    "page": "https://www.oregon.gov/ODOT/Forms/DMV/6726.pdf#page=1",
+    "preparation": {
+      "source": "https://www.oregon.gov/ODOT/Forms/DMV/6726.pdf",
+      "page": 1,
+      "extractedImage": {
+        "w": 404,
+        "h": 202,
+        "sha256": "298a522f86fd4a84838651daafb85628fda398bf49db8c0fbc30b0bbb2cd891c",
+        "index": 4
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 404,
+        "height": 202
+      }
+    }
+  },
+  "OR-ZOO": {
+    "source": "/plate-references/originals/or-zoo.jpg",
+    "image": {
+      "w": 408,
+      "h": 204
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 408,
+      "h": 204
+    },
+    "src": "/plate-references/originals/or-zoo.jpg",
+    "sha256": "32104dd15fdcb50975b98d33beba8e43210d46077decb7a117ea1848ff249eab",
+    "sourceSha256": "56ccdbf8dbbcd39c2803308f255e7374998c1ab418893da8b3577ff2098bdd50",
+    "credit": "Oregon DMV, license plate manual",
+    "page": "https://www.oregon.gov/ODOT/Forms/DMV/6726.pdf#page=1",
+    "preparation": {
+      "source": "https://www.oregon.gov/ODOT/Forms/DMV/6726.pdf",
+      "page": 1,
+      "extractedImage": {
+        "w": 408,
+        "h": 204,
+        "sha256": "2afc2e448b4872a383568d302bdf41db886fcc28f60fb9db6f3434d424bc4f81",
+        "index": 85
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 408,
+        "height": 204
+      }
+    }
+  },
+  "OR-WATCH-FOR-WILDLIFE": {
+    "source": "/plate-references/originals/or-watch-for-wildlife.jpg",
+    "image": {
+      "w": 403,
+      "h": 202
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 403,
+      "h": 202
+    },
+    "src": "/plate-references/originals/or-watch-for-wildlife.jpg",
+    "sha256": "8d6bd67f10e01ef5d3c28fbf1dd89360031f46742b47aa2095a07443b10a7fb5",
+    "sourceSha256": "56ccdbf8dbbcd39c2803308f255e7374998c1ab418893da8b3577ff2098bdd50",
+    "credit": "Oregon DMV, license plate manual",
+    "page": "https://www.oregon.gov/ODOT/Forms/DMV/6726.pdf#page=1",
+    "preparation": {
+      "source": "https://www.oregon.gov/ODOT/Forms/DMV/6726.pdf",
+      "page": 1,
+      "extractedImage": {
+        "w": 403,
+        "h": 202,
+        "sha256": "7794e1ac5f202a1759ec3b02a36d82224c5fd1f6434f2a1f4911318071da6e48",
+        "index": 86
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 403,
+        "height": 202
+      }
+    }
+  },
+  "OR-POLLINATORS": {
+    "source": "/plate-references/originals/or-pollinators.jpg",
+    "image": {
+      "w": 403,
+      "h": 202
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 403,
+      "h": 202
+    },
+    "src": "/plate-references/originals/or-pollinators.jpg",
+    "sha256": "0b3a1384be910fa8a027d717c6528fe117067c12a7135b2d191ba34aa9a8c2fc",
+    "sourceSha256": "56ccdbf8dbbcd39c2803308f255e7374998c1ab418893da8b3577ff2098bdd50",
+    "credit": "Oregon DMV, license plate manual",
+    "page": "https://www.oregon.gov/ODOT/Forms/DMV/6726.pdf#page=1",
+    "preparation": {
+      "source": "https://www.oregon.gov/ODOT/Forms/DMV/6726.pdf",
+      "page": 1,
+      "extractedImage": {
+        "w": 403,
+        "h": 202,
+        "sha256": "eaeeb2889adcec9656604119a3ae5ff94d905f728c8eaded4eace49ae4b2c459",
+        "index": 87
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 403,
+        "height": 202
+      }
+    }
+  },
+  "WA-UNIVERSITY-OF-WASHINGTON": {
+    "source": "/plate-references/originals/wa-university-of-washington.jpg",
+    "image": {
+      "w": 356,
+      "h": 176
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 356,
+      "h": 176
+    },
+    "src": "/plate-references/originals/wa-university-of-washington.jpg",
+    "sha256": "9d736f833467f21ea12332bc44e49da7ba2a61a2fd322c41697ff25049aa77f6",
+    "sourceSha256": "2dfb2835adbe6a38554336399fa0f146da3b9738ae46271f1ef23d7e507959ff",
+    "credit": "Washington State Patrol, Washington DOL license plate guide",
+    "page": "https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf#page=3",
+    "preparation": {
+      "source": "https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf",
+      "page": 3,
+      "extractedImage": {
+        "w": 356,
+        "h": 176,
+        "sha256": "347c3e984897681362fd80112fe26c0f7228a048cc1887f33293696a40e4c9fd",
+        "index": 22
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 356,
+        "height": 176
+      }
+    }
+  },
+  "WA-WASHINGTON-STATE": {
+    "source": "/plate-references/originals/wa-washington-state.jpg",
+    "image": {
+      "w": 357,
+      "h": 174
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 357,
+      "h": 174
+    },
+    "src": "/plate-references/originals/wa-washington-state.jpg",
+    "sha256": "42080adc764a18a980b45adefb6d5e7cee4acdfbdc9cf3ce0e27cf3c4ded86bc",
+    "sourceSha256": "2dfb2835adbe6a38554336399fa0f146da3b9738ae46271f1ef23d7e507959ff",
+    "credit": "Washington State Patrol, Washington DOL license plate guide",
+    "page": "https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf#page=3",
+    "preparation": {
+      "source": "https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf",
+      "page": 3,
+      "extractedImage": {
+        "w": 357,
+        "h": 174,
+        "sha256": "57120367e3f3cfaafafd447652fce87135ae0e7553b12a941138467a7bde09d3",
+        "index": 23
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 357,
+        "height": 174
+      }
+    }
+  },
+  "WA-WESTERN-WASHINGTON": {
+    "source": "/plate-references/originals/wa-western-washington.jpg",
+    "image": {
+      "w": 280,
+      "h": 138
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 280,
+      "h": 138
+    },
+    "src": "/plate-references/originals/wa-western-washington.jpg",
+    "sha256": "990784043332f05d0ced36cac9a31c3f9e43e0f831f32874952cf07b7e821c45",
+    "sourceSha256": "2dfb2835adbe6a38554336399fa0f146da3b9738ae46271f1ef23d7e507959ff",
+    "credit": "Washington State Patrol, Washington DOL license plate guide",
+    "page": "https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf#page=3",
+    "preparation": {
+      "source": "https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf",
+      "page": 3,
+      "extractedImage": {
+        "w": 280,
+        "h": 138,
+        "sha256": "65a076c47403c10cfad68a9cc69c4a088a2be27fedd48f52743c1f1da463f84c",
+        "index": 24
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 280,
+        "height": 138
+      }
+    }
+  },
+  "WA-LIGHTHOUSES": {
+    "source": "/plate-references/originals/wa-lighthouses.jpg",
+    "image": {
+      "w": 328,
+      "h": 160
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 328,
+      "h": 160
+    },
+    "src": "/plate-references/originals/wa-lighthouses.jpg",
+    "sha256": "8632192fa1610dea053fde4fd695dd7022c51c5acf086d2539f756328833b2f0",
+    "sourceSha256": "2dfb2835adbe6a38554336399fa0f146da3b9738ae46271f1ef23d7e507959ff",
+    "credit": "Washington State Patrol, Washington DOL license plate guide",
+    "page": "https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf#page=6",
+    "preparation": {
+      "source": "https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf",
+      "page": 6,
+      "extractedImage": {
+        "w": 328,
+        "h": 160,
+        "sha256": "05e301d79bf39583d5f697d69fd0b36b17933947ffd9e215099c651150faaf05",
+        "index": 48
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 328,
+        "height": 160
+      }
+    }
+  },
+  "WA-PETS": {
+    "source": "/plate-references/originals/wa-pets.jpg",
+    "image": {
+      "w": 327,
+      "h": 161
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 327,
+      "h": 161
+    },
+    "src": "/plate-references/originals/wa-pets.jpg",
+    "sha256": "1c76589149802f5098b21dcaa82ca5b8dd9575da53a9c98728f1a15a720060db",
+    "sourceSha256": "2dfb2835adbe6a38554336399fa0f146da3b9738ae46271f1ef23d7e507959ff",
+    "credit": "Washington State Patrol, Washington DOL license plate guide",
+    "page": "https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf#page=7",
+    "preparation": {
+      "source": "https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf",
+      "page": 7,
+      "extractedImage": {
+        "w": 327,
+        "h": 161,
+        "sha256": "279503880959a4e1ac92fcdd68b00b487901732c3ebc9ebb2f83312b74184e27",
+        "index": 51
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 327,
+        "height": 161
+      }
+    }
+  },
+  "WA-BALD-EAGLE": {
+    "source": "/plate-references/originals/wa-bald-eagle.jpg",
+    "image": {
+      "w": 325,
+      "h": 158
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 325,
+      "h": 158
+    },
+    "src": "/plate-references/originals/wa-bald-eagle.jpg",
+    "sha256": "8245d46310b8e7b1b2776c4759a88ab6f735df1493dec6eba45ed9001582c3c7",
+    "sourceSha256": "2dfb2835adbe6a38554336399fa0f146da3b9738ae46271f1ef23d7e507959ff",
+    "credit": "Washington State Patrol, Washington DOL license plate guide",
+    "page": "https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf#page=7",
+    "preparation": {
+      "source": "https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf",
+      "page": 7,
+      "extractedImage": {
+        "w": 325,
+        "h": 158,
+        "sha256": "512c83ab2e32ed39dd6bef8e64de5d2f51b44a03dee2ac5390328a09c106ae64",
+        "index": 53
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 325,
+        "height": 158
+      }
+    }
+  },
+  "WA-BLACK-BEAR": {
+    "source": "/plate-references/originals/wa-black-bear.jpg",
+    "image": {
+      "w": 327,
+      "h": 147
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 327,
+      "h": 147
+    },
+    "src": "/plate-references/originals/wa-black-bear.jpg",
+    "sha256": "00087da5ae0a72529b921683d178819a4aa9ba5b972795623593aac3668c7369",
+    "sourceSha256": "2dfb2835adbe6a38554336399fa0f146da3b9738ae46271f1ef23d7e507959ff",
+    "credit": "Washington State Patrol, Washington DOL license plate guide",
+    "page": "https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf#page=8",
+    "preparation": {
+      "source": "https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf",
+      "page": 8,
+      "extractedImage": {
+        "w": 327,
+        "h": 147,
+        "sha256": "e49ceb998fa797dbc787a8bafc7e46e00d58af8da4fc83cba992625d72ee64d1",
+        "index": 58
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 327,
+        "height": 147
+      }
+    }
+  },
+  "WA-ELK": {
+    "source": "/plate-references/originals/wa-elk.jpg",
+    "image": {
+      "w": 328,
+      "h": 161
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 328,
+      "h": 161
+    },
+    "src": "/plate-references/originals/wa-elk.jpg",
+    "sha256": "8eeaca274d860a3864bc475c844123e9e596a98c330788cea2ebf90b5d212d77",
+    "sourceSha256": "2dfb2835adbe6a38554336399fa0f146da3b9738ae46271f1ef23d7e507959ff",
+    "credit": "Washington State Patrol, Washington DOL license plate guide",
+    "page": "https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf#page=8",
+    "preparation": {
+      "source": "https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf",
+      "page": 8,
+      "extractedImage": {
+        "w": 328,
+        "h": 161,
+        "sha256": "2b1afae7dbbc7bbb0d2e55da64e2e85c9f1fde9053f7f2297ce13fe7d74a322d",
+        "index": 60
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 328,
+        "height": 161
+      }
+    }
+  },
+  "WA-MUSIC": {
+    "source": "/plate-references/originals/wa-music.jpg",
+    "image": {
+      "w": 326,
+      "h": 161
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 326,
+      "h": 161
+    },
+    "src": "/plate-references/originals/wa-music.jpg",
+    "sha256": "f711547cb27d269edfcb9f7c33c300e81a629583e1ed20c7ad22021358acd78d",
+    "sourceSha256": "2dfb2835adbe6a38554336399fa0f146da3b9738ae46271f1ef23d7e507959ff",
+    "credit": "Washington State Patrol, Washington DOL license plate guide",
+    "page": "https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf#page=8",
+    "preparation": {
+      "source": "https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf",
+      "page": 8,
+      "extractedImage": {
+        "w": 326,
+        "h": 161,
+        "sha256": "332f6150882b040fdafcea77921e4295da1d6da7f9348dab6434860ac59f645f",
+        "index": 63
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 326,
+        "height": 161
+      }
+    }
+  },
+  "FL-ANIMAL-FRIEND": {
+    "source": "/plate-references/originals/fl-animal-friend.jpg",
+    "image": {
+      "w": 385,
+      "h": 188
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 385,
+      "h": 188
+    },
+    "src": "/plate-references/originals/fl-animal-friend.jpg",
+    "sha256": "4b94cc99db51e60029b80882ed681b29bedf146d54459a423009b0b759f4ce70",
+    "sourceSha256": "fb3296777edefc2634b2fc094c0c114d648f4c4a7e587d4ea74c6f88101d02eb",
+    "credit": "Florida Highway Safety and Motor Vehicles, license plate brochure",
+    "page": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf#page=6",
+    "preparation": {
+      "source": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf",
+      "page": 6,
+      "extractedImage": {
+        "w": 385,
+        "h": 188,
+        "sha256": "17120991af93faf35064d47b32d9991968e6e7b03d9baa976ae03d7fc4d5f4ff",
+        "index": 45
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 385,
+        "height": 188
+      }
+    }
+  },
+  "FL-CONSERVE-WILDLIFE": {
+    "source": "/plate-references/originals/fl-conserve-wildlife.jpg",
+    "image": {
+      "w": 376,
+      "h": 177
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 376,
+      "h": 177
+    },
+    "src": "/plate-references/originals/fl-conserve-wildlife.jpg",
+    "sha256": "feaef0bae678f73c6f4de177b1b071907cc1e2e04a627e2f3f2c1689fd77153f",
+    "sourceSha256": "fb3296777edefc2634b2fc094c0c114d648f4c4a7e587d4ea74c6f88101d02eb",
+    "credit": "Florida Highway Safety and Motor Vehicles, license plate brochure",
+    "page": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf#page=6",
+    "preparation": {
+      "source": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf",
+      "page": 6,
+      "extractedImage": {
+        "w": 376,
+        "h": 177,
+        "sha256": "963258cbc0f7fe4b1c76835f6d5e93447a09a57068ad68a8dbff09338341aa49",
+        "index": 49
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 376,
+        "height": 177
+      }
+    }
+  },
+  "FL-STATE-PARKS": {
+    "source": "/plate-references/originals/fl-state-parks.jpg",
+    "image": {
+      "w": 328,
+      "h": 164
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 328,
+      "h": 164
+    },
+    "src": "/plate-references/originals/fl-state-parks.jpg",
+    "sha256": "0abff1b91cf7cd8f65dc1f5b4b9ccfd3b06ddd49416f879455a56c3136496df2",
+    "sourceSha256": "fb3296777edefc2634b2fc094c0c114d648f4c4a7e587d4ea74c6f88101d02eb",
+    "credit": "Florida Highway Safety and Motor Vehicles, license plate brochure",
+    "page": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf#page=6",
+    "preparation": {
+      "source": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf",
+      "page": 6,
+      "extractedImage": {
+        "w": 328,
+        "h": 164,
+        "sha256": "300a0a71fe0ffbb83d896d2c0fec1d21d42721bfdbdfbe59c3dae34655827f06",
+        "index": 55
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 328,
+        "height": 164
+      }
+    }
+  },
+  "FL-GO-FISHING": {
+    "source": "/plate-references/originals/fl-go-fishing.jpg",
+    "image": {
+      "w": 379,
+      "h": 189
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 379,
+      "h": 189
+    },
+    "src": "/plate-references/originals/fl-go-fishing.jpg",
+    "sha256": "da18cbd1219f6174ee195452e96f116ba0ecd4fc9ed16bb73ea1f3d3356cbdfb",
+    "sourceSha256": "fb3296777edefc2634b2fc094c0c114d648f4c4a7e587d4ea74c6f88101d02eb",
+    "credit": "Florida Highway Safety and Motor Vehicles, license plate brochure",
+    "page": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf#page=7",
+    "preparation": {
+      "source": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf",
+      "page": 7,
+      "extractedImage": {
+        "w": 379,
+        "h": 189,
+        "sha256": "30b9cbb92ad592d1cf32e7e14d3c4e091f64ef304dc4a27a64c6b24cebf8ed17",
+        "index": 58
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 379,
+        "height": 189
+      }
+    }
+  },
+  "FL-FLORIDA-BAY": {
+    "source": "/plate-references/originals/fl-florida-bay.jpg",
+    "image": {
+      "w": 342,
+      "h": 163
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 342,
+      "h": 163
+    },
+    "src": "/plate-references/originals/fl-florida-bay.jpg",
+    "sha256": "b277dc3683e749b44d366500f040c7e2855c03688428e1204d9bcb8adacf22b8",
+    "sourceSha256": "fb3296777edefc2634b2fc094c0c114d648f4c4a7e587d4ea74c6f88101d02eb",
+    "credit": "Florida Highway Safety and Motor Vehicles, license plate brochure",
+    "page": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf#page=7",
+    "preparation": {
+      "source": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf",
+      "page": 7,
+      "extractedImage": {
+        "w": 342,
+        "h": 163,
+        "sha256": "27eb1484728c53c6e29751b75860228d6e3fe8e6a4d3f3fcef2db0ed638002f6",
+        "index": 60
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 342,
+        "height": 163
+      }
+    }
+  },
+  "FL-SPRINGS": {
+    "source": "/plate-references/originals/fl-springs.jpg",
+    "image": {
+      "w": 381,
+      "h": 191
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 381,
+      "h": 191
+    },
+    "src": "/plate-references/originals/fl-springs.jpg",
+    "sha256": "26e78dea3f44fada2753bcc0558f692e3b7d14166bdaffcd4d986b80e3d30102",
+    "sourceSha256": "fb3296777edefc2634b2fc094c0c114d648f4c4a7e587d4ea74c6f88101d02eb",
+    "credit": "Florida Highway Safety and Motor Vehicles, license plate brochure",
+    "page": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf#page=7",
+    "preparation": {
+      "source": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf",
+      "page": 7,
+      "extractedImage": {
+        "w": 381,
+        "h": 191,
+        "sha256": "07944458f6641483176a47a3a20a759eda6b4b281d3aaf2c130842ba372e5cf1",
+        "index": 61
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 381,
+        "height": 191
+      }
+    }
+  },
+  "FL-SAVE-OUR-SEAS": {
+    "source": "/plate-references/originals/fl-save-our-seas.jpg",
+    "image": {
+      "w": 378,
+      "h": 187
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 378,
+      "h": 187
+    },
+    "src": "/plate-references/originals/fl-save-our-seas.jpg",
+    "sha256": "e36d0085d285dbed1dee812f91889bff079b5db9593568062b6e151ca2754066",
+    "sourceSha256": "fb3296777edefc2634b2fc094c0c114d648f4c4a7e587d4ea74c6f88101d02eb",
+    "credit": "Florida Highway Safety and Motor Vehicles, license plate brochure",
+    "page": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf#page=7",
+    "preparation": {
+      "source": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf",
+      "page": 7,
+      "extractedImage": {
+        "w": 378,
+        "h": 187,
+        "sha256": "caad5b4b4be5cbefe49d9db399c81ca0761acaac40f85b2fb494175dae05a130",
+        "index": 68
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 378,
+        "height": 187
+      }
+    }
+  },
+  "FL-PANTHER": {
+    "source": "/plate-references/originals/fl-panther.jpg",
+    "image": {
+      "w": 330,
+      "h": 163
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 330,
+      "h": 163
+    },
+    "src": "/plate-references/originals/fl-panther.jpg",
+    "sha256": "016c7f97a48de2ebb367616bdf0ed4c6a03fff8c129acfa70713d0906b5b6526",
+    "sourceSha256": "fb3296777edefc2634b2fc094c0c114d648f4c4a7e587d4ea74c6f88101d02eb",
+    "credit": "Florida Highway Safety and Motor Vehicles, license plate brochure",
+    "page": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf#page=7",
+    "preparation": {
+      "source": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf",
+      "page": 7,
+      "extractedImage": {
+        "w": 330,
+        "h": 163,
+        "sha256": "d9b885e121e27d428d26bd7d05a3d0517738666e04e7ebf906a3ff40d1574897",
+        "index": 69
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 330,
+        "height": 163
+      }
+    }
+  },
+  "FL-WILDFLOWER": {
+    "source": "/plate-references/originals/fl-wildflower.jpg",
+    "image": {
+      "w": 375,
+      "h": 180
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 375,
+      "h": 180
+    },
+    "src": "/plate-references/originals/fl-wildflower.jpg",
+    "sha256": "121695a4f42d416dea95d488829dfeaeea63374a0559ff578d092b52b6660b9e",
+    "sourceSha256": "fb3296777edefc2634b2fc094c0c114d648f4c4a7e587d4ea74c6f88101d02eb",
+    "credit": "Florida Highway Safety and Motor Vehicles, license plate brochure",
+    "page": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf#page=8",
+    "preparation": {
+      "source": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf",
+      "page": 8,
+      "extractedImage": {
+        "w": 375,
+        "h": 180,
+        "sha256": "01c42cd251ec50bc0ac38df7b57fb9b8d2bb47fc4daeea8003bd4c94101bd044",
+        "index": 72
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 375,
+        "height": 180
+      }
+    }
+  },
+  "FL-SAVE-WILD-FLORIDA": {
+    "source": "/plate-references/originals/fl-save-wild-florida.jpg",
+    "image": {
+      "w": 372,
+      "h": 185
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 372,
+      "h": 185
+    },
+    "src": "/plate-references/originals/fl-save-wild-florida.jpg",
+    "sha256": "404208f62209d1c4decd3ec17af144c7ec663a01d9daeea6df3e9320a131395e",
+    "sourceSha256": "fb3296777edefc2634b2fc094c0c114d648f4c4a7e587d4ea74c6f88101d02eb",
+    "credit": "Florida Highway Safety and Motor Vehicles, license plate brochure",
+    "page": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf#page=8",
+    "preparation": {
+      "source": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf",
+      "page": 8,
+      "extractedImage": {
+        "w": 372,
+        "h": 185,
+        "sha256": "ccb212b720cc4e65f65427b9cdafe7389e9506b71a9a93a33dbe6dbf558a8ba9",
+        "index": 73
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 372,
+        "height": 185
+      }
+    }
+  },
+  "FL-MIAMI-DOLPHINS": {
+    "source": "/plate-references/originals/fl-miami-dolphins.jpg",
+    "image": {
+      "w": 360,
+      "h": 180
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 180
+    },
+    "src": "/plate-references/originals/fl-miami-dolphins.jpg",
+    "sha256": "e1f92f75ed0611b76fe48ae1c64f0f8559fe8d4b4fa33cc8a848ed45e4c8ef66",
+    "sourceSha256": "fb3296777edefc2634b2fc094c0c114d648f4c4a7e587d4ea74c6f88101d02eb",
+    "credit": "Florida Highway Safety and Motor Vehicles, license plate brochure",
+    "page": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf#page=10",
+    "preparation": {
+      "source": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf",
+      "page": 10,
+      "extractedImage": {
+        "w": 360,
+        "h": 180,
+        "sha256": "4458882f3a62d7665a95a01e1432fa1c2daf3e0826381bbb11cc40ba9ec31de0",
+        "index": 94
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 360,
+        "height": 180
+      }
+    }
+  },
+  "FL-DONT-TREAD-ON-ME": {
+    "source": "/plate-references/originals/fl-dont-tread-on-me.jpg",
+    "image": {
+      "w": 360,
+      "h": 175
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 175
+    },
+    "src": "/plate-references/originals/fl-dont-tread-on-me.jpg",
+    "sha256": "56d72fd3db944ed430c415151e9a6047458cb0b4c0131b698d71ec63526ff1cc",
+    "sourceSha256": "fb3296777edefc2634b2fc094c0c114d648f4c4a7e587d4ea74c6f88101d02eb",
+    "credit": "Florida Highway Safety and Motor Vehicles, license plate brochure",
+    "page": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf#page=12",
+    "preparation": {
+      "source": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf",
+      "page": 12,
+      "extractedImage": {
+        "w": 360,
+        "h": 175,
+        "sha256": "1111ccb1c0e18c6d85d787c59b86af563454445cfdbb5a3334ba2ab860a7f6a1",
+        "index": 126
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 360,
+        "height": 175
+      }
+    }
   }
 }

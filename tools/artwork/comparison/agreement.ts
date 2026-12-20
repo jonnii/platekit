@@ -55,6 +55,8 @@ function edges(raw: Uint8Array, width: number, height: number, valid: Uint8Array
         + sample(x + 1, y - 1, c) + 2 * sample(x + 1, y, c) + sample(x + 1, y + 1, c);
       const gy = -sample(x - 1, y - 1, c) - 2 * sample(x, y - 1, c) - sample(x + 1, y - 1, c)
         + sample(x - 1, y + 1, c) + 2 * sample(x, y + 1, c) + sample(x + 1, y + 1, c);
+      // A sub-threshold gradient cannot suppress a qualifying ridge.
+      if (gx * gx + gy * gy < AGREEMENT_SETTINGS.edgeThreshold ** 2) continue;
       const strength = Math.hypot(gx, gy);
       const i = y * width + x;
       if (strength > magnitude[i]) {
@@ -75,36 +77,32 @@ function edges(raw: Uint8Array, width: number, height: number, valid: Uint8Array
 
 /** Every unmasked pixel belongs to exactly one feature, including the middle. */
 export function featureRegions(state: string, mask: Uint8Array, width: number, height: number): FeatureRegion[] {
-  const specs: { label: string; contains: (x: number, y: number) => boolean; frame?: boolean }[] = [
-    { label: "Frame", frame: true, contains: (x, y) => x < 36 || x >= 964 || y < 36 || y >= 464
-      // Maine's reference slots are hardware, not a fifth illustration.
-      || state === "ME" && ((x >= 148 && x < 245) || (x >= 752 && x < 853))
-        && ((y >= 28 && y < 66) || (y >= 425 && y < 464)) },
-  ];
-  if (state === "ME") {
-    specs.push(
-      { label: "Chickadee", contains: (x, y) => x < 178 && y < 255 },
-      { label: "Pinecone", contains: (x, y) => x >= 42 && x < 148 && y >= 255 && y < 425 },
-      { label: "Pine branch", contains: (x, y) => x < 250 && y < 388 },
-      { label: "Forest", contains: (_x, y) => y >= 350 },
-      { label: "Other artwork", contains: () => true },
-    );
-  } else {
-    for (let row = 0; row < 3; row++) for (let col = 0; col < 3; col++) {
-      specs.push({
-        label: `${["Upper", "Middle", "Lower"][row]} ${["left", "center", "right"][col]}`,
-        contains: (x, y) => Math.min(2, Math.floor((x - 36) * 3 / 928)) === col
-          && Math.min(2, Math.floor((y - 36) * 3 / 428)) === row,
-      });
+  const maine = state === "ME";
+  const labels = maine ? ["Chickadee", "Pinecone", "Pine branch", "Forest", "Other artwork"]
+    : ["Upper", "Middle", "Lower"].flatMap(row => ["left", "center", "right"].map(col => row + " " + col));
+  const regions = ["Frame", ...labels].map((label, i) => ({
+    label, frame: i === 0 ? true : undefined, mask: new Uint8Array(mask.length),
+  }));
+  function feature(x: number, y: number) {
+    if (x < 36 || x >= 964 || y < 36 || y >= 464) return 0;
+    if (!maine) {
+      const col = Math.floor((x - 36) * 3 / 928);
+      const row = Math.floor((y - 36) * 3 / 428);
+      return 1 + 3 * row + col;
     }
+    // Maine's slots belong to the frame. Specific illustrations take
+    // precedence over the broader branch and forest regions.
+    if (((x >= 148 && x < 245) || (x >= 752 && x < 853)) &&
+        ((y >= 28 && y < 66) || (y >= 425 && y < 464))) return 0;
+    if (x < 178 && y < 255) return 1;
+    if (x >= 42 && x < 148 && y >= 255 && y < 425) return 2;
+    if (x < 250 && y < 388) return 3;
+    return y >= 350 ? 4 : 5;
   }
-  const regions = specs.map(({ label, frame }) => ({ label, frame, mask: new Uint8Array(mask.length) }));
   for (let i = 0; i < mask.length; i++) {
     if (!mask[i]) continue;
     const x = (i % width) * 1000 / width, y = Math.floor(i / width) * 500 / height;
-    const index = specs.findIndex((spec) => spec.contains(x, y));
-    if (index < 0) throw new Error(`Uncovered artwork pixel: ${x},${y}`);
-    regions[index].mask[i] = 1;
+    regions[feature(x, y)].mask[i] = 1;
   }
   return regions;
 }
@@ -125,6 +123,22 @@ export async function prepareAgreement(
   const edgeValid = neighborhood(mask, width, height, 5, true);
   const refEdges = edges(refSmooth, width, height, edgeValid);
   const detail = neighborhood(refEdges, width, height, AGREEMENT_SETTINGS.detailRadius);
+  // Feature masks and diagnostic windows are typically a handful of rectangles.
+  // Traverse only scored runs and keep the full region for edge-neighbor checks.
+  function prepareRegion(region: Uint8Array) {
+    const spans: number[] = [];
+    for (let i = 0; i < region.length;) {
+      if (!region[i] || !mask[i]) { i++; continue; }
+      const start = i++;
+      while (i < region.length && region[i] && mask[i]) i++;
+      spans.push(start, i);
+    }
+    return { region, spans };
+  }
+  const overallRegion = prepareRegion(mask);
+  const featureAreas = regions.map(item => prepareRegion(item.mask));
+  const diagnostics = windows.map(item => prepareRegion(item.mask));
+
   return async (rendered: Uint8Array, threshold: number, unaligned?: Uint8Array) => {
     if (rendered.length !== reference.length) throw new Error("Agreement image and mask dimensions differ");
     const renderEdges = edges(await blur(rendered), width, height, edgeValid);
@@ -136,7 +150,7 @@ export async function prepareAgreement(
     if (unaligned && rawDiff) pixelmatch(reference, unaligned, rawDiff, width, height, { threshold, diffMask: true });
     const mismatch = (i: number) => diff[i * 4 + 3] !== 0;
 
-    function measure(region: Uint8Array, raw?: Uint8Array) {
+    function measure({ region, spans }: ReturnType<typeof prepareRegion>, raw?: Uint8Array) {
       let rawDetail = 0, rawFlat = 0;
       let pixels = 0, detailPixels = 0, wrongDetail = 0, wrongFlat = 0;
       let referenceEdges = 0, renderedEdges = 0, matchedReference = 0, matchedRendered = 0;
@@ -154,22 +168,23 @@ export async function prepareAgreement(
         }
         return false;
       }
-      for (let i = 0; i < region.length; i++) {
-        if (!region[i] || !mask[i]) continue;
-        pixels++;
-        if (raw?.[i * 4 + 3]) {
-          if (detail[i]) rawDetail++;
-          else rawFlat++;
-        }
-        if (detail[i]) { detailPixels++; wrongDetail += Number(mismatch(i)); }
-        else wrongFlat += Number(mismatch(i));
-        if (refEdges[i]) {
-          referenceEdges++;
-          if (nearby(renderEdges, i)) matchedReference++;
-        }
-        if (renderEdges[i]) {
-          renderedEdges++;
-          if (nearby(refEdges, i)) matchedRendered++;
+      for (let span = 0; span < spans.length; span += 2) {
+        for (let i = spans[span]; i < spans[span + 1]; i++) {
+          pixels++;
+          if (raw?.[i * 4 + 3]) {
+            if (detail[i]) rawDetail++;
+            else rawFlat++;
+          }
+          if (detail[i]) { detailPixels++; wrongDetail += Number(mismatch(i)); }
+          else wrongFlat += Number(mismatch(i));
+          if (refEdges[i]) {
+            referenceEdges++;
+            if (nearby(renderEdges, i)) matchedReference++;
+          }
+          if (renderEdges[i]) {
+            renderedEdges++;
+            if (nearby(refEdges, i)) matchedRendered++;
+          }
         }
       }
       const flat = pixels - detailPixels;
@@ -191,9 +206,9 @@ export async function prepareAgreement(
       const beforeAlignment = raw && weight ? 100 * (1 - (rawDetail + rawFlat * flatWeight) / weight) : metric.pixelAgreement;
       return { metric, beforeAlignment };
     }
-    const overall = measure(mask).metric;
-    const measuredRegions = regions.map(region => {
-      const { metric, beforeAlignment } = measure(region.mask, rawDiff);
+    const overall = measure(overallRegion).metric;
+    const measuredRegions = regions.map((region, index) => {
+      const { metric, beforeAlignment } = measure(featureAreas[index], rawDiff);
       return { label: region.label, frame: Boolean(region.frame), ...metric, beforeAlignment,
         ranked: metric.referenceEdges >= AGREEMENT_SETTINGS.minFeatureEdges };
     });
@@ -209,7 +224,7 @@ export async function prepareAgreement(
     };
     const features = measuredRegions.map(({ beforeAlignment: _raw, ...feature }) => feature);
     return { detailMask: detail, mismatches: diff, unaligned: mean("beforeAlignment"),
-      windows: windows.map(region => ({ label: region.label, ...measure(region.mask).metric })), metrics: {
+      windows: windows.map((region, index) => ({ label: region.label, ...measure(diagnostics[index]).metric })), metrics: {
       version: AGREEMENT_VERSION,
       pixelAgreement: mean("pixelAgreement"), shapeAgreement: mean("shapeAgreement"),
       colorAgreement: overall.colorAgreement, backgroundColorAgreement: overall.backgroundColorAgreement,

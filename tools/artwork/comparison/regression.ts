@@ -299,9 +299,12 @@ export function failedGates(baseline: Report, candidate: Report) {
 }
 
 export async function main() {
-  const options = parseArgs(process.argv.slice(2));
-  const baseline = await readReport(options.baselinePath);
-  const candidate = await readReport(options.candidatePath);
+  if (!await checkRegression(parseArgs(process.argv.slice(2)))) process.exitCode = 1;
+}
+
+export async function checkRegression(input: Pick<Options, "baselinePath" | "candidatePath"> & Partial<Options>) {
+  const options = { ...parseArgs([]), ...input };
+  const [baseline, candidate] = await Promise.all([readReport(options.baselinePath), readReport(options.candidatePath)]);
   const rows = regressionRows(baseline, candidate, options);
   const failures: string[] = [];
   const skipped: string[] = [];
@@ -358,8 +361,9 @@ export async function main() {
     for (const failure of failures) {
       console.log(`  - ${failure}`);
     }
-    process.exit(1);
+    return false;
   }
 
   console.log("\nAll regression checks passed.");
+  return true;
 }

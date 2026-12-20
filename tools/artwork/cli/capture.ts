@@ -89,6 +89,15 @@ async function main() {
       if (result.exceptionDetails) throw new Error(JSON.stringify(result.exceptionDetails));
       return (result.result as { value: T }).value;
     };
+    // Check promptly on warm navigations, then back off for slow pages or fonts.
+    const waitUntil = async (expression: string) => {
+      const start = performance.now();
+      while (performance.now() - start < 20_000) {
+        if (await evaluate<boolean>(expression)) return true;
+        await delay(performance.now() - start < 500 ? 20 : 250);
+      }
+      return false;
+    };
     await call("Page.enable");
     if (review) {
       await call("DOM.enable");
@@ -99,12 +108,7 @@ async function main() {
       const started = performance.now();
       const fingerprint = review ? await reviewFingerprint(await comparisonFingerprint(state)) : undefined;
       await call("Page.navigate", { url: new URL(route, origin).href });
-      let ready = false;
-      for (let attempt = 0; attempt < 80; attempt++) {
-        ready = await evaluate<boolean>(`location.search === ${JSON.stringify(new URL(route, origin).search)} && !!document.querySelector('${selector} svg')`);
-        if (ready) break;
-        await delay(250);
-      }
+      const ready = await waitUntil(`location.search === ${JSON.stringify(new URL(route, origin).search)} && !!document.querySelector('${selector} svg')`);
       if (!ready) throw new Error(`${state}: comparison page did not load. Check the local server.`);
       if (review) await evaluate(`document.querySelector('#plate-detail input[name="matchSerial"]').click()`);
       if (mountingHoles !== "none" || stickerAreas || hideSerial) {
@@ -131,10 +135,7 @@ async function main() {
         image.src = ${JSON.stringify(new URL((fontProbe ? originalReference(reference)?.src : displayReference(reference, hideSerial).src) ?? reference.src, origin).href)};
       })]).then(() => true)`);
       if (fontProbe) {
-        for (let attempt = 0; attempt < 80; attempt++) {
-          if (await evaluate<boolean>(`!document.querySelector('[data-font-status="loading"]')`)) break;
-          await delay(250);
-        }
+        await waitUntil(`!document.querySelector('[data-font-status="loading"]')`);
         await evaluate(`(() => {
           const radio = Array.from(document.querySelectorAll('input[name="candidate"]')).find(input => input.value === ${JSON.stringify(trialCandidate)});
           if (!radio || radio.disabled) throw new Error('Requested candidate is missing or unavailable');
@@ -175,13 +176,10 @@ async function main() {
           continue;
         }
       }
-      // Keep asynchronous ranking changes above the capture from shifting
-      // the SVG by fractional pixels between otherwise identical snapshots.
-      if (!fontProbe) await evaluate(`document.getElementById("priorities").style.display = "none"`);
       await evaluate(`document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))`);
       const bounds = await evaluate<{ x: number; y: number; width: number; height: number }>(`(() => {
         const rect = document.querySelector('${selector}').getBoundingClientRect();
-        return {x: rect.x + scrollX, y: rect.y + scrollY, width: Math.min(rect.width, 980), height: rect.height};
+        return {x: rect.x + scrollX, y: rect.y + scrollY, width: rect.width, height: rect.height};
       })()`);
       // Convert nested run transforms back to the owning SVG's viewBox units.
       const textBounds = await evaluate(`Array.from(document.querySelectorAll('${selector} svg')).map(svg => {

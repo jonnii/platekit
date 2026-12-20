@@ -19,6 +19,7 @@ const baseline = option("baseline") && path.resolve(option("baseline")!);
 if (baseline === output) throw new Error("Baseline and output directories must differ.");
 if (args.includes("--require-identical") && !baseline) throw new Error("--require-identical needs --baseline.");
 const includeOutlines = args.includes("--include-outlines");
+const independentRasters = args.includes("--require-identical") || args.includes("--independent-rasters");
 const states = (option("states")?.toUpperCase().split(",") ?? ARTWORK_KEYS) as ArtworkKey[];
 if (new Set(states).size !== states.length || states.some(state => !ARTWORK_KEYS.includes(state))) throw new Error("Use distinct artwork keys from tools/artwork/metadata.ts.");
 const widths = [...new Set([...COMPARISON_WIDTHS, 1000])];
@@ -61,10 +62,13 @@ for (const state of states) {
     if (original.match(/<title>(.*?)<\/title>/)?.[1] !== svg.match(/<title>(.*?)<\/title>/)?.[1]) {
       throw new Error(`${state}: sample/title changed; recreate a comparable baseline.`);
     }
+    const reuse = !independentRasters && original === svg;
     for (const width of widths) {
-      const [before, after] = await Promise.all([raster(original, width), raster(svg, width)]);
+      const source = raster(original, width);
+      const [before, after] = await Promise.all([source, reuse ? source : raster(svg, width)]);
       let changedPixels = 0, maximumChannelDelta = 0, totalDelta = 0;
-      for (let i = 0; i < before.length; i += 4) {
+      const length = before.equals(after) ? 0 : before.length;
+      for (let i = 0; i < length; i += 4) {
         let pixelDelta = 0;
         for (let c = 0; c < 4; c++) {
           const delta = Math.abs(before[i + c] - after[i + c]);

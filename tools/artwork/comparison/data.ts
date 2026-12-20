@@ -85,8 +85,19 @@ const rawReportSchema = z.object({
   }),
 });
 
-export function scoresFromReport(input: unknown, state: string): z.infer<typeof scoreSchema> {
-  const report = rawReportSchema.parse(input);
+const dashboardReportSchema = rawReportSchema.extend({
+  metrics: rawReportSchema.shape.metrics.omit({ bottomColumns: true }),
+});
+
+export function scoresFromReport(input: unknown, state: string) {
+  return projectScores(rawReportSchema.parse(input), state);
+}
+
+export function dashboardScores(input: unknown, state: string) {
+  return projectScores(dashboardReportSchema.parse(input), state);
+}
+
+function projectScores(report: z.infer<typeof dashboardReportSchema>, state: string): z.infer<typeof scoreSchema> {
   if (report.settings.state !== state) throw new Error(`Expected ${state} report, received ${report.settings.state}`);
   const metrics = report.metrics;
   const weakest = metrics.agreement.features.filter((feature) => feature.ranked && feature.pixelAgreement !== null)

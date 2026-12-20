@@ -140,10 +140,15 @@ function boundary(bitmap: Bitmap) {
 }
 
 /** Foreground Dice and symmetric boundary F1; empty background earns no credit. */
-export function glyphAgreement(reference: Bitmap, candidate: Bitmap) {
+export function prepareGlyphAgreement(reference: Bitmap) {
+  const edges = boundary(reference);
+  return (candidate: Bitmap) => glyphAgreement(reference, candidate, edges);
+}
+
+export function glyphAgreement(reference: Bitmap, candidate: Bitmap, ea = boundary(reference)) {
   if (reference.width !== candidate.width || reference.height !== candidate.height) throw new Error("Glyph dimensions differ");
   const a = reference.pixels, b = candidate.pixels, width = reference.width;
-  const ea = boundary(reference), eb = boundary(candidate);
+  const eb = boundary(candidate);
   let na = 0, nb = 0, overlap = 0, nea = 0, neb = 0, ma = 0, mb = 0;
   const nearby = (edges: Uint8Array, i: number) => {
     const x = i % width, y = Math.floor(i / width);

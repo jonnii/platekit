@@ -48,53 +48,62 @@ Use `variant` to choose a design. Each state keeps its default when you omit the
 <LicensePlate state="NY" plate="FAA4563" variant="empire-gold" />
 <LicensePlate state="California" plate="ABC123" variant="legacy-1960s" />
 <LicensePlate state="FL" plate="ABC123" variant="county" countyName="Orange" />
+<LicensePlate state="OR" plate="12345" variant="wine-country" />
 ```
 
 `getPlateVariants("NY")` returns `PLATES.NY.variants`, an ordered list of `{ id, name, component }` entries starting with `excelsior`. States with a single design return an empty list. Use the exported `PlateVariant` type for a design ID.
 
-Artwork detail varies by design. Some specialty plates have a fixed program code beside the editable registration. For example, `<LicensePlate state="NV" variant="golden-knights" plate="1234" />` shows the stacked GK prefix alongside 1234. For `variant="disabled-veteran"`, Virginia prints the stacked DV beside the supplied serial (`12345`). Michigan uses the entire registration you supply (`DV1234A`).
+Artwork detail varies by design. Previous designs include retired issues. Some specialty plates have a fixed program code beside the editable registration. Oregon’s Wine Country plate adds WC to the supplied digits. For example, `<LicensePlate state="NV" variant="golden-knights" plate="1234" />` shows the stacked GK prefix alongside 1234. For `variant="disabled-veteran"`, Virginia prints the stacked DV beside the supplied serial (`12345`). Michigan uses the entire registration you supply (`DV1234A`).
 
 Florida’s `county` design accepts an optional `countyName` on the dispatcher or on `FloridaCountyPlate`. The footer displays the supplied name in capitals and stays blank if omitted. Other designs ignore this prop on the dispatcher.
 
 | State | Default ID | Other IDs |
 | --- | --- | --- |
 | AK | `gold` | `grizzly-bear`, `celebrating-the-arts` |
-| AZ | `grand-canyon-state` | `arizona-highways`, `route-66`, `freedom`, `first-responder`, `veterans` |
-| CA | `white` | `legacy-1960s`, `whale-tail`, `yosemite`, `lake-tahoe`, `kids` |
+| AL | `beach` | `lakes`, `sweet-home` |
+| AZ | `grand-canyon-state` | `arizona-highways`, `route-66`, `freedom`, `first-responder`, `veterans`, `arizona-state`, `diamondbacks`, `pet-friendly`, `cardinals`, `education`, `in-god-we-trust` |
+| CA | `white` | `legacy-1960s`, `whale-tail`, `yosemite`, `lake-tahoe`, `kids`, `blue`, `golden-state`, `block`, `sesquicentennial`, `script` |
 | CO | `mountains` | `black`, `blue`, `red`, `green`, `collector-series`, `150th-under-13`, `designer`, `columbine`, `150th-13-plus` |
 | CT | `constitution-state` | `preserve-the-sound` |
 | DE | `the-first-state` | `black-porcelain`, `stainless-steel` |
-| FL | `sunshine-state` | `in-god-we-trust`, `county`, `endless-summer`, `sea-turtles`, `save-the-manatee`, `wild-dolphins`, `walt-disney-world`, `university-of-florida`, `miami-heat`, `florida-state`, `tampa-bay-buccaneers`, `veterans` |
+| FL | `sunshine-state` | `in-god-we-trust`, `county`, `endless-summer`, `sea-turtles`, `save-the-manatee`, `wild-dolphins`, `walt-disney-world`, `university-of-florida`, `miami-heat`, `florida-state`, `tampa-bay-buccaneers`, `veterans`, `animal-friend`, `conserve-wildlife`, `state-parks`, `go-fishing`, `florida-bay`, `springs`, `save-our-seas`, `panther`, `wildflower`, `save-wild-florida`, `miami-dolphins`, `dont-tread-on-me` |
 | GA | `peach-orchard` | `peach`, `america-250` |
 | HI | `rainbow` | `volcanoes`, `haleakala`, `polynesian-voyaging-society` |
-| IA | `skyline-and-fields` | `blackout` |
-| IN | `covered-bridge` | `in-god-we-trust`, `blackout` |
+| IA | `skyline-and-fields` | `blackout`, `skyline` |
+| IN | `covered-bridge` | `in-god-we-trust`, `blackout`, `bicentennial` |
 | KS | `to-the-stars` | `state-seal` |
-| KY | `bluegrass-state` | `in-god-we-trust` |
+| KY | `bluegrass-state` | `in-god-we-trust`, `unbridled-spirit` |
+| LA | `sportsmans-paradise` | `bicentennial` |
 | MA | `spirit-of-america` | `green`, `massachusetts-250` |
 | MD | `maryland-proud` | `war-of-1812`, `white-shield`, `chesapeake-bay`, `agriculture` |
 | ME | `chickadee` | `pine-tree`, `no-tree` |
-| MI | `pure-michigan` | `mackinac-bridge`, `water-winter-wonderland`, `water-wonderland`, `spectacular-peninsulas`, `great-lake-state`, `great-lakes`, `america-250`, `michigan-state`, `university-of-michigan`, `army-veteran`, `wildlife-habitat`, `marine-corps-veteran`, `navy-veteran`, `air-force-veteran`, `coast-guard-veteran`, `central-michigan`, `western-michigan`, `disabled-veteran`, `wildlife-habitat-elk`, `university-of-michigan-blue-band` |
+| MI | `pure-michigan` | `mackinac-bridge`, `water-winter-wonderland`, `water-wonderland`, `spectacular-peninsulas`, `great-lake-state`, `great-lakes`, `america-250`, `michigan-state`, `university-of-michigan`, `army-veteran`, `wildlife-habitat`, `marine-corps-veteran`, `navy-veteran`, `air-force-veteran`, `coast-guard-veteran`, `central-michigan`, `western-michigan`, `disabled-veteran`, `wildlife-habitat-elk`, `university-of-michigan-blue-band`, `agricultural-heritage`, `breast-cancer`, `lions`, `tigers`, `donate-life`, `lighthouses`, `patriotic`, `water-quality` |
 | MN | `explore` | `blackout`, `loon`, `moose`, `deer`, `pollinator` |
+| MO | `bicentennial` | `bluebird` |
+| MS | `magnolia` | `gold-seal`, `guitar` |
 | MT | `treasure-state` | `1989`, `1991`, `2000`, `2006` |
 | NC | `first-in-flight` | `first-in-freedom`, `national-and-state-motto` |
+| ND | `legendary` | `discover-the-spirit` |
+| NE | `genius` | `sower` |
 | NH | `old-man` | `moose` |
-| NJ | `garden-state` | `shore-to-please`, `animal-friendly`, `liberty-state-park` |
+| NJ | `garden-state` | `shore-to-please`, `animal-friendly`, `liberty-state-park`, `blue` |
 | NM | `turquoise` | `yellow`, `chile` |
-| NV | `home-means-nevada` | `lake-tahoe`, `conserve-wildlife`, `golden-knights` |
+| NV | `home-means-nevada` | `lake-tahoe`, `conserve-wildlife`, `golden-knights`, `silver-state`, `blue` |
 | NY | `excelsior` | `empire-gold`, `empire-blue-and-white` |
 | OH | `sunrise-in-ohio` | `ohio-pride`, `beautiful-ohio` |
 | OK | `imagine-that` | `scissortail` |
-| OR | `douglas-fir` | `salmon`, `crater-lake`, `pacific-wonderland`, `cultural-trust`, `oregon-trail` |
-| PA | `visitpa` | `let-freedom-ring` |
+| OR | `douglas-fir` | `salmon`, `crater-lake`, `pacific-wonderland`, `cultural-trust`, `oregon-trail`, `wine-country`, `smokey-bear`, `zoo`, `watch-for-wildlife`, `pollinators` |
+| PA | `visitpa` | `let-freedom-ring`, `state-pa-us` |
 | RI | `single-wave` | `ocean` |
-| SC | `revolutionary-war` | `while-i-breathe-i-hope` |
-| TN | `travel-url` | `in-god-we-trust`, `blue-no-url` |
-| TX | `texas-classic` | `classic-black`, `classic-black-silver`, `black-white-premium` |
-| UT | `arches` | `skier`, `in-god-we-trust`, `historic-black-white` |
-| VA | `virginia-is-for-lovers` | `scenic`, `dont-tread-on-me`, `heritage`, `in-god-we-trust`, `great-seal`, `disabled-veteran` |
-| WA | `mount-rainier` | `orca`, `state-parks`, `national-parks` |
+| SC | `revolutionary-war` | `while-i-breathe-i-hope`, `travel-sc` |
+| SD | `mount-rushmore` | `rushmore-gold`, `rushmore-blue` |
+| TN | `travel-url` | `in-god-we-trust`, `blue-no-url`, `green-hills` |
+| TX | `texas-classic` | `classic-black`, `classic-black-silver`, `black-white-premium`, `lone-star`, `panoramic` |
+| UT | `arches` | `skier`, `in-god-we-trust`, `historic-black-white`, `centennial`, `greatest-snow` |
+| VA | `virginia-is-for-lovers` | `scenic`, `dont-tread-on-me`, `heritage`, `in-god-we-trust`, `great-seal`, `disabled-veteran`, `scenic-autumn`, `lighthouses`, `chesapeake-bay`, `shenandoah`, `protect-pollinators`, `armed-forces`, `animal-friendly`, `united-we-stand`, `protect-sea-life`, `horse-enthusiast`, `butterfly-heritage`, `marine-corps`, `wallops` |
+| WA | `mount-rainier` | `orca`, `state-parks`, `national-parks`, `university-of-washington`, `washington-state`, `western-washington`, `lighthouses`, `pets`, `bald-eagle`, `black-bear`, `elk`, `music` |
 | WI | `dairyland` | `blackout`, `retro` |
+| WY | `flag` | `green-river-lakes`, `tetons` |
 
 ### Individual imports and lazy loading
 

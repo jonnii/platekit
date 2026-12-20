@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import { FONT_PROBES, fontReferenceKind } from "../font-probes";
-import { FONT_COMPARISON_SETTINGS, bitmapPng, candidateGlyphs, glyphAgreement, referenceGlyphs, type Bitmap, type BrowserGlyphs } from "../font-comparison";
+import { FONT_COMPARISON_SETTINGS, bitmapPng, candidateGlyphs, prepareGlyphAgreement, referenceGlyphs, type Bitmap, type BrowserGlyphs } from "../font-comparison";
 
 const option = (name: string, fallback: string) => process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback;
 const input = path.resolve(option("input-dir", "/tmp/plate-font-glyphs"));
@@ -29,6 +29,7 @@ for (const probe of probes) {
       reports.push(report); console.log(`${probe.id}: ${ref.error}`); continue;
     }
     const captured: BrowserGlyphs[] = JSON.parse(await readFile(path.join(input, `${probe.id}-glyphs.json`), "utf8"));
+    const compare = ref.glyphs.map(prepareGlyphAgreement);
     const results = [];
     for (const candidate of captured) {
       if (candidate.images.map(image => image.text).join("") !== probe.text) {
@@ -36,7 +37,7 @@ for (const probe of probes) {
       }
       const glyphs = await candidateGlyphs(candidate, probe.kind, ref.comparison);
       if (glyphs.length !== ref.glyphs.length) throw new Error("Candidate glyph count differs from reference");
-      const metrics = glyphs.map((glyph, index) => glyphAgreement(ref.glyphs![index], glyph));
+      const metrics = glyphs.map((glyph, index) => compare[index](glyph));
       const score = metrics.reduce((sum, metric) => sum + metric.score, 0) / metrics.length;
       results.push({ id: candidate.id, font: candidate.font, score, metrics, glyphs });
     }

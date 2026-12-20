@@ -26,12 +26,12 @@ export default function BeforeAfterPage(initial: Options) {
     history.replaceState(null, "", location.pathname + (params.size ? `?${params}` : ""));
   }, [state, plate, blank, slider]);
 
-  if (!release) return <main className="mx-auto max-w-5xl p-8">
+  if (!release) return <main className="p-8">
     <h1 className="text-3xl font-semibold">Before &amp; after</h1>
     <p className="mt-4" role="alert">No release snapshot available. Fetch the release tags with <code>git fetch --tags</code> and restart the workshop. Check the server log if the problem persists.</p>
   </main>;
 
-  return <main className="mx-auto max-w-[1160px] px-4 py-6 sm:px-8 sm:py-9">
+  return <main className="px-4 py-6 sm:px-8 sm:py-9">
     {/* Keep the historical custom properties local to the released plates. */}
     <style>{release.fonts.replaceAll(":root", ".release-plate")}</style>
     <header className="mb-4">

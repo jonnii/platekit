@@ -18,7 +18,7 @@ export default function Experiments({ state, session }: { state: string; session
     if (session) params.set("session", session);
     fetch("/api/experiments?" + params).then(response => response.json()).then(setData).catch(() => setError(true));
   }, [state, session]);
-  return <main className="mx-auto max-w-[1560px] space-y-5 p-5 text-sm text-zinc-900 sm:p-8">
+  return <main className="space-y-5 p-5 text-sm text-zinc-900 sm:p-8">
     <div className="flex flex-wrap items-center gap-3">
       <h1 className="mr-3 text-2xl font-semibold tracking-tight">Plate experiments</h1>
       <select className={control} aria-label="State" value={state} onChange={event => location.assign("/experiments?state=" + event.target.value)}>

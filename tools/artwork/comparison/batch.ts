@@ -5,6 +5,7 @@ import { cpus, tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 import { originalReference } from "../reference-assets.ts";
+import { inputReader } from "../plate-inputs.ts";
 import { referencePath } from "../paths.ts";
 import type { ComparisonJob, ComparisonResult } from "./worker.ts";
 import { PLATE_REFERENCES, type PlateReference } from "../references.ts";
@@ -152,11 +153,18 @@ export async function main() {
   const done = new Map<string, ComparisonEntry>();
   // A worker imports all components at startup. Pin inputs before the first
   // import so edits mid-batch cannot give an old render a new fingerprint.
-  const inputs = await Promise.allSettled(SCORED_STATES.map(state => comparisonFingerprint(state)));
+  const reader = inputReader();
+  const inputs = await Promise.allSettled(SCORED_STATES.map(state => comparisonFingerprint(state, undefined, reader)));
+  let lastSave = -Infinity;
   const entries = await compareStates(SCORED_STATES, async (state, worker, index) => {
     const entry = await compareState(state, worker, previous.get(state), inputs[index]);
     done.set(state, entry);
-    if (entry !== previous.get(state)) await save(SCORED_STATES.flatMap((s) => done.get(s) ?? previous.get(s) ?? []));
+    // The dashboard polls every two seconds. Publish progress at most twice a
+    // second and always flush the complete ordered result below.
+    if (entry !== previous.get(state) && performance.now() - lastSave >= 500) {
+      lastSave = performance.now();
+      await save(SCORED_STATES.flatMap((s) => done.get(s) ?? previous.get(s) ?? []));
+    }
     return entry;
   });
   await save(entries);

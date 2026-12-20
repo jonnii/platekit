@@ -1,4 +1,4 @@
-import { plateInputs } from "../plate-inputs.ts";
+import { inputReader, plateInputs } from "../plate-inputs.ts";
 import { referencePath } from "../paths.ts";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -12,11 +12,11 @@ export const comparisonDirectory = path.join(process.cwd(), ".plate-comparisons"
 export const comparisonReportPath = path.join(comparisonDirectory, "latest.json");
 export const reviewDirectory = path.join(comparisonDirectory, "browser");
 
-export async function reviewFingerprint(fingerprint: string) {
+export async function reviewFingerprint(fingerprint: string, reader = inputReader()) {
   const hash = createHash("sha256").update(fingerprint);
   for (const file of ["tools/artwork/comparison/browser.ts", "tools/artwork/cli/capture.ts", "workshop/src/ComparePage.tsx",
     "workshop/src/styles.css", "src/fonts.css", "src/LicensePlate.tsx"]) {
-    hash.update(await readFile(file));
+    hash.update(await reader.read(file));
   }
   return hash.digest("hex");
 }
@@ -29,8 +29,8 @@ export function scoredStateName(state: string): string {
   return PLATE_METADATA[state as ArtworkKey]?.name ?? state;
 }
 
-export async function comparisonFingerprint(state: string, component?: Buffer): Promise<string> {
-  const artwork = await plateInputs(state as ArtworkKey, process.cwd(), component);
+export async function comparisonFingerprint(state: string, component?: Buffer, reader = inputReader()): Promise<string> {
+  const artwork = await plateInputs(state as ArtworkKey, process.cwd(), component, reader);
   const files = [
     "tools/artwork/plate-inputs.ts",
     "tools/artwork/metadata.ts",
@@ -52,14 +52,14 @@ export async function comparisonFingerprint(state: string, component?: Buffer): 
     "tools/artwork/reference-assets.ts",
     "references/original-references.json",
   ];
-  const contents = await Promise.all(files.map((file) => readFile(path.join(process.cwd(), file))));
+  const contents = await Promise.all(files.map((file) => reader.read(file)));
   const hash = createHash("sha256");
   for (const [file, bytes] of artwork) hash.update(file).update("\0").update(bytes).update("\0");
   for (const content of contents) hash.update(content);
   const reference = PLATE_REFERENCES.find((ref) => ref.state === state);
   const original = reference && originalReference(reference);
   if (original) hash.update(await readFile(referencePath(original.src)));
-  hash.update(JSON.stringify(PLATE_REFERENCES.find((ref) => ref.state === state)) ?? "missing-reference");
+  hash.update(JSON.stringify(reference) ?? "missing-reference");
   return hash.digest("hex");
 }
 
@@ -70,17 +70,18 @@ export async function loadComparisons(): Promise<{ generatedAt?: string; rows: C
   } catch {
     // Missing or incompatible cache: show the empty state, never fabricated scores.
   }
+  const reader = inputReader();
   const rows = await Promise.all(SCORED_STATES.map(async (state): Promise<ComparisonRow> => {
     if (!PLATE_REFERENCES.some((ref) => ref.state === state)) return { state, status: "missing-reference" };
     const entry = report?.entries.find((entry) => entry.state === state);
     if (!entry) return { state, status: "not-run" };
-    if (entry.status === "ready" && entry.fingerprint !== await comparisonFingerprint(state)) {
+    if (entry.status === "ready" && entry.fingerprint !== await comparisonFingerprint(state, undefined, reader)) {
       return { ...entry, status: "stale" };
     }
     if (entry.status === "ready" && entry.fingerprint) {
       try {
         const browser = browserReviewSchema.parse(JSON.parse(await readFile(path.join(reviewDirectory, state + ".json"), "utf8")));
-        if (browser.fingerprint === await reviewFingerprint(entry.fingerprint)) return { ...entry, browser };
+        if (browser.fingerprint === await reviewFingerprint(entry.fingerprint, reader)) return { ...entry, browser };
       } catch {
         // A missing or incomplete optional browser review cannot invalidate artwork measurements.
       }

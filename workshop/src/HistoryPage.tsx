@@ -49,7 +49,7 @@ export default function HistoryPage({ state, plate }: { state?: string; plate?: 
     return () => clearTimeout(id);
   }, [playing, index, speed, frames.length]);
 
-  return <main className="mx-auto max-w-6xl p-5 sm:p-9">
+  return <main className="p-5 sm:p-9">
     <h1 className="text-3xl font-semibold tracking-tight">Plate history</h1>
     <p className="mt-2 text-sm text-zinc-600">Follow one registration through local Git history. Each frame uses the fonts bundled at that point.</p>
     <form className="my-6 grid gap-3 text-xs font-medium sm:grid-cols-3" onSubmit={event => { event.preventDefault(); setSerial(sample); }}>

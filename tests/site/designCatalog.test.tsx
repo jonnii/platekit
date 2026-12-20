@@ -46,8 +46,10 @@ it("combines search and category and preserves the statewide totals", () => {
   expect(florida[0]!.matches).toEqual(florida[0]!.designs);
   expect(matches({ query: "Florida Endless Summer" }).map(d => d.id)).toEqual(["endless-summer"]);
   expect(matches({ query: "haleakala" }).map(d => d.state)).toEqual(["HI"]);
-  expect(matches({ query: "don't tread" }).map(d => d.state)).toEqual(["VA"]);
+  expect(matches({ query: "don't tread" }).map(d => d.state)).toEqual(["FL", "VA"]);
   expect(matches({ query: "empire-gold" }).map(d => d.state)).toEqual(["NY"]);
+  expect(matches({ query: "Texas Lone Star", category: "Standard & previous" }).map(d => d.id)).toContain("lone-star");
+  expect(matches({ query: "Virginia Scenic Autumn", category: "Scenic & specialty" }).map(d => d.id)).toEqual(["scenic-autumn"]);
   expect(matches({ query: "blackout", category: "Sports & colleges" })).toEqual([]);
   const blackout = matches({ query: "blackout", category: "Retro & blackout" });
   expect(blackout.map(d => d.state).sort()).toEqual(["IA", "IN", "MN", "WI"]);

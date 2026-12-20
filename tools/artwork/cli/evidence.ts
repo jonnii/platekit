@@ -4,8 +4,10 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
 import { ARTWORK_KEYS } from "../metadata.ts";
-import { plateInputs } from "../plate-inputs.ts";
+import { inputReader, plateInputs } from "../plate-inputs.ts";
 import { comparisonFingerprint } from "../comparison/store.ts";
+import { checkRegression } from "../comparison/regression.ts";
+import { prepareReference } from "./prepare-reference.ts";
 
 const { values } = parseArgs({
   args: process.argv.slice(2),
@@ -43,46 +45,58 @@ async function decodedScreenshot(directory: string) {
 // Claim the directory once. A second run must never overwrite an accepted baseline.
 await mkdir(path.dirname(output), { recursive: true });
 await mkdir(output);
-const fingerprint = await comparisonFingerprint(state);
-const inputs = await plateInputs(state);
+const reader = inputReader();
+const fingerprint = await comparisonFingerprint(state, undefined, reader);
+const inputs = await plateInputs(state, process.cwd(), undefined, reader);
 const traceConfig = `tools/artwork/traces/${state.toLowerCase()}.ts`;
 if (await Bun.file(traceConfig).exists()) inputs.set(traceConfig, await readFile(traceConfig));
 for (const file of ["tools/artwork/font-selections.ts", "tools/artwork/profiles/index.tsx", "tools/artwork/references.ts"]) {
-  inputs.set(file, await readFile(file));
+  inputs.set(file, await reader.read(file));
 }
-for (const [file, bytes] of inputs) {
+await Promise.all([...inputs].map(async ([file, bytes]) => {
   const target = path.join(output, "source", file);
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, bytes);
-}
+}));
 
-await run("prepare-plate-reference", `--state=${state}`, `--output-dir=${output}`);
-const reference = path.join(output, crop);
+const reference = await prepareReference(state, output);
 if (baseline && !(await readFile(reference)).equals(await readFile(path.join(baseline, crop)))) {
   throw new Error("Reference changed. Recreate both snapshots with the same scoring crop.");
 }
-await run("compare-plate", `--state=${state}`, `--reference=${reference}`, `--output-dir=${output}`);
-await run("audit-plates", `--states=${state}`, `--output-dir=${output}`, "--include-outlines",
-  ...(baseline ? [`--baseline=${baseline}`] : []));
+// These write disjoint artifacts. Drain all children even on failure so no
+// snapshot can continue changing after the CLI returns.
+const jobs = [
+  run("compare-plate", `--state=${state}`, `--reference=${reference}`, `--output-dir=${output}`),
+  run("audit-plates", `--states=${state}`, `--output-dir=${output}`, "--include-outlines",
+    ...(baseline ? [`--baseline=${baseline}`] : []),
+    // Keep the exact gate here so a mismatch still leaves complete evidence.
+    ...(values["require-identical"] ? ["--independent-rasters"] : [])),
+];
+if (browser) {
+  jobs.push(run("capture-plates", `--states=${state}`, `--output-dir=${path.join(output, "browser")}`,
+    ...(values.plate ? [`--plate=${values.plate}`] : []),
+    ...(values.url ? [`--url=${values.url}`] : [])));
+}
+for (const job of await Promise.allSettled(jobs)) {
+  if (job.status === "rejected") throw job.reason;
+}
 
 let browserIdentical: boolean | undefined;
-if (browser) {
-  await run("capture-plates", `--states=${state}`, `--output-dir=${path.join(output, "browser")}`,
-    ...(values.plate ? [`--plate=${values.plate}`] : []),
-    ...(values.url ? [`--url=${values.url}`] : []));
-  if (baseline) {
-    const [before, after] = await Promise.all([decodedScreenshot(baseline), decodedScreenshot(output)]);
-    browserIdentical = before.info.width === after.info.width && before.info.height === after.info.height
-      && before.data.equals(after.data);
-    console.log(`Decoded browser captures match: ${browserIdentical}`);
-  }
+if (browser && baseline) {
+  const [before, after] = await Promise.all([decodedScreenshot(baseline), decodedScreenshot(output)]);
+  browserIdentical = before.info.width === after.info.width && before.info.height === after.info.height
+    && before.data.equals(after.data);
+  console.log(`Decoded browser captures match: ${browserIdentical}`);
 }
 if (fingerprint !== await comparisonFingerprint(state)) throw new Error("Plate inputs changed during capture. Repeat in a fresh directory.");
 await writeFile(path.join(output, "evidence.json"), JSON.stringify({
   state, fingerprint, baseline, browser, browserIdentical, inputs: [...inputs.keys()],
 }, null, 2) + "\n");
 if (baseline) {
-  await run("compare-plate:check", `--baseline=${path.join(baseline, report)}`, `--candidate=${path.join(output, report)}`);
+  const passed = await checkRegression({
+    baselinePath: path.join(baseline, report), candidatePath: path.join(output, report),
+  });
+  if (!passed) throw new Error(`Regression checks failed. Inspect ${output}`);
   if (values["require-identical"]) {
     const audit = await Bun.file(path.join(output, "audit.json")).json();
     if (audit.results[0].differences.some((d: { changedPixels: number }) => d.changedPixels) || browserIdentical === false) {

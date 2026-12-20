@@ -62,9 +62,9 @@ The **References** map tracks a separate measure for default designs. US tiles l
 
 ### North American coverage roadmap
 
-**December 2026 progress — 222 designs in 96 jurisdictions.** The catalog includes 177 US designs and one standard passenger plate for each of [Canada’s 10 provinces and three territories](https://www.canada.ca/en/intergovernmental-affairs/services/provinces-territories.html) and [Mexico’s 32 federal entities](https://cuentame.inegi.org.mx/explora/geografia/division_territorial/), including Mexico City. US codes remain unchanged. International keys use ISO 3166-2, such as `CA-ON` or `MX-CMX`. A hyphen alone cannot distinguish a jurisdiction from a design variant. Use the registry or artwork metadata.
+**December 2026 progress — 305 designs in 96 jurisdictions.** The catalog includes 260 US designs and one standard passenger plate for each of [Canada’s 10 provinces and three territories](https://www.canada.ca/en/intergovernmental-affairs/services/provinces-territories.html) and [Mexico’s 32 federal entities](https://cuentame.inegi.org.mx/explora/geografia/division_territorial/), including Mexico City. US codes remain unchanged. International keys use ISO 3166-2, such as `CA-ON` or `MX-CMX`. A hyphen alone cannot distinguish a jurisdiction from a design variant. Use the registry or artwork metadata.
 
-**Next milestone — roughly 300 designs.** Prioritize older US standard issues still in circulation and the next scenic plates listed below. Planning estimates stay outside the public coverage count until we add named targets. For follow-up international work, look for higher-resolution Mexican references and common previous designs such as Alberta’s Wild Rose Country.
+**Next milestone — roughly 450 designs.** Prioritize Canadian and Mexican alternatives, US military and veteran plates, and disability designs. Use the [batch import and browser review tools](variant-batches.md) to add groups with verified references. Planning estimates stay outside the public coverage count until we add named targets. For follow-up international work, look for higher-resolution Mexican references and common previous designs such as Alberta’s Wild Rose Country.
 
 Prioritize breadth. Find a clear reference for the correct issue, record its source and crop, then draw a recognizable first pass with an editable registration. Save fine detail for later. Count a new design when the plate looks different on the road. A new serial sequence alone can usually reuse the same artwork.
 
@@ -72,7 +72,7 @@ For additional international designs, prioritize **Ontario, Québec, British Col
 
 #### Estimated backlog at the 200-design milestone
 
-The estimates below use the original 200-design baseline. The first 22 additions include four Virginia plates, five Colorado plates and thirteen Michigan plates.
+The estimates below use the original 200-design baseline. We have added 105 designs since then. The first 22 included four Virginia plates, five Colorado plates and thirteen Michigan plates. The next 83 covered 30 previous passenger designs in 19 states and 53 specialty designs in six more states.
 
 | Priority | Additional designs beyond the 200 | Estimate |
 | --- | --- | ---: |
@@ -110,9 +110,20 @@ All twelve initial targets now have reference crops and editable artwork. The re
 
 The same batch added [Colorado’s 13+ anniversary design](https://dmv.colorado.gov/standard-license-plates) and nine Michigan variants. These include Marine Corps, Navy, Air Force, Coast Guard and disabled veterans, Central and Western Michigan universities, the elk, and the earlier blue-band University of Michigan design.
 
-#### Next scenic plates to research
+#### Previous passenger and specialty designs
 
-The next five P0 candidates in [Virginia’s July 2024 circulation table](https://www.dmv.virginia.gov/sites/default/files/documents/Interim-Special-Plate-Study.pdf#page=10) are Scenic Autumn (30,299), Virginia Lighthouses (22,199), Chesapeake Bay (18,074), Shenandoah National Park (17,663) and Protect Pollinators (14,330). All five still need references. Check the issue and add each to the catalog when selecting the next batch.
+All 83 additions have preserved scoring crops and editable artwork. Previous issues include five California designs, both [previous Texas designs](https://www.txdmv.gov/motorists/license-plates) and two Wyoming landscapes. This category includes retired designs. A historical reference establishes appearance and does not confirm current circulation or registration eligibility.
+
+| Specialty additions | Designs | Selection evidence |
+| --- | ---: | --- |
+| Virginia | 13 | The [July 2024 circulation table](https://www.dmv.virginia.gov/sites/default/files/documents/Interim-Special-Plate-Study.pdf#page=10) reports Scenic Autumn (30,299), Virginia Lighthouses (22,199), Chesapeake Bay (18,074), Shenandoah National Park (17,663) and Protect Pollinators (14,330). These five total 102,565. |
+| Michigan | 8 | The [2025 state report](https://content.govdelivery.com/accounts/MISOS/bulletins/40113b7) includes Patriotic, Lions, Tigers, lighthouse preservation, breast cancer, water quality, agricultural heritage and Donate Life. |
+| Arizona | 6 | Cardinals, Education and Arizona State are in [ADOT’s 2025 top ten](https://azdot.gov/adot-blog/10-most-popular-specialty-license-plates-arizona-2025). |
+| Washington | 9 | University, animal, lighthouse and music designs from the [state plate guide](https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf). |
+| Oregon | 5 | Wine Country, Smokey Bear, Zoo, Watch for Wildlife and Pollinators from the [DMV manual](https://www.oregon.gov/ODOT/Forms/DMV/6726.pdf). |
+| Florida | 12 | Wildlife, conservation, sports and other designs from the [state brochure](https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf). |
+
+The guides document designs. Where counts are unavailable, selection reflects visual variety and reference availability.
 
 Use the [US plate image archive](https://github.com/jonkeegan/us-license-plates) to discover candidates, then verify the issue against an agency sample or issued plate. For each future target, record priority, circulation count with source and date when available, and whether a reference is missing or sourced. Keep implementation status tied to the registry.
 

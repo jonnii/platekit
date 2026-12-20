@@ -2,6 +2,8 @@
 
 From the repository root, run `mise run dev:workshop`, then open http://localhost:3002/compare. The gallery is at `/`. The workshop includes priorities, original and registration-free views, 340px/460px pairs, close-ups, canonical/anonymized/custom registrations, a contact sheet, and a font probe. `PORT` changes the local port. Pass `--url=http://localhost:PORT` to browser capture when needed.
 
+For multiple new designs, see [batch import and resumable browser review](variant-batches.md).
+
 ### Compare a design
 
 Select **Design** in the workshop gallery or on the [New York comparison](http://localhost:3002/compare?state=NY). The CLI, reference manifest, comparison cache and experiments use a separate artwork key for each design. Defaults use the state code. Alternatives append the uppercase [variant ID](../README.md#plate-designs), as in `CA-LEGACY-1960S` and `MT-1991`.
@@ -53,7 +55,7 @@ bun run experiment compare GA
 bun run experiment accept GA motto-spacing
 ```
 
-The CLI uses `plate-evidence` for each capture. Add `--url=http://127.0.0.1:3016` to captures when using another port. Set `--plate=ANYTEXT` at start to match a source registration. Georgia and a few other states have source-specific defaults. Other states use their canonical sample. The preview serial stays fixed for the session and never changes scoring. Use `--no-browser` only for provisional measurements. Acceptance requires a browser baseline and a browser candidate.
+The CLI uses `plate-evidence` for each capture. After verifying the reference, it runs comparison, SVG audit and browser capture in parallel and checks the inputs again before publishing the snapshot. Add `--url=http://127.0.0.1:3016` to captures when using another port. Set `--plate=ANYTEXT` at start to match a source registration. Georgia and a few other states have source-specific defaults. Other states use their canonical sample. The preview serial stays fixed for the session and never changes scoring. Use `--no-browser` only for provisional measurements. Acceptance requires a browser baseline and a browser candidate.
 
 Open [Experiments](http://localhost:3002/experiments?state=GA) and reload trials after a capture. Compare the original scoring crop, baseline and selected trial at 340, 460 and 1000 px. Wipe and overlay support either the baseline or the original. Zoom and drag to inspect the same area in every panel. The registration toggle uses saved browser captures. Check the full browser capture, text bounds and font status for actual lettering at display sizes. Heatmap red marks uncalibrated pixel mismatches against the original after alignment. The scoring mask shows detail in cyan, smooth areas in gray and excluded areas in charcoal. Both use scoring coordinates.
 
@@ -72,7 +74,7 @@ bun run experiment sweep GA --target=motto
 bun run experiment sweep GA --target=name
 ```
 
-The Georgia pilot searches 35 motto or 26 name variations of position and width. It prepares the verified original once, evaluates the current component and each variation under fixed settings, and checks regressions against the session baseline. The printed directory contains `results.json` and up to three `pick-N` directories with PNG previews and proposed component files. Each shortlisted choice improves local pixel agreement over the current version and passes baseline gates. Review spacing and shape as well as global metrics. Apply only the chosen edits to the working component and capture a named trial. Sweeps leave working artwork unchanged.
+The Georgia pilot searches 35 motto or 26 name variations of position and width. Up to four workers each prepare the verified original once and evaluate a share of the variations. All variations use the same settings and regression gates as the current component. Ties preserve the original search order. The printed directory contains `results.json` and up to three `pick-N` directories with PNG previews and proposed component files. Each shortlisted choice improves local pixel agreement over the current version and passes baseline gates. Review spacing and shape as well as global metrics. Apply only the chosen edits to the working component and capture a named trial. Sweeps leave working artwork unchanged.
 
 ### Preview layered traces
 
@@ -120,9 +122,9 @@ bun run compare-plate --state=NY --reference=references/originals/ny.jpg --outpu
 bun run benchmark-plates --states=NY,ME --runs=5
 ```
 
-The benchmark checks metric equality and reports median in-process times for full image output, scores alone, and scoring with a reused reference. It excludes CLI startup, Chrome and the dashboard cache. Use the same machine and inputs when comparing timings.
+The benchmark checks metric equality and reports median in-process times for full image output, scores alone, scoring with a reused reference, and dashboard scoring. The dashboard skips regional diagnostics used only by full reports. Its displayed scores are checked against the full report. It excludes CLI startup, Chrome and the dashboard cache. Use the same machine and inputs when comparing timings.
 
-For a series of drawings in one Bun process, call `prepareComparison(state, referencePath)` from `tools/artwork/comparison/compare.tsx` once. The returned async function accepts an optional `render(plateText)` callback for each candidate and an optional `imageDirectory` for diagnostics. It returns the report in memory. It pins the decoded crop and reuses reference edges until the scoring mask changes. Prepare again after a reference or profile change.
+For a series of drawings in one Bun process, call `prepareComparison(state, referencePath)` from `tools/artwork/comparison/compare.tsx` once. The returned async function accepts an optional `render(plateText)` callback for each candidate and an optional `imageDirectory` for diagnostics. It returns the report in memory. It pins the decoded crop and reuses masks, reference edges and feature pixel ranges while lettering coverage stays fixed. A regional mismatch count can be reused only when the threshold and every scored pixel in that region match. Requested diff images are always generated. Prepare again after a reference or profile change. The reused-reference benchmark repeats the same drawing, so time a sweep to measure the cost of changing artwork.
 
 Reference preparation uses checksummed original crops from this repository when their provenance matches current metadata. `--src=/path/to/full-source.jpg` crops a supplied full image; `--fetch` explicitly downloads the recorded source URL (or reads the preserved local raster for Oregon’s extracted PDF artwork). Both validate the original dimensions and crop. Changing a reference requires updating its provenance and regenerating both before and after reports. Reconstructed cleaned images are never valid scoring inputs.
 
@@ -199,7 +201,7 @@ bun run audit-plates --states=GA --include-outlines --baseline="$run_dir/svg-bef
 | Evidence | Coverage and limitations |
 | --- | --- |
 | `compare-plate` | The original crop is the scoring input. Live text and registrations are excluded. Whole text regions dominated by fixed outlines are scored. Inspect `settings.scoredTextRects`. |
-| `audit-plates` | The default artwork mode removes live text and grouped lettering and registrations. Bare paths remain. `--include-outlines` retains both groups and still excludes live text. `--require-identical` compares decoded RGBA pixels at the workshop widths and 1000px. |
+| `audit-plates` | The default artwork mode removes live text and grouped lettering and registrations. Bare paths remain. `--include-outlines` retains both groups and still excludes live text. Ordinary audits can reuse a raster for byte-identical SVGs. `--require-identical` renders both SVGs independently and compares decoded RGBA pixels at the workshop widths and 1000px. |
 | `capture-plates` | Check the PNG at both widths, the fonts actually used and the canonical, anonymized and custom samples. The text JSON records live text and outlined runs separately, including transformed viewBox bounds and overflow flags. Bounds alone cannot establish readability or absence of overlaps. |
 | `audit.json` | Each snapshot records rendered SVG bytes, gzip bytes, elements, paths and path characters. The separate `bundle` field reports minified standalone production ESM bytes and level-9 gzip bytes including helpers and excluding React and fonts. These figures do not measure runtime performance. |
 
@@ -210,7 +212,7 @@ Pass mise flags after `--`, for example `mise run plate-evidence -- --state=GA -
 ## Reference material and history
 
 - `tools/artwork/references.ts`: selected designs, source URLs, original dimensions, crop bounds, samples, notes, and close-ups.
-- `references/originals/`: 222 preserved scoring crops, including replacements from official samples and issued-plate photographs. `original-references.json` records provenance and checksums.
+- `references/originals/`: 305 preserved scoring crops, including replacements from official samples and issued-plate photographs. `original-references.json` records provenance and checksums.
 - `references/cleaned/`: 51 reconstructions, including two rejected copies retained for auditing. The manifest records provenance and display restrictions.
 - `references/masters/`: unmodified higher-resolution artwork for visual inspection.
 - `workshop/public/ny-plate-bg.svg`: legacy New York background asset.

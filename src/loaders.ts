@@ -109,6 +109,42 @@ export const PLATE_LOADERS: Record<PlateState, PlateLoader> = {
 
 /** Like PLATE_LOADERS, with one dynamic entry per named design. */
 export const PLATE_VARIANT_LOADERS = {
+  LA: {
+    "sportsmans-paradise": PLATE_LOADERS.LA,
+    "bicentennial": () => import("./plates/LouisianaBicentennialPlate.js"),
+  },
+  WY: {
+    "flag": PLATE_LOADERS.WY,
+    "green-river-lakes": () => import("./plates/WyomingGreenRiverLakesPlate.js"),
+    "tetons": () => import("./plates/WyomingTetonsPlate.js"),
+  },
+  SD: {
+    "mount-rushmore": PLATE_LOADERS.SD,
+    "rushmore-gold": () => import("./plates/SouthDakotaRushmoreGoldPlate.js"),
+    "rushmore-blue": () => import("./plates/SouthDakotaRushmoreBluePlate.js"),
+  },
+  NE: {
+    "genius": PLATE_LOADERS.NE,
+    "sower": () => import("./plates/NebraskaSowerPlate.js"),
+  },
+  ND: {
+    "legendary": PLATE_LOADERS.ND,
+    "discover-the-spirit": () => import("./plates/NorthDakotaDiscoverTheSpiritPlate.js"),
+  },
+  MS: {
+    "magnolia": PLATE_LOADERS.MS,
+    "gold-seal": () => import("./plates/MississippiGoldSealPlate.js"),
+    "guitar": () => import("./plates/MississippiGuitarPlate.js"),
+  },
+  MO: {
+    "bicentennial": PLATE_LOADERS.MO,
+    "bluebird": () => import("./plates/MissouriBluebirdPlate.js"),
+  },
+  AL: {
+    "beach": PLATE_LOADERS.AL,
+    "lakes": () => import("./plates/AlabamaLakesPlate.js"),
+    "sweet-home": () => import("./plates/AlabamaSweetHomePlate.js"),
+  },
   WI: {
     "dairyland": PLATE_LOADERS.WI,
     "blackout": () => import("./plates/WisconsinBlackoutPlate.js"),
@@ -119,6 +155,15 @@ export const PLATE_VARIANT_LOADERS = {
     "orca": () => import("./plates/WashingtonOrcaPlate.js"),
     "state-parks": () => import("./plates/WashingtonStateParksPlate.js"),
     "national-parks": () => import("./plates/WashingtonNationalParksPlate.js"),
+    "university-of-washington": () => import("./plates/WashingtonUniversityPlate.js"),
+    "washington-state": () => import("./plates/WashingtonWashingtonStatePlate.js"),
+    "western-washington": () => import("./plates/WashingtonWesternWashingtonPlate.js"),
+    "lighthouses": () => import("./plates/WashingtonLighthousesPlate.js"),
+    "pets": () => import("./plates/WashingtonPetsPlate.js"),
+    "bald-eagle": () => import("./plates/WashingtonBaldEaglePlate.js"),
+    "black-bear": () => import("./plates/WashingtonBlackBearPlate.js"),
+    "elk": () => import("./plates/WashingtonElkPlate.js"),
+    "music": () => import("./plates/WashingtonMusicPlate.js"),
   },
   VA: {
     "virginia-is-for-lovers": PLATE_LOADERS.VA,
@@ -128,21 +173,38 @@ export const PLATE_VARIANT_LOADERS = {
     "in-god-we-trust": () => import("./plates/VirginiaInGodWeTrustPlate.js"),
     "great-seal": () => import("./plates/VirginiaGreatSealPlate.js"),
     "disabled-veteran": () => import("./plates/VirginiaDisabledVeteranPlate.js"),
+    "scenic-autumn": () => import("./plates/VirginiaScenicAutumnPlate.js"),
+    "lighthouses": () => import("./plates/VirginiaLighthousesPlate.js"),
+    "chesapeake-bay": () => import("./plates/VirginiaChesapeakeBayPlate.js"),
+    "shenandoah": () => import("./plates/VirginiaShenandoahPlate.js"),
+    "protect-pollinators": () => import("./plates/VirginiaProtectPollinatorsPlate.js"),
+    "armed-forces": () => import("./plates/VirginiaArmedForcesPlate.js"),
+    "animal-friendly": () => import("./plates/VirginiaAnimalFriendlyPlate.js"),
+    "united-we-stand": () => import("./plates/VirginiaUnitedWeStandPlate.js"),
+    "protect-sea-life": () => import("./plates/VirginiaProtectSeaLifePlate.js"),
+    "horse-enthusiast": () => import("./plates/VirginiaHorseEnthusiastPlate.js"),
+    "butterfly-heritage": () => import("./plates/VirginiaButterflyHeritagePlate.js"),
+    "marine-corps": () => import("./plates/VirginiaMarineCorpsPlate.js"),
+    "wallops": () => import("./plates/VirginiaWallopsPlate.js"),
   },
   TX: {
     "texas-classic": PLATE_LOADERS.TX,
     "classic-black": () => import("./plates/TexasClassicBlackPlate.js"),
     "classic-black-silver": () => import("./plates/TexasClassicBlackSilverPlate.js"),
     "black-white-premium": () => import("./plates/TexasBlackWhitePremiumPlate.js"),
+    "lone-star": () => import("./plates/TexasLoneStarPlate.js"),
+    "panoramic": () => import("./plates/TexasPanoramicPlate.js"),
   },
   TN: {
     "travel-url": PLATE_LOADERS.TN,
     "in-god-we-trust": () => import("./plates/TennesseeInGodWeTrustPlate.js"),
     "blue-no-url": () => import("./plates/TennesseeBlueNoUrlPlate.js"),
+    "green-hills": () => import("./plates/TennesseeGreenHillsPlate.js"),
   },
   SC: {
     "revolutionary-war": PLATE_LOADERS.SC,
     "while-i-breathe-i-hope": () => import("./plates/SouthCarolinaWhileIBreatheIHopePlate.js"),
+    "travel-sc": () => import("./plates/SouthCarolinaTravelScPlate.js"),
   },
   RI: {
     "single-wave": PLATE_LOADERS.RI,
@@ -155,6 +217,11 @@ export const PLATE_VARIANT_LOADERS = {
     "pacific-wonderland": () => import("./plates/OregonPacificWonderlandPlate.js"),
     "cultural-trust": () => import("./plates/OregonCulturalTrustPlate.js"),
     "oregon-trail": () => import("./plates/OregonTrailPlate.js"),
+    "wine-country": () => import("./plates/OregonWineCountryPlate.js"),
+    "smokey-bear": () => import("./plates/OregonSmokeyBearPlate.js"),
+    "zoo": () => import("./plates/OregonZooPlate.js"),
+    "watch-for-wildlife": () => import("./plates/OregonWatchForWildlifePlate.js"),
+    "pollinators": () => import("./plates/OregonPollinatorsPlate.js"),
   },
   OK: {
     "imagine-that": PLATE_LOADERS.OK,
@@ -170,6 +237,7 @@ export const PLATE_VARIANT_LOADERS = {
     "shore-to-please": () => import("./plates/NewJerseyShoreToPleasePlate.js"),
     "animal-friendly": () => import("./plates/NewJerseyAnimalFriendlyPlate.js"),
     "liberty-state-park": () => import("./plates/NewJerseyLibertyStateParkPlate.js"),
+    "blue": () => import("./plates/NewJerseyBluePlate.js"),
   },
   NH: {
     "old-man": PLATE_LOADERS.NH,
@@ -180,6 +248,8 @@ export const PLATE_VARIANT_LOADERS = {
     "lake-tahoe": () => import("./plates/NevadaLakeTahoePlate.js"),
     "conserve-wildlife": () => import("./plates/NevadaConserveWildlifePlate.js"),
     "golden-knights": () => import("./plates/NevadaGoldenKnightsPlate.js"),
+    "silver-state": () => import("./plates/NevadaSilverStatePlate.js"),
+    "blue": () => import("./plates/NevadaBluePlate.js"),
   },
   MD: {
     "maryland-proud": PLATE_LOADERS.MD,
@@ -191,6 +261,7 @@ export const PLATE_VARIANT_LOADERS = {
   KY: {
     "bluegrass-state": PLATE_LOADERS.KY,
     "in-god-we-trust": () => import("./plates/KentuckyInGodWeTrustPlate.js"),
+    "unbridled-spirit": () => import("./plates/KentuckyUnbridledSpiritPlate.js"),
   },
   KS: {
     "to-the-stars": PLATE_LOADERS.KS,
@@ -199,11 +270,13 @@ export const PLATE_VARIANT_LOADERS = {
   IA: {
     "skyline-and-fields": PLATE_LOADERS.IA,
     "blackout": () => import("./plates/IowaBlackoutPlate.js"),
+    "skyline": () => import("./plates/IowaSkylinePlate.js"),
   },
   IN: {
     "covered-bridge": PLATE_LOADERS.IN,
     "in-god-we-trust": () => import("./plates/IndianaInGodWeTrustPlate.js"),
     "blackout": () => import("./plates/IndianaBlackoutPlate.js"),
+    "bicentennial": () => import("./plates/IndianaBicentennialPlate.js"),
   },
   HI: {
     "rainbow": PLATE_LOADERS.HI,
@@ -227,6 +300,12 @@ export const PLATE_VARIANT_LOADERS = {
     "freedom": () => import("./plates/ArizonaFreedomPlate.js"),
     "first-responder": () => import("./plates/ArizonaFirstResponderPlate.js"),
     "veterans": () => import("./plates/ArizonaVeteransPlate.js"),
+    "arizona-state": () => import("./plates/ArizonaStateUniversityPlate.js"),
+    "diamondbacks": () => import("./plates/ArizonaDiamondbacksPlate.js"),
+    "pet-friendly": () => import("./plates/ArizonaPetFriendlyPlate.js"),
+    "cardinals": () => import("./plates/ArizonaCardinalsPlate.js"),
+    "education": () => import("./plates/ArizonaEducationPlate.js"),
+    "in-god-we-trust": () => import("./plates/ArizonaInGodWeTrustPlate.js"),
   },
   CA: {
     "white": PLATE_LOADERS.CA,
@@ -235,6 +314,11 @@ export const PLATE_VARIANT_LOADERS = {
     "yosemite": () => import("./plates/CaliforniaYosemitePlate.js"),
     "lake-tahoe": () => import("./plates/CaliforniaLakeTahoePlate.js"),
     "kids": () => import("./plates/CaliforniaKidsPlate.js"),
+    "blue": () => import("./plates/CaliforniaBluePlate.js"),
+    "golden-state": () => import("./plates/CaliforniaGoldenStatePlate.js"),
+    "block": () => import("./plates/CaliforniaBlockPlate.js"),
+    "sesquicentennial": () => import("./plates/CaliforniaSesquicentennialPlate.js"),
+    "script": () => import("./plates/CaliforniaScriptPlate.js"),
   },
   NM: {
     "turquoise": PLATE_LOADERS.NM,
@@ -263,6 +347,14 @@ export const PLATE_VARIANT_LOADERS = {
     "disabled-veteran": () => import("./plates/MichiganDisabledVeteranPlate.js"),
     "wildlife-habitat-elk": () => import("./plates/MichiganWildlifeHabitatElkPlate.js"),
     "university-of-michigan-blue-band": () => import("./plates/MichiganUniversityOfMichiganBlueBandPlate.js"),
+    "agricultural-heritage": () => import("./plates/MichiganAgriculturalHeritagePlate.js"),
+    "breast-cancer": () => import("./plates/MichiganBreastCancerPlate.js"),
+    "lions": () => import("./plates/MichiganLionsPlate.js"),
+    "tigers": () => import("./plates/MichiganTigersPlate.js"),
+    "donate-life": () => import("./plates/MichiganDonateLifePlate.js"),
+    "lighthouses": () => import("./plates/MichiganLighthousesPlate.js"),
+    "patriotic": () => import("./plates/MichiganPatrioticPlate.js"),
+    "water-quality": () => import("./plates/MichiganWaterQualityPlate.js"),
   },
   CO: {
     "mountains": PLATE_LOADERS.CO,
@@ -284,12 +376,15 @@ export const PLATE_VARIANT_LOADERS = {
   PA: {
     "visitpa": PLATE_LOADERS.PA,
     "let-freedom-ring": () => import("./plates/PennsylvaniaLetFreedomRingPlate.js"),
+    "state-pa-us": () => import("./plates/PennsylvaniaStatePaUsPlate.js"),
   },
   UT: {
     "arches": PLATE_LOADERS.UT,
     "skier": () => import("./plates/UtahSkierPlate.js"),
     "in-god-we-trust": () => import("./plates/UtahInGodWeTrustPlate.js"),
     "historic-black-white": () => import("./plates/UtahHistoricBlackWhitePlate.js"),
+    "centennial": () => import("./plates/UtahCentennialPlate.js"),
+    "greatest-snow": () => import("./plates/UtahGreatestSnowPlate.js"),
   },
   MT: {
     "treasure-state": PLATE_LOADERS.MT,
@@ -327,6 +422,18 @@ export const PLATE_VARIANT_LOADERS = {
     "florida-state": () => import("./plates/FloridaStatePlate.js"),
     "tampa-bay-buccaneers": () => import("./plates/FloridaTampaBayBuccaneersPlate.js"),
     "veterans": () => import("./plates/FloridaVeteransPlate.js"),
+    "animal-friend": () => import("./plates/FloridaAnimalFriendPlate.js"),
+    "conserve-wildlife": () => import("./plates/FloridaConserveWildlifePlate.js"),
+    "state-parks": () => import("./plates/FloridaStateParksPlate.js"),
+    "go-fishing": () => import("./plates/FloridaGoFishingPlate.js"),
+    "florida-bay": () => import("./plates/FloridaBayPlate.js"),
+    "springs": () => import("./plates/FloridaSpringsPlate.js"),
+    "save-our-seas": () => import("./plates/FloridaSaveOurSeasPlate.js"),
+    "panther": () => import("./plates/FloridaPantherPlate.js"),
+    "wildflower": () => import("./plates/FloridaWildflowerPlate.js"),
+    "save-wild-florida": () => import("./plates/FloridaSaveWildFloridaPlate.js"),
+    "miami-dolphins": () => import("./plates/FloridaMiamiDolphinsPlate.js"),
+    "dont-tread-on-me": () => import("./plates/FloridaDontTreadOnMePlate.js"),
   },
   MN: {
     "explore": PLATE_LOADERS.MN,

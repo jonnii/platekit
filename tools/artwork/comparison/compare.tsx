@@ -106,30 +106,38 @@ function maskPixelCount(mask: Uint8Array): number {
   return total;
 }
 
-function maskedBuffer(raw: Uint8Array, mask: Uint8Array): Uint8Array {
-  const out = Buffer.alloc(raw.length);
-  for (let i = 0; i < mask.length; i++) {
-    if (!mask[i]) continue;
-    const idx = i * 4;
-    out[idx] = raw[idx];
-    out[idx + 1] = raw[idx + 1];
-    out[idx + 2] = raw[idx + 2];
-    out[idx + 3] = raw[idx + 3];
-  }
-  return out;
-}
+type RegionComparison = { rendered: Uint32Array; threshold: number; mismatchedPixels: number };
 
-function compareRegion(
-  referenceRaw: Uint8Array, renderedRaw: Uint8Array, mask: Uint8Array, threshold: number, diff?: Buffer,
-): RegionMetric {
-  const totalPixels = maskPixelCount(mask);
-  if (!totalPixels && !diff) return { mismatchedPixels: 0, totalPixels, similarityPct: 0, diffPct: 100 };
-  // Keep pixelmatch's anti-alias checks on the masked image. A global diff
-  // counted under different masks would change scores along their boundaries.
-  const mismatchedPixels = pixelmatch(maskedBuffer(referenceRaw, mask), maskedBuffer(renderedRaw, mask),
-    diff, WIDTH, HEIGHT, { threshold });
-  const similarityPct = totalPixels === 0 ? 0 : ((totalPixels - mismatchedPixels) / totalPixels) * 100;
-  return { mismatchedPixels, totalPixels, similarityPct, diffPct: 100 - similarityPct };
+/** Copy whole RGBA pixels and reuse both scratch images across regions. */
+function regionMeasurer(reference: Uint8Array, rendered: Uint8Array, threshold: number,
+  previous: WeakMap<Uint8Array, RegionComparison>) {
+  const pixels = (bytes: Uint8Array) => new Uint32Array(bytes.buffer, bytes.byteOffset, bytes.length / 4);
+  const a = pixels(reference), b = pixels(rendered);
+  const left = new Uint8Array(reference.length), right = new Uint8Array(rendered.length);
+  const maskedA = pixels(left), maskedB = pixels(right);
+  return (mask: Uint8Array, diff?: Buffer): RegionMetric => {
+    // Reuse a count only if every scored RGBA byte is unchanged. Both images
+    // are zero outside the mask, so their anti-alias neighborhoods also match.
+    let last = previous.get(mask);
+    if (diff || last?.threshold !== threshold) last = undefined;
+    let totalPixels = 0;
+    for (let i = 0; i < mask.length; i++) {
+      if (mask[i]) {
+        maskedA[i] = a[i];
+        maskedB[i] = b[i];
+        if (last && last.rendered[i] !== b[i]) last = undefined;
+        totalPixels++;
+      } else {
+        maskedA[i] = maskedB[i] = 0;
+      }
+    }
+    // Preserve pixelmatch's anti-alias checks at each mask boundary.
+    const mismatchedPixels = last?.mismatchedPixels
+      ?? (totalPixels || diff ? pixelmatch(left, right, diff, WIDTH, HEIGHT, { threshold }) : 0);
+    previous.set(mask, { rendered: b, threshold, mismatchedPixels });
+    const similarityPct = totalPixels === 0 ? 0 : ((totalPixels - mismatchedPixels) / totalPixels) * 100;
+    return { mismatchedPixels, totalPixels, similarityPct, diffPct: 100 - similarityPct };
+  };
 }
 
 function toGrayscale(raw: Uint8Array): Float32Array {
@@ -213,12 +221,13 @@ function clamp(value: number, min: number, max: number): number {
 }
 
 function applyColorCalibration(raw: Uint8Array, gains: { r: number; g: number; b: number }): Uint8Array {
+  const table = (gain: number) => Uint8Array.from({ length: 256 }, (_, i) => clamp(Math.round(i * gain), 0, 255));
+  const r = table(gains.r), g = table(gains.g), b = table(gains.b);
   const out = Buffer.from(raw);
-  for (let i = 0; i < WIDTH * HEIGHT; i++) {
-    const idx = i * 4;
-    out[idx] = clamp(Math.round(out[idx] * gains.r), 0, 255);
-    out[idx + 1] = clamp(Math.round(out[idx + 1] * gains.g), 0, 255);
-    out[idx + 2] = clamp(Math.round(out[idx + 2] * gains.b), 0, 255);
+  for (let i = 0; i < out.length; i += 4) {
+    out[i] = r[out[i]];
+    out[i + 1] = g[out[i + 1]];
+    out[i + 2] = b[out[i + 2]];
   }
   return out;
 }
@@ -269,8 +278,7 @@ function maskedSsim(referenceRaw: Uint8Array, renderedRaw: Uint8Array, mask: Uin
   return numerator / denominator;
 }
 
-function sobelEdges(raw: Uint8Array, threshold = 40): Uint8Array {
-  const gray = toGrayscale(raw);
+function sobelEdges(gray: Float32Array, threshold = 40) {
   const edges = new Uint8Array(WIDTH * HEIGHT);
 
   for (let y = 1; y < HEIGHT - 1; y++) {
@@ -293,34 +301,21 @@ function sobelEdges(raw: Uint8Array, threshold = 40): Uint8Array {
     }
   }
 
-  return edges;
-}
-
-function dilateBinary(input: Uint8Array, radius: number): Uint8Array {
-  if (radius <= 0) return input;
-  const out = new Uint8Array(input.length);
-  for (let y = 0; y < HEIGHT; y++) {
-    for (let x = 0; x < WIDTH; x++) {
-      let found = false;
-      for (let yy = Math.max(0, y - radius); yy <= Math.min(HEIGHT - 1, y + radius) && !found; yy++) {
-        for (let xx = Math.max(0, x - radius); xx <= Math.min(WIDTH - 1, x + radius); xx++) {
-          if (input[yy * WIDTH + xx]) {
-            found = true;
-            break;
-          }
-        }
-      }
-      if (found) out[y * WIDTH + x] = 1;
+  // Sobel never marks the outermost rows or columns. Expand each detected
+  // edge by one pixel without probing nine neighbors at every blank pixel.
+  const dilated = new Uint8Array(edges.length);
+  for (let i = 0; i < edges.length; i++) {
+    if (!edges[i]) continue;
+    for (let row = i - WIDTH; row <= i + WIDTH; row += WIDTH) {
+      dilated[row - 1] = dilated[row] = dilated[row + 1] = 1;
     }
   }
-  return out;
+  return { edges, dilated };
 }
 
-function maskedEdgeF1(referenceRaw: Uint8Array, renderedRaw: Uint8Array, mask: Uint8Array): { precision: number; recall: number; f1: number } {
-  const refEdges = sobelEdges(referenceRaw);
-  const renderedEdges = sobelEdges(renderedRaw);
-  const refDilated = dilateBinary(refEdges, 1);
-  const renderedDilated = dilateBinary(renderedEdges, 1);
+function maskedEdgeF1(reference: ReturnType<typeof sobelEdges>, renderedRaw: Uint8Array, mask: Uint8Array) {
+  const { edges: refEdges, dilated: refDilated } = reference;
+  const { edges: renderedEdges, dilated: renderedDilated } = sobelEdges(toGrayscale(renderedRaw));
 
   let tp = 0;
   let fp = 0;
@@ -517,44 +512,7 @@ async function analyze(state: string, reference: Buffer, mask: Uint8Array) {
   return { score, maskKey: hash.digest("hex") };
 }
 
-async function loadReference(state: string, referencePath: string, expectedSha256?: string) {
-  const profile = PLATE_PROFILES[state];
-  if (!profile) throw new Error(`Unknown --state=${state}. Known: ${Object.keys(PLATE_PROFILES).join(", ")}`);
-  const bytes = await readFile(referencePath);
-  if (expectedSha256 !== undefined && createHash("sha256").update(bytes).digest("hex") !== expectedSha256) {
-    throw new Error(`${state}: preserved reference checksum changed. Update its provenance deliberately before scoring.`);
-  }
-  const referenceRaw = await sharp(bytes).resize(WIDTH, HEIGHT, { fit: "fill" }).ensureAlpha().raw().toBuffer();
-  const hash = createHash("sha256").update(referenceRaw);
-  for (const source of ["./compare.tsx", "./agreement.ts", "./diagnostics.ts", "./masks.ts", "./raster.ts", "../optional-features.ts", "../profiles/index.tsx", "../config.ts"]) {
-    hash.update(await readFile(new URL(source, import.meta.url)));
-  }
-  // Hold at most one mask per crop. A change in outlined text coverage
-  // requires a new region partition and reference edge map.
-  let cached: { mask: Buffer; result: ReturnType<typeof analyze> } | undefined;
-  function analysis(mask: Uint8Array) {
-    if (!cached?.mask.equals(mask)) {
-      cached = { mask: Buffer.from(mask), result: analyze(state, referenceRaw, mask) };
-    }
-    return cached.result;
-  }
-  return { state, profile, referencePath, referenceRaw, gray: toGrayscale(referenceRaw), analysis, referenceKey: hash.digest("hex") };
-}
-
-/** Pin one crop for a series of experiments. Prepare again to pick up a new crop. */
-export async function prepareComparison(state: string, referencePath: string, expectedSha256?: string) {
-  const reference = await loadReference(state, referencePath, expectedSha256);
-  return (options: CompareOptions = {}) => comparePlate(reference, options);
-}
-
-async function comparePlate(
-  reference: Awaited<ReturnType<typeof loadReference>>,
-  options: CompareOptions,
-) {
-  const { state, profile, referencePath, referenceRaw } = reference;
-  const { plateText = profile.defaultPlate, threshold = 0.15, align = true,
-    calibrate = profile.calibrate ?? true, withText = false, log = () => {} } = options;
-  if (!Number.isFinite(threshold) || threshold <= 0 || threshold >= 1) throw new Error(`Invalid --threshold value: ${threshold}`);
+function scoringLayout(state: string, profile: PlateProfile, maskedTextRects: Rect[], reference: Buffer) {
   const { topEnd, bottomStart } = profile;
   const masks = {
     full: band(0, HEIGHT),
@@ -569,6 +527,75 @@ async function comparePlate(
     whitePatches: createMaskFromRects(profile.whitePatches),
   };
 
+  // Holes and decals are always excluded. Calibration still uses its blank
+  // patches even if they lie inside a masked text rectangle.
+  const optional = createMaskFromRects(optionalFeatureRects(state));
+  const text = createMaskFromRects(maskedTextRects);
+  for (const [key, mask] of Object.entries(masks)) {
+    const excludeText = key !== "whitePatches";
+    for (let i = 0; i < mask.length; i++) {
+      if (optional[i] || (excludeText && text[i])) mask[i] = 0;
+    }
+  }
+
+  let bottomColumns: Uint8Array[] | undefined;
+  let analysis: ReturnType<typeof analyze> | undefined;
+  return {
+    masks,
+    analysis: () => analysis ??= analyze(state, reference, masks.full),
+    columns: () => bottomColumns ??= partitionColumns(masks.bottomBand, WIDTH, 5),
+    previous: new WeakMap<Uint8Array, RegionComparison>(),
+  };
+}
+
+async function loadReference(state: string, referencePath: string, expectedSha256?: string) {
+  const profile = PLATE_PROFILES[state];
+  if (!profile) throw new Error(`Unknown --state=${state}. Known: ${Object.keys(PLATE_PROFILES).join(", ")}`);
+  const bytes = await readFile(referencePath);
+  if (expectedSha256 !== undefined && createHash("sha256").update(bytes).digest("hex") !== expectedSha256) {
+    throw new Error(`${state}: preserved reference checksum changed. Update its provenance deliberately before scoring.`);
+  }
+  const referenceRaw = await sharp(bytes).resize(WIDTH, HEIGHT, { fit: "fill" }).ensureAlpha().raw().toBuffer();
+  const hash = createHash("sha256").update(referenceRaw);
+  for (const source of ["./compare.tsx", "./agreement.ts", "./diagnostics.ts", "./masks.ts", "./raster.ts", "../optional-features.ts", "../profiles/index.tsx", "../config.ts"]) {
+    hash.update(await readFile(new URL(source, import.meta.url)));
+  }
+  // Lettering coverage can change between trials. Only retain the last
+  // layout, and never share its masks or scores with another reference.
+  let cached: { key: string; layout: ReturnType<typeof scoringLayout> } | undefined;
+  function layout(excluded: Rect[]) {
+    const key = JSON.stringify(excluded);
+    if (cached?.key !== key) cached = { key, layout: scoringLayout(state, profile, excluded, referenceRaw) };
+    return cached.layout;
+  }
+  const gray = toGrayscale(referenceRaw);
+  return { state, profile, referencePath, referenceRaw, gray, edges: sobelEdges(gray), layout, referenceKey: hash.digest("hex") };
+}
+
+/** Pin one crop for a series of experiments. Prepare again to pick up a new crop. */
+export async function prepareComparison(state: string, referencePath: string, expectedSha256?: string) {
+  const reference = await loadReference(state, referencePath, expectedSha256);
+  return async (options: CompareOptions = {}) => {
+    const { report, details } = await comparePlate(reference, options);
+    return { ...report, metrics: { ...report.metrics, ...details() } };
+  };
+}
+
+/** Batch workers consume a subset of the report. All regression and evidence runs use prepareComparison. */
+export async function compareForDashboard(state: string, referencePath: string, expectedSha256?: string) {
+  const reference = await loadReference(state, referencePath, expectedSha256);
+  return (await comparePlate(reference, {})).report;
+}
+
+async function comparePlate(
+  reference: Awaited<ReturnType<typeof loadReference>>,
+  options: CompareOptions,
+) {
+  const { state, profile, referencePath, referenceRaw } = reference;
+  const { plateText = profile.defaultPlate, threshold = 0.15, align = true,
+    calibrate = profile.calibrate ?? true, withText = false, log = () => {} } = options;
+  if (!Number.isFinite(threshold) || threshold <= 0 || threshold >= 1) throw new Error(`Invalid --threshold value: ${threshold}`);
+  const { topEnd, bottomStart } = profile;
   log(`Rendering ${profile.label} plate component...`);
   const html = renderToString((options.render ?? profile.render)(plateText));
   const svgMatch = html.match(/<svg[\s\S]*<\/svg>/);
@@ -619,21 +646,7 @@ async function comparePlate(
       + `scoring ${scoredTextRects.length} of ${profile.textRects.length} text regions.`);
   }
 
-  // Holes and decals are always excluded. Calibration still uses its blank
-  // patches even if they lie inside a masked text rectangle.
-  const optional = createMaskFromRects(optionalFeatureRects(state));
-  const text = createMaskFromRects(maskedTextRects);
-  for (const [key, mask] of Object.entries(masks)) {
-    const excludeText = key !== "whitePatches";
-    for (let i = 0; i < mask.length; i++) {
-      if (optional[i] || (excludeText && text[i])) mask[i] = 0;
-    }
-  }
-
-  // Subdivide the already-masked band; otherwise footer lettering leaks back
-  // into the regional diagnostics and regression gate.
-  const bottomColumnMasks = partitionColumns(masks.bottomBand, WIDTH, 5);
-  const bottomColumnLabels = ["far-left", "center-left", "center", "center-right", "far-right"];
+  const { masks, columns, previous, analysis } = reference.layout(maskedTextRects);
 
   log(`Rasterizing component to ${WIDTH}x${HEIGHT}...`);
   const renderedRaw = await rasterizePlateRaw(svg, WIDTH, HEIGHT);
@@ -651,7 +664,7 @@ async function comparePlate(
 
   // New agreement metrics use actual rendered colors. Legacy calibrated metrics
   // remain available for diagnostics, but cannot conceal a wrong base color.
-  const { score, maskKey } = await reference.analysis(masks.full);
+  const { score, maskKey } = await analysis();
   const comparisonKey = createHash("sha256").update(reference.referenceKey).update(maskKey)
     .update(JSON.stringify({ state, profile, plateText, threshold, align, calibrate, withText,
       settings: AGREEMENT_SETTINGS, version: AGREEMENT_VERSION })).digest("hex");
@@ -686,17 +699,11 @@ async function comparePlate(
     };
   }
 
-  const measure = (mask: Uint8Array, diff?: Buffer) =>
-    compareRegion(referenceRaw, processedRenderedRaw, mask, threshold, diff);
+  const measure = regionMeasurer(referenceRaw, processedRenderedRaw, threshold, previous);
   const diff = options.imageDirectory ? Buffer.alloc(referenceRaw.length) : undefined;
   const full = measure(masks.full, diff);
-  const stripes = measure(masks.topStripes);
-  const wordmark = measure(masks.topWordmark);
-  const frameAndBolts = measure(masks.topFrameBolts);
-  // Structural and full cover exactly the same visible artwork.
-  const structuralSsim = maskedSsim(referenceRaw, processedRenderedRaw, masks.full);
   const scenicSsim = maskedSsim(referenceRaw, processedRenderedRaw, masks.scenicCore);
-  const scenicEdge = maskedEdgeF1(referenceRaw, processedRenderedRaw, masks.scenicCore);
+  const scenicEdge = maskedEdgeF1(reference.edges, processedRenderedRaw, masks.scenicCore);
 
   let outputs: ReturnType<typeof outputPaths> | undefined;
   let topDiffBlobs: Blob[] | undefined;
@@ -733,7 +740,7 @@ async function comparePlate(
     ]);
   }
 
-  return {
+  const report = {
     settings: {
       state,
       scoringVersion: AGREEMENT_VERSION,
@@ -761,19 +768,35 @@ async function comparePlate(
       full,
       structural: full,
       topBand: measure(masks.topBand),
-      topFeatures: {
-        ...(stripes.totalPixels > 0 && { stripes }),
-        ...(wordmark.totalPixels > 0 && { wordmark }),
-        ...(frameAndBolts.totalPixels > 0 && { frameAndBolts }),
-      },
       bottomBand: measure(masks.bottomBand),
       scenicCore: measure(masks.scenicCore),
-      stripeZone: measure(masks.stripeZone),
-      bottomColumns: bottomColumnMasks.map((mask, index) => ({ label: bottomColumnLabels[index], ...measure(mask) })),
-      structuralSsim,
       scenicSsim,
       scenicEdgeF1: scenicEdge,
     },
     topDiffBlobs,
   };
+
+  function details() {
+    // Subdivide the already-masked band; otherwise footer lettering leaks back
+    // into the regional diagnostics and regression gate.
+    const bottomColumnMasks = columns();
+    const bottomColumnLabels = ["far-left", "center-left", "center", "center-right", "far-right"];
+
+    const stripes = measure(masks.topStripes);
+    const wordmark = measure(masks.topWordmark);
+    const frameAndBolts = measure(masks.topFrameBolts);
+    // Structural and full cover exactly the same visible artwork.
+    const structuralSsim = maskedSsim(referenceRaw, processedRenderedRaw, masks.full);
+    return {
+      topFeatures: {
+        ...(stripes.totalPixels > 0 && { stripes }),
+        ...(wordmark.totalPixels > 0 && { wordmark }),
+        ...(frameAndBolts.totalPixels > 0 && { frameAndBolts }),
+      },
+      stripeZone: measure(masks.stripeZone),
+      bottomColumns: bottomColumnMasks.map((mask, index) => ({ label: bottomColumnLabels[index], ...measure(mask) })),
+      structuralSsim,
+    };
+  }
+  return { report, details };
 }

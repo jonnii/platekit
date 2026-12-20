@@ -4,7 +4,8 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { prepareComparison } from "../comparison/compare.tsx";
+import { compareForDashboard, prepareComparison } from "../comparison/compare.tsx";
+import { dashboardScores, scoresFromReport } from "../comparison/data.ts";
 import { referencePath } from "../paths.ts";
 import { originalReference } from "../reference-assets.ts";
 import { PLATE_REFERENCES } from "../references.ts";
@@ -30,12 +31,14 @@ try {
     const prepare = () => prepareComparison(state, referencePath(crop.src), crop.sha256);
     const reuse = await prepare();
     const expected = await reuse();
+    const expectedScores = scoresFromReport(expected, state);
     const modes = {
       full: async () => (await prepare())({ imageDirectory }),
       scores: async () => (await prepare())(),
       reused: () => reuse(),
+      dashboard: () => compareForDashboard(state, referencePath(crop.src), crop.sha256),
     };
-    const timings = { full: [] as number[], scores: [] as number[], reused: [] as number[] };
+    const timings: Record<keyof typeof modes, number[]> = { full: [], scores: [], reused: [], dashboard: [] };
     const order = Object.keys(modes) as (keyof typeof modes)[];
     for (let i = 0; i < runs; i++) {
       for (const mode of order) {
@@ -45,11 +48,13 @@ try {
         deepStrictEqual(report.settings, expected.settings);
         deepStrictEqual(report.alignment, expected.alignment);
         deepStrictEqual(report.calibration, expected.calibration);
-        deepStrictEqual(report.metrics, expected.metrics);
+        deepStrictEqual(report.diagnostics, expected.diagnostics);
+        if (mode === "dashboard") deepStrictEqual(dashboardScores(report, state), expectedScores);
+        else deepStrictEqual(report.metrics, expected.metrics);
       }
       order.reverse();
     }
-    console.log(`${state} median of ${runs} runs (ms) — full ${median(timings.full)}, scores only ${median(timings.scores)}, reused crop ${median(timings.reused)}`);
+    console.log(`${state} median of ${runs} runs (ms) — full ${median(timings.full)}, scores only ${median(timings.scores)}, reused crop ${median(timings.reused)}, dashboard ${median(timings.dashboard)}`);
   }
 } finally {
   await rm(imageDirectory, { recursive: true, force: true });

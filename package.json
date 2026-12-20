@@ -42,6 +42,8 @@
     "compare-plates": "bun run tools/artwork/cli/compare-all.ts",
     "capture-plates": "bun run tools/artwork/cli/capture.ts",
     "review-plates": "bun run tools/artwork/cli/capture.ts --review",
+    "review-plates:resume": "bun run tools/artwork/cli/resume-reviews.ts",
+    "add-plate-variants": "bun run tools/artwork/cli/add-variants.ts",
     "compare-fonts": "bun run tools/artwork/cli/compare-fonts.ts",
     "plate-evidence": "bun run tools/artwork/cli/evidence.ts",
     "experiment": "bun run tools/artwork/cli/experiment.ts",

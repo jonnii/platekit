@@ -1,12 +1,8 @@
 import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { createElement } from "react";
-import { prepareComparison } from "../comparison/compare";
+import { evaluateVariants, prepareSweep, variantRenderer, type Report } from "./evaluate";
 import { failedGates } from "../comparison/regression";
 import { comparisonFingerprint } from "../comparison/store";
-import { originalReference } from "../reference-assets";
-import { PLATE_REFERENCES } from "../references";
-import { referencePath } from "../paths";
 
 const source = "src/plates/GeorgiaPlate.tsx";
 const targets = {
@@ -56,14 +52,10 @@ export function variants(text: string, key: string) {
   return { label: target.label, choices };
 }
 
-type Report = Awaited<ReturnType<Awaited<ReturnType<typeof prepareComparison>>>>;
-
 export async function sweep(dir: string, baseline: Report, target: string) {
   const fingerprint = await comparisonFingerprint("GA");
   const { label, choices } = variants(await readFile(source, "utf8"), target);
-  const ref = originalReference(PLATE_REFERENCES.find(item => item.state === "GA")!);
-  if (!ref) throw new Error("Missing pinned Georgia original");
-  const run = await prepareComparison("GA", referencePath(ref.src), ref.sha256);
+  const run = await prepareSweep("GA");
   const folder = await mkdtemp(path.join(dir, "_sweep-"));
   function measure(report: Report) {
     const region = report.diagnostics.windows.find(item => item.label === label);
@@ -72,24 +64,24 @@ export async function sweep(dir: string, baseline: Report, target: string) {
       overall: report.metrics.agreement.pixelAgreement, failures: failedGates(baseline, report) };
   }
   const current = measure(await run());
-  const results = [];
   // The temporary modules resolve the exact same shared helpers as the plate.
   const relative = path.relative(folder, path.dirname(source));
-  for (const [index, { text, ...params }] of choices.entries()) {
+  const files = await Promise.all(choices.map(async ({ text }, index) => {
     const file = path.join(folder, `variant-${index}.tsx`);
     await writeFile(file, text.replaceAll('from "../', `from "${relative}/../`));
-    const component = (await import(file)).default;
-    const render = (plate: string) => createElement(component, { plate, state: "Georgia" });
-    const metrics = measure(await run({ render }));
-    results.push({ ...params, ...metrics, index, render });
-  }
+    return file;
+  }));
+  const reports = await evaluateVariants("GA", files);
+  const results = choices.map(({ text: _text, ...params }, index) => ({
+    ...params, ...measure(reports[index]), index,
+  }));
   if (await comparisonFingerprint("GA") !== fingerprint) throw new Error("Inputs changed during sweep. Repeat the search.");
   results.sort((a, b) => Number(!!a.failures.length) - Number(!!b.failures.length)
     || b.local - a.local || (b.shape ?? 0) - (a.shape ?? 0));
   const shortlist = results.filter(row => !row.failures.length && row.local > current.local).slice(0, 3);
   for (const [i, row] of shortlist.entries()) {
     const imageDirectory = path.join(folder, `pick-${i + 1}`);
-    await run({ render: row.render, imageDirectory });
+    await run({ render: await variantRenderer("GA", files[row.index]), imageDirectory });
     await writeFile(path.join(imageDirectory, "GeorgiaPlate.tsx"), choices[row.index].text);
   }
   await writeFile(path.join(folder, "results.json"), JSON.stringify({ fingerprint, label, current, results }, null, 2));

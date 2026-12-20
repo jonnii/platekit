@@ -102,4 +102,15 @@ it("isolates simultaneous snapshots of the same plate and refuses to overwrite t
   const duplicate = await capture("one");
   expect(duplicate.code).not.toBe(0);
   expect(duplicate.stderr).toContain("EEXIST");
+
+  // A failed identity gate should leave all the independent artifacts for review.
+  const svg = path.join(root, "one", "NY.svg");
+  await writeFile(svg, (await readFile(svg, "utf8")).replace(/(<g data-lettering="[^"]*")/, '$1 opacity="0"'));
+  const different = await cli("plate-evidence", "--state=NY", "--no-browser", "--require-identical",
+    `--baseline=${root}/one`, `--output-dir=${root}/changed`);
+  expect(different.code).not.toBe(0);
+  expect(different.stderr).toContain("Expected identical outlined artwork");
+  for (const file of ["audit.json", "evidence.json", "ny-plate-report.json"]) {
+    expect(await Bun.file(path.join(root, "changed", file)).exists()).toBe(true);
+  }
 }, 30000);
