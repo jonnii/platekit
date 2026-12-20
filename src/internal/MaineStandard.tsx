@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { PlateProps } from "../types.js";
 import VariantPlate, { Serial, Sticker } from "./VariantPlate.js";
 import { PLATE_SANS, Star } from "./BaselinePlate.js";
@@ -21,14 +22,23 @@ function EasternPine() {
 }
 
 export default function MaineStandard({ tree, ...props }: PlateProps & { tree: boolean }) {
-  return <VariantPlate {...props} jurisdiction="Maine" background="#fff">
+  const silver = useId();
+  return <VariantPlate {...props} jurisdiction="Maine" background={tree ? "#fff" : `url(#${silver})`}>
+    {!tree && <defs>
+      <linearGradient id={silver} x1=".5" y1="0" x2=".2" y2="1">
+        <stop stopColor="#ede9dd" />
+        <stop offset=".4" stopColor="#b6b3aa" />
+        <stop offset="1" stopColor="#aaa59c" />
+      </linearGradient>
+    </defs>}
     <rect x="17" y="17" width="966" height="466" rx="32" stroke={navy} strokeWidth="15" fill="none" />
+    {!tree && <rect x="30" y="30" width="940" height="440" rx="28" fill="none" stroke="#fff9ef" strokeWidth="5" opacity=".62" />}
     {tree && <EasternPine />}
     <g fill={green} fontFamily={PLATE_SANS} textAnchor="middle" fontWeight="750">
       <text x="500" y="98" fontSize="86" textLength="285" lengthAdjust="spacingAndGlyphs">MAINE</text>
       <text x="500" y="466" fontSize="60" textLength="498" lengthAdjust="spacingAndGlyphs">VACATIONLAND</text>
     </g>
-    <Serial plate={props.plate} start={tree ? 198 : 142} end={tree ? 923 : 946} ink={navy} top={136} bottom={367} weight={28} square />
+    <Serial plate={props.plate} start={tree ? 198 : 148} end={tree ? 923 : 951} ink={navy} top={136} bottom={367} weight={28} square />
     {props.registrationStickerAreas && <>
       <Sticker x={829} y={65} width={107} height={32} color={navy} />
       <Sticker x={829} y={405} width={107} height={32} color={navy} />

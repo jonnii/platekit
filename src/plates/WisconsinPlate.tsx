@@ -25,7 +25,7 @@ export default function WisconsinPlate(props: PlateProps) {
   return (
     <BaselinePlate {...props} registrationFace={BARLOW_CONDENSED_500} state={props.state ?? "Wisconsin"}
       name="Wisconsin"
-      colors={["#c3c2bd", "#dfdfdc", "#d9dae2", "#e6e5e4", "#c7c6c3"]}
+      colors={["#c3c2bd", "#dfdfdc", "#d0cfd1", "#e6e5e4", "#c7c6c3"]}
       stops={[0, .08, .5, .93, 1]}
       heading="WISCONSIN"
       headingStyle={{ font: PLATE_SANS, color: "#921512", size: 102, italic: true, weight: 900,

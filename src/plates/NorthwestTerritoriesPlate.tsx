@@ -4,6 +4,21 @@ import { useId } from "react";
 import type { PlateProps } from "../types.js";
 import VariantPlate, { Serial, Sticker } from "../internal/VariantPlate.js";
 import { Legend } from "../internal/SeriesPlate.js";
+import Registration, { cleanRegistration } from "../internal/Registration.js";
+import { ROUNDED_DIES } from "../internal/StampedSerial.js";
+import { EmbossedInk } from "../internal/PlateFinish.js";
+import type { RegistrationFace } from "../internal/registrationGlyphs.js";
+
+// On the numeric issue the 1 is unfooted and the 7 has a nearly vertical lower stem.
+const territoryDies: RegistrationFace = {
+  id: "northwest-territories-numeric",
+  glyphs: {
+    ...ROUNDED_DIES.glyphs,
+    1: [420, "M153 -592L218 -656H228V-38"],
+    7: [420, "M78 -661H342V-618Q196 -390 155 -38"],
+    3: [420, "M84 -555C115 -710 335 -709 335 -525V-464Q335 -350 201 -350Q335 -350 335 -219V-166C335 7 109 3 82 -127"],
+  },
+};
 
 // The outside edge follows the die cut, including the lower jaw and gaps between the paws.
 const bear = `M17 473Q14 443 37 396C79 330 58 250 6 170Q4 73 89 41
@@ -26,13 +41,14 @@ function Spruce({ x, height }: { x: number; height: number }) {
 
 export default function NorthwestTerritoriesPlate(props: PlateProps) {
   const id = useId();
+  const serial = cleanRegistration(props.plate);
   return <VariantPlate {...props} jurisdiction="Northwest Territories" background="transparent"
     mountingPoints={[[215, 66], [817, 76], [240, 449], [835, 447]]}>
     <defs>
       <clipPath id={id}><path d={bear} /></clipPath>
       <linearGradient id={id + "-sky"} x2="0" y2="1">
         <stop stopColor="#b0cedf" />
-        <stop offset=".21" stopColor="#d3e6e9" />
+        <stop offset=".21" stopColor="#d7eded" />
         <stop offset=".38" stopColor="#b3dce7" />
         <stop offset=".57" stopColor="#c4d9da" />
         <stop offset=".73" stopColor="#9cbfce" />
@@ -47,7 +63,7 @@ export default function NorthwestTerritoriesPlate(props: PlateProps) {
       </linearGradient>
       <linearGradient id={id + "-rim"} x2="0" y2="1">
         <stop stopColor="#2e537e" />
-        <stop offset=".32" stopColor="#86b7d3" />
+        <stop offset=".32" stopColor="#8cb8d7" />
         <stop offset=".65" stopColor="#275184" />
         <stop offset="1" stopColor="#173e6f" />
       </linearGradient>
@@ -77,7 +93,13 @@ export default function NorthwestTerritoriesPlate(props: PlateProps) {
       <Legend x={378} y={144} size={76} width={419} font="condensed" ink="#355b85">SPECTACULAR</Legend>
       <Legend x={437} y={390} size={59} width={608} font="condensed" ink="#203d62">NORTHWEST TERRITORIES</Legend>
       {props.registrationStickerAreas && <Sticker x={642} y={64} width={105} height={80} />}
-      <Serial plate={props.plate} start={86} end={779} top={155} bottom={327} weight={20} ink="#1c4681" />
+      {/^\d{6}$/.test(serial) ? <>
+        <defs><EmbossedInk id={id + "-ink"} topPadding={10} /></defs>
+        <g filter={`url(#${id}-ink)`} stroke="#204680" fill="none" strokeLinejoin="round" strokeLinecap="square">
+          <Registration text={serial} face={territoryDies} x={431} y={327} fontSize={246}
+            width={698} strokeWidth={19} letterSpacing={15} textAnchor="middle" />
+        </g>
+      </> : <Serial plate={props.plate} start={86} end={779} top={155} bottom={327} weight={20} ink="#1c4681" />}
     </g>
   </VariantPlate>;
 }

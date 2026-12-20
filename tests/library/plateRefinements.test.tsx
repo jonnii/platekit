@@ -7,6 +7,15 @@ import * as WORDMARKS from "../../src/internal/wordmarks.js";
 import { registrationRuns } from "./registration.js";
 
 describe("refined plate lettering", () => {
+  it("uses the Northwest Territories numeric dies only for six-digit registrations", () => {
+    for (const plate of ["331-758", "001 234", "ab–**34", "12345", "1234567", ""]) {
+      const html = renderToString(<LicensePlate state="CA-NT" plate={plate} />);
+      const clean = plate.replace(/[ –-]/g, "").toUpperCase();
+      expect(registrationRuns(html).map(run => run.text).join("")).toBe(clean);
+      expect(html.includes('data-face="northwest-territories-numeric"')).toBe(/^\d{6}$/.test(clean));
+    }
+  });
+
   it.each(["CA", "FL", "MA", "RI", "VT", "AZ", "AK", "CT", "CO", "WI"])("scopes the reflective field and raised ink to each %s instance", state => {
     const [first, second] = state === "WI" ? ["AJA6236", "ABC1234"]
       : state === "CT" ? ["AB12345", "XY54321"]
@@ -33,6 +42,8 @@ describe("refined plate lettering", () => {
     ["AK", "KAS976", 431, 567],
     ["CO", "DIA J37", 482, 518],
     ["NV", "093-2C6", 494, 538],
+    ["CA-NL", "abc–125", 480, 555],
+    ["CA-SK", "135 abc", 435, 560],
     ["CA-NS", "frp–490", 385, 615],
     ["CA-NU", "000 524", 428, 565],
     ["MN", "457-MKZ", 459, 548],

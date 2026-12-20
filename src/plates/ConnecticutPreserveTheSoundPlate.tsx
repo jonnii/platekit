@@ -1,18 +1,39 @@
 "use client";
 
+import { useId } from "react";
 import type { PlateProps } from "../types.js";
 import SeriesPlate, { Legend } from "../internal/SeriesPlate.js";
-import { Waves } from "../internal/Landscape.js";
+
+const rushes = [[779,353],[794,330],[804,312],[820,295],[836,344],[851,300],[873,267],[879,220],[904,277],[907,208],[926,162],[946,206],[963,140],[976,183]];
 
 export default function ConnecticutPreserveTheSoundPlate(props: PlateProps) {
-  return <SeriesPlate {...props} jurisdiction="Connecticut" field={["#51a9dc", "#d7e4f1", "#f6f2ec", "#2aa2dd"]}
-    serial={{ ink: "#162957", start: 223, end: 849, top: 145, bottom: 340, weight: 33 }}>
-    <Waves y={396} ink="#49a8da" />
-    <path fill="#f3f2e8" stroke="#222438" strokeWidth="6" d="M47 366L67 164H133L159 366ZM57 161V145H145V161ZM74 145V94L100 69L127 94V145Z" />
-    <path fill="#212337" d="M0 399L19 347L67 329L135 357L174 328L239 399ZM82 96H119V133H82ZM82 210H102V238H82ZM87 300H108V337H87Z" />
-    <path stroke="#345b40" fill="none" strokeWidth="7" d="M951 458Q919 355 886 323M943 463L936 196M962 453L976 297M927 457L864 373" />
-    <Legend x={911} y={338} width={73} size={247} ink="#19273f" font="condensed">J</Legend>
-    <Legend y={94} width={510} size={83} ink="#162957" font="condensed">CONNECTICUT</Legend>
-    <Legend y={450} width={471} size={51} ink="#162957" font="condensed">PRESERVE THE SOUND</Legend>
+  const id = useId();
+  const navy = "#222344";
+  return <SeriesPlate {...props} jurisdiction="Connecticut" field={`url(#${id}-sky)`}
+    serial={{ ink: navy, start: 215, end: 844, top: 144, bottom: 347, weight: 34, gap: [555, 629], separator: <circle cx="587" cy="245" r="18" fill={navy} /> }}>
+    <defs><linearGradient id={`${id}-sky`} x2="0" y2="1"><stop stopColor="#3d9bd1" /><stop offset=".29" stopColor="#a9c9de" />
+      <stop offset=".62" stopColor="#c4d5e2" /><stop offset="1" stopColor="#b1cbd4" /></linearGradient>
+      <linearGradient id={`${id}-tower`}><stop stopColor="#e2e4e1" /><stop offset=".7" stopColor="#dadddf" /><stop offset="1" stopColor="#777d7f" /></linearGradient></defs>
+    <path fill="#4ca8db" stroke="#232b48" strokeWidth="2.6" d="M10 395H990V493H10Z" />
+    <path fill={`url(#${id}-tower)`} stroke="#2b282c" strokeWidth="3" d="M54 360L84 174 99 170 108 110 114 82 159 80 163 117 177 163 189 178 197 354 204 362Z" />
+    <g fill="#28292d" stroke="#28292d" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M106 80L136 62 160 81 143 80V110H134V81Z M131 62V54Q131 48 136 52L140 62Z M62 170Q131 159 211 169L208 181Q137 191 66 179Z M95 112Q128 101 175 109L175 122Q133 131 94 122Z" strokeWidth="2" />
+      <path d="M107 222L118 214 131 223 126 223V248H111V224Z M103 272L115 265 128 273 124 273V302H106V274Z M74 316L84 308 95 315 91 315V345H76V316Z M160 353V323Q171 298 183 320V354Z M78 221L85 216 89 220 84 244H74Z M166 221L176 215 184 221 187 239H171Z" />
+      <path d="M161 181L171 353 195 352 188 176Z" opacity=".82" />
+      <path d="M111 84V108M118 84V108M126 83V108M145 83V108M153 82V109M81 36V168M137 37V53M140 59H161V112 M44 337Q135 344 221 335M42 348Q136 354 222 346 M61 334V354M82 333V354M109 336V355M141 336V356M169 336V357M201 334V354M224 331V352 M68 157Q142 133 207 157M67 162Q146 145 212 165M68 152V169M82 147V166M101 145V165M122 146V168M150 145V165M177 149V167M195 154V170" fill="none" strokeWidth="1.6" />
+      <path d="M23 393L31 359 83 353 105 357 125 353 155 359 199 349 231 351 233 365 248 371 274 367 294 379 317 376 357 391Z" />
+    </g>
+    <path fill="#b9bcb9" d="M31 374L68 365 76 370 60 379 42 379Z M76 382L106 365 113 367 105 378 90 383Z M104 379L127 365 144 369 132 379Z M140 374L169 358 186 365 173 369Z M151 382L167 372 180 378 190 386Z M188 369L208 357 228 357 217 366Z M209 378L236 369 246 376 234 382Z M248 381L273 371 287 380 271 385Z M294 388L308 381 324 388Z" />
+    <path fill={navy} d="M20 427Q69 413 111 424L162 431Q127 433 89 429Q74 424 20 431Z M20 453Q63 440 111 444L148 457Q112 451 83 450Q49 450 20 459Z M143 439Q178 429 210 435L198 441Z M242 463Q301 455 344 453L397 463Q364 457 316 459Z M590 407Q633 395 677 404L701 408Q636 404 590 407Z M725 402Q753 393 779 400L770 404Z" />
+    <g fill="#225448">
+      {rushes.map(([x,y],i)=><path key={x} d={`M${848+i*9} 463Q${x+25} 409 ${x} ${y}Q${x+37} ${y+19} ${854+i*9} 461Z`} />)}
+      <path d="M773 354L806 335 819 359 807 351 790 366 776 392 780 372Z M873 263L889 233 910 259 900 249 887 243 878 273Z M955 266L977 213 966 261 967 306Z" />
+    </g>
+    <path fill="#96988f" stroke="#34363c" strokeWidth="2" d="M574 473L635 464 688 463 716 456 782 461 805 448 839 456 860 444 887 450 904 440 925 447 943 442 976 455 978 479 921 475 886 481 838 474 806 480 743 475 707 480Z" />
+    <path stroke="#282829" fill="none" strokeWidth="3" d="M599 473L664 470 692 473M714 469L775 463 797 467 821 458M828 469L846 465 872 470 895 459 916 463 945 458 975 465" />
+    <Legend x={916} y={345} width={101} size={277} ink={navy} font="condensed">J</Legend>
+    <Legend y={91} width={492} size={90} ink={navy} font="condensed">CONNECTICUT</Legend>
+    <Legend y={448} width={488} size={54} ink={navy} font="condensed">PRESERVE THE SOUND</Legend>
+    <rect x="9" y="8" width="982" height="484" rx="26" fill="none" stroke="#e0e2df" strokeWidth="17" />
   </SeriesPlate>;
 }
