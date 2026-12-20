@@ -1,6 +1,6 @@
 # Platekit
 
-SVG license plate components for React, covering all 50 US states and Washington, DC.
+SVG license plate components for React, covering all 50 US states and Washington, DC, all 13 Canadian provinces and territories, and all 32 Mexican federal entities.
 
 ```sh
 npm install platekit
@@ -17,7 +17,21 @@ Requires React 19. Plates scale to their container width. Import the optional [f
 
 ## API
 
-`LicensePlate` requires `plate: string` and `state: string`. It also accepts standard div props, including `className`, `style`, accessible labels, event handlers, and `ref`, applied to its wrapping div. Children are reserved for the artwork. State codes and full state names are accepted, ignoring case and surrounding whitespace. Unknown states render a generic plate. Registration formatting varies by state.
+`LicensePlate` requires `plate: string` and `state: string`. It also accepts standard div props, including `className`, `style`, accessible labels, event handlers, and `ref`, applied to its wrapping div. Children are reserved for the artwork. The dispatcher accepts jurisdiction codes and full names, ignoring case, accents and surrounding whitespace. Unknown names render a generic plate. Registration formatting varies by jurisdiction.
+
+US postal codes keep their existing meaning. Use country-prefixed ISO 3166-2 codes for Canada and Mexico. The [catalog](https://jonnii.github.io/platekit/#states) lists the code beside each jurisdiction.
+
+```tsx
+<>
+  <LicensePlate state="CA" plate="1ABC234" /> {/* California */}
+  <LicensePlate state="CA-ON" plate="ABCD123" /> {/* Ontario */}
+  <LicensePlate state="CA-QC" plate="A12BCD" /> {/* Québec */}
+  <LicensePlate state="MX-BCN" plate="BUU971A" /> {/* Baja California */}
+  <LicensePlate state="MX-CMX" plate="F72BSE" /> {/* Mexico City */}
+</>
+```
+
+The same keys work with `PLATE_LOADERS["CA-ON"]` and `PLATES["MX-BCN"]`. Mexico City also accepts `CDMX` and `Ciudad de México`. Use `MX-MEX` or `Estado de México` for the State of Mexico.
 
 Mounting holes and registration sticker areas are hidden by default. Use `mountingHoles` for a shared decorative overlay on any plate (`true` or `"slots"` for slots, `"round"` for round holes). The overlay is separate from the state artwork SVG. Set `registrationStickerAreas` to show the selected design's unassigned sticker areas; designs without them are unaffected.
 
@@ -38,25 +52,49 @@ Use `variant` to choose a design. Each state keeps its default when you omit the
 
 `getPlateVariants("NY")` returns `PLATES.NY.variants`, an ordered list of `{ id, name, component }` entries starting with `excelsior`. States with a single design return an empty list. Use the exported `PlateVariant` type for a design ID.
 
+Artwork detail varies by design. Some specialty plates have a fixed program code beside the editable registration. For example, `<LicensePlate state="NV" variant="golden-knights" plate="1234" />` shows the stacked GK prefix alongside 1234. For `variant="disabled-veteran"`, Virginia prints the stacked DV beside the supplied serial (`12345`). Michigan uses the entire registration you supply (`DV1234A`).
+
 Florida’s `county` design accepts an optional `countyName` on the dispatcher or on `FloridaCountyPlate`. The footer displays the supplied name in capitals and stays blank if omitted. Other designs ignore this prop on the dispatcher.
 
 | State | Default ID | Other IDs |
 | --- | --- | --- |
 | AK | `gold` | `grizzly-bear`, `celebrating-the-arts` |
-| CA | `white` | `legacy-1960s` |
-| CO | `mountains` | `black`, `blue`, `red`, `green` |
-| FL | `sunshine-state` | `in-god-we-trust`, `county` |
+| AZ | `grand-canyon-state` | `arizona-highways`, `route-66`, `freedom`, `first-responder`, `veterans` |
+| CA | `white` | `legacy-1960s`, `whale-tail`, `yosemite`, `lake-tahoe`, `kids` |
+| CO | `mountains` | `black`, `blue`, `red`, `green`, `collector-series`, `150th-under-13`, `designer`, `columbine`, `150th-13-plus` |
+| CT | `constitution-state` | `preserve-the-sound` |
+| DE | `the-first-state` | `black-porcelain`, `stainless-steel` |
+| FL | `sunshine-state` | `in-god-we-trust`, `county`, `endless-summer`, `sea-turtles`, `save-the-manatee`, `wild-dolphins`, `walt-disney-world`, `university-of-florida`, `miami-heat`, `florida-state`, `tampa-bay-buccaneers`, `veterans` |
 | GA | `peach-orchard` | `peach`, `america-250` |
-| MA | `spirit-of-america` | `green` |
+| HI | `rainbow` | `volcanoes`, `haleakala`, `polynesian-voyaging-society` |
+| IA | `skyline-and-fields` | `blackout` |
+| IN | `covered-bridge` | `in-god-we-trust`, `blackout` |
+| KS | `to-the-stars` | `state-seal` |
+| KY | `bluegrass-state` | `in-god-we-trust` |
+| MA | `spirit-of-america` | `green`, `massachusetts-250` |
+| MD | `maryland-proud` | `war-of-1812`, `white-shield`, `chesapeake-bay`, `agriculture` |
 | ME | `chickadee` | `pine-tree`, `no-tree` |
-| MI | `pure-michigan` | `mackinac-bridge`, `water-winter-wonderland`, `water-wonderland` |
-| MN | `explore` | `blackout` |
+| MI | `pure-michigan` | `mackinac-bridge`, `water-winter-wonderland`, `water-wonderland`, `spectacular-peninsulas`, `great-lake-state`, `great-lakes`, `america-250`, `michigan-state`, `university-of-michigan`, `army-veteran`, `wildlife-habitat`, `marine-corps-veteran`, `navy-veteran`, `air-force-veteran`, `coast-guard-veteran`, `central-michigan`, `western-michigan`, `disabled-veteran`, `wildlife-habitat-elk`, `university-of-michigan-blue-band` |
+| MN | `explore` | `blackout`, `loon`, `moose`, `deer`, `pollinator` |
 | MT | `treasure-state` | `1989`, `1991`, `2000`, `2006` |
 | NC | `first-in-flight` | `first-in-freedom`, `national-and-state-motto` |
+| NH | `old-man` | `moose` |
+| NJ | `garden-state` | `shore-to-please`, `animal-friendly`, `liberty-state-park` |
 | NM | `turquoise` | `yellow`, `chile` |
+| NV | `home-means-nevada` | `lake-tahoe`, `conserve-wildlife`, `golden-knights` |
 | NY | `excelsior` | `empire-gold`, `empire-blue-and-white` |
+| OH | `sunrise-in-ohio` | `ohio-pride`, `beautiful-ohio` |
+| OK | `imagine-that` | `scissortail` |
+| OR | `douglas-fir` | `salmon`, `crater-lake`, `pacific-wonderland`, `cultural-trust`, `oregon-trail` |
 | PA | `visitpa` | `let-freedom-ring` |
-| UT | `arches` | `skier`, `in-god-we-trust` |
+| RI | `single-wave` | `ocean` |
+| SC | `revolutionary-war` | `while-i-breathe-i-hope` |
+| TN | `travel-url` | `in-god-we-trust`, `blue-no-url` |
+| TX | `texas-classic` | `classic-black`, `classic-black-silver`, `black-white-premium` |
+| UT | `arches` | `skier`, `in-god-we-trust`, `historic-black-white` |
+| VA | `virginia-is-for-lovers` | `scenic`, `dont-tread-on-me`, `heritage`, `in-god-we-trust`, `great-seal`, `disabled-veteran` |
+| WA | `mount-rainier` | `orca`, `state-parks`, `national-parks` |
+| WI | `dairyland` | `blackout`, `retro` |
 
 ### Individual imports and lazy loading
 
@@ -83,11 +121,11 @@ const Plate = lazy(PLATE_LOADERS[state as PlateState]);
 
 For a specific design use `lazy(PLATE_VARIANT_LOADERS.NY["empire-gold"])`. Import `PLATE_VARIANT_LOADERS` from `platekit`.
 
-`LicensePlateProps`, `PlateProps`, `PlateState`, `PlateLoader`, `PLATES`, `PLATE_STATES`, and `PLATE_LOADERS` are also exported from the package root. The dispatcher's `state` prop autocompletes the 51 codes and still accepts any string. Individual components infer their state; an optional `state` overrides the accessible state label. The dispatcher includes all states; individual imports avoid loading the full registry. Components support server rendering and carry Next.js client boundaries for their React hooks.
+`LicensePlateProps`, `PlateProps`, `PlateState`, `PlateLoader`, `PLATES`, `PLATE_STATES`, and `PLATE_LOADERS` are also exported from the package root. The dispatcher's `state` prop autocompletes the 96 jurisdiction codes and still accepts any string. Individual components infer their state; an optional `state` overrides the accessible state label. The dispatcher includes all states; individual imports avoid loading the full registry. Components support server rendering and carry Next.js client boundaries for their React hooks.
 
 ## Fonts
 
-Registration numbers, and the state names and mottos on most plates, are drawn as vector outlines and need no font. Designs use state-specific or shared stamped registration shapes. The remaining headings use Georgia or the faces below; import the optional stylesheet once in your app's entry point or global layout:
+Registration numbers and outlined lettering need no font. Designs use state-specific or shared stamped registration shapes. The remaining headings use Georgia or the faces below; import the optional stylesheet once in your app's entry point or global layout:
 
 ```tsx
 import "platekit/fonts.css";

@@ -25,11 +25,21 @@ function GenericPlate(props: LicensePlateProps) {
   );
 }
 
+function normalize(value: string) {
+  return value.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+}
+
+const jurisdictions = new Map<string, (typeof PLATE_STATES)[number]>();
+for (const code of PLATE_STATES) {
+  jurisdictions.set(code, code);
+  jurisdictions.set(normalize(PLATES[code].name), code);
+}
+jurisdictions.set("CIUDAD DE MEXICO", "MX-CMX");
+jurisdictions.set("CDMX", "MX-CMX");
+jurisdictions.set("ESTADO DE MEXICO", "MX-MEX");
+
 export default function LicensePlate({ variant, countyName, ...props }: LicensePlateProps) {
-  const normalized = props.state.trim().toUpperCase();
-  const code = PLATE_STATES.find(
-    (code) => code === normalized || PLATES[code].name.toUpperCase() === normalized,
-  );
+  const code = jurisdictions.get(normalize(props.state));
   if (!code) return <GenericPlate {...props} />;
   const Component = getPlateVariants(code).find(design => design.id === variant)?.component ?? PLATES[code].component;
   return <Component {...props} {...(code === "FL" && variant === "county" ? { countyName } : {})} />;

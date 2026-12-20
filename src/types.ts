@@ -12,7 +12,7 @@ export type PlateProps = Omit<ComponentPropsWithRef<"div">, "children"> & {
   registrationStickerAreas?: boolean;
 };
 
-/** The dispatcher requires a state code or full state name. Codes autocomplete; any string renders. */
+/** The dispatcher requires a jurisdiction code or full name. Codes autocomplete; any string renders. */
 export type LicensePlateProps = PlateProps & {
   state: PlateState | (string & {});
   /** Omit to render the state's default design. */

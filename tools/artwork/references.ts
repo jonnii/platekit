@@ -39,7 +39,147 @@ export type PlateReference = {
 export const SPEC_SCORED_STATES = [] as const;
 
 // Use the preserved crop geometry directly for additional designs.
-const variantReferences = {
+const designReferences = {
+  "VA-HERITAGE": { serial: "SAMPLE", notes: "Virginia DMV, Heritage · State Bird. Small source. Fine detail is approximate." },
+  "VA-IN-GOD-WE-TRUST": { serial: "SAMPLE", notes: "Virginia DMV, In God We Trust. Small source. Fine detail is approximate." },
+  "VA-GREAT-SEAL": { serial: "SAMPLE", notes: "Virginia DMV, Great Seal. Small source. Fine detail is approximate." },
+  "VA-DISABLED-VETERAN": { serial: "SAMPL", notes: "Virginia DMV, Disabled Veteran. Small source. DV is printed separately from the registration." },
+  "CO-COLLECTOR-SERIES": { serial: "000XXX", notes: "Colorado DMV, Collector Series · Collector Vehicle. Small source. Fine detail is approximate." },
+  "CO-150TH-UNDER-13": { serial: "XXXX00", notes: "Colorado DMV, 150th Anniversary · Under 13. Fine detail is approximate." },
+  "CO-DESIGNER": { serial: "000XXX", notes: "Colorado DMV, Designer Passenger. Small source. Fine detail is approximate." },
+  "CO-COLUMBINE": { serial: "000XXX", notes: "Colorado DMV, Columbine · Respect Life. Small source. Fine detail is approximate." },
+  "CO-150TH-13-PLUS": { serial: "XXXX00", notes: "Colorado DMV, 150th Anniversary · 13+. Fine detail is approximate." },
+  "MI-MICHIGAN-STATE": { serial: "JF30L", notes: "Plate Shack, issued Michigan plate photograph. Fine detail is approximate." },
+  "MI-UNIVERSITY-OF-MICHIGAN": { serial: "SAMPL", notes: "Michigan sample via Jon Keegan’s US License Plates archive. Fine detail is approximate." },
+  "MI-ARMY-VETERAN": { serial: "SAMPL", notes: "Michigan sample via Jon Keegan’s US License Plates archive. Fine detail is approximate." },
+  "MI-WILDLIFE-HABITAT": { serial: "SAMPL", notes: "Michigan sample via Jon Keegan’s US License Plates archive. Fine detail is approximate." },
+  "MI-MARINE-CORPS-VETERAN": { serial: "SAMPL", notes: "Michigan sample via Jon Keegan’s US License Plates archive. Fine detail is approximate." },
+  "MI-NAVY-VETERAN": { serial: "SAMPL", notes: "Michigan sample via Jon Keegan’s US License Plates archive. Fine detail is approximate." },
+  "MI-AIR-FORCE-VETERAN": { serial: "SAMPL", notes: "Michigan sample via Jon Keegan’s US License Plates archive. Fine detail is approximate." },
+  "MI-COAST-GUARD-VETERAN": { serial: "SAMPL", notes: "Michigan sample via Jon Keegan’s US License Plates archive. Fine detail is approximate." },
+  "MI-CENTRAL-MICHIGAN": { serial: "SAMPL", notes: "Michigan sample via Jon Keegan’s US License Plates archive. Fine detail is approximate." },
+  "MI-WESTERN-MICHIGAN": { serial: "SAMPL", notes: "Michigan sample via Jon Keegan’s US License Plates archive. Fine detail is approximate." },
+  "MI-DISABLED-VETERAN": { serial: "DV0000A", notes: "Michigan sample via Jon Keegan’s US License Plates archive. Fine detail is approximate." },
+  "MI-WILDLIFE-HABITAT-ELK": { serial: "JT08R", notes: "Plate Shack, issued Michigan plate photograph. Fine detail is approximate." },
+  "MI-UNIVERSITY-OF-MICHIGAN-BLUE-BAND": { serial: "EK31M", notes: "Plate Shack, issued Michigan plate photograph. Fine detail is approximate." },
+  "CA-AB": { serial: "AAA0000", notes: "Government of Alberta, standard licence plate. Official Moraine Lake sample." },
+  "CA-BC": { serial: "A993BV", notes: "Wikimedia Commons, British Columbia passenger plate. Registration decals and hardware omitted." },
+  "CA-MB": { serial: "GMP929", notes: "Wikimedia Commons, Manitoba passenger plate. Bison and wheat field simplified." },
+  "CA-NB": { serial: "JNI717", notes: "Wikimedia Commons, New Brunswick passenger plate. Registration decals and hardware omitted." },
+  "CA-NL": { serial: "JYD564", notes: "Wikimedia Commons, Newfoundland and Labrador passenger plate. Pitcher plant and wordmark simplified." },
+  "CA-NS": { serial: "FRP490", notes: "Wikimedia Commons, Nova Scotia passenger plate. Schooner rigging simplified." },
+  "CA-NT": { serial: "331758", notes: "Wikimedia Commons, Northwest Territories passenger plate. The polar bear outline sits inside the standard viewBox. The photo includes a dark backing." },
+  "CA-NU": { serial: "000524", notes: "Wikimedia Commons, Nunavut passenger plate. Simplified bear, inuksuk and aurora." },
+  "CA-ON": { serial: "CBPC344", notes: "Wikimedia Commons, Ontario passenger plate. The issued plate is photographed in shade." },
+  "CA-PE": { serial: "000AAA", notes: "Wikimedia Commons, Prince Edward Island passenger plate. English version. Shield detail simplified." },
+  "CA-QC": { serial: "01BACD", notes: "Wikimedia Commons, Québec passenger plate. Illustrated registration sample." },
+  "CA-SK": { serial: "451HVM", notes: "Wikimedia Commons, Saskatchewan passenger plate. Registration decals and hardware omitted." },
+  "CA-YT": { serial: "JMW68", notes: "Plate Shack, Yukon passenger plate. Registration decals and hardware omitted." },
+  "MX-AGU": { serial: "ABS672F", notes: "2023 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-BCN": { serial: "BUU971A", notes: "2022 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-BCS": { serial: "CZZ511A", notes: "2024 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-CAM": { serial: "DKZ894B", notes: "2026 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-CHH": { serial: "DTN173C", notes: "2025 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-CHP": { serial: "DLR739J", notes: "2025 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-CMX": { serial: "F72BSE", notes: "2025 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-COA": { serial: "FFX571C", notes: "2025 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-COL": { serial: "FRE833B", notes: "2022 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-DUR": { serial: "GDV516C", notes: "2023 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-GRO": { serial: "HDD464H", notes: "2025 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-GUA": { serial: "GKB503G", notes: "2025 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-HID": { serial: "HHD419D", notes: "2023 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-JAL": { serial: "JCZ263A", notes: "2025 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-MEX": { serial: "MJU839C", notes: "2025 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-MIC": { serial: "PNM417A", notes: "2022 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-MOR": { serial: "RDC402E", notes: "2025 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-NAY": { serial: "REF810C", notes: "2026 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-NLE": { serial: "TCC945A", notes: "2022 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-OAX": { serial: "THJ978A", notes: "2023 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-PUE": { serial: "UEB344B", notes: "2025 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-QUE": { serial: "UNJ243D", notes: "2022 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-ROO": { serial: "UVE895N", notes: "2026 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-SIN": { serial: "VGY835D", notes: "2023 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-SLP": { serial: "UXL256C", notes: "2022 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-SON": { serial: "VTT729C", notes: "2025 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-TAB": { serial: "WSX683C", notes: "2026 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-TAM": { serial: "XBA181D", notes: "2025 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-TLA": { serial: "XVW646C", notes: "2023 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-VER": { serial: "YFS418C", notes: "2026 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-YUC": { serial: "ZBP180F", notes: "2025 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "MX-ZAC": { serial: "ZFD004E", notes: "2022 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
+  "AZ-ARIZONA-HIGHWAYS": { serial: "OAH0001", notes: "Plate Shack, issued plate photograph." },
+  "AZ-ROUTE-66": { serial: "ROUT66", notes: "cdn11.bigcommerce.com, Route 66." },
+  "AZ-FREEDOM": { serial: "RMBRGOD", notes: "Wikimedia Commons, Arizona 'Freedom' Specialty License Plate(cropped).jpg." },
+  "AZ-FIRST-RESPONDER": { serial: "OUTC4ST", notes: "Plate Shack, issued plate photograph." },
+  "AZ-VETERANS": { serial: "V4T510", notes: "Issued plate photo, eBay." },
+  "CA-WHALE-TAIL": { serial: "1VDY895", notes: "Plate Shack, issued plate photograph." },
+  "CA-YOSEMITE": { serial: "6C", notes: "Plate Shack, issued plate photograph." },
+  "CA-LAKE-TAHOE": { serial: "2ZZ0593", notes: "Wikimedia Commons, California Lake Tahoe truck license plate.jpg." },
+  "CA-KIDS": { serial: "ABC123", notes: "california-license-plate.com, Kids." },
+  "CT-PRESERVE-THE-SOUND": { serial: "630MP", notes: "Plate Shack, issued plate photograph." },
+  "DE-BLACK-PORCELAIN": { serial: "77970", notes: "PlateHub listing." },
+  "DE-STAINLESS-STEEL": { serial: "27528", notes: "PlateHub listing." },
+  "FL-ENDLESS-SUMMER": { serial: "SAMPL", notes: "Florida Highway Safety and Motor Vehicles, license plate brochure. Small source. Fine detail is approximate." },
+  "FL-SEA-TURTLES": { serial: "SAMPLE", notes: "Florida Highway Safety and Motor Vehicles, license plate brochure. Small source. Fine detail is approximate." },
+  "FL-SAVE-THE-MANATEE": { serial: "SAMPL", notes: "Florida Highway Safety and Motor Vehicles, license plate brochure. Small source. Fine detail is approximate." },
+  "FL-WILD-DOLPHINS": { serial: "SAMPL", notes: "Florida Highway Safety and Motor Vehicles, license plate brochure. Small source. Fine detail is approximate." },
+  "FL-WALT-DISNEY-WORLD": { serial: "SAMPL", notes: "Florida Highway Safety and Motor Vehicles, license plate brochure. Small source. Fine detail is approximate." },
+  "FL-UNIVERSITY-OF-FLORIDA": { serial: "SAMPL", notes: "Florida Highway Safety and Motor Vehicles, license plate brochure. The emblem is a simplified illustration. Small source. Fine detail is approximate." },
+  "FL-MIAMI-HEAT": { serial: "SAMPL", notes: "Florida Highway Safety and Motor Vehicles, license plate brochure. The emblem is a simplified illustration. Small source. Fine detail is approximate." },
+  "FL-FLORIDA-STATE": { serial: "SAMPL", notes: "Florida Highway Safety and Motor Vehicles, license plate brochure. The emblem is a simplified illustration. Small source. Fine detail is approximate." },
+  "FL-TAMPA-BAY-BUCCANEERS": { serial: "SAMPL", notes: "Florida Highway Safety and Motor Vehicles, license plate brochure. The emblem is a simplified illustration. Small source. Fine detail is approximate." },
+  "FL-VETERANS": { serial: "SAMP", notes: "Florida Highway Safety and Motor Vehicles, license plate brochure. Small source. Fine detail is approximate." },
+  "HI-VOLCANOES": { serial: "NV983", notes: "Plate Shack, issued plate photograph." },
+  "HI-HALEAKALA": { serial: "NP88G", notes: "Plate Shack, issued plate photograph." },
+  "HI-POLYNESIAN-VOYAGING-SOCIETY": { serial: "PV170", notes: "Plate Shack, issued plate photograph." },
+  "IN-IN-GOD-WE-TRUST": { serial: "2854", notes: "s.ecrater.com, In God We Trust." },
+  "IN-BLACKOUT": { serial: "NEWPL8", notes: "Indiana BMV, Blackout plate fact sheet." },
+  "IA-BLACKOUT": { serial: "SAMPLE", notes: "Iowa agency sample (iowadot.gov). Small source. Fine detail is approximate." },
+  "KS-STATE-SEAL": { serial: "793FHS", notes: "Plate Shack, issued plate photograph." },
+  "KY-IN-GOD-WE-TRUST": { serial: "79", notes: "Plate Shack, issued plate photograph." },
+  "MD-WAR-OF-1812": { serial: "39565", notes: "brandywinegeneralstore.com, War of 1812." },
+  "MD-WHITE-SHIELD": { serial: "4BAH68", notes: "licensepl8s.com, White with state shield." },
+  "MD-CHESAPEAKE-BAY": { serial: "33308", notes: "Plate Shack, issued plate photograph." },
+  "MD-AGRICULTURE": { serial: "A16087", notes: "Plate Shack, issued plate photograph." },
+  "MA-MASSACHUSETTS-250": { serial: "250", notes: "MassDOT, February 2026 board report." },
+  "MI-SPECTACULAR-PENINSULAS": { serial: "36", notes: "Plate Shack, issued plate photograph." },
+  "MI-GREAT-LAKE-STATE": { serial: "SAMPLE", notes: "WLUC, Michigan legacy plate samples." },
+  "MI-GREAT-LAKES": { serial: "SAMPLE", notes: "WLUC, Michigan legacy plate samples." },
+  "MI-AMERICA-250": { serial: "AFAUX", notes: "Plate Shack, issued plate photograph." },
+  "MN-LOON": { serial: "AA000", notes: "Minnesota agency sample (images.dnr.state.mn.us). Small source. Fine detail is approximate." },
+  "MN-MOOSE": { serial: "AA000", notes: "Minnesota agency sample (images.dnr.state.mn.us). Small source. Fine detail is approximate." },
+  "MN-DEER": { serial: "6AA000", notes: "Minnesota agency sample (images.dnr.state.mn.us). Small source. Fine detail is approximate." },
+  "MN-POLLINATOR": { serial: "AA000", notes: "Minnesota agency sample (images.dnr.state.mn.us). Small source. Fine detail is approximate." },
+  "NV-LAKE-TAHOE": { serial: "00000", notes: "Nevada agency sample (dmv.nv.gov). The specimen-only SAMPLE mark is omitted. Small source. Fine detail is approximate." },
+  "NV-CONSERVE-WILDLIFE": { serial: "0000", notes: "Nevada agency sample (dmv.nv.gov). The specimen-only SAMPLE mark is omitted. Small source. Fine detail is approximate." },
+  "NV-GOLDEN-KNIGHTS": { serial: "1348", notes: "Plate Shack, issued plate photograph. The emblem is a simplified illustration." },
+  "NH-MOOSE": { serial: "7771", notes: "Plate Shack, issued plate photograph." },
+  "NJ-SHORE-TO-PLEASE": { serial: "AMP", notes: "New Jersey agency sample (nj.gov)." },
+  "NJ-ANIMAL-FRIENDLY": { serial: "000", notes: "Issued plate photo, eBay." },
+  "NJ-LIBERTY-STATE-PARK": { serial: "SAMP", notes: "New Jersey agency sample (nj.gov)." },
+  "OH-OHIO-PRIDE": { serial: "GDF4172", notes: "metabunk.org, Ohio Pride." },
+  "OH-BEAUTIFUL-OHIO": { serial: "FLL4828", notes: "Issued plate photo, eBay." },
+  "OK-SCISSORTAIL": { serial: "AYQ882", notes: "tagshack.com, Blue scissortail flycatcher." },
+  "OR-SALMON": { serial: "00000", notes: "Oregon DMV, license plate manual. Small source. Fine detail is approximate." },
+  "OR-CRATER-LAKE": { serial: "00000", notes: "Oregon DMV, license plate manual. Small source. Fine detail is approximate." },
+  "OR-PACIFIC-WONDERLAND": { serial: "0000", notes: "Oregon DMV, license plate manual. Small source. Fine detail is approximate." },
+  "OR-CULTURAL-TRUST": { serial: "00000", notes: "Oregon DMV, license plate manual. Small source. Fine detail is approximate." },
+  "OR-OREGON-TRAIL": { serial: "435AGB", notes: "shoplicenseplates.com, Oregon Trail." },
+  "RI-OCEAN": { serial: "", notes: "Rhode Island agency sample (dmv.ri.gov). Blank example. Use the preview sample to inspect registration placement. Small source. Fine detail is approximate." },
+  "SC-WHILE-I-BREATHE-I-HOPE": { serial: "605AAA", notes: "Plate Shack, issued plate photograph." },
+  "TN-IN-GOD-WE-TRUST": { serial: "", notes: "Tennessee Vehicle Services, County Clerk Guide. Blank example. Use the preview sample to inspect registration placement." },
+  "TN-BLUE-NO-URL": { serial: "", notes: "Tennessee Vehicle Services, County Clerk Guide. Blank example. Use the preview sample to inspect registration placement." },
+  "TX-CLASSIC-BLACK": { serial: "", notes: "My Plates, Texas. Blank example. Use the preview sample to inspect registration placement." },
+  "TX-CLASSIC-BLACK-SILVER": { serial: "", notes: "My Plates, Texas. Blank example. Use the preview sample to inspect registration placement." },
+  "TX-BLACK-WHITE-PREMIUM": { serial: "LIGHTSBR", notes: "cloudfront-us-east-1.images.arcpublishing.com, Black & White Premium Embossed." },
+  "UT-HISTORIC-BLACK-WHITE": { serial: "00000A", notes: "Utah agency sample (dmv.utah.gov). Small source. Fine detail is approximate." },
+  "VA-SCENIC": { serial: "SAMPLE", notes: "Virginia agency sample (dmv.virginia.gov). Small source. Fine detail is approximate." },
+  "VA-DONT-TREAD-ON-ME": { serial: "SAMPLE", notes: "Virginia agency sample (dmv.virginia.gov). Small source. Fine detail is approximate." },
+  "WA-ORCA": { serial: "SMPLE", notes: "Washington State Patrol, Washington DOL license plate guide. Small source. Fine detail is approximate." },
+  "WA-STATE-PARKS": { serial: "SMPLE", notes: "Washington State Patrol, Washington DOL license plate guide. Small source. Fine detail is approximate." },
+  "WA-NATIONAL-PARKS": { serial: "SMPLE", notes: "Washington State Patrol, Washington DOL license plate guide. Small source. Fine detail is approximate." },
+  "WI-BLACKOUT": { serial: "ZAA1000", notes: "Wisconsin agency sample (wisconsindot.gov)." },
+  "WI-RETRO": { serial: "YAA1000", notes: "Wisconsin agency sample (wisconsindot.gov)." },
   "CA-LEGACY-1960S": { serial: "SAM123", notes: "Black and gold sample under warm lighting. Both sticker wells are optional." },
   "NM-YELLOW": { serial: "000AAA", notes: "Agency sample. Hardware and dated decals are omitted." },
   "NM-CHILE": { serial: "AAAA00", notes: "Agency sample. Hardware and dated decals are omitted." },
@@ -556,20 +696,33 @@ export const PLATE_REFERENCES: PlateReference[] = [
     samples: ["112345", "WY*99X", "CUSTOM12345"],
     notes: "Official agency sample. Flag border, corrected bison silhouette, seal engraving and reference-guided bucking horse and rider contours. The seal remains simplified where obscured by the sample serial. Vehicle-specific decals remain unassigned; typography is reviewed separately in the browser.",
   },
-  ...(Object.keys(variantReferences) as (keyof typeof variantReferences)[]).map(state => {
+  ...(Object.keys(designReferences) as (keyof typeof designReferences)[]).map(state => {
     const { source, image, plate } = originals[state];
     const { name, sample } = PLATE_METADATA[state];
-    const { serial, notes } = variantReferences[state];
-    return { state, serial, label: name, src: source, image, plate, samples: [...new Set([serial, sample, state.slice(0, 2) + "*1"])], notes };
+    const { serial, notes } = designReferences[state];
+    const examples = [serial, sample, state.slice(0, 2) + "*1"];
+    if (!("variant" in PLATE_METADATA[state])) examples.push("CUSTOM12345");
+    return { state, serial, label: name, src: source, image, plate, samples: [...new Set(examples.filter(Boolean))], notes };
   }),
 ];
 
 export function sourceKind(state: string) {
   const ref = PLATE_REFERENCES.find(item => item.state === state);
   if (!ref) return "Unknown";
+  if (state === "CA-AB") return "Agency sample";
+  if (state === "CA-QC" || state === "CA-PE") return "Sample scan";
+  if (/^(CA-[A-Z]{2}|MX-[A-Z]{3})$/.test(state)) return "Plate photo";
+  if (ref.src.startsWith("/plate-references/originals/")) return "Agency PDF";
+  if (state === "TX-CLASSIC-BLACK" || state === "TX-CLASSIC-BLACK-SILVER") return "Agency sample";
+  const host = new URL(ref.src, "https://localhost").hostname;
+  if (host === "www.plateshack.com") return "Plate photo";
+  if (host === "raw.githubusercontent.com" && state.startsWith("MI-")) return "Sample scan";
+  if (host === "images.dnr.state.mn.us" || host.endsWith("zendesk.com")) return "Agency sample";
+  if (["AZ-ARIZONA-HIGHWAYS", "AZ-FREEDOM", "AZ-FIRST-RESPONDER", "AZ-VETERANS", "CA-WHALE-TAIL", "CA-YOSEMITE", "CA-LAKE-TAHOE", "CT-PRESERVE-THE-SOUND", "DE-BLACK-PORCELAIN", "DE-STAINLESS-STEEL", "HI-VOLCANOES", "HI-HALEAKALA", "HI-POLYNESIAN-VOYAGING-SOCIETY", "KS-STATE-SEAL", "KY-IN-GOD-WE-TRUST", "MD-WHITE-SHIELD", "MD-CHESAPEAKE-BAY", "MD-AGRICULTURE", "MI-SPECTACULAR-PENINSULAS", "MI-AMERICA-250", "NV-GOLDEN-KNIGHTS", "NH-MOOSE", "NJ-ANIMAL-FRIENDLY", "OH-OHIO-PRIDE", "OH-BEAUTIFUL-OHIO", "OR-OREGON-TRAIL", "SC-WHILE-I-BREATHE-I-HOPE"].includes(state)) return "Plate photo";
+  if (["AZ-ROUTE-66", "CA-KIDS", "IN-IN-GOD-WE-TRUST", "MD-WAR-OF-1812", "OK-SCISSORTAIL"].includes(state)) return "Retail sample";
+  if (["MI-GREAT-LAKE-STATE", "MI-GREAT-LAKES", "TX-BLACK-WHITE-PREMIUM"].includes(state)) return "Press image";
   if (["AK-CELEBRATING-THE-ARTS", "AK-GRIZZLY-BEAR", "MI-MACKINAC-BRIDGE", "NC-FIRST-IN-FREEDOM", "NC-NATIONAL-AND-STATE-MOTTO"].includes(state)) return "Plate photo";
   if (state === "OR" || state === "MA-GREEN" || state === "MN-BLACKOUT") return "Agency PDF";
-  const host = new URL(ref.src, "https://localhost").hostname;
   if (host.endsWith(".gov") || host === "dot.state.wy.us" || state === "NJ") return "Agency sample";
   if (["cdn.shopify.com", "signsandtagsonline.com", "m.media-amazon.com"].includes(host)) return "Retail sample";
   if (["IL", "MI", "MN", "PA", "NY-EMPIRE-GOLD"].includes(state)) return "Issued scan";

@@ -75,12 +75,14 @@ type SerialProps = {
   /** Gap reserved for a separator. An explicit cut is used only on the expected serial length. */
   gap?: [number, number];
   split?: [number, number];
+  /** Keep short names clear of a printed center emblem. */
+  reserveGap?: boolean;
   separator?: ReactNode;
   square?: boolean;
 };
 
 export function Serial({ plate, ink, top = 145, bottom = 375, start = 50, end = 950,
-  weight = 22, gap, split, separator, square }: SerialProps) {
+  weight = 22, gap, split, reserveGap, separator, square }: SerialProps) {
   const id = useId();
   const text = cleanRegistration(plate);
   const chars = Array.from(text);
@@ -91,14 +93,14 @@ export function Serial({ plate, ink, top = 145, bottom = 375, start = 50, end = 
     <Registration text={value} x={(left + right) / 2} y={bottom} width={right - left} fontSize={size}
       face={stamped ? ROUNDED_DIES : BARLOW_CONDENSED_500} textAnchor="middle"
       strokeWidth={stamped ? weight : undefined} letterSpacing={stamped ? 8 : 0} />;
-  const twoRuns = gap && chars.length >= 5;
+  const twoRuns = gap && (reserveGap || chars.length >= 5);
   return <>
     <defs><EmbossedInk id={id} topPadding={10} /></defs>
     <g fill={stamped ? "none" : ink} stroke={stamped ? ink : "none"} strokeLinecap={square ? "square" : "round"}
       strokeLinejoin="round" filter={`url(#${id})`}>
       {twoRuns && gap ? <>
         {run(chars.slice(0, cut).join(""), start, gap[0])}
-        {run(chars.slice(cut).join(""), gap[1], end)}
+        {cut < chars.length && run(chars.slice(cut).join(""), gap[1], end)}
       </> : run(text, start, end)}
     </g>
     {twoRuns && separator}

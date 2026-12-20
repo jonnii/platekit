@@ -8,19 +8,12 @@ button, select { cursor: pointer; }
 .sample { width: clamp(230px, 24vw, 300px); flex: none; }
 .sample figcaption { text-align: center; font: 12px var(--mono); color: var(--muted); margin-top: 6px; }
 .progress { display: grid; grid-template-columns: 46% 54%; align-items: center; border-block: 4px double var(--navy); background: var(--panel); }
-.inventory { padding: 26px 8%; }
-.inventory dl { margin: 0; }
-.inventory dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 9px 0; border-top: 1px solid var(--rule); font-size: 15px; }
-.inventory dd { margin: 0; white-space: nowrap; font: bold 17px var(--mono); }
-.inventory progress { appearance: none; display: block; width: 100%; height: 8px; border: 0; margin-bottom: 12px; background: #c9d5df; }
-.inventory progress::-webkit-progress-bar { background: transparent; }
-.inventory progress::-webkit-progress-value { background: var(--blue); }
-.inventory progress::-moz-progress-bar { background: var(--blue); }
-.inventory p:not(.eyebrow) { font-size: 13px; line-height: 1.5; color: var(--muted); }
+.inventory { padding: 26px 8%; display: grid; justify-items: start; gap: 12px; }
+.inventory .switch button { padding: 9px clamp(6px, 1vw, 13px); }
 .atlas { border-left: 1px dashed var(--rule); padding: 18px 7%; text-align: center; }
 .reference-note { font-size: 12px; margin-top: 12px; color: var(--muted); }
 .map-label { font-size: 11px; margin-bottom: 8px; letter-spacing: .8px; }
-.tiles { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 4px; max-width: 408px; margin: auto; }
+.tiles { display: grid; gap: 4px; max-width: 408px; margin: auto; }
 .tiles a { aspect-ratio: 1.18; display: grid; place-content: center; text-decoration: none; font: 600 clamp(10px, 1vw, 13px) var(--mono); color: var(--navy); border-radius: 2px; background: #fff; border: 1px solid #859cad; }
 .tiles a.covered { background: var(--blue); color: white; border-color: var(--blue); }
 .tiles a:hover, .tiles a:focus-visible { background: var(--gold); border-color: var(--navy); color: var(--navy); }
@@ -33,7 +26,6 @@ button, select { cursor: pointer; }
 .sidebar nav { margin: 14px 0 24px; border-top: 3px solid var(--navy); }
 .sidebar nav a { display: block; font-size: 14px; padding: 10px 4px; text-decoration: none; border-bottom: 1px solid var(--rule); }
 .sidebar nav a:hover { background: #ffce5370; }
-.sidebar-note { font: 12px var(--mono); }
 .manual { min-width: 0; }
 .doc-section { padding: 42px 0 0; }
 h3 { font-size: 18px; font-weight: 620; margin-top: 32px; }
@@ -68,8 +60,7 @@ td { color: #384f64; }
 .switch button[aria-pressed=true] { color: white; background: var(--blue); }
 .atlas .switch { margin-bottom: 12px; }
 .atlas .switch button { padding: 6px 16px; font-size: 12px; }
-.inventory-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; }
-.inventory-links a { font-size: 14px; color: var(--blue); font-weight: 650; }
+.inventory a { display: inline-block; font-size: 14px; color: var(--blue); font-weight: 650; }
 
 .catalog-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 14px; margin: 20px 0 24px; }
 .catalog-controls label { flex: 1 1 165px; min-width: 0; }
@@ -81,38 +72,30 @@ td { color: #384f64; }
 .catalog-state header { padding-right: 8px; }
 .state-code { font: 600 13px var(--mono); display: inline-block; padding: 3px 6px; border-radius: 2px; color: white; background: var(--blue); }
 .catalog-state h3 { margin: 6px 0 2px; font-size: 17px; line-height: 1.25; }
-.state-total { color: var(--muted); font-size: 12px; }
 .catalog-state h4 { margin: 0 0 10px; font-size: 10px; }
 .catalog-state ul { padding: 0; margin: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; }
 .catalog-state > div:only-of-type { grid-column: 2 / -1; }
 .catalog-state > div:only-of-type ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
-.available a { display: flex; gap: 14px; align-items: center; color: var(--blue); text-decoration: none; font-weight: 550; }
+.available a { display: flex; flex-direction: column; gap: 5px; align-items: center; text-align: center; color: var(--blue); text-decoration: none; font-size: 12px; font-weight: 500; }
 .available a:hover span { text-decoration: underline; }
-.available a > div { width: 46%; flex: none; }
+.available a > div { width: 100%; max-width: 155px; }
 .available a:hover > div { filter: drop-shadow(0 2px 3px #102e5033); }
 .planned { padding: 0 0 0 18px; border-left: 1px dashed var(--rule); }
 .planned .eyebrow { color: #884410; }
 .planned li { color: var(--muted); display: flex; align-items: baseline; gap: 9px; }
 .planned li::before { content: ""; flex: none; width: 7px; height: 7px; border: 1px solid #aa6d22; border-radius: 50%; }
-.future { padding: 16px 0; border-block: 1px solid var(--rule); font-size: 14px; }
-.future summary { font-weight: 600; cursor: pointer; }
-.future p { line-height: 1.65; margin-top: 12px; color: var(--muted); }
 
 @media (max-width: 960px) {
   .catalog-state { grid-template-columns: 1fr 1fr; gap: 14px; }
   .catalog-state header { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 0; }
   .catalog-state h3 { margin: 0; }
-  .state-total { margin-left: auto; white-space: nowrap; }
   .catalog-state > div:only-of-type { grid-column: 1 / -1; }
 }
 @media (max-width: 580px) {
   .catalog .section-heading { align-items: start; }
   .catalog-controls { gap: 12px; }
-  .catalog-controls .switch { flex: 1; }
-  .catalog-controls .switch button { flex: 1; padding: 9px 6px; }
   .catalog-state { grid-template-columns: 1fr; gap: 16px; }
   .catalog-state h3 { font-size: 15px; }
-  .available a > div { max-width: 155px; }
   .planned { padding: 0; border: none; }
   .legend { gap: 8px; flex-wrap: wrap; }
 }
@@ -122,7 +105,6 @@ td { color: #384f64; }
 @media (max-width: 980px) {
   .docs-layout { grid-template-columns: 164px minmax(0,1fr); gap: 32px; }
   .inventory { padding: 24px 6%; }
-  .inventory dl > div { font-size: 14px; }
   .atlas { padding-inline: 5%; }
 }
 @media (max-width: 760px) {
@@ -138,7 +120,6 @@ td { color: #384f64; }
   .site-footer p { display: none; }
 }
 @media (max-width: 480px) {
-  .inventory dd { font-size: 14px; }
   .tiles a { aspect-ratio: .9; }
   .legend { font-size: 11px; }
 }

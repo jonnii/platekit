@@ -51,3 +51,12 @@ it("extracts each transcribed registration glyph from the replacement photograph
     expect(result.components).toHaveLength(probe.text.length);
   }
 });
+
+it("leaves a blank specimen unscored for registration and provides a nonempty preview", async () => {
+  const ref = PLATE_REFERENCES.find(r => r.state === "RI-OCEAN")!;
+  expect(ref.serial).toBe("");
+  expect(ref.samples[0]).toBeTruthy();
+  const measure = await prepareBrowserReview(ref);
+  const crop = await sharp(referencePath(originalReference(ref)!.src)).resize(340, 170, { fit: "fill" }).png().toBuffer();
+  expect(await measure(crop, 340)).toMatchObject({ lettering: 100, registration: null });
+});

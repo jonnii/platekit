@@ -6,7 +6,7 @@ import { registrationRuns } from "./registration.js";
 
 it("keeps Excelsior as the default and falls back within the selected state", () => {
   expect(getPlateVariants("NY")).toEqual(PLATES.NY.variants);
-  expect(getPlateVariants("NJ")).toEqual([]);
+  expect(getPlateVariants("AL")).toEqual([]);
   const standard = render(<LicensePlate state="NY" plate="ABC1234" />);
   expect(standard).toContain('data-lettering="EXCELSIOR"');
   expect(render(<LicensePlate state="NY" variant="excelsior" plate="ABC1234" />)).toBe(standard);
@@ -105,3 +105,32 @@ for (const code of PLATE_STATES) {
     });
   }
 }
+
+it("reserves the printed center emblems even for short and custom registrations", () => {
+  for (const [state, variant] of [
+    ["FL", "sea-turtles"], ["VA", "great-seal"], ["CO", "collector-series"], ["CO", "columbine"], ["CO", "150th-13-plus"],
+  ] as const) {
+    for (const plate of ["A", "AB", "ABC", "ABCD", "AB12", "ABC123", "CUSTOM12345"]) {
+      const runs = registrationRuns(render(<LicensePlate state={state} plate={plate} variant={variant} />));
+      expect(runs.map(run => run.text).join("")).toBe(plate);
+      expect(runs.every(run => run.right <= 400 || run.left >= 600)).toBe(true);
+    }
+  }
+});
+
+it("groups a seven-character Ohio registration after the third character", () => {
+  for (const variant of ["ohio-pride", "beautiful-ohio"] as const) {
+    const runs = registrationRuns(render(<LicensePlate state="OH" variant={variant} plate="ABC-1234" />));
+    expect(runs.map(run => run.text)).toEqual(["ABC", "1234"]);
+  }
+});
+
+it("keeps Virginia's stacked DV separate from the editable serial and Michigan's DV in it", () => {
+  const va = render(<LicensePlate state="VA" variant="disabled-veteran" plate="12345" registrationStickerAreas />);
+  expect(va).toContain('data-lettering="DV"');
+  expect(va.match(/data-plate-registration-sticker-area/g)).toHaveLength(2);
+  expect(registrationRuns(va).map(run => run.text)).toEqual(["12345"]);
+  const mi = render(<LicensePlate state="MI" variant="disabled-veteran" plate="DV1234A" registrationStickerAreas />);
+  expect(registrationRuns(mi).map(run => run.text)).toEqual(["DV1234A"]);
+  expect(mi).not.toContain("data-plate-registration-sticker-area");
+});

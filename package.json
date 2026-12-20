@@ -1,7 +1,7 @@
 {
   "name": "platekit",
   "version": "0.1.0",
-  "description": "SVG license plate components for React, covering all 50 US states and DC.",
+  "description": "SVG license plate components for React, covering the United States, Canada and Mexico.",
   "type": "module",
   "license": "MIT",
   "repository": {

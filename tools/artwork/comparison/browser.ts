@@ -59,7 +59,7 @@ export async function prepareBrowserReview(ref: PlateReference) {
     const [lettering, registration, border] = metrics.features;
     return {
       width, lettering: lettering.ranked ? lettering.shapeAgreement : null,
-      registration: registration.ranked ? registration.shapeAgreement : null,
+      registration: ref.serial && registration.ranked ? registration.shapeAgreement : null,
       rim: border.colorAgreement,
     };
   };

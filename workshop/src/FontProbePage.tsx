@@ -234,7 +234,7 @@ export default function FontProbePage() {
   };
   return <main className="min-h-screen bg-zinc-100 p-4 text-zinc-900 sm:p-8">
     <h1 className="text-2xl font-bold">Plate lettering probes</h1>
-    <p className="mt-2 max-w-3xl text-sm text-zinc-600">Work through state names, mottos and all 51 registration designs against preserved original lettering. Select a candidate to inspect it in the actual plate.</p>
+    <p className="mt-2 max-w-3xl text-sm text-zinc-600">Work through jurisdiction names, mottos and registration designs against preserved original lettering. Select a candidate to inspect it in the actual plate.</p>
     <nav aria-label="Probe type" className="my-4 flex gap-3">{(["wordmark", "registration"] as const).map((kind) => <button key={kind} aria-pressed={probe.kind === kind} className={`rounded px-3 py-2 text-sm ${probe.kind === kind ? "bg-zinc-900 text-white" : "bg-white"}`} onClick={() => select(FONT_PROBES.find((entry) => entry.kind === kind && entry.state === probe.state)?.id ?? (kind === "registration" ? "ks-registration" : "la-name"))}>{kind === "wordmark" ? "State names & mottos" : "All registration lettering"}</button>)}</nav>
     <div className="flex flex-wrap items-center gap-3 text-sm">
       <label>Probe <select aria-label="Probe" className="ml-2 max-w-full border bg-white p-2" value={probe.id} onChange={(event) => select(event.target.value)}>{queue.map((entry) => <option key={entry.id} value={entry.id}>{entry.label}{reviews[entry.id]?.verdict && reviews[entry.id].verdict !== "unreviewed" ? ` · ${reviews[entry.id].verdict}` : ""}</option>)}</select></label>

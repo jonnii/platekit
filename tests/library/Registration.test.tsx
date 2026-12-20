@@ -41,7 +41,8 @@ it.each(PLATE_STATES)("draws %s registrations in its selected face", (state) => 
   const overrides: Record<string, string> = {
     KS: "kansas-serial", MI: "michigan-dies", ND: "north-dakota-serial", WI: "wisconsin-dies",
   };
-  const expected = overrides[state] ?? FONT_PROBE_SELECTIONS[`${state.toLowerCase()}-registration`]?.candidate ?? "bebas-neue-400";
+  const expected = state.includes("-") ? "rounded-dies"
+    : overrides[state] ?? FONT_PROBE_SELECTIONS[`${state.toLowerCase()}-registration`]?.candidate ?? "bebas-neue-400";
   const html = renderToStaticMarkup(<LicensePlate state={state} plate="ABC1234" />);
   const faces = [...html.matchAll(/data-registration="[^"]*" data-face="([^"]+)"/g)].map((match) => match[1]);
   expect(faces.length).toBeGreaterThan(0);

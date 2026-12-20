@@ -5,7 +5,7 @@ import { PublicHeader } from "../../site/Brand";
 import { readFile } from "node:fs/promises";
 import sharp from "sharp";
 import { PLATE_STATES } from "../../src";
-import { grid, showcase } from "../../site/src/Progress";
+import { maps, showcase } from "../../site/src/Progress";
 import covered from "../../site/src/coverage.json";
 import { delta, pages, type Report } from "../../site/release/model";
 import { change } from "../../site/release/stats";
@@ -13,11 +13,11 @@ import { markdown } from "../../tools/release/markdown";
 import { referenceCoverage } from "../../tools/release/progress";
 
 it("links each jurisdiction once and keeps the homepage in sync with the reference catalog", async () => {
-  const cells = grid.flat().filter(c => c !== "--").sort();
+  const cells = Object.values(maps).flat(2).filter(c => c !== "--").sort();
   expect(cells).toEqual([...PLATE_STATES].sort());
   expect(covered).toEqual(referenceCoverage());
   const report: Report = await Bun.file("site/public/" + showcase + "report.json").json();
-  for (const code of cells) expect(report.designs.find(d => d.key === code)?.images[report.version]).toBeDefined();
+  for (const code of maps["United States"].flat().filter(c => c !== "--")) expect(report.designs.find(d => d.key === code)?.images[report.version]).toBeDefined();
 });
 
 it("keeps sizes for new, removed and zero-byte baselines unambiguous", () => {

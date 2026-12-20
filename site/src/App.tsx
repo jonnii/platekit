@@ -1,12 +1,12 @@
 import { PublicHeader } from "../Brand.tsx";
 import Progress, { showcase } from "./Progress.tsx";
 import Catalog from "./Catalog.tsx";
-import { allDesigns, availableCount, samplePlate, states } from "./designCatalog.ts";
+import { allDesigns, availableCount, countries, countryOf, samplePlate, states } from "./designCatalog.ts";
 import { useCallback, useState } from "react";
 import { getPlateVariants, LicensePlate, PLATES, type PlateState, type PlateVariant } from "../../src/index.ts";
 import CodeBlock from "./CodeBlock.tsx";
 
-const links = [["progress", "Coverage"], ["get-started", "Installation"], ["playground", "Plate preview"], ["usage", "Usage"], ["props", "API reference"], ["fonts", "Fonts"], ["states", "All plates"]] as const;
+const links = [["progress", "Browse by country"], ["get-started", "Installation"], ["playground", "Plate preview"], ["usage", "Usage"], ["props", "API reference"], ["fonts", "Fonts"], ["states", "All plates"]] as const;
 const variables = [
   ["--font-plate-ny", "Condensed headings", "sans-serif"],
   ["--font-plate-script", "Script headings", "cursive"],
@@ -48,7 +48,7 @@ export default function App() {
       <section className="page-heading" aria-labelledby="home-title">
         <div>
           <h1 id="home-title">License plates for React</h1>
-          <p>SVG components for all 50 states and the District of Columbia.</p>
+          <p>SVG components for the United States, Canada and Mexico.</p>
           <nav className="page-links" aria-label="Documentation shortcuts">
             <a href="#playground">Plate preview</a>
             <a href="#get-started">Installation</a>
@@ -60,12 +60,11 @@ export default function App() {
           <figcaption>New York · Excelsior</figcaption>
         </figure>
       </section>
-      <Progress browse={(code, planned) => setFilters({ ...allDesigns, query: code ?? "", status: planned ? "Planned" : "All" })} />
+      <Progress browse={code => setFilters({ ...allDesigns, query: code ?? "" })} />
       <div className="docs-layout">
         <aside className="sidebar">
           <p className="eyebrow">Documentation</p>
           <nav aria-label="Documentation">{links.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
-          <div className="sidebar-note">React 19 · ESM · TypeScript</div>
         </aside>
         <div className="manual">
         <section id="get-started" className="doc-section">
@@ -77,10 +76,16 @@ export default function App() {
 
         <section id="playground" className="doc-section">
           <h2>Plate preview</h2>
-          <p>Select a state and enter a registration to generate the component code.</p>
           <div className="playground">
             <div className="playground-controls">
-              <label>State<select value={state} onChange={event => preview(event.target.value as PlateState)}>{states.map((code) => <option key={code} value={code}>{PLATES[code].name}</option>)}</select></label>
+              <label>State, province or territory
+                <select value={state} onChange={event => preview(event.target.value as PlateState)}>
+                  {countries.map(country => <optgroup key={country} label={country}>
+                    {states.filter(code => countryOf(code) === country).map(code =>
+                      <option key={code} value={code}>{PLATES[code].name}</option>)}
+                  </optgroup>)}
+                </select>
+              </label>
               <label>Registration<input value={plate} onChange={(event) => setPlate(event.target.value)} maxLength={20} spellCheck={false} /></label>
               <DesignPicker state={state} variant={variant} onChange={setVariant} />
               {showCounty && <label>County name<input value={countyName} onChange={event => setCountyName(event.target.value)} /></label>}
@@ -96,10 +101,10 @@ export default function App() {
         <section id="usage" className="doc-section">
           <h2>Usage</h2>
           <h3>State selection</h3>
-          <p><code>LicensePlate</code> accepts a state code or full name, ignoring case and surrounding whitespace. Unknown states render a generic plate. The dispatcher imports all {availableCount} designs.</p>
+          <p><code>LicensePlate</code> accepts a jurisdiction code or full name. Use <code>CA</code> for California, <code>CA-ON</code> for Ontario and <code>MX-BCN</code> for Baja California. Unknown names render a generic plate. The dispatcher imports all {availableCount} designs.</p>
           <CodeBlock>{`<LicensePlate state="California" plate="1ABC234" />\n<LicensePlate state="ny" plate="ABC1234" />`}</CodeBlock>
           <h3>Plate designs</h3>
-          <p>Choose a design in the catalog or use the Design menu in the preview. <code>getPlateVariants("NY")</code> lists New York’s designs with the default first. States with a single design return an empty list.</p>
+          <p><code>getPlateVariants("NY")</code> lists New York’s designs with the default first. States with a single design return an empty list.</p>
           <CodeBlock>{`<LicensePlate state="NY" variant="empire-gold" plate="FAA4563" />
 <LicensePlate state="CA" variant="legacy-1960s" plate="ABC123" />
 <LicensePlate state="FL" variant="county" countyName="Orange" plate="ABC123" />`}</CodeBlock>

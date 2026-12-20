@@ -111,7 +111,7 @@ export default function ComparePage({ state, plate }: { state?: string; plate?: 
             <label className="flex items-center gap-2">
               <input type="checkbox" name="matchSerial" checked={matchSerial}
                 onChange={event => { setMatchSerial(event.target.checked); setHideSerial(false); }} />
-              Match reference registration ({ref.serial})
+              Match reference registration ({ref.serial || "blank"})
             </label>
             {(cleanedReferenceSource(ref) || displayReference(ref, true).masks) && <label className="flex items-center gap-2">
               <input type="checkbox" name="hideSerial" checked={hideSerial}

@@ -20,8 +20,6 @@ it("counts every registry component once, including unnamed defaults", () => {
     expect(new Set(row.designs.map(d => d.id)).size).toBe(row.designs.length);
     expect(row.designs.every(d => d.name.trim() && d.state === row.state)).toBe(true);
   }
-  expect(matches({ status: "Available" })).toHaveLength(availableCount);
-  expect(matches({ status: "Planned" })).toHaveLength(totalCount - availableCount);
   expect(matches({})).toHaveLength(totalCount);
 });
 
@@ -42,29 +40,46 @@ it("keeps each target in its category and resolves availability within its own s
   }
 });
 
-it("combines search, status and category and preserves the statewide totals", () => {
+it("combines search and category and preserves the statewide totals", () => {
   const florida = filterCatalog({ ...allDesigns, query: " fl " });
   expect(florida.map(row => row.state)).toEqual(["FL"]);
   expect(florida[0]!.matches).toEqual(florida[0]!.designs);
   expect(matches({ query: "Florida Endless Summer" }).map(d => d.id)).toEqual(["endless-summer"]);
   expect(matches({ query: "haleakala" }).map(d => d.state)).toEqual(["HI"]);
   expect(matches({ query: "don't tread" }).map(d => d.state)).toEqual(["VA"]);
-  expect(matches({ query: "empire-gold", status: "Available" }).map(d => d.state)).toEqual(["NY"]);
+  expect(matches({ query: "empire-gold" }).map(d => d.state)).toEqual(["NY"]);
   expect(matches({ query: "blackout", category: "Sports & colleges" })).toEqual([]);
   const blackout = matches({ query: "blackout", category: "Retro & blackout" });
   expect(blackout.map(d => d.state).sort()).toEqual(["IA", "IN", "MN", "WI"]);
-  expect(matches({ query: "blackout", status: "Planned" })).toEqual(blackout.filter(d => !d.available));
 });
 
-it("shows coverage separately from reference quality and only previews available designs", () => {
+it("links to state designs without repeating availability counts", () => {
   const progress = render(<Progress browse={() => {}} />);
-  expect(progress).toContain(`value="${availableCount}" max="${totalCount}"`);
-  expect(progress).toContain(`${totalCount - availableCount} planned`);
-  const show = (status: Filters["status"]) =>
-    render(<Catalog filters={{ ...allDesigns, status }} setFilters={() => {}} preview={() => {}} />);
-  const planned = show("Planned");
-  expect(planned).not.toContain("#playground");
-  expect(planned).not.toContain("<svg");
-  expect(planned.match(/<li>/g)).toHaveLength(totalCount - availableCount);
-  expect(show("All").match(/href="#playground"/g)).toHaveLength(availableCount);
+  expect(progress).toContain(`View all ${totalCount} designs`);
+  expect(progress.match(/href="#states"/g)).toHaveLength(PLATE_STATES.length + 1);
+  expect(progress).not.toContain("0 planned");
+  const html = render(<Catalog filters={allDesigns} setFilters={() => {}} preview={() => {}} />);
+  expect(html).not.toContain('aria-label="Design availability"');
+  expect(html.match(/<li>/g)).toHaveLength(totalCount);
+  expect(html).not.toMatch(/\d+ of \d+ available/);
+  expect(html.match(/href="#playground"/g)).toHaveLength(availableCount);
+});
+
+it("distinguishes country searches, US codes and international subdivision codes", () => {
+  expect(matches({ query: "Canada" })).toHaveLength(13);
+  expect(matches({ query: "México" })).toHaveLength(32);
+  expect(matches({ query: "CA" }).every(d => d.state === "CA")).toBe(true);
+  for (const [query, state] of [
+    ["CA-ON", "CA-ON"], ["ca qc", "CA-QC"], ["Québec", "CA-QC"],
+    ["MX-BCN", "MX-BCN"], ["cdmx", "MX-CMX"], ["Nuevo Leon", "MX-NLE"],
+  ] as const) {
+    expect(matches({ query }).map(d => d.state)).toEqual([state]);
+  }
+});
+
+it("finds both Michigan wildlife issues and separates disabled veteran designs by state", () => {
+  expect(matches({ query: "wildlife habitat", category: "Scenic & specialty" }).map(d => d.id))
+    .toEqual(["wildlife-habitat", "wildlife-habitat-elk"]);
+  expect(matches({ query: "disabled veteran", category: "Military & service" }).map(d => d.state))
+    .toEqual(expect.arrayContaining(["MI", "VA"]));
 });

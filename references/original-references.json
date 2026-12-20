@@ -1453,5 +1453,2849 @@
         "height": 393
       }
     }
+  },
+  "AZ-ARIZONA-HIGHWAYS": {
+    "source": "https://www.plateshack.com/y2k/Arizona6/az2016highways0001.jpg",
+    "image": {
+      "w": 1000,
+      "h": 499
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1000,
+      "h": 499
+    },
+    "src": "/plate-references/originals/az-arizona-highways.jpg",
+    "sha256": "a47da4017408c983ea29156005cf92d4fb35417b58626c7198670209bdd25d22",
+    "sourceSha256": "b866e7c533e64dd5e9aead050fc01e0fe720e6f930313cd7dad13c6816905187",
+    "credit": "Plate Shack, issued plate photograph"
+  },
+  "AZ-ROUTE-66": {
+    "source": "https://cdn11.bigcommerce.com/s-e4r9s/images/stencil/1280x1280/products/185/997/AZ66_License_Plate__94051.1427306558.JPG?c=2",
+    "image": {
+      "w": 1280,
+      "h": 657
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 657
+    },
+    "stored": {
+      "w": 1260,
+      "h": 647
+    },
+    "src": "/plate-references/originals/az-route-66.jpg",
+    "sha256": "d12c281b9721b149c8d5f5212ef0b23930fa092106ab7306fd2f97eaa2644f5c",
+    "sourceSha256": "702a77bb2dacfbba2ea35df88da1f46f4dc7a50b8b59b511756015788d01d76b",
+    "credit": "cdn11.bigcommerce.com, Route 66"
+  },
+  "AZ-FREEDOM": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/8/86/Arizona_%27Freedom%27_Specialty_License_Plate%28cropped%29.jpg",
+    "image": {
+      "w": 1725,
+      "h": 837
+    },
+    "plate": {
+      "x": 48,
+      "y": 24,
+      "w": 1620,
+      "h": 788
+    },
+    "stored": {
+      "w": 1260,
+      "h": 613
+    },
+    "src": "/plate-references/originals/az-freedom.jpg",
+    "sha256": "34de45af647d79784bed48b6067e13e101dc2ddebd9f37389694ff38043bae3a",
+    "sourceSha256": "4581e4d586bc7d6628bf321dcfe31c6dbcb3c3d40b35b4a1e0723ba773a8bdf2",
+    "credit": "Wikimedia Commons, Arizona 'Freedom' Specialty License Plate(cropped).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Arizona_%27Freedom%27_Specialty_License_Plate%28cropped%29.jpg"
+  },
+  "AZ-FIRST-RESPONDER": {
+    "source": "https://www.plateshack.com/y2k/Arizona6/az2020publicsafety.jpg",
+    "image": {
+      "w": 1013,
+      "h": 505
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1013,
+      "h": 505
+    },
+    "src": "/plate-references/originals/az-first-responder.jpg",
+    "sha256": "32ac94365703a22912653a5caad644407182a28e4c82420c5a27d5650036521e",
+    "sourceSha256": "664ecf88d09ec64fff4809d0158680c0e563210bd6be501c0be38eb53d4ea478",
+    "credit": "Plate Shack, issued plate photograph"
+  },
+  "AZ-VETERANS": {
+    "source": "https://i.ebayimg.com/images/g/cs8AAOSwDeRivG3X/s-l1200.jpg",
+    "image": {
+      "w": 1200,
+      "h": 646
+    },
+    "plate": {
+      "x": 39,
+      "y": 51,
+      "w": 1103,
+      "h": 546
+    },
+    "src": "/plate-references/originals/az-veterans.jpg",
+    "sha256": "33a4e35020c3320fbfc7e4e46fcbf403f676a6083574a2904cf1130e19f5ca80",
+    "sourceSha256": "897027b911c2d2e56b9a3570cf66dad688b44796c05da27beb04fbeccbc14763",
+    "credit": "Issued plate photo, eBay"
+  },
+  "CA-WHALE-TAIL": {
+    "source": "https://www.plateshack.com/y2k/California6/ca2021whale.jpg",
+    "image": {
+      "w": 1200,
+      "h": 605
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 605
+    },
+    "src": "/plate-references/originals/ca-whale-tail.jpg",
+    "sha256": "4f6e3babdc03bb4067e0c3e28edb65a331063765578326c64618c925722f335c",
+    "sourceSha256": "11b8a01c6c6b637e00461015a903a25dadd9e8e6889e6803b0baec75d87dc837",
+    "credit": "Plate Shack, issued plate photograph"
+  },
+  "CA-YOSEMITE": {
+    "source": "https://www.plateshack.com/y2k/California6/ca2026yosemite.jpg",
+    "image": {
+      "w": 1200,
+      "h": 605
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 605
+    },
+    "src": "/plate-references/originals/ca-yosemite.jpg",
+    "sha256": "449ce121e85f3ad39c0bd00c6228878342f8e374e41ed018ecd1e221246e6e61",
+    "sourceSha256": "40014fbc4d49bebea1247bc05905115dcf92be082963d15bc8c58b74e97b602a",
+    "credit": "Plate Shack, issued plate photograph"
+  },
+  "CA-LAKE-TAHOE": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/b/b9/California_Lake_Tahoe_truck_license_plate.jpg",
+    "image": {
+      "w": 2776,
+      "h": 1390
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 2776,
+      "h": 1390
+    },
+    "stored": {
+      "w": 1260,
+      "h": 631
+    },
+    "src": "/plate-references/originals/ca-lake-tahoe.jpg",
+    "sha256": "1ad2ac07ffc2378ce1ca73375628ba3de0eff9c167ffb02d98dc90afd8a399aa",
+    "sourceSha256": "d830962ee4b75852e2f9ba4bcebaa13a74db0ba818c53e4d0d17c11b9f836c40",
+    "credit": "Wikimedia Commons, California Lake Tahoe truck license plate.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:California_Lake_Tahoe_truck_license_plate.jpg"
+  },
+  "CA-KIDS": {
+    "source": "https://california-license-plate.com/cdn/shop/products/CALIFORNIAFLOWERSreka_1200x1200.jpg?v=1608827380",
+    "image": {
+      "w": 1200,
+      "h": 610
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 610
+    },
+    "src": "/plate-references/originals/ca-kids.jpg",
+    "sha256": "66933c050c8760802034101e1c5561fc0dbbe1a05b91df5813b9ffb42aa898c8",
+    "sourceSha256": "cabd51e04aaf3a487a2b6c8d345bf79c3cc5da01183ee8f8974bdc5a8e23f433",
+    "credit": "california-license-plate.com, Kids"
+  },
+  "CT-PRESERVE-THE-SOUND": {
+    "source": "https://www.plateshack.com/y2k/Connecticut4/ctperservesound.jpg",
+    "image": {
+      "w": 1200,
+      "h": 605
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 605
+    },
+    "src": "/plate-references/originals/ct-preserve-the-sound.jpg",
+    "sha256": "95f24201d116da86967e3240d71ed8b076b055c94daacfb64f8cfd0f9c3cf0b3",
+    "sourceSha256": "50ee83973a138093542f07c4b92189b0381567e6f2faef1c06a871f044043cec",
+    "credit": "Plate Shack, issued plate photograph"
+  },
+  "DE-BLACK-PORCELAIN": {
+    "source": "https://platehub.com/Content/listingImages/20220627/1fd0030b-e41f-4b53-901c-c712cb9b0627_largesize.jpg",
+    "image": {
+      "w": 1000,
+      "h": 602
+    },
+    "plate": {
+      "x": 22,
+      "y": 18,
+      "w": 948,
+      "h": 559
+    },
+    "src": "/plate-references/originals/de-black-porcelain.jpg",
+    "sha256": "ff4dbdaab23690b18a7c0e58d9ca8a37e9fc4033f4aec5dfb56fa7e688d06816",
+    "sourceSha256": "7da3675dc1ead2a17ec9a186b27a21b4080e1d1828641bd48be913c6dba3e5dd",
+    "credit": "PlateHub listing"
+  },
+  "DE-STAINLESS-STEEL": {
+    "source": "https://platehub.com/Content/listingImages/20221009/c06d7864-642b-45f9-ac36-e4204091fd87_largesize.jpg",
+    "image": {
+      "w": 1000,
+      "h": 641
+    },
+    "plate": {
+      "x": 12,
+      "y": 37,
+      "w": 960,
+      "h": 548
+    },
+    "src": "/plate-references/originals/de-stainless-steel.jpg",
+    "sha256": "c3a5fb16d5941f626ca002f7a57d640ee13fd56312108ff75df72903b2dc8a29",
+    "sourceSha256": "9cc25ffa9064d632d8504d6800ce0bb0178590adf4d83c314899e9da665fb53f",
+    "credit": "PlateHub listing"
+  },
+  "FL-ENDLESS-SUMMER": {
+    "source": "/plate-references/originals/fl-endless-summer.jpg",
+    "image": {
+      "w": 379,
+      "h": 189
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 379,
+      "h": 189
+    },
+    "src": "/plate-references/originals/fl-endless-summer.jpg",
+    "sha256": "c4f9fc2e30f3a7a0bffc1daa8f530905df6faa332ff4f87d56303fd34948eb3d",
+    "sourceSha256": "fb3296777edefc2634b2fc094c0c114d648f4c4a7e587d4ea74c6f88101d02eb",
+    "credit": "Florida Highway Safety and Motor Vehicles, license plate brochure",
+    "page": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf#page=6",
+    "preparation": {
+      "source": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf",
+      "page": 6,
+      "extractedImage": {
+        "w": 379,
+        "h": 189,
+        "sha256": "cc4a7a77f40f670a3155f46b7682eadcb269ac3ede46a84da7a866e19165b1de",
+        "index": 53
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 379,
+        "height": 189
+      }
+    }
+  },
+  "FL-SEA-TURTLES": {
+    "source": "/plate-references/originals/fl-sea-turtles.jpg",
+    "image": {
+      "w": 381,
+      "h": 192
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 381,
+      "h": 192
+    },
+    "src": "/plate-references/originals/fl-sea-turtles.jpg",
+    "sha256": "8039aea13132d345eac3779cb06b37900f2cad564712832b10c2bd83dd2f6269",
+    "sourceSha256": "fb3296777edefc2634b2fc094c0c114d648f4c4a7e587d4ea74c6f88101d02eb",
+    "credit": "Florida Highway Safety and Motor Vehicles, license plate brochure",
+    "page": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf#page=7",
+    "preparation": {
+      "source": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf",
+      "page": 7,
+      "extractedImage": {
+        "w": 381,
+        "h": 192,
+        "sha256": "e69e8e3f9a73653bad78b527305f949135c04417ee2aec590d07ecd56b70b632",
+        "index": 59
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 381,
+        "height": 192
+      }
+    }
+  },
+  "FL-SAVE-THE-MANATEE": {
+    "source": "/plate-references/originals/fl-save-the-manatee.jpg",
+    "image": {
+      "w": 378,
+      "h": 186
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 378,
+      "h": 186
+    },
+    "src": "/plate-references/originals/fl-save-the-manatee.jpg",
+    "sha256": "c3c9f81fa63e69fc5d7a22d8f6a379910037526ea3ac3cf36708a248909bb81b",
+    "sourceSha256": "fb3296777edefc2634b2fc094c0c114d648f4c4a7e587d4ea74c6f88101d02eb",
+    "credit": "Florida Highway Safety and Motor Vehicles, license plate brochure",
+    "page": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf#page=8",
+    "preparation": {
+      "source": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf",
+      "page": 8,
+      "extractedImage": {
+        "w": 378,
+        "h": 186,
+        "sha256": "44548205168b8c55ea0b6047bf76106339d8903da7a80a1b75c511a51948520f",
+        "index": 74
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 378,
+        "height": 186
+      }
+    }
+  },
+  "FL-WILD-DOLPHINS": {
+    "source": "/plate-references/originals/fl-wild-dolphins.jpg",
+    "image": {
+      "w": 378,
+      "h": 189
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 378,
+      "h": 189
+    },
+    "src": "/plate-references/originals/fl-wild-dolphins.jpg",
+    "sha256": "4d58fe9e123167cd304536d7e1c8346f20e7303445c64496b902d778a96a6f94",
+    "sourceSha256": "fb3296777edefc2634b2fc094c0c114d648f4c4a7e587d4ea74c6f88101d02eb",
+    "credit": "Florida Highway Safety and Motor Vehicles, license plate brochure",
+    "page": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf#page=7",
+    "preparation": {
+      "source": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf",
+      "page": 7,
+      "extractedImage": {
+        "w": 378,
+        "h": 189,
+        "sha256": "e3f4da35d4855760bc5eda3cd8d526a0af3235184c6552edebe71dfb29d9108c",
+        "index": 67
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 378,
+        "height": 189
+      }
+    }
+  },
+  "FL-WALT-DISNEY-WORLD": {
+    "source": "/plate-references/originals/fl-walt-disney-world.jpg",
+    "image": {
+      "w": 361,
+      "h": 171
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 361,
+      "h": 171
+    },
+    "src": "/plate-references/originals/fl-walt-disney-world.jpg",
+    "sha256": "dc015477193f8a9f6cda68daa61421638cee10ab300a8db798ea5c60c215476c",
+    "sourceSha256": "fb3296777edefc2634b2fc094c0c114d648f4c4a7e587d4ea74c6f88101d02eb",
+    "credit": "Florida Highway Safety and Motor Vehicles, license plate brochure",
+    "page": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf#page=14",
+    "preparation": {
+      "source": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf",
+      "page": 14,
+      "extractedImage": {
+        "w": 361,
+        "h": 171,
+        "sha256": "4462510ccff406915751a689d063f686a46aff77cdddc8c6e3d2de55e4195f59",
+        "index": 151
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 361,
+        "height": 171
+      }
+    }
+  },
+  "FL-UNIVERSITY-OF-FLORIDA": {
+    "source": "/plate-references/originals/fl-university-of-florida.jpg",
+    "image": {
+      "w": 354,
+      "h": 187
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 354,
+      "h": 187
+    },
+    "src": "/plate-references/originals/fl-university-of-florida.jpg",
+    "sha256": "82408b5a93c183ceae35e8894ea0960cd2bd6772479c1cf53eed6f5d313f69f9",
+    "sourceSha256": "fb3296777edefc2634b2fc094c0c114d648f4c4a7e587d4ea74c6f88101d02eb",
+    "credit": "Florida Highway Safety and Motor Vehicles, license plate brochure",
+    "page": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf#page=4",
+    "preparation": {
+      "source": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf",
+      "page": 4,
+      "extractedImage": {
+        "w": 354,
+        "h": 187,
+        "sha256": "435808041e28a06fb35d5b3346021b310c85d3a8f67d1c3dea5df92e5e122472",
+        "index": 36
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 354,
+        "height": 187
+      }
+    }
+  },
+  "FL-MIAMI-HEAT": {
+    "source": "/plate-references/originals/fl-miami-heat.jpg",
+    "image": {
+      "w": 342,
+      "h": 178
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 342,
+      "h": 178
+    },
+    "src": "/plate-references/originals/fl-miami-heat.jpg",
+    "sha256": "f5c83075284f72b5829049ea19501dfc13f74824812398883ab7439e606ca67f",
+    "sourceSha256": "fb3296777edefc2634b2fc094c0c114d648f4c4a7e587d4ea74c6f88101d02eb",
+    "credit": "Florida Highway Safety and Motor Vehicles, license plate brochure",
+    "page": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf#page=10",
+    "preparation": {
+      "source": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf",
+      "page": 10,
+      "extractedImage": {
+        "w": 342,
+        "h": 178,
+        "sha256": "f027b895ef47988d2754594fb0cc64019224565b701303d50b5212c6eb32f11e",
+        "index": 95
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 342,
+        "height": 178
+      }
+    }
+  },
+  "FL-FLORIDA-STATE": {
+    "source": "/plate-references/originals/fl-florida-state.jpg",
+    "image": {
+      "w": 356,
+      "h": 182
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 356,
+      "h": 182
+    },
+    "src": "/plate-references/originals/fl-florida-state.jpg",
+    "sha256": "5bebbd4515e688fc0818143c4980dc9f9e9b1e3d1b13208ab42833638158c3c4",
+    "sourceSha256": "fb3296777edefc2634b2fc094c0c114d648f4c4a7e587d4ea74c6f88101d02eb",
+    "credit": "Florida Highway Safety and Motor Vehicles, license plate brochure",
+    "page": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf#page=3",
+    "preparation": {
+      "source": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf",
+      "page": 3,
+      "extractedImage": {
+        "w": 356,
+        "h": 182,
+        "sha256": "ae6e61d5f6dc4bb990035efa7eaf1423cf70507acce5a3fbe30280ce952f41be",
+        "index": 21
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 356,
+        "height": 182
+      }
+    }
+  },
+  "FL-TAMPA-BAY-BUCCANEERS": {
+    "source": "/plate-references/originals/fl-tampa-bay-buccaneers.jpg",
+    "image": {
+      "w": 347,
+      "h": 171
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 347,
+      "h": 171
+    },
+    "src": "/plate-references/originals/fl-tampa-bay-buccaneers.jpg",
+    "sha256": "bb6f6e1d40dd17fbe981073b899a10f8ca8667dca2d52898a0c736a9c3995779",
+    "sourceSha256": "fb3296777edefc2634b2fc094c0c114d648f4c4a7e587d4ea74c6f88101d02eb",
+    "credit": "Florida Highway Safety and Motor Vehicles, license plate brochure",
+    "page": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf#page=10",
+    "preparation": {
+      "source": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf",
+      "page": 10,
+      "extractedImage": {
+        "w": 347,
+        "h": 171,
+        "sha256": "18333f70c3854b948429ea3479842eda2c7c6907e8822e6f839ccb4b008d9319",
+        "index": 101
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 347,
+        "height": 171
+      }
+    }
+  },
+  "FL-VETERANS": {
+    "source": "/plate-references/originals/fl-veterans.jpg",
+    "image": {
+      "w": 398,
+      "h": 191
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 398,
+      "h": 191
+    },
+    "src": "/plate-references/originals/fl-veterans.jpg",
+    "sha256": "00591d020545341e65a8c82483d225d87e00d40fb6355b07b5b39337f5f1b905",
+    "sourceSha256": "fb3296777edefc2634b2fc094c0c114d648f4c4a7e587d4ea74c6f88101d02eb",
+    "credit": "Florida Highway Safety and Motor Vehicles, license plate brochure",
+    "page": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf#page=21",
+    "preparation": {
+      "source": "https://www.flhsmv.gov/pdf/specialtyplates/Florida%20License%20Plate%20Brochure%20%28Revised%2010-2025%29%20reduced%20size%20%281%29.pdf",
+      "page": 21,
+      "extractedImage": {
+        "w": 398,
+        "h": 191,
+        "sha256": "b52ea5b00fc7c01386e4dba0fd98056bbeee468129ec028b829e32a514619263",
+        "index": 210
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 398,
+        "height": 191
+      }
+    }
+  },
+  "HI-VOLCANOES": {
+    "source": "https://www.plateshack.com/y2k/Hawaii2/hi2021volcanoes.jpg",
+    "image": {
+      "w": 1200,
+      "h": 605
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 605
+    },
+    "src": "/plate-references/originals/hi-volcanoes.jpg",
+    "sha256": "70ad2c1081cda3a35f002d467f0f2db485a1dc154577c2d58e17b44982adf47e",
+    "sourceSha256": "80f6d331fdaae8d568ed1a00c69740b64fcd435a150f4e164b82b0108d873ddf",
+    "credit": "Plate Shack, issued plate photograph"
+  },
+  "HI-HALEAKALA": {
+    "source": "https://www.plateshack.com/y2k/Hawaii2/hi2018halenp.jpg",
+    "image": {
+      "w": 1133,
+      "h": 570
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1133,
+      "h": 570
+    },
+    "src": "/plate-references/originals/hi-haleakala.jpg",
+    "sha256": "7b8e1d3ed1bad54fb2dbbd1a2591da4e6c21b8cea947980302a35d059df23142",
+    "sourceSha256": "c03b870fa0e38d0ca97686915546de21e5d28ef121078427150edf94c7dfe472",
+    "credit": "Plate Shack, issued plate photograph"
+  },
+  "HI-POLYNESIAN-VOYAGING-SOCIETY": {
+    "source": "https://www.plateshack.com/y2k/Hawaii2/hi2024polynesian.jpg",
+    "image": {
+      "w": 1200,
+      "h": 605
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 605
+    },
+    "src": "/plate-references/originals/hi-polynesian-voyaging-society.jpg",
+    "sha256": "026962642e39af9bf5d7129c40870807aa66296509bf21a571964ede86ce9832",
+    "sourceSha256": "38b8b76be1dfb1aa9b02a65cede6171ec0bbf2a7164caa80db0853867951c533",
+    "credit": "Plate Shack, issued plate photograph"
+  },
+  "IN-IN-GOD-WE-TRUST": {
+    "source": "https://s.ecrater.com/stores/337073/57a07f2853fbd_337073b.jpg",
+    "image": {
+      "w": 1500,
+      "h": 769
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1500,
+      "h": 769
+    },
+    "stored": {
+      "w": 1260,
+      "h": 646
+    },
+    "src": "/plate-references/originals/in-in-god-we-trust.jpg",
+    "sha256": "7aeebf124ce0f1a7743329588cbbd3b46b3d5d133a5b6856ea562b5339d1337f",
+    "sourceSha256": "989c275c6a093f3a5f005a4bd1e8e0779bf1af96a28064fff437e7c58376bfa3",
+    "credit": "s.ecrater.com, In God We Trust"
+  },
+  "IN-BLACKOUT": {
+    "source": "/plate-references/originals/in-blackout.jpg",
+    "image": {
+      "w": 592,
+      "h": 296
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 592,
+      "h": 296
+    },
+    "src": "/plate-references/originals/in-blackout.jpg",
+    "sha256": "be730ead3098dcafc5a2bedd813252d2efd09612511ff7185ee915b1c6f21d65",
+    "sourceSha256": "42d6a6b639cc664cb6a99caae020dbdc8996adcccc4870f74f2341c682c4f9a7",
+    "credit": "Indiana BMV, Blackout plate fact sheet",
+    "page": "https://www.in.gov/dA/af108777d1/blackout-license-plate-fact-sheet.pdf?language_id=1#page=1",
+    "preparation": {
+      "source": "https://www.in.gov/dA/af108777d1/blackout-license-plate-fact-sheet.pdf?language_id=1",
+      "page": 1,
+      "extractedImage": {
+        "w": 592,
+        "h": 296,
+        "sha256": "ecd59c0fd81f4195df64a4a79e096f0f986ad311136e8d876c41643a731c36c7",
+        "index": 2
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 592,
+        "height": 296
+      }
+    }
+  },
+  "IA-BLACKOUT": {
+    "source": "https://iowadot.gov/sites/default/files/styles/text_editor_content_full_xl/public/images/2024-11/Blackout-sm.png?itok=HgDoc3gy",
+    "image": {
+      "w": 230,
+      "h": 117
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 230,
+      "h": 117
+    },
+    "src": "/plate-references/originals/ia-blackout.jpg",
+    "sha256": "6b899b1a40970d9cef4908ec0ea926c748d1521f6bc717124e6bbe7fdd09ea06",
+    "sourceSha256": "71c4ca5fa53efc54372f2073363e76b1d7d82c866d00327896d09bbeda9d2aaa",
+    "credit": "Iowa agency sample (iowadot.gov)"
+  },
+  "KS-STATE-SEAL": {
+    "source": "https://www.plateshack.com/y2k/Kansas2/ks2017.jpg",
+    "image": {
+      "w": 1200,
+      "h": 600
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 600
+    },
+    "src": "/plate-references/originals/ks-state-seal.jpg",
+    "sha256": "974651c9e0ecbb575917b606736e2c0ee637ccad432766d19f322299b29ef678",
+    "sourceSha256": "bc956443ebbba815363a04ece092ae664a116a27536d88c7715c3d7caaf4f20f",
+    "credit": "Plate Shack, issued plate photograph"
+  },
+  "KY-IN-GOD-WE-TRUST": {
+    "source": "https://www.plateshack.com/y2k/Kentucky3/ky2015godlownumber.jpg",
+    "image": {
+      "w": 1200,
+      "h": 600
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 600
+    },
+    "src": "/plate-references/originals/ky-in-god-we-trust.jpg",
+    "sha256": "1e0f275a1e4274af7d99787682810dba2bfb5780746aec34822ff98fcdfa796b",
+    "sourceSha256": "dcfc6651b0eddcdb930e4f41fa00d1cf1318d9840284b101a9ea2d692d748485",
+    "credit": "Plate Shack, issued plate photograph"
+  },
+  "MD-WAR-OF-1812": {
+    "source": "https://www.brandywinegeneralstore.com/cdn/shop/files/2017-md-license-plate.jpg?v=1728008206",
+    "image": {
+      "w": 1200,
+      "h": 609
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 609
+    },
+    "src": "/plate-references/originals/md-war-of-1812.jpg",
+    "sha256": "003c52a0f1be572872fde7b2a4081eb87e7c00c845ee35611524aa3314a9d084",
+    "sourceSha256": "942662cba6ccbffb2d2be96ce3df73d894ac6c9e245a20b5c670c45918c10fd3",
+    "credit": "brandywinegeneralstore.com, War of 1812"
+  },
+  "MD-WHITE-SHIELD": {
+    "source": "https://licensepl8s.com/cdn/shop/files/IMG_3629.jpg?v=1754161846",
+    "image": {
+      "w": 1982,
+      "h": 1075
+    },
+    "plate": {
+      "x": 102,
+      "y": 48,
+      "w": 1807,
+      "h": 946
+    },
+    "stored": {
+      "w": 1260,
+      "h": 660
+    },
+    "src": "/plate-references/originals/md-white-shield.jpg",
+    "sha256": "94d3bd0d9e9250910c1f73e7e926a0f72ef29e9ca3cbbfe590a48fc570cd297d",
+    "sourceSha256": "aa8c37a00bc1cfd86d6de6d2b4547095e418efbe8b663edefbfbc79340a999d3",
+    "credit": "licensepl8s.com, White with state shield"
+  },
+  "MD-CHESAPEAKE-BAY": {
+    "source": "https://www.plateshack.com/y2k/Maryland5/md2026chesa.jpg",
+    "image": {
+      "w": 900,
+      "h": 450
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 900,
+      "h": 450
+    },
+    "src": "/plate-references/originals/md-chesapeake-bay.jpg",
+    "sha256": "df42d46b722f2ba5e1397c5fade9361565526f42a4018ae240283401a88099c9",
+    "sourceSha256": "b75d51ff00e324121212c7b7ec94b03bb0cc3ebc616c9d63d527e171b76ed0c4",
+    "credit": "Plate Shack, issued plate photograph"
+  },
+  "MD-AGRICULTURE": {
+    "source": "https://www.plateshack.com/y2k/Maryland4/md2026farms.jpg",
+    "image": {
+      "w": 888,
+      "h": 446
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 888,
+      "h": 446
+    },
+    "src": "/plate-references/originals/md-agriculture.jpg",
+    "sha256": "4e461d7d4c0ef8105939efc51dbb04b5cb8448f81fa9ab9ff727f98a21fd8c59",
+    "sourceSha256": "cddc2ca0fdcc33177e51da54ddd2983e06379007c864a06a13f8567ab9445d41",
+    "credit": "Plate Shack, issued plate photograph"
+  },
+  "MA-MASSACHUSETTS-250": {
+    "source": "/plate-references/originals/ma-massachusetts-250.jpg",
+    "image": {
+      "w": 1440,
+      "h": 769
+    },
+    "plate": {
+      "x": 21,
+      "y": 36,
+      "w": 1389,
+      "h": 694
+    },
+    "stored": {
+      "w": 1260,
+      "h": 630
+    },
+    "src": "/plate-references/originals/ma-massachusetts-250.jpg",
+    "sha256": "d6897fa421278923c71f8fd50ccc77c2a693f7338b645a4a001ddfe389bee590",
+    "sourceSha256": "9e11b5676c915ccd102751d758f0037b5105908870ffa803fb8dc0406e2e2554",
+    "credit": "MassDOT, February 2026 board report",
+    "page": "https://www.mass.gov/doc/secretarys-report-presented-to-the-massdot-board-on-february-25-2026/download#page=16",
+    "preparation": {
+      "source": "https://www.mass.gov/doc/secretarys-report-presented-to-the-massdot-board-on-february-25-2026/download",
+      "page": 16,
+      "extractedImage": {
+        "w": 1440,
+        "h": 769,
+        "sha256": "1fbe1fbe0cc266935055244ca34613dff08dab33b556468596ebd425ef0cceac",
+        "index": 84
+      },
+      "crop": {
+        "left": 21,
+        "top": 36,
+        "width": 1389,
+        "height": 694
+      }
+    }
+  },
+  "MI-SPECTACULAR-PENINSULAS": {
+    "source": "https://www.plateshack.com/y2k/Michigan3/mi2021-36.jpg",
+    "image": {
+      "w": 1200,
+      "h": 600
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 600
+    },
+    "src": "/plate-references/originals/mi-spectacular-peninsulas.jpg",
+    "sha256": "6a9cd61c796479bf18061907f78fdf8aedea7f47cae9cb435fa2f787103eb9c6",
+    "sourceSha256": "5411c4d5f18e9ef2cea4d3608ecbdf8478d42ced43afb1c34582184478aeb4d3",
+    "credit": "Plate Shack, issued plate photograph"
+  },
+  "MI-GREAT-LAKE-STATE": {
+    "source": "https://gray-wluc-prod.gtv-cdn.com/resizer/v2/DNIBIY5AEFFZZJIOCSDWQPDDNY.png?auth=f964ed56bb4758ecfb035f96de12c4e8a6ce618dc7679dd0e92f0a63edcf59df&height=600&smart=true&width=1200",
+    "image": {
+      "w": 1200,
+      "h": 600
+    },
+    "plate": {
+      "x": 608,
+      "y": 131,
+      "w": 514,
+      "h": 264
+    },
+    "src": "/plate-references/originals/mi-great-lake-state.jpg",
+    "sha256": "d99e37363b79ec3d2c09ffb579e69613fa3b4a147d2bbf86125ef72d5840a757",
+    "sourceSha256": "98d07d946c6983b5832831d6848c445103592fe1b43080662b4afe7ab520fb9d",
+    "credit": "WLUC, Michigan legacy plate samples"
+  },
+  "MI-GREAT-LAKES": {
+    "source": "https://gray-wluc-prod.gtv-cdn.com/resizer/v2/DNIBIY5AEFFZZJIOCSDWQPDDNY.png?auth=f964ed56bb4758ecfb035f96de12c4e8a6ce618dc7679dd0e92f0a63edcf59df&height=600&smart=true&width=1200",
+    "image": {
+      "w": 1200,
+      "h": 600
+    },
+    "plate": {
+      "x": 74,
+      "y": 130,
+      "w": 517,
+      "h": 265
+    },
+    "src": "/plate-references/originals/mi-great-lakes.jpg",
+    "sha256": "d8bf447f127b74bdf91fadedf4421ea3feeb551ab5343e3b6da8190ae4722f87",
+    "sourceSha256": "98d07d946c6983b5832831d6848c445103592fe1b43080662b4afe7ab520fb9d",
+    "credit": "WLUC, Michigan legacy plate samples"
+  },
+  "MI-AMERICA-250": {
+    "source": "https://www.plateshack.com/y2k/Michigan5/mi2027afaux.jpg",
+    "image": {
+      "w": 1200,
+      "h": 605
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 605
+    },
+    "src": "/plate-references/originals/mi-america-250.jpg",
+    "sha256": "580847c5dafefb9e5cb08795f41ce7eb4caf5bb4a53740b0c445a3b57a1efac9",
+    "sourceSha256": "24530497763fd8463e9ede6882b8c83a6110268b042983f51129d526c44106b7",
+    "credit": "Plate Shack, issued plate photograph"
+  },
+  "MN-LOON": {
+    "source": "https://images.dnr.state.mn.us/features/plates/lp_loon.jpg",
+    "image": {
+      "w": 429,
+      "h": 225
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 429,
+      "h": 225
+    },
+    "src": "/plate-references/originals/mn-loon.jpg",
+    "sha256": "6f408655c2ae0ead4c2ce5a32d8592c6d4994b21a16a7eb84f02afd0fe0e142d",
+    "sourceSha256": "1dedfebc6922351e299f5a2502dea800991a3f15a569b42ae38466035bdc35a7",
+    "credit": "Minnesota agency sample (images.dnr.state.mn.us)"
+  },
+  "MN-MOOSE": {
+    "source": "https://images.dnr.state.mn.us/features/plates/lp_moose.jpg",
+    "image": {
+      "w": 450,
+      "h": 226
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 450,
+      "h": 226
+    },
+    "src": "/plate-references/originals/mn-moose.jpg",
+    "sha256": "cfa768eb8d0ab4d35625e13a0dd6bf5bdeaa493679ab59e28147070ba0fa8a65",
+    "sourceSha256": "16231105a4da46f228d861bd33bb5eb104a965b398c9149cd1fddc37aeb12c75",
+    "credit": "Minnesota agency sample (images.dnr.state.mn.us)"
+  },
+  "MN-DEER": {
+    "source": "https://images.dnr.state.mn.us/features/plates/lp_whitetail.jpg",
+    "image": {
+      "w": 450,
+      "h": 226
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 450,
+      "h": 226
+    },
+    "src": "/plate-references/originals/mn-deer.jpg",
+    "sha256": "12907f5a30696216ab560c0c9470548eecc536135e7d0749e0f21b65636e4f6c",
+    "sourceSha256": "5778f25d5a845fca065f6936ccb3cafc2289f98ac2d2e38813f100df30c323e6",
+    "credit": "Minnesota agency sample (images.dnr.state.mn.us)"
+  },
+  "MN-POLLINATOR": {
+    "source": "https://images.dnr.state.mn.us/features/plates/lp_pollinator.jpg",
+    "image": {
+      "w": 450,
+      "h": 225
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 450,
+      "h": 225
+    },
+    "src": "/plate-references/originals/mn-pollinator.jpg",
+    "sha256": "0b6b0e919e844bdb4d0e931daf0b6414504d1a52e6aa9f83ab18d247af7ad9c7",
+    "sourceSha256": "79a348030c4ea601f26b1fca0b0e5febb289000f49dcd1ae7f5f6b3570cb7383",
+    "credit": "Minnesota agency sample (images.dnr.state.mn.us)"
+  },
+  "NV-LAKE-TAHOE": {
+    "source": "https://dmv.nv.gov/images/platesmain/tahoe.svg",
+    "image": {
+      "w": 400,
+      "h": 190
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 400,
+      "h": 190
+    },
+    "src": "/plate-references/originals/nv-lake-tahoe.jpg",
+    "sha256": "2752ce78414cd86b3f6042237b4fa06c38dd2febbd30391dabe0e5be45d8cdc8",
+    "sourceSha256": "e475d69f692fd4996f6cc1bc83bbce74ce60fc2c88fd6cf7afa96ccd78e7b2fc",
+    "credit": "Nevada agency sample (dmv.nv.gov)"
+  },
+  "NV-CONSERVE-WILDLIFE": {
+    "source": "https://dmv.nv.gov/images/platesmain/conserve_wildlife.svg",
+    "image": {
+      "w": 400,
+      "h": 190
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 400,
+      "h": 190
+    },
+    "src": "/plate-references/originals/nv-conserve-wildlife.jpg",
+    "sha256": "55cfeacf33fe4a3c2d08bac20f5d694c98c03becf11b1c5377f80457902f0e81",
+    "sourceSha256": "414a018ec70fd6d31b8c315b46d06606d70a79e13d795992e54b3dc0d46f2d3d",
+    "credit": "Nevada agency sample (dmv.nv.gov)"
+  },
+  "NV-GOLDEN-KNIGHTS": {
+    "source": "https://www.plateshack.com/y2k/Nevada3/nv2019vegaborn.jpg",
+    "image": {
+      "w": 1200,
+      "h": 594
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 594
+    },
+    "src": "/plate-references/originals/nv-golden-knights.jpg",
+    "sha256": "e5645e20e866ff5deadee9b33385cc22f26861a0533651f500d6d78525483261",
+    "sourceSha256": "5658d541f0561482bfdb9cfd1daf7275a7f8e6df847061b51c7470477f6229d0",
+    "credit": "Plate Shack, issued plate photograph"
+  },
+  "NH-MOOSE": {
+    "source": "https://www.plateshack.com/y2k/New_Hampshire3/nh2025moose.jpg",
+    "image": {
+      "w": 1200,
+      "h": 605
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 605
+    },
+    "src": "/plate-references/originals/nh-moose.jpg",
+    "sha256": "c754d17f52fcb73a0555733bd271a3f467a87470dfab476b3aaef846061ad272",
+    "sourceSha256": "56fd00afdfda0dc7bc244dcad2ffc0fa928b57a6471f6fe3a0bc0429f0c1d67f",
+    "credit": "Plate Shack, issued plate photograph"
+  },
+  "NJ-SHORE-TO-PLEASE": {
+    "source": "https://www.nj.gov/mvc/images/shoreprotection.gif",
+    "image": {
+      "w": 3678,
+      "h": 1872
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 3678,
+      "h": 1872
+    },
+    "stored": {
+      "w": 1260,
+      "h": 641
+    },
+    "src": "/plate-references/originals/nj-shore-to-please.jpg",
+    "sha256": "c36b47fa3363826aee589c1b19fae42740cc5160f2e9e979ac9bb02ed80dccb2",
+    "sourceSha256": "fdbcfb50ed80ca2c772de6fa765d33bd27a4508a0f647f16074577ec3670ce70",
+    "credit": "New Jersey agency sample (nj.gov)"
+  },
+  "NJ-ANIMAL-FRIENDLY": {
+    "source": "https://i.ebayimg.com/images/g/9eUAAOSwrhhaGIhM/s-l1200.jpg",
+    "image": {
+      "w": 1200,
+      "h": 608
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 608
+    },
+    "src": "/plate-references/originals/nj-animal-friendly.jpg",
+    "sha256": "1b68db3ece3b2937738b096fb3f558db21bbdb176ba9a78c1c2fd7c84bea3424",
+    "sourceSha256": "cc2ce7bacaac464be78ce3628d72370cf2f768b52f2ac85788341d813689609e",
+    "credit": "Issued plate photo, eBay"
+  },
+  "NJ-LIBERTY-STATE-PARK": {
+    "source": "https://www.nj.gov/mvc/images/libertystatepark.gif",
+    "image": {
+      "w": 3678,
+      "h": 1872
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 3678,
+      "h": 1872
+    },
+    "stored": {
+      "w": 1260,
+      "h": 641
+    },
+    "src": "/plate-references/originals/nj-liberty-state-park.jpg",
+    "sha256": "e94618ee547f81bcbd2dcd037b21395235a1873e1e53f9725eeedbb122a63037",
+    "sourceSha256": "536d1c45c3dcf0fbe6fdb1415677767a8f367108789dd62d5a172ca488ead28d",
+    "credit": "New Jersey agency sample (nj.gov)"
+  },
+  "OH-OHIO-PRIDE": {
+    "source": "https://www.metabunk.org/attachments/oh2018-jpg.28320/",
+    "image": {
+      "w": 1200,
+      "h": 605
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 605
+    },
+    "src": "/plate-references/originals/oh-ohio-pride.jpg",
+    "sha256": "464c79a426fdc94581e61f0274900a633fa573ea78c10d8e3b535fa43160c572",
+    "sourceSha256": "4a1639da1fdc9f1951019db2936791fae90139c32649520aff26494f77b08eb9",
+    "credit": "metabunk.org, Ohio Pride"
+  },
+  "OH-BEAUTIFUL-OHIO": {
+    "source": "https://i.ebayimg.com/images/g/gNkAAOSwuLZhQgIA/s-l1200.jpg",
+    "image": {
+      "w": 1190,
+      "h": 605
+    },
+    "plate": {
+      "x": 53,
+      "y": 36,
+      "w": 1092,
+      "h": 537
+    },
+    "src": "/plate-references/originals/oh-beautiful-ohio.jpg",
+    "sha256": "ce5513bb170407a26b5192bc2637403a122a141d7a7b0e422e92839de0980c37",
+    "sourceSha256": "de380475f48cb83c22254b27c39494d59957824b7f7c020a715bc971048ae48a",
+    "credit": "Issued plate photo, eBay"
+  },
+  "OK-SCISSORTAIL": {
+    "source": "https://tagshack.com/media/catalog/product/cache/1/image/650x/040ec09b1e35df139433887a97daa66f/o/k/ok38.jpg",
+    "image": {
+      "w": 650,
+      "h": 404
+    },
+    "plate": {
+      "x": 54,
+      "y": 77,
+      "w": 549,
+      "h": 276
+    },
+    "src": "/plate-references/originals/ok-scissortail.jpg",
+    "sha256": "76703561952c40186269ab361c17bbec97668ace3a46dbe293c294ead73ebeb7",
+    "sourceSha256": "53bbe4e03aa5a057f1d0ffaef5643027b1d65cae77475bcf22571a8f2cd03824",
+    "credit": "tagshack.com, Blue scissortail flycatcher"
+  },
+  "OR-SALMON": {
+    "source": "/plate-references/originals/or-salmon.jpg",
+    "image": {
+      "w": 397,
+      "h": 200
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 397,
+      "h": 200
+    },
+    "src": "/plate-references/originals/or-salmon.jpg",
+    "sha256": "e2f5bee6f3215895648800f8621b10a5b003a932093023bac416c9bd4b0aca51",
+    "sourceSha256": "56ccdbf8dbbcd39c2803308f255e7374998c1ab418893da8b3577ff2098bdd50",
+    "credit": "Oregon DMV, license plate manual",
+    "page": "https://www.oregon.gov/ODOT/Forms/DMV/6726.pdf#page=1",
+    "preparation": {
+      "source": "https://www.oregon.gov/ODOT/Forms/DMV/6726.pdf",
+      "page": 1,
+      "extractedImage": {
+        "w": 397,
+        "h": 200,
+        "sha256": "5a63d1fcd1fa5d7c8afbd068ff13ddd6fb15c0d49bca335a421eaf867a40d765",
+        "index": 83
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 397,
+        "height": 200
+      }
+    }
+  },
+  "OR-CRATER-LAKE": {
+    "source": "/plate-references/originals/or-crater-lake.jpg",
+    "image": {
+      "w": 405,
+      "h": 203
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 405,
+      "h": 203
+    },
+    "src": "/plate-references/originals/or-crater-lake.jpg",
+    "sha256": "cfed2ea1a7eef1debd6ba0d77d31e9e6a747190da602fb55cbe448c32d3a05f2",
+    "sourceSha256": "56ccdbf8dbbcd39c2803308f255e7374998c1ab418893da8b3577ff2098bdd50",
+    "credit": "Oregon DMV, license plate manual",
+    "page": "https://www.oregon.gov/ODOT/Forms/DMV/6726.pdf#page=1",
+    "preparation": {
+      "source": "https://www.oregon.gov/ODOT/Forms/DMV/6726.pdf",
+      "page": 1,
+      "extractedImage": {
+        "w": 405,
+        "h": 203,
+        "sha256": "591408ee6195f443bc057c36a76c325b0139438599e2a628c9f25a3226b2aa17",
+        "index": 81
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 405,
+        "height": 203
+      }
+    }
+  },
+  "OR-PACIFIC-WONDERLAND": {
+    "source": "/plate-references/originals/or-pacific-wonderland.jpg",
+    "image": {
+      "w": 405,
+      "h": 201
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 405,
+      "h": 201
+    },
+    "src": "/plate-references/originals/or-pacific-wonderland.jpg",
+    "sha256": "41152dfd79f6ceb07d63a967eb8d3c71932c3bbfe02a20b8b529e39a3161dd96",
+    "sourceSha256": "56ccdbf8dbbcd39c2803308f255e7374998c1ab418893da8b3577ff2098bdd50",
+    "credit": "Oregon DMV, license plate manual",
+    "page": "https://www.oregon.gov/ODOT/Forms/DMV/6726.pdf#page=1",
+    "preparation": {
+      "source": "https://www.oregon.gov/ODOT/Forms/DMV/6726.pdf",
+      "page": 1,
+      "extractedImage": {
+        "w": 405,
+        "h": 201,
+        "sha256": "4f16b0af607134ac1fc6c6d46c1659252ded5cd07babc4e46b4061270658abc9",
+        "index": 3
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 405,
+        "height": 201
+      }
+    }
+  },
+  "OR-CULTURAL-TRUST": {
+    "source": "/plate-references/originals/or-cultural-trust.jpg",
+    "image": {
+      "w": 404,
+      "h": 203
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 404,
+      "h": 203
+    },
+    "src": "/plate-references/originals/or-cultural-trust.jpg",
+    "sha256": "aa7d6aa065286897ffc494c8d9e10443ebdad2bd9e6acb96dd28f0ca26e1565d",
+    "sourceSha256": "56ccdbf8dbbcd39c2803308f255e7374998c1ab418893da8b3577ff2098bdd50",
+    "credit": "Oregon DMV, license plate manual",
+    "page": "https://www.oregon.gov/ODOT/Forms/DMV/6726.pdf#page=1",
+    "preparation": {
+      "source": "https://www.oregon.gov/ODOT/Forms/DMV/6726.pdf",
+      "page": 1,
+      "extractedImage": {
+        "w": 404,
+        "h": 203,
+        "sha256": "f7e2af6abf31b9911a08a6bb096702e9e7c6c66caf451e25c18f38768fb69043",
+        "index": 82
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 404,
+        "height": 203
+      }
+    }
+  },
+  "OR-OREGON-TRAIL": {
+    "source": "https://www.shoplicenseplates.com/cdn-cgi/image/quality%3D100/assets/images/1996-oregon-trail-license-plate-435agb.jpg",
+    "image": {
+      "w": 1721,
+      "h": 874
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1721,
+      "h": 874
+    },
+    "stored": {
+      "w": 1260,
+      "h": 640
+    },
+    "src": "/plate-references/originals/or-oregon-trail.jpg",
+    "sha256": "9cbe2509c34036b9986d42d922394905e418397b635a746c9f1481b5c065075d",
+    "sourceSha256": "42dc7f224a44ef30d6100334dbfeb29b599a9584a383beed568a707d25ae7d2c",
+    "credit": "shoplicenseplates.com, Oregon Trail"
+  },
+  "RI-OCEAN": {
+    "source": "https://dmv.ri.gov/sites/g/files/xkgbur556/files/styles/max_325x325/public/2022-10/Ocean%20Passenger.jpg",
+    "image": {
+      "w": 325,
+      "h": 165
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 325,
+      "h": 165
+    },
+    "src": "/plate-references/originals/ri-ocean.jpg",
+    "sha256": "17c35d7a63fad2724ee24c583e16482083f278b72122371d5b04c96dd59c8dc7",
+    "sourceSha256": "d554068de5184fe66fbfd6902defab590cc9ffedf5dc96bbf8dc80a9404ba3d2",
+    "credit": "Rhode Island agency sample (dmv.ri.gov)"
+  },
+  "SC-WHILE-I-BREATHE-I-HOPE": {
+    "source": "https://www.plateshack.com/y2k/South_Carolina4/sc2025.jpg",
+    "image": {
+      "w": 1200,
+      "h": 600
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 600
+    },
+    "src": "/plate-references/originals/sc-while-i-breathe-i-hope.jpg",
+    "sha256": "50f6395c97a2627d8056d8888de18f03b01254bdd41f734ce50ed2849a208eef",
+    "sourceSha256": "b112ac228a22abbff9c18f63870160edc0af127f3053fbd487759f1f150c77ab",
+    "credit": "Plate Shack, issued plate photograph"
+  },
+  "TN-IN-GOD-WE-TRUST": {
+    "source": "https://tnclerks.zendesk.com/hc/article_attachments/21178291208980",
+    "image": {
+      "w": 4775,
+      "h": 2384
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 4775,
+      "h": 2384
+    },
+    "stored": {
+      "w": 1260,
+      "h": 629
+    },
+    "src": "/plate-references/originals/tn-in-god-we-trust.jpg",
+    "sha256": "fb421a2216eadcf74f14882dd8809d8688ba9f0a794185a54ea57862bf3cdc0e",
+    "sourceSha256": "f86ad4a82d4451d44e86f4b356fe83f525ec7bd72a27c4bb48d1a8646adc0bfd",
+    "credit": "Tennessee Vehicle Services, County Clerk Guide"
+  },
+  "TN-BLUE-NO-URL": {
+    "source": "https://tnclerks.zendesk.com/hc/article_attachments/21178291198740",
+    "image": {
+      "w": 4775,
+      "h": 2384
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 4775,
+      "h": 2384
+    },
+    "stored": {
+      "w": 1260,
+      "h": 629
+    },
+    "src": "/plate-references/originals/tn-blue-no-url.jpg",
+    "sha256": "6b59d83bf398130bc5f833a8c725d2c2b43e87ddab88bf53e0c2083afef66f0a",
+    "sourceSha256": "208ed70d1a0a636b7aaf6342b140e7f50991b4004a213ebe812aa38d85458dd5",
+    "credit": "Tennessee Vehicle Services, County Clerk Guide"
+  },
+  "TX-CLASSIC-BLACK": {
+    "source": "https://cdn.myplates.com/plates/auto.ClassicBlack.png",
+    "image": {
+      "w": 1000,
+      "h": 500
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1000,
+      "h": 500
+    },
+    "src": "/plate-references/originals/tx-classic-black.jpg",
+    "sha256": "ea59879d7c0a60b588676ac4adbbebbea0cdc9f6bd1a92dbd3230ae65b91ddb6",
+    "sourceSha256": "7a48851aa8387d4eb1edd90d87d4075c56e9da7dc7451c11d79eedf478438b98",
+    "credit": "My Plates, Texas"
+  },
+  "TX-CLASSIC-BLACK-SILVER": {
+    "source": "https://cdn.myplates.com/plates/auto.ClassicBlackSilver.png",
+    "image": {
+      "w": 1000,
+      "h": 500
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1000,
+      "h": 500
+    },
+    "src": "/plate-references/originals/tx-classic-black-silver.jpg",
+    "sha256": "b1f342723b91f88933550b1cb7c7619bb1bdc2bc6118b6a15d060217908365eb",
+    "sourceSha256": "ba02cec3836dacaf608db45086b0cf8e01eed8cdec77f8900a7a8c21cad9f08c",
+    "credit": "My Plates, Texas"
+  },
+  "TX-BLACK-WHITE-PREMIUM": {
+    "source": "https://cloudfront-us-east-1.images.arcpublishing.com/gray/GSL5DME3SRDHTNDL53IIQ2UTG4.jpg",
+    "image": {
+      "w": 3632,
+      "h": 1819
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 3632,
+      "h": 1819
+    },
+    "stored": {
+      "w": 1260,
+      "h": 631
+    },
+    "src": "/plate-references/originals/tx-black-white-premium.jpg",
+    "sha256": "4f39311964e5be1b5d9a5f46394cf0eca84f9bf852af45de1d52addeca3e5243",
+    "sourceSha256": "49b5ac57021eeab8dd39037a8c74bf1c892932409e47cd6342f81ea582b6ca5d",
+    "credit": "cloudfront-us-east-1.images.arcpublishing.com, Black & White Premium Embossed"
+  },
+  "UT-HISTORIC-BLACK-WHITE": {
+    "source": "https://dmv.utah.gov/wp-content/uploads/historicbw.png",
+    "image": {
+      "w": 400,
+      "h": 200
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 400,
+      "h": 200
+    },
+    "src": "/plate-references/originals/ut-historic-black-white.jpg",
+    "sha256": "90fa28298ccc5b4f9ed50fe542b7d8e78ba35b1838287a8112e3d36464d25f46",
+    "sourceSha256": "e5d2369ac42dffc735e1f99649b54e08aab21514a1e80e710cdd7a712a4ff8a4",
+    "credit": "Utah agency sample (dmv.utah.gov)"
+  },
+  "VA-SCENIC": {
+    "source": "https://www.dmv.virginia.gov/sites/default/files/styles/small/public/images/sn.jpg?itok=XKb2J8gS",
+    "image": {
+      "w": 216,
+      "h": 144
+    },
+    "plate": {
+      "x": 12,
+      "y": 11,
+      "w": 192,
+      "h": 102
+    },
+    "src": "/plate-references/originals/va-scenic.jpg",
+    "sha256": "2010deace505811b8cafd1c1dd26773464835a09b05825524562c2759677b652",
+    "sourceSha256": "87af2a63813b17cf950d7c30e30d1a7623e199a8b0decbe51d3ca179ea4309f5",
+    "credit": "Virginia agency sample (dmv.virginia.gov)"
+  },
+  "VA-DONT-TREAD-ON-ME": {
+    "source": "https://www.dmv.virginia.gov/sites/default/files/styles/small/public/images/dtom.jpg?itok=4sCVrRix",
+    "image": {
+      "w": 216,
+      "h": 144
+    },
+    "plate": {
+      "x": 12,
+      "y": 11,
+      "w": 192,
+      "h": 102
+    },
+    "src": "/plate-references/originals/va-dont-tread-on-me.jpg",
+    "sha256": "1519122092dcd59908e66a8fb82ed63aeac433346c26ed13298683718e71319b",
+    "sourceSha256": "a04aa596c5ee1141acb37b0e1861091ab6d2aa36ebdded93ee44430fbae743ff",
+    "credit": "Virginia agency sample (dmv.virginia.gov)"
+  },
+  "WA-ORCA": {
+    "source": "/plate-references/originals/wa-orca.jpg",
+    "image": {
+      "w": 323,
+      "h": 161
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 323,
+      "h": 161
+    },
+    "src": "/plate-references/originals/wa-orca.jpg",
+    "sha256": "b42a7aa8480ef154795795ae80fb16486e33e1f5062efc4c12ba083b828665e6",
+    "sourceSha256": "2dfb2835adbe6a38554336399fa0f146da3b9738ae46271f1ef23d7e507959ff",
+    "credit": "Washington State Patrol, Washington DOL license plate guide",
+    "page": "https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf#page=7",
+    "preparation": {
+      "source": "https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf",
+      "page": 7,
+      "extractedImage": {
+        "w": 323,
+        "h": 161,
+        "sha256": "ec2ae9d05d5f2f51d79809f6b7736626eaf659646e5e60caa755d61c662101b8",
+        "index": 56
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 323,
+        "height": 161
+      }
+    }
+  },
+  "WA-STATE-PARKS": {
+    "source": "/plate-references/originals/wa-state-parks.jpg",
+    "image": {
+      "w": 324,
+      "h": 162
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 324,
+      "h": 162
+    },
+    "src": "/plate-references/originals/wa-state-parks.jpg",
+    "sha256": "cc37414eca34574542319d87e07349795d57a8bd0d12169f47902c3855b9ca72",
+    "sourceSha256": "2dfb2835adbe6a38554336399fa0f146da3b9738ae46271f1ef23d7e507959ff",
+    "credit": "Washington State Patrol, Washington DOL license plate guide",
+    "page": "https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf#page=7",
+    "preparation": {
+      "source": "https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf",
+      "page": 7,
+      "extractedImage": {
+        "w": 324,
+        "h": 162,
+        "sha256": "8b32dd6490071d83a8ada008690fc62efa66d1bbac19b21fd9611e6da9457d46",
+        "index": 54
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 324,
+        "height": 162
+      }
+    }
+  },
+  "WA-NATIONAL-PARKS": {
+    "source": "/plate-references/originals/wa-national-parks.jpg",
+    "image": {
+      "w": 327,
+      "h": 162
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 327,
+      "h": 162
+    },
+    "src": "/plate-references/originals/wa-national-parks.jpg",
+    "sha256": "6b0e64c26d1c15d46b0979b50c8f1b7c9eae27f41a9cf0e6e496f09747257fe2",
+    "sourceSha256": "2dfb2835adbe6a38554336399fa0f146da3b9738ae46271f1ef23d7e507959ff",
+    "credit": "Washington State Patrol, Washington DOL license plate guide",
+    "page": "https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf#page=7",
+    "preparation": {
+      "source": "https://wsp.wa.gov/wp-content/uploads/2026/02/Washington-DOL-License-Plates.pdf",
+      "page": 7,
+      "extractedImage": {
+        "w": 327,
+        "h": 162,
+        "sha256": "3ccf7ac33d6dbe9e1d12e3452fb5ef13eb4032b04ccb56b292f9c502436a901a",
+        "index": 55
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 327,
+        "height": 162
+      }
+    }
+  },
+  "WI-BLACKOUT": {
+    "source": "https://wisconsindot.gov/PublishingImages/dmv/shared/plates/BOP-Blackout-plate-800.png",
+    "image": {
+      "w": 800,
+      "h": 400
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 800,
+      "h": 400
+    },
+    "src": "/plate-references/originals/wi-blackout.jpg",
+    "sha256": "433079e53c405c12a17268295bcfa71cb59b9661c2d4ee2545ae1af352082a20",
+    "sourceSha256": "6cd2233f3722e93dac6c5cbc51d9cb02877693e3b00b907b78879076db1b109b",
+    "credit": "Wisconsin agency sample (wisconsindot.gov)"
+  },
+  "WI-RETRO": {
+    "source": "https://wisconsindot.gov/PublishingImages/dmv/shared/plates/RYP-Retro-Yellow-plate-800.png",
+    "image": {
+      "w": 800,
+      "h": 400
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 800,
+      "h": 400
+    },
+    "src": "/plate-references/originals/wi-retro.jpg",
+    "sha256": "6d4c53cf06f92de6ee452c2fcb1d0f2ec5ee67f801340ee4da3751f087887ecf",
+    "sourceSha256": "e7aebfee0797e0fe8b4a060cad5e7464009fbf31715470ccdf876853f2a4f917",
+    "credit": "Wisconsin agency sample (wisconsindot.gov)"
+  },
+  "MX-AGU": {
+    "source": "https://moini.net/mexicoplates/ags2023.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-agu.jpg",
+    "sha256": "8b7edfbf64a06f6fccdc0b0564cee761865cfca9219ab96369fb66ffe7d2514c",
+    "sourceSha256": "8b7edfbf64a06f6fccdc0b0564cee761865cfca9219ab96369fb66ffe7d2514c",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/ags.html"
+  },
+  "MX-BCN": {
+    "source": "https://moini.net/mexicoplates/bc2022b.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-bcn.jpg",
+    "sha256": "68e0b36268548d1a4eff198606acfaa5b77c8d0a63b0371156e78849e7cfee8d",
+    "sourceSha256": "68e0b36268548d1a4eff198606acfaa5b77c8d0a63b0371156e78849e7cfee8d",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/bc.html"
+  },
+  "MX-BCS": {
+    "source": "https://moini.net/mexicoplates/bcs2024.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-bcs.jpg",
+    "sha256": "30ada574f6a29802e464b1a183adcc4b2bb802031084aa598f14431b474e75fa",
+    "sourceSha256": "30ada574f6a29802e464b1a183adcc4b2bb802031084aa598f14431b474e75fa",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/bcs.html"
+  },
+  "MX-CAM": {
+    "source": "https://moini.net/mexicoplates/camp2026.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-cam.jpg",
+    "sha256": "1181668f347299164587ba8480327dc1d1c769c680a796e0d5e6b25b89698443",
+    "sourceSha256": "1181668f347299164587ba8480327dc1d1c769c680a796e0d5e6b25b89698443",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/camp.html"
+  },
+  "MX-CHP": {
+    "source": "https://moini.net/mexicoplates/chis2025.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-chp.jpg",
+    "sha256": "c6596e1ad2405a5d0d61e449f0927fc4c8412ff381e94d31a9e144536d2b1fbe",
+    "sourceSha256": "c6596e1ad2405a5d0d61e449f0927fc4c8412ff381e94d31a9e144536d2b1fbe",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/chis.html"
+  },
+  "MX-CHH": {
+    "source": "https://moini.net/mexicoplates/chih2025.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-chh.jpg",
+    "sha256": "2e38366de40b92a7d2a79be4422d5a6eeb010652432289c9388b964a6bb5423e",
+    "sourceSha256": "2e38366de40b92a7d2a79be4422d5a6eeb010652432289c9388b964a6bb5423e",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/chih.html"
+  },
+  "MX-CMX": {
+    "source": "https://moini.net/mexicoplates/cdmx2025.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-cmx.jpg",
+    "sha256": "2618a6121180389dbb2ab6882b663d4fa7bbe206e6bf4144ee621cf1850616a6",
+    "sourceSha256": "2618a6121180389dbb2ab6882b663d4fa7bbe206e6bf4144ee621cf1850616a6",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/cdmx.html"
+  },
+  "MX-COL": {
+    "source": "https://moini.net/mexicoplates/col2022.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-col.jpg",
+    "sha256": "05bb9d5335f80d3e4ef702c74e30b418c3aed04342873add46b508aedb77de37",
+    "sourceSha256": "05bb9d5335f80d3e4ef702c74e30b418c3aed04342873add46b508aedb77de37",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/col.html"
+  },
+  "MX-MEX": {
+    "source": "https://moini.net/mexicoplates/mex2025.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-mex.jpg",
+    "sha256": "957f8f5c00336b404605de93f865cab32606f46766f930b6b6249d43d0712586",
+    "sourceSha256": "957f8f5c00336b404605de93f865cab32606f46766f930b6b6249d43d0712586",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/mex.html"
+  },
+  "MX-GUA": {
+    "source": "https://moini.net/mexicoplates/gto2025.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-gua.jpg",
+    "sha256": "6fe46d85136fa6d2cd81fd6ca85b969f42748213575d1d064e239ff6178db6a7",
+    "sourceSha256": "6fe46d85136fa6d2cd81fd6ca85b969f42748213575d1d064e239ff6178db6a7",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/gto.html"
+  },
+  "MX-GRO": {
+    "source": "https://moini.net/mexicoplates/gro2025.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-gro.jpg",
+    "sha256": "e6b0cff5a8d3661f818c8be0c650df44732e7a35a350530cd03dd1ecd5effd71",
+    "sourceSha256": "e6b0cff5a8d3661f818c8be0c650df44732e7a35a350530cd03dd1ecd5effd71",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/gro.html"
+  },
+  "MX-HID": {
+    "source": "https://moini.net/mexicoplates/hgo2023.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-hid.jpg",
+    "sha256": "97b2cdbb2ba90a4a8065fbc13154c94535008c6151d1b71baa313d1bbc503f77",
+    "sourceSha256": "97b2cdbb2ba90a4a8065fbc13154c94535008c6151d1b71baa313d1bbc503f77",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/hgo.html"
+  },
+  "MX-JAL": {
+    "source": "https://moini.net/mexicoplates/jal2025.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-jal.jpg",
+    "sha256": "663fb24901fc5039c2ccb413fc3d190930f5147bee222331b1a8821dade7b3b1",
+    "sourceSha256": "663fb24901fc5039c2ccb413fc3d190930f5147bee222331b1a8821dade7b3b1",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/jal.html"
+  },
+  "MX-MIC": {
+    "source": "https://moini.net/mexicoplates/mich2022.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-mic.jpg",
+    "sha256": "3fb3455281b5aaeb07c02baf2067cd531b292aee4fce184f9384b6b1225105d8",
+    "sourceSha256": "3fb3455281b5aaeb07c02baf2067cd531b292aee4fce184f9384b6b1225105d8",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/mich.html"
+  },
+  "MX-MOR": {
+    "source": "https://moini.net/mexicoplates/mor2025.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-mor.jpg",
+    "sha256": "9a2b6939ee03cc39b4a208cd4c005cd0b780d09c260bbf363a98c0fdb8b713b2",
+    "sourceSha256": "9a2b6939ee03cc39b4a208cd4c005cd0b780d09c260bbf363a98c0fdb8b713b2",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/mor.html"
+  },
+  "MX-NAY": {
+    "source": "https://moini.net/mexicoplates/nay2026.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-nay.jpg",
+    "sha256": "19d2f9d689ea84afc1f463747c1cdd1c0fbfb99f47239c71efbdabb86e02817c",
+    "sourceSha256": "19d2f9d689ea84afc1f463747c1cdd1c0fbfb99f47239c71efbdabb86e02817c",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/nay.html"
+  },
+  "MX-NLE": {
+    "source": "https://moini.net/mexicoplates/nl2022-type2.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-nle.jpg",
+    "sha256": "52949984df56052256afcd18573cf78520ee93d88fb2ba8797524f047f149d81",
+    "sourceSha256": "52949984df56052256afcd18573cf78520ee93d88fb2ba8797524f047f149d81",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/nl.html"
+  },
+  "MX-OAX": {
+    "source": "https://moini.net/mexicoplates/oax2023.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-oax.jpg",
+    "sha256": "66076b81c88b22bcefa6e8c199a9769df2609248f345527c19dec4b031f71e07",
+    "sourceSha256": "66076b81c88b22bcefa6e8c199a9769df2609248f345527c19dec4b031f71e07",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/oax.html"
+  },
+  "MX-PUE": {
+    "source": "https://moini.net/mexicoplates/pue2025.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-pue.jpg",
+    "sha256": "ced48e18a49baa34ae1112ac3c49e0747ce3ce1e5c1442f6efc7066d12f555d9",
+    "sourceSha256": "ced48e18a49baa34ae1112ac3c49e0747ce3ce1e5c1442f6efc7066d12f555d9",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/pue.html"
+  },
+  "MX-QUE": {
+    "source": "https://moini.net/mexicoplates/qro2022.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-que.jpg",
+    "sha256": "582b5b93c4408a159be3b5c0a3aa5da8ce9ac529ea570d939d8bf7a293c8ae01",
+    "sourceSha256": "582b5b93c4408a159be3b5c0a3aa5da8ce9ac529ea570d939d8bf7a293c8ae01",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/qro.html"
+  },
+  "MX-ROO": {
+    "source": "https://moini.net/mexicoplates/qr2026.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-roo.jpg",
+    "sha256": "cc1992a49cce61bfd3d5a04378fc834db5967f80f87b996803492454c1f7d6ff",
+    "sourceSha256": "cc1992a49cce61bfd3d5a04378fc834db5967f80f87b996803492454c1f7d6ff",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/qr.html"
+  },
+  "MX-SLP": {
+    "source": "https://moini.net/mexicoplates/slp2022a.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-slp.jpg",
+    "sha256": "2812c8d6780efabc2a005ef37b459d0ae0a365b57cfb666d7ac7b0d9c7ba8633",
+    "sourceSha256": "2812c8d6780efabc2a005ef37b459d0ae0a365b57cfb666d7ac7b0d9c7ba8633",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/slp.html"
+  },
+  "MX-SIN": {
+    "source": "https://moini.net/mexicoplates/sin2023.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-sin.jpg",
+    "sha256": "8f219f89239abbb7296b6d2856c8e9f6060b82f934c708edef1576c84160c1c0",
+    "sourceSha256": "8f219f89239abbb7296b6d2856c8e9f6060b82f934c708edef1576c84160c1c0",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/sin.html"
+  },
+  "MX-SON": {
+    "source": "https://moini.net/mexicoplates/son2025.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-son.jpg",
+    "sha256": "43d2aa57af2a9e4ddad217b639f0d1a571f4f8d0df8573f9d256ce0483db2a95",
+    "sourceSha256": "43d2aa57af2a9e4ddad217b639f0d1a571f4f8d0df8573f9d256ce0483db2a95",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/son.html"
+  },
+  "MX-TAB": {
+    "source": "https://moini.net/mexicoplates/tab2026.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-tab.jpg",
+    "sha256": "280d9819f45a1e96653662e18c5482fde3725f6491b6c75d517daf178c8f78f2",
+    "sourceSha256": "280d9819f45a1e96653662e18c5482fde3725f6491b6c75d517daf178c8f78f2",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/tab.html"
+  },
+  "MX-TAM": {
+    "source": "https://moini.net/mexicoplates/tamps2025.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-tam.jpg",
+    "sha256": "0c7f387e5a3cc9e9020893d1f8b8f4e909fd038615f193588ecb372b9ad9a833",
+    "sourceSha256": "0c7f387e5a3cc9e9020893d1f8b8f4e909fd038615f193588ecb372b9ad9a833",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/tamps.html"
+  },
+  "MX-TLA": {
+    "source": "https://moini.net/mexicoplates/tlax2023.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-tla.jpg",
+    "sha256": "ddcd4c3b563b8cfcf1123bb08645ae501aa9d2d80519801332fca0c3fdd29734",
+    "sourceSha256": "ddcd4c3b563b8cfcf1123bb08645ae501aa9d2d80519801332fca0c3fdd29734",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/tlax.html"
+  },
+  "MX-VER": {
+    "source": "https://moini.net/mexicoplates/ver2026.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-ver.jpg",
+    "sha256": "903a58d42fe819d6ec1dbfb7a629b99ab63482ae4d677e19a8b64e17d7d17923",
+    "sourceSha256": "903a58d42fe819d6ec1dbfb7a629b99ab63482ae4d677e19a8b64e17d7d17923",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/ver.html"
+  },
+  "MX-YUC": {
+    "source": "https://moini.net/mexicoplates/yuc2025.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-yuc.jpg",
+    "sha256": "120d18f9e30936967d6a1954500348abb188937c1b297d658053b78795cd0286",
+    "sourceSha256": "120d18f9e30936967d6a1954500348abb188937c1b297d658053b78795cd0286",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/yuc.html"
+  },
+  "MX-ZAC": {
+    "source": "https://moini.net/mexicoplates/zac2022.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-zac.jpg",
+    "sha256": "2dd19e200e9b2e6197ee791e50fff7002fb3774df883d338109f8a9e28199545",
+    "sourceSha256": "2dd19e200e9b2e6197ee791e50fff7002fb3774df883d338109f8a9e28199545",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/zac.html"
+  },
+  "MX-COA": {
+    "source": "https://moini.net/mexicoplates/coah2025.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-coa.jpg",
+    "sha256": "5fe2c01bd05da6c7569effa3ee3f2e785a2e41a0e864cea9ead46f9195fb8f2e",
+    "sourceSha256": "5fe2c01bd05da6c7569effa3ee3f2e785a2e41a0e864cea9ead46f9195fb8f2e",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/coah.html"
+  },
+  "MX-DUR": {
+    "source": "https://moini.net/mexicoplates/dgo2023.jpg",
+    "image": {
+      "w": 250,
+      "h": 125
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 125
+    },
+    "src": "/plate-references/originals/mx-dur.jpg",
+    "sha256": "f305b6f53d46e2a4fcaf653b1d4b7f34de413aa761b25bdaa169b400eea6bf87",
+    "sourceSha256": "f305b6f53d46e2a4fcaf653b1d4b7f34de413aa761b25bdaa169b400eea6bf87",
+    "credit": "Jim Moini, Mexico license plate collection",
+    "page": "https://moini.net/mexicoplates/dgo.html"
+  },
+  "CA-ON": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/5/5c/2016_Ontario_License_Plate_CBPC-344.jpg",
+    "image": {
+      "w": 4163,
+      "h": 2072
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 4163,
+      "h": 2072
+    },
+    "stored": {
+      "w": 1400,
+      "h": 697
+    },
+    "src": "/plate-references/originals/ca-on.jpg",
+    "sha256": "314326a6f974c511ccb881762d2d06e561c3868c3234009eaf8dc4474c865c51",
+    "sourceSha256": "dbaba0a0abce215af30d2efaaaba7c57c7e42a0a54056e75fbe5f32cf9f4a90d",
+    "credit": "Wikimedia Commons, Ontario passenger plate",
+    "page": "https://commons.wikimedia.org/wiki/File:2016_Ontario_License_Plate_CBPC-344.jpg"
+  },
+  "CA-QC": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Plaque_d%27immatriculation_du_Qu%C3%A9bec_-_V%C3%A9hicule_de_promenade_-_2023_-_12x6in.png",
+    "image": {
+      "w": 520,
+      "h": 289
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 520,
+      "h": 289
+    },
+    "src": "/plate-references/originals/ca-qc.jpg",
+    "sha256": "e4488cdf125321d3ca60bec801dcc75d461cded2226343126a2aca7876ff023b",
+    "sourceSha256": "4a1ff5410b9cd40eda8921a3d2b6fc93e92c4e5a800a9d371cf275417b805074",
+    "credit": "Wikimedia Commons, Québec passenger plate",
+    "page": "https://commons.wikimedia.org/wiki/File:Plaque_d%27immatriculation_du_Qu%C3%A9bec_-_V%C3%A9hicule_de_promenade_-_2023_-_12x6in.png"
+  },
+  "CA-BC": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/f/fb/BC_August_2025_License_Plate.jpg",
+    "image": {
+      "w": 2389,
+      "h": 1212
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 2389,
+      "h": 1212
+    },
+    "stored": {
+      "w": 1400,
+      "h": 710
+    },
+    "src": "/plate-references/originals/ca-bc.jpg",
+    "sha256": "0c83fa818fdef407105f023f1e78f0b56827f3eb00dc541f423ade1d0c875a2b",
+    "sourceSha256": "b49c726f5e35d558f8149a0ec981d179c3eadf2a86157b895ee3fbadb00a02aa",
+    "credit": "Wikimedia Commons, British Columbia passenger plate",
+    "page": "https://commons.wikimedia.org/wiki/File:BC_August_2025_License_Plate.jpg"
+  },
+  "CA-AB": {
+    "source": "https://www.alberta.ca/system/files/styles/responsive_1040/private/sartr-standard-licence-plate-card.png?itok=pS6Euh1k",
+    "image": {
+      "w": 722,
+      "h": 369
+    },
+    "plate": {
+      "x": 10,
+      "y": 11,
+      "w": 702,
+      "h": 347
+    },
+    "src": "/plate-references/originals/ca-ab.jpg",
+    "sha256": "7d7b499726b615ab519072ebf691475d50944027b8babe69f353422970bd220a",
+    "sourceSha256": "192031549f71bfba4822c28884e21f5a52f93e629ef41c77e10a2553198fdff4",
+    "credit": "Government of Alberta, standard licence plate",
+    "page": "https://www.alberta.ca/alberta-standard-licence-plate"
+  },
+  "CA-MB": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Manitoba_License_Plate_2012.jpg",
+    "image": {
+      "w": 2788,
+      "h": 1432
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 2788,
+      "h": 1432
+    },
+    "stored": {
+      "w": 1400,
+      "h": 719
+    },
+    "src": "/plate-references/originals/ca-mb.jpg",
+    "sha256": "f32f120473abc098e021187b34553805ff0d3ef82fe03d045df71a4e0b19c228",
+    "sourceSha256": "35a7c1260857adb7ec1d8c37dfd916391995e687e256554d2bdef9669964edcf",
+    "credit": "Wikimedia Commons, Manitoba passenger plate",
+    "page": "https://commons.wikimedia.org/wiki/File:Manitoba_License_Plate_2012.jpg"
+  },
+  "CA-NB": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/1/13/Plate_NewBrunswick_2016.jpg",
+    "image": {
+      "w": 1200,
+      "h": 600
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 600
+    },
+    "src": "/plate-references/originals/ca-nb.jpg",
+    "sha256": "5d1d24eb268b65fe3f33bbd3fbe170f956da7246a94b0c976a5a8992bd3799ef",
+    "sourceSha256": "5d1d24eb268b65fe3f33bbd3fbe170f956da7246a94b0c976a5a8992bd3799ef",
+    "credit": "Wikimedia Commons, New Brunswick passenger plate",
+    "page": "https://commons.wikimedia.org/wiki/File:Plate_NewBrunswick_2016.jpg"
+  },
+  "CA-NL": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/3/3a/2026_Newfoundland_%26_Labrador_license_plate_JYD-564.jpg",
+    "image": {
+      "w": 3555,
+      "h": 1738
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 3555,
+      "h": 1738
+    },
+    "stored": {
+      "w": 1400,
+      "h": 684
+    },
+    "src": "/plate-references/originals/ca-nl.jpg",
+    "sha256": "c80fbdeeeffb9cedc3f4502885712014a4ee2e9784565d95fbd9ca47262ca8bc",
+    "sourceSha256": "18a87d2be7051867c45d99530d9ad9d5d500a5b2ba5deaa08d9c606dff3ab2c1",
+    "credit": "Wikimedia Commons, Newfoundland and Labrador passenger plate",
+    "page": "https://commons.wikimedia.org/wiki/File:2026_Newfoundland_%26_Labrador_license_plate_JYD-564.jpg"
+  },
+  "CA-NS": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/d/dc/1989_Nova_Scotia_license_plate_FRP_490_type_II.jpg",
+    "image": {
+      "w": 1200,
+      "h": 600
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 600
+    },
+    "src": "/plate-references/originals/ca-ns.jpg",
+    "sha256": "0b6c39f01d8c6a469034e6cc54f24b2dcfd0c2a93c913e39fc3e3d50a6b18822",
+    "sourceSha256": "0b6c39f01d8c6a469034e6cc54f24b2dcfd0c2a93c913e39fc3e3d50a6b18822",
+    "credit": "Wikimedia Commons, Nova Scotia passenger plate",
+    "page": "https://commons.wikimedia.org/wiki/File:1989_Nova_Scotia_license_plate_FRP_490_type_II.jpg"
+  },
+  "CA-PE": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/1/17/Prince_Edward_Island_sample_license_plate_%28English_version%29%2C_post-2022_series.png",
+    "image": {
+      "w": 678,
+      "h": 330
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 678,
+      "h": 330
+    },
+    "src": "/plate-references/originals/ca-pe.jpg",
+    "sha256": "ee3f4c6a1ea6c20ab820c0742577708f918e395c32539b465f0434ee88c46ccb",
+    "sourceSha256": "43aebdd97c05e56884ac63a1e36c8c5b43d5be45634a8356044720421b47a6c7",
+    "credit": "Wikimedia Commons, Prince Edward Island passenger plate",
+    "page": "https://commons.wikimedia.org/wiki/File:Prince_Edward_Island_sample_license_plate_%28English_version%29%2C_post-2022_series.png"
+  },
+  "CA-SK": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/6/65/Saskatchewan_License_Plate_2011.jpg",
+    "image": {
+      "w": 1493,
+      "h": 765
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1493,
+      "h": 765
+    },
+    "stored": {
+      "w": 1400,
+      "h": 717
+    },
+    "src": "/plate-references/originals/ca-sk.jpg",
+    "sha256": "5e1ca16044ccbf43466c7b7bd4bf10dfae55008a88863c48999c81b157d48644",
+    "sourceSha256": "f9c85baf6c26a6e8c2874391d8d51e460bea8a883848f517ee3f3277cf58a108",
+    "credit": "Wikimedia Commons, Saskatchewan passenger plate",
+    "page": "https://commons.wikimedia.org/wiki/File:Saskatchewan_License_Plate_2011.jpg"
+  },
+  "CA-NT": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/6/68/1986_Northwest_Territories_license_plate_331758.jpg",
+    "image": {
+      "w": 2132,
+      "h": 1112
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 2132,
+      "h": 1112
+    },
+    "stored": {
+      "w": 1400,
+      "h": 730
+    },
+    "src": "/plate-references/originals/ca-nt.jpg",
+    "sha256": "d56ccb41d607db73abd5b9f8dc74ce2ce45ca75db5fce74f88b89e41ca51bead",
+    "sourceSha256": "ce355b671c3e8a122d4c889cc29f282af7d2be90cf3e0c406e6c89bb0fe6bd65",
+    "credit": "Wikimedia Commons, Northwest Territories passenger plate",
+    "page": "https://commons.wikimedia.org/wiki/File:1986_Northwest_Territories_license_plate_331758.jpg"
+  },
+  "CA-NU": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/2/27/Nunavut_License_Plate_2012.jpg",
+    "image": {
+      "w": 699,
+      "h": 350
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 699,
+      "h": 350
+    },
+    "src": "/plate-references/originals/ca-nu.jpg",
+    "sha256": "f6471634828bfc8278d859283f5d78fdafc1627d8602282ac9fbd0fb1de7386a",
+    "sourceSha256": "f6471634828bfc8278d859283f5d78fdafc1627d8602282ac9fbd0fb1de7386a",
+    "credit": "Wikimedia Commons, Nunavut passenger plate",
+    "page": "https://commons.wikimedia.org/wiki/File:Nunavut_License_Plate_2012.jpg"
+  },
+  "CA-YT": {
+    "source": "https://plateshack.com/y2k/Yukon2/yukon2024-25.jpg",
+    "image": {
+      "w": 1200,
+      "h": 605
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 605
+    },
+    "src": "/plate-references/originals/ca-yt.jpg",
+    "sha256": "8c536e194b0f8dbf482e35e1a9ebcdc76fc7473a4d69281875338cfe6c6e9997",
+    "sourceSha256": "8c536e194b0f8dbf482e35e1a9ebcdc76fc7473a4d69281875338cfe6c6e9997",
+    "credit": "Plate Shack, Yukon passenger plate",
+    "page": "https://plateshack.com/y2k/Yukon2/yukon2.html"
+  },
+  "VA-HERITAGE": {
+    "source": "https://www.dmv.virginia.gov/sites/default/files/images/ht.jpg",
+    "image": {
+      "w": 216,
+      "h": 144
+    },
+    "plate": {
+      "x": 14,
+      "y": 24,
+      "w": 189,
+      "h": 94
+    },
+    "src": "/plate-references/originals/va-heritage.jpg",
+    "sha256": "e68cda0d9c18576d610db615478a6cec62b4d89e40427e1736111e26fc65a607",
+    "sourceSha256": "5a49853895a076cfe0212ebbd55c4d33dc5e221d1517c46a8b4f6572435d3c57",
+    "credit": "Virginia DMV, Heritage · State Bird",
+    "page": "https://www.dmv.virginia.gov/vehicles/license-plates/search/heritage-state-bird"
+  },
+  "VA-IN-GOD-WE-TRUST": {
+    "source": "https://www.dmv.virginia.gov/sites/default/files/images/igwt.jpg",
+    "image": {
+      "w": 216,
+      "h": 144
+    },
+    "plate": {
+      "x": 13,
+      "y": 25,
+      "w": 191,
+      "h": 95
+    },
+    "src": "/plate-references/originals/va-in-god-we-trust.jpg",
+    "sha256": "02394018e7a7f1fa5d84a8e654830ffcf7ceda0963c462667287ddeae3a4101f",
+    "sourceSha256": "73543df683b3babc75940de3bdac7c012ca452de6218b2250cbf7f7c9a08e127",
+    "credit": "Virginia DMV, In God We Trust",
+    "page": "https://www.dmv.virginia.gov/vehicles/license-plates/search/god-we-trust"
+  },
+  "VA-GREAT-SEAL": {
+    "source": "https://www.dmv.virginia.gov/sites/default/files/images/gs.jpg",
+    "image": {
+      "w": 216,
+      "h": 144
+    },
+    "plate": {
+      "x": 14,
+      "y": 24,
+      "w": 188,
+      "h": 94
+    },
+    "src": "/plate-references/originals/va-great-seal.jpg",
+    "sha256": "358354ccc7e78747cc644346fea9af932ea022f66adb3dcf8651e9a4856f321c",
+    "sourceSha256": "80487cedaa3a6ffc554f4002013f1444a95754eb5c6471fb9c41c01af3f03be6",
+    "credit": "Virginia DMV, Great Seal",
+    "page": "https://www.dmv.virginia.gov/vehicles/license-plates/search/great-seal"
+  },
+  "VA-DISABLED-VETERAN": {
+    "source": "https://www.dmv.virginia.gov/sites/default/files/images/dv2.jpg",
+    "image": {
+      "w": 277,
+      "h": 144
+    },
+    "plate": {
+      "x": 4,
+      "y": 3,
+      "w": 268,
+      "h": 137
+    },
+    "src": "/plate-references/originals/va-disabled-veteran.jpg",
+    "sha256": "679eced9fd2c6d1748fced4f69d6408222d8ce70fc028be9dec57e7a4748ff37",
+    "sourceSha256": "74ab4359b88223aaf90a6587f34bf8df6cec9a9762f201911c9898ffe1d35a24",
+    "credit": "Virginia DMV, Disabled Veteran",
+    "page": "https://www.dmv.virginia.gov/vehicles/license-plates/search/disabled-veteran"
+  },
+  "CO-COLLECTOR-SERIES": {
+    "source": "https://dmv.colorado.gov/sites/default/files/12-2020/5_year_collector_passenger.gif",
+    "image": {
+      "w": 246,
+      "h": 130
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 246,
+      "h": 130
+    },
+    "src": "/plate-references/originals/co-collector-series.jpg",
+    "sha256": "b9f19be6d0aac850cbd1dabffb4c42c2c4ec2b810a13cf487aeea98aa95db6df",
+    "sourceSha256": "0fda4ffda7584431ce15251f4162a24a6a58e71af2059be5312a60764fb5698a",
+    "credit": "Colorado DMV, Collector Series · Collector Vehicle",
+    "page": "https://dmv.colorado.gov/other-license-plates"
+  },
+  "CO-150TH-UNDER-13": {
+    "source": "https://dmv.colorado.gov/sites/default/files/HiCoU13.png",
+    "image": {
+      "w": 1075,
+      "h": 703
+    },
+    "plate": {
+      "x": 22,
+      "y": 2,
+      "w": 483,
+      "h": 250
+    },
+    "src": "/plate-references/originals/co-150th-under-13.jpg",
+    "sha256": "abbf7bea94db1e4c3cf3115dfa9b477815e3d367658853d5d84a993f46572f83",
+    "sourceSha256": "b9355106977dfdab3ccc97fa7b81fdc1eb62fb5fa7a9f8e6b253cdc84f336b7b",
+    "credit": "Colorado DMV, 150th Anniversary · Under 13",
+    "page": "https://dmv.colorado.gov/standard-license-plates"
+  },
+  "CO-DESIGNER": {
+    "source": "https://dmv.colorado.gov/sites/default/files/12-2020/desinger_combined.jpg",
+    "image": {
+      "w": 653,
+      "h": 183
+    },
+    "plate": {
+      "x": 3,
+      "y": 2,
+      "w": 300,
+      "h": 151
+    },
+    "src": "/plate-references/originals/co-designer.jpg",
+    "sha256": "f513e440a268b5e1a15eac2877b6a760168ec7dea80192fa0781984b4329df1b",
+    "sourceSha256": "1af3b1ae2d96622c9e213d710d16c2fde0a0978f3081a1f395ce56bef3ac8ea5",
+    "credit": "Colorado DMV, Designer Passenger",
+    "page": "https://dmv.colorado.gov/standard-license-plates"
+  },
+  "CO-COLUMBINE": {
+    "source": "https://dmv.colorado.gov/sites/default/files/columbine_0.jpg",
+    "image": {
+      "w": 257,
+      "h": 164
+    },
+    "plate": {
+      "x": 6,
+      "y": 3,
+      "w": 246,
+      "h": 127
+    },
+    "src": "/plate-references/originals/co-columbine.jpg",
+    "sha256": "534bb5b46ef3bea5ece2eabde10db58c8433b680b1ad501b61268d5d6ab629eb",
+    "sourceSha256": "6524285e55e9921008748073795d77684dd9408ab8b123a34ba9c80289b53116",
+    "credit": "Colorado DMV, Columbine · Respect Life",
+    "page": "https://dmv.colorado.gov/group-special-license-plates-new"
+  },
+  "CO-150TH-13-PLUS": {
+    "source": "https://dmv.colorado.gov/sites/default/files/HiCoO13.png",
+    "image": {
+      "w": 1075,
+      "h": 705
+    },
+    "plate": {
+      "x": 6,
+      "y": 7,
+      "w": 500,
+      "h": 252
+    },
+    "src": "/plate-references/originals/co-150th-13-plus.jpg",
+    "sha256": "2e8014e5b4f589d841f6d7da70f5e9d79fdbe347320d7de17244569c2bee9378",
+    "sourceSha256": "b565a35b5df0f7e3c344b66cb23d377541ac581e3b9ce354c1f2bfb8a1904808",
+    "credit": "Colorado DMV, 150th Anniversary · 13+",
+    "page": "https://dmv.colorado.gov/standard-license-plates"
+  },
+  "MI-MICHIGAN-STATE": {
+    "source": "https://www.plateshack.com/y2k/Michigan3/mi2021msu.jpg",
+    "image": {
+      "w": 1100,
+      "h": 550
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1100,
+      "h": 550
+    },
+    "src": "/plate-references/originals/mi-michigan-state.jpg",
+    "sha256": "6d55184745246e25d7fdc2a2dea8e62dbd1313c8295a495b3d0099fb46e1c8df",
+    "sourceSha256": "5e8aef60da5a57e815e8f0d1bf62c0f9c1ff6285da69852e7b826c9014b2d908",
+    "credit": "Plate Shack, issued Michigan plate photograph",
+    "page": "https://www.plateshack.com/y2k/Michigan3/michigan3.html"
+  },
+  "MI-UNIVERSITY-OF-MICHIGAN": {
+    "source": "https://raw.githubusercontent.com/jonkeegan/us-license-plates/main/plates/MI/University_UMichigan.jpg",
+    "image": {
+      "w": 500,
+      "h": 250
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 500,
+      "h": 250
+    },
+    "src": "/plate-references/originals/mi-university-of-michigan.jpg",
+    "sha256": "e83d4811c34f34dd17d72868a9beaa97b32c8a601bffd35f943e8abf551df56b",
+    "sourceSha256": "f6656be1111a6f5551d6fcef7f647ce209e1d7a6f82db05b19f593365f281b05",
+    "credit": "Michigan sample via Jon Keegan’s US License Plates archive",
+    "page": "https://github.com/jonkeegan/us-license-plates/tree/main/plates/MI"
+  },
+  "MI-ARMY-VETERAN": {
+    "source": "https://raw.githubusercontent.com/jonkeegan/us-license-plates/main/plates/MI/MilitaryVeterans_Army.png",
+    "image": {
+      "w": 500,
+      "h": 250
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 500,
+      "h": 250
+    },
+    "src": "/plate-references/originals/mi-army-veteran.jpg",
+    "sha256": "c73ce51f7392dd276fc7e181faf662ef49d7bca0574a1f62487ca1b785178a68",
+    "sourceSha256": "40bc776532dd85345bec6e700bf58dba361dee44fa4aac99b5414847861aad04",
+    "credit": "Michigan sample via Jon Keegan’s US License Plates archive",
+    "page": "https://github.com/jonkeegan/us-license-plates/tree/main/plates/MI"
+  },
+  "MI-WILDLIFE-HABITAT": {
+    "source": "https://raw.githubusercontent.com/jonkeegan/us-license-plates/main/plates/MI/SpecialCause_WildlifeHabitat.jpg",
+    "image": {
+      "w": 500,
+      "h": 250
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 500,
+      "h": 250
+    },
+    "src": "/plate-references/originals/mi-wildlife-habitat.jpg",
+    "sha256": "31e714055bfffe78c8930fb239a2284e5dd782da3db55809352bb727d61bda07",
+    "sourceSha256": "0a1c465cb0ebc0efb1a8dc75d71295bfc81d3036efc8ec6fce4caa99ea5995b3",
+    "credit": "Michigan sample via Jon Keegan’s US License Plates archive",
+    "page": "https://github.com/jonkeegan/us-license-plates/tree/main/plates/MI"
+  },
+  "MI-MARINE-CORPS-VETERAN": {
+    "source": "https://raw.githubusercontent.com/jonkeegan/us-license-plates/main/plates/MI/MilitaryVeterans_MarineCorps.jpg",
+    "image": {
+      "w": 500,
+      "h": 250
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 500,
+      "h": 250
+    },
+    "src": "/plate-references/originals/mi-marine-corps-veteran.jpg",
+    "sha256": "a4e4ca6762cd337a2875b7830ec633de57d30cd5168195b7b6d24a3f452c9a86",
+    "sourceSha256": "9ac049ad253dd3cc0ef8adaf5160d22f65d1301291f21f587e3db17250feafb2",
+    "credit": "Michigan sample via Jon Keegan’s US License Plates archive",
+    "page": "https://github.com/jonkeegan/us-license-plates/tree/main/plates/MI"
+  },
+  "MI-NAVY-VETERAN": {
+    "source": "https://raw.githubusercontent.com/jonkeegan/us-license-plates/main/plates/MI/MilitaryVeterans_Navy.jpg",
+    "image": {
+      "w": 500,
+      "h": 250
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 500,
+      "h": 250
+    },
+    "src": "/plate-references/originals/mi-navy-veteran.jpg",
+    "sha256": "86e181cca0872117dec7c2b74f7154bbfd03b28fcc8ed42b781bade7a318c6e9",
+    "sourceSha256": "16b7ef075795fee4cfc105663c5fee3e11839f98f224113628fe4b9e19146316",
+    "credit": "Michigan sample via Jon Keegan’s US License Plates archive",
+    "page": "https://github.com/jonkeegan/us-license-plates/tree/main/plates/MI"
+  },
+  "MI-AIR-FORCE-VETERAN": {
+    "source": "https://raw.githubusercontent.com/jonkeegan/us-license-plates/main/plates/MI/MilitaryVeterans_AirForce.jpg",
+    "image": {
+      "w": 500,
+      "h": 250
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 500,
+      "h": 250
+    },
+    "src": "/plate-references/originals/mi-air-force-veteran.jpg",
+    "sha256": "14e940bc9cf43e27a90c0959331c594d349567fb065c7ff0cff4d501aca27628",
+    "sourceSha256": "02f413fe8ecf83de4ad76a7998210a0471f7b0682046086e9fe305a821d4b366",
+    "credit": "Michigan sample via Jon Keegan’s US License Plates archive",
+    "page": "https://github.com/jonkeegan/us-license-plates/tree/main/plates/MI"
+  },
+  "MI-COAST-GUARD-VETERAN": {
+    "source": "https://raw.githubusercontent.com/jonkeegan/us-license-plates/main/plates/MI/MilitaryVeterans_CoastGuard.jpg",
+    "image": {
+      "w": 500,
+      "h": 250
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 500,
+      "h": 250
+    },
+    "src": "/plate-references/originals/mi-coast-guard-veteran.jpg",
+    "sha256": "f1fbe4a616ef0a7ae821423adcc4f265d2f0d6a767a9473d5ed052442147a25e",
+    "sourceSha256": "45c07ec5acd267353bb36b8603fb4a92e8d197a273991ba87fe2c03067629d6e",
+    "credit": "Michigan sample via Jon Keegan’s US License Plates archive",
+    "page": "https://github.com/jonkeegan/us-license-plates/tree/main/plates/MI"
+  },
+  "MI-CENTRAL-MICHIGAN": {
+    "source": "https://raw.githubusercontent.com/jonkeegan/us-license-plates/main/plates/MI/University_CentralMichigan.jpg",
+    "image": {
+      "w": 500,
+      "h": 250
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 500,
+      "h": 250
+    },
+    "src": "/plate-references/originals/mi-central-michigan.jpg",
+    "sha256": "0b1a962047134f956d1150f7265ac4f9905710e10eb89631ea113fa63c9c2d52",
+    "sourceSha256": "60cab140c6ffe44321a4d387dd1482317a324e74ad8cf0b5619a493b2a5fe2ae",
+    "credit": "Michigan sample via Jon Keegan’s US License Plates archive",
+    "page": "https://github.com/jonkeegan/us-license-plates/tree/main/plates/MI"
+  },
+  "MI-WESTERN-MICHIGAN": {
+    "source": "https://raw.githubusercontent.com/jonkeegan/us-license-plates/main/plates/MI/University_WesternMichigan.jpg",
+    "image": {
+      "w": 500,
+      "h": 250
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 500,
+      "h": 250
+    },
+    "src": "/plate-references/originals/mi-western-michigan.jpg",
+    "sha256": "d4fb3c0619c8c2995757790eb06183b53f82658c6781ac498f1e0aab704fa64e",
+    "sourceSha256": "56c78de97628cef48c83978252b68e6e05ea31ae628c01961ad074108ef170ae",
+    "credit": "Michigan sample via Jon Keegan’s US License Plates archive",
+    "page": "https://github.com/jonkeegan/us-license-plates/tree/main/plates/MI"
+  },
+  "MI-DISABLED-VETERAN": {
+    "source": "https://raw.githubusercontent.com/jonkeegan/us-license-plates/main/plates/MI/MilitaryVeterans_DisabledVeteran.png",
+    "image": {
+      "w": 500,
+      "h": 250
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 500,
+      "h": 250
+    },
+    "src": "/plate-references/originals/mi-disabled-veteran.jpg",
+    "sha256": "0f98bcfa94d098b64c7abd973443f6b8a1266de80a7548b8816f3ba5f05b89ef",
+    "sourceSha256": "ff39c4943aaaca9cbdcb3dbfbbd8a01112e6c7509ea5227c2ab5ae8b69a102f1",
+    "credit": "Michigan sample via Jon Keegan’s US License Plates archive",
+    "page": "https://github.com/jonkeegan/us-license-plates/tree/main/plates/MI"
+  },
+  "MI-WILDLIFE-HABITAT-ELK": {
+    "source": "https://www.plateshack.com/y2k/Michigan4/mi2022elk.jpg",
+    "image": {
+      "w": 1000,
+      "h": 502
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1000,
+      "h": 502
+    },
+    "src": "/plate-references/originals/mi-wildlife-habitat-elk.jpg",
+    "sha256": "3378aa4e0a781ed2c7a3957be7e40d1e9c65aa0e5dd1f9f35fec6519d1e92696",
+    "sourceSha256": "e652703bb1cac6b78a999fd2dd70da0bee23d308a32f58245cd6c9300880b4d3",
+    "credit": "Plate Shack, issued Michigan plate photograph",
+    "page": "https://www.plateshack.com/y2k/Michigan4/michigan4.html"
+  },
+  "MI-UNIVERSITY-OF-MICHIGAN-BLUE-BAND": {
+    "source": "https://www.plateshack.com/y2k/Michigan4/mi2022uofm.jpg",
+    "image": {
+      "w": 1200,
+      "h": 605
+    },
+    "plate": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 605
+    },
+    "src": "/plate-references/originals/mi-university-of-michigan-blue-band.jpg",
+    "sha256": "2e533dbfc4e459ace2f2099a4058ab03e66e27671e137a01daaa6827529ede57",
+    "sourceSha256": "90713750e65d0a7ece3026c6483adc6ccf27cdac6e68757107d74bce39e97cb9",
+    "credit": "Plate Shack, issued Michigan plate photograph",
+    "page": "https://www.plateshack.com/y2k/Michigan4/michigan4.html"
   }
 }

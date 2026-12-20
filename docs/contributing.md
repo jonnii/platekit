@@ -58,7 +58,63 @@ The [coverage map](http://localhost:3001/#progress) and [plate catalog](http://l
 - A state with a single component uses its label from `singleNames`. When adding the first variant, give the existing component the first entry in the registry’s variant list. Keep its artwork and default behavior intact.
 - Run `bun test tests/site` and check the filters in the local catalog. Planned IDs belong only to the site until registered.
 
-The **References** map tracks a separate measure for default designs. It groups agency samples, agency PDFs, issued scans and plate photos together. Other sources include retail samples and sample scans. Run `bun run release:coverage` after changing sources and commit `site/src/coverage.json`. See [visual release notes](publishing.md#visual-release-notes) for the static timeline generator.
+The **References** map tracks a separate measure for default designs. US tiles link to the release timeline. Canadian and Mexican tiles link to the catalog until release history is available. It groups agency samples, agency PDFs, issued scans and plate photos together. Other sources include retail samples and sample scans. Run `bun run release:coverage` after changing sources and commit `site/src/coverage.json`. See [visual release notes](publishing.md#visual-release-notes) for the static timeline generator.
+
+### North American coverage roadmap
+
+**December 2026 progress — 222 designs in 96 jurisdictions.** The catalog includes 177 US designs and one standard passenger plate for each of [Canada’s 10 provinces and three territories](https://www.canada.ca/en/intergovernmental-affairs/services/provinces-territories.html) and [Mexico’s 32 federal entities](https://cuentame.inegi.org.mx/explora/geografia/division_territorial/), including Mexico City. US codes remain unchanged. International keys use ISO 3166-2, such as `CA-ON` or `MX-CMX`. A hyphen alone cannot distinguish a jurisdiction from a design variant. Use the registry or artwork metadata.
+
+**Next milestone — roughly 300 designs.** Prioritize older US standard issues still in circulation and the next scenic plates listed below. Planning estimates stay outside the public coverage count until we add named targets. For follow-up international work, look for higher-resolution Mexican references and common previous designs such as Alberta’s Wild Rose Country.
+
+Prioritize breadth. Find a clear reference for the correct issue, record its source and crop, then draw a recognizable first pass with an editable registration. Save fine detail for later. Count a new design when the plate looks different on the road. A new serial sequence alone can usually reuse the same artwork.
+
+For additional international designs, prioritize **Ontario, Québec, British Columbia and Alberta** in Canada and **Baja California, Chihuahua, Sonora, Tamaulipas, Coahuila and Nuevo León** in Mexico. In 2025 the US recorded [18.3 million inbound personal vehicle crossings from Canada and 76.1 million from Mexico](https://www.bts.gov/newsroom/border-crossing-data-annual-release-2025). These totals include repeat trips and returning US vehicles. Use port traffic to help order the work, since it cannot tell us where each vehicle was registered.
+
+#### Estimated backlog at the 200-design milestone
+
+The estimates below use the original 200-design baseline. The first 22 additions include four Virginia plates, five Colorado plates and thirteen Michigan plates.
+
+| Priority | Additional designs beyond the 200 | Estimate |
+| --- | --- | ---: |
+| P0 | Older US standard designs still in circulation | 25–40 |
+| P0 | Popular US scenic and specialty plates | 50–80 |
+| P1 | Canadian and Mexican alternatives, older issues and border plates | 45–85 |
+| P1 | US military and veteran plates | 40–60 |
+| P1 | US universities and sports teams | 60–100 |
+| P1 | US disability plates | 30–50 |
+| P2 | US commercial, truck and fleet plates | 50–80 |
+| P2 | US motorcycle plates, one per state and DC | 51 |
+| P2 | Standard plates for the [five inhabited US territories](https://files.gao.gov/reports/GAO-25-107560/index.html) | 5 |
+| | **Total potential additions** | **356–551** |
+
+These ranges estimate design work. Some categories overlap, particularly disability and veteran plates. Count each distinct design once. Aim for roughly **300** designs after P0, **450** with international variations and service plates, **550** with sports and colleges, and **650+** with vehicle classes and territories. Revisit the estimates as we identify specific designs.
+
+#### US programs with published circulation counts
+
+All twelve initial targets now have reference crops and editable artwork. The reported counts sum to **765,739** across different dates. A program can cover multiple designs, so count the program only once. Michigan’s Wildlife Habitat plates include both the elk and the [Kirtland’s warbler](https://www.michigan.gov/dnr/about/get-involved/purchase-a-wildlife-habitat-license-plate).
+
+| State report | Design | Reported count |
+| --- | --- | ---: |
+| [Virginia DMV, July 2024](https://www.dmv.virginia.gov/sites/default/files/documents/Interim-Special-Plate-Study.pdf#page=10) | Heritage | 115,574 |
+| Virginia | In God We Trust | 105,685 |
+| Virginia | Great Seal | 42,515 |
+| Virginia | Disabled Veteran | 40,292 |
+| [Colorado DMV, December 2026](https://content.leg.colorado.gov/sites/default/files/FY2027-28_revhrg.pdf#page=18) | Collector Series | 107,741 |
+| Colorado | 150th Anniversary, Under 13 | 86,137 |
+| Colorado | Designer Passenger | 71,233 |
+| Colorado | Columbine | 60,638 |
+| [Michigan Department of State, 2025](https://content.govdelivery.com/accounts/MISOS/bulletins/40113b7) | Michigan State University | 56,413 |
+| Michigan | University of Michigan | 28,194 |
+| Michigan | Army Veteran | 26,955 |
+| Michigan | Wildlife Habitat | 24,362 |
+
+The same batch added [Colorado’s 13+ anniversary design](https://dmv.colorado.gov/standard-license-plates) and nine Michigan variants. These include Marine Corps, Navy, Air Force, Coast Guard and disabled veterans, Central and Western Michigan universities, the elk, and the earlier blue-band University of Michigan design.
+
+#### Next scenic plates to research
+
+The next five P0 candidates in [Virginia’s July 2024 circulation table](https://www.dmv.virginia.gov/sites/default/files/documents/Interim-Special-Plate-Study.pdf#page=10) are Scenic Autumn (30,299), Virginia Lighthouses (22,199), Chesapeake Bay (18,074), Shenandoah National Park (17,663) and Protect Pollinators (14,330). All five still need references. Check the issue and add each to the catalog when selecting the next batch.
+
+Use the [US plate image archive](https://github.com/jonkeegan/us-license-plates) to discover candidates, then verify the issue against an agency sample or issued plate. For each future target, record priority, circulation count with source and date when available, and whether a reference is missing or sourced. Keep implementation status tied to the registry.
 
 ## GitHub Pages
 

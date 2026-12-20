@@ -91,7 +91,10 @@ describe("LicensePlate component", () => {
   });
 
   it("provides nationwide custom dispatch and references", () => {
-    expect(Object.keys(PLATES)).toHaveLength(51);
+    const codes = Object.keys(PLATES);
+    expect(codes.filter(code => /^[A-Z]{2}$/.test(code))).toHaveLength(51);
+    expect(codes.filter(code => /^CA-[A-Z]{2}$/.test(code))).toHaveLength(13);
+    expect(codes.filter(code => /^MX-[A-Z]{3}$/.test(code))).toHaveLength(32);
     expect(PLATE_REFERENCES.map(ref => ref.state).sort()).toEqual([...ARTWORK_KEYS].sort());
     for (const code of BASELINE_PLATE_STATES) {
       const ref = PLATE_REFERENCES.find((entry) => entry.state === code);
@@ -113,4 +116,25 @@ describe("LicensePlate component", () => {
     expect(html).toContain('aria-label="License plate ABC123 from Guam"');
   });
 
+});
+
+it("dispatches North American names and codes without changing California", () => {
+  for (const [code, alias] of [
+    ["CA", "California"], ["CA-ON", " ca-on "], ["CA-QC", "Quebec"], ["CA-QC", " québec "],
+    ["MX-NLE", "nuevo leon"], ["MX-BCN", "Baja California"], ["MX-CMX", "Ciudad de México"],
+    ["MX-CMX", "CDMX"], ["MX-MEX", "Estado de Mexico"],
+  ] as const) {
+    const Plate = PLATES[code].component;
+    expect(renderToString(<LicensePlate state={alias} plate="ABC123" />))
+      .toBe(renderToString(<Plate state={alias} plate="ABC123" />));
+  }
+});
+
+it("groups canonical Mexican registrations and preserves custom lettering", () => {
+  const groups = (state: string, plate: string) =>
+    registrationRuns(renderToString(<LicensePlate state={state} plate={plate} />)).map(run => run.text);
+  expect(groups("MX-BCN", "buu-971-a")).toEqual(["BUU", "971", "A"]);
+  expect(groups("MX-CMX", "F72 BSE")).toEqual(["F72", "BSE"]);
+  expect(groups("MX-CHH", "PLATEKIT")).toEqual(["PLATEKIT"]);
+  expect(groups("MX-SON", "X")).toEqual(["X"]);
 });

@@ -25,7 +25,12 @@ describe("portable reference assets", () => {
       const entry = cleanedManifest[ref.state as keyof typeof cleanedManifest];
       const record = cleanupRecord(ref);
       if (!entry) {
-        expect(artworkProps(ref.state).variant).toBeDefined();
+        const props = artworkProps(ref.state);
+        if (props.variant) expect(props.state + "-" + props.variant.toUpperCase()).toBe(ref.state);
+        else {
+          expect(props.state).toBe(ref.state);
+          expect(original.page).toStartWith("https://");
+        }
         expect(original.sourceSha256).toMatch(/^[a-f0-9]{64}$/);
         expect(original.credit).toBeTruthy();
         expect(cleanedReferenceSource(ref)).toBeUndefined();
