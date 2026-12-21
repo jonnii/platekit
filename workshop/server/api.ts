@@ -60,7 +60,8 @@ export function workshopApi(): Plugin {
             }
             response.end(JSON.stringify(refreshComparisons()));
           } else if (request.method === "GET") {
-            response.end(JSON.stringify({ ...await loadComparisons(), refresh: refreshStatus() }));
+            const state = url.searchParams.get("state")?.toUpperCase();
+            response.end(JSON.stringify({ ...await loadComparisons(state), refresh: refreshStatus() }));
           } else {
             response.writeHead(405, { Allow: "GET, POST" }).end(JSON.stringify({ message: "Method not allowed" }));
           }

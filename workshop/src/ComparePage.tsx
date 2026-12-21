@@ -4,6 +4,7 @@ import { COMPARISON_WIDTHS as WIDTHS } from "../../tools/artwork/config";
 import LicensePlate from "../../src/LicensePlate";
 import { PLATES, PLATE_STATES } from "../../src/registry";
 import ComparisonOverview from "./components/ComparisonOverview";
+import ArtworkMatch, { ArtworkMatches } from "./components/ArtworkMatch";
 import ArtworkDetails from "./components/ArtworkDetails";
 import ReferencePlate from "./components/ReferencePlate";
 import { cleanedReferenceSource, displayReference, originalReference } from "../../tools/artwork/reference-assets";
@@ -32,7 +33,7 @@ export default function ComparePage({ state, plate, showAll = false }: { state?:
     window.location.assign(url);
   }
 
-  return (
+  const page = (
     <main className="px-4 py-7 text-zinc-900 sm:px-8">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-3xl font-semibold tracking-tight">Compare plates</h1>
@@ -51,6 +52,7 @@ export default function ComparePage({ state, plate, showAll = false }: { state?:
           </select>
         </label>
         {selectedKey && <DesignPicker selected={selectedKey} onChange={chooseDesign} />}
+        {selectedKey && shown.length > 0 && <ArtworkMatch state={selectedKey} />}
       </div>
 
       {overview ? <ComparisonOverview /> : <>
@@ -72,7 +74,10 @@ export default function ComparePage({ state, plate, showAll = false }: { state?:
 
         {shown.map((ref, index) => (
           <section id={index === 0 ? "plate-detail" : undefined} key={ref.state} className="mt-6 scroll-mt-64 rounded-xl border border-zinc-200 bg-white p-4 overflow-x-auto">
-            <h2 className="text-xl font-semibold">{ref.label}</h2>
+            <div className="flex flex-wrap items-center gap-3">
+              <h2 className="text-xl font-semibold">{ref.label}</h2>
+              {!selected && <ArtworkMatch state={ref.state} />}
+            </div>
             <p className="mt-1 text-xs text-zinc-600">
               <a className="underline" href={`/experiments?state=${ref.state}`}>Experiments</a> ·{" "}
               <a href={ref.src} target="_blank" rel="noreferrer" className="underline">Original photo</a>
@@ -140,6 +145,7 @@ export default function ComparePage({ state, plate, showAll = false }: { state?:
       </>}
     </main>
   );
+  return shown.length ? <ArtworkMatches state={selected}>{page}</ArtworkMatches> : page;
 }
 
 function ReferenceCredit({ reference }: { reference: PlateReference }) {

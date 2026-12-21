@@ -63,7 +63,7 @@ export async function comparisonFingerprint(state: string, component?: Buffer, r
   return hash.digest("hex");
 }
 
-export async function loadComparisons(): Promise<{ generatedAt?: string; rows: ComparisonRow[] }> {
+export async function loadComparisons(selected?: string): Promise<{ generatedAt?: string; rows: ComparisonRow[] }> {
   let report: ComparisonReport | undefined;
   try {
     report = comparisonReportSchema.parse(JSON.parse(await readFile(comparisonReportPath, "utf8")));
@@ -71,8 +71,11 @@ export async function loadComparisons(): Promise<{ generatedAt?: string; rows: C
     // Missing or incompatible cache: show the empty state, never fabricated scores.
   }
   const reader = inputReader();
-  const rows = await Promise.all(SCORED_STATES.map(async (state): Promise<ComparisonRow> => {
-    if (!PLATE_REFERENCES.some((ref) => ref.state === state)) return { state, status: "missing-reference" };
+  // Opening one design should only fingerprint that design and its imports.
+  const states = selected === undefined ? SCORED_STATES : SCORED_STATES.filter(key => key === selected);
+  const rows = await Promise.all(states.map(async (state): Promise<ComparisonRow> => {
+    const reference = PLATE_REFERENCES.find(ref => ref.state === state);
+    if (!reference) return { state, status: "missing-reference" };
     const entry = report?.entries.find((entry) => entry.state === state);
     if (!entry) return { state, status: "not-run" };
     if (entry.status === "ready" && entry.fingerprint !== await comparisonFingerprint(state, undefined, reader)) {
@@ -81,7 +84,9 @@ export async function loadComparisons(): Promise<{ generatedAt?: string; rows: C
     if (entry.status === "ready" && entry.fingerprint) {
       try {
         const browser = browserReviewSchema.parse(JSON.parse(await readFile(path.join(reviewDirectory, state + ".json"), "utf8")));
-        if (browser.fingerprint === await reviewFingerprint(entry.fingerprint, reader)) return { ...entry, browser };
+        if (browser.serial === reference.serial && browser.fingerprint === await reviewFingerprint(entry.fingerprint, reader)) {
+          return { ...entry, browser };
+        }
       } catch {
         // A missing or incomplete optional browser review cannot invalidate artwork measurements.
       }

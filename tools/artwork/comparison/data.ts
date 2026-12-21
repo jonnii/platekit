@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { artworkMatch } from "./match.ts";
 import { diagnosticsSchema } from "./diagnostics.ts";
 
 const percent = z.number().finite().min(0).max(100);
@@ -59,14 +60,9 @@ export type ComparisonRow = Omit<ComparisonEntry, "status"> & {
 
 /** Only fresh, successful measurements participate in the priority ranking. */
 export function rankComparisons(rows: ComparisonRow[]): ComparisonRow[] {
-  return [...rows].sort((a, b) => {
-    const aScore = a.status === "ready" ? a.scores?.agreement.pixelAgreement ?? undefined : undefined;
-    const bScore = b.status === "ready" ? b.scores?.agreement.pixelAgreement ?? undefined : undefined;
-    if (aScore !== undefined && bScore !== undefined) return aScore - bScore || a.state.localeCompare(b.state);
-    if (aScore !== undefined) return -1;
-    if (bScore !== undefined) return 1;
-    return a.state.localeCompare(b.state);
-  });
+  return rows.map(row => ({ row, score: artworkMatch(row) }))
+    .sort((a, b) => (a.score ?? Infinity) - (b.score ?? Infinity) || a.row.state.localeCompare(b.row.state))
+    .map(({ row }) => row);
 }
 
 const regionSchema = z.object({ similarityPct: percent });

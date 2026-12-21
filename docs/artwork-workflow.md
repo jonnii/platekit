@@ -27,14 +27,14 @@ Refresh the artwork table and the separate browser checks with the workshop runn
 
 ```sh
 bun run compare-plates
-bun run review-plates
+bun run review-plates:resume --jobs=3
 # After changing one plate
 bun run review-plates --states=CA
 ```
 
 Filter the workshop by issued plates and agency samples, retail references or live lettering. **Match reference registration** puts the original serial on the component at both widths. Each entry in `tools/artwork/references.ts` supplies that transcription to the workshop, font probes and new experiments. Decorative separators belong to the design. Check their placement visually. Use `--plate` with `experiment start` for a different sample.
 
-**Browser checks** shows the active fonts Chrome reported for live SVG text, plus separate readings for 340 and 460 pixels. The tool renders the actual component at each width, downsamples the verified original to that width, then resizes both to the engine's 1000 × 500 coordinates. It compares edge placement in the fixed lettering and serial windows and color agreement in the outer 35 units. These measurements include neighboring scenery and photo lighting. They provide layout clues, with no alignment correction or effect on artwork rank. A dash can mean an unavailable measurement, a stale capture or too few edges. Review the screenshots before selecting a change. The rim reading alone cannot establish embossing quality.
+**Browser checks** shows the active fonts Chrome reported for live SVG text, plus separate readings for 340 and 460 pixels. The tool renders the actual component at each width, downsamples the verified original to that width, then resizes both to the engine's 1000 × 500 coordinates. It compares edge placement in the fixed lettering and serial windows and color agreement in the outer 35 units. These measurements include neighboring scenery and photo lighting. The lettering and registration readings contribute to the workshop rank without alignment correction. Rim color remains diagnostic. A dash can mean an unavailable measurement, a stale capture or too few edges. Review the screenshots before selecting a change. The rim reading alone cannot establish embossing quality.
 
 Captures and JSON live in `.plate-comparisons/browser/`. A custom `--output-dir` keeps a run separate from the dashboard. Re-run after changing Chrome, local fonts or operating systems. The cache checks the source, reference, review code and stylesheet, but cannot detect every environment change.
 
@@ -65,7 +65,15 @@ Each `start` creates a new session in `.platekit-dev/experiments/STATE/TIMESTAMP
 
 ### Interpret the diagnostics
 
-The priorities table keeps the same ranking. Expand **Review first** to check source provenance, alignment, score before alignment, coverage warnings and excluded live text. Reference warnings are prompts to inspect the crop, lighting and anchor placement. A near-limit shift, high anchor error, unusually dark or tinted white patches, limited coverage, or a large alignment or shape/color gap can affect priority. Check the original crop before adjusting artwork. Prefer agency masters for fine contours, then documented scans or photos of the same issue. Verify retail samples against an issued design. Keep observations from alternate sources separate from the pinned scoring crop. Reconstructed display copies never enter scoring.
+The [December 2026 visual review](history/2026-12-20-plate-review.md) records the main visible difference for each of 305 designs and compares the two rankings.
+
+**Artwork match** is a workshop estimate for choosing what to inspect. Priorities run from lowest to highest match. Expand a score for the breakdown. The formula uses 40% artwork shape agreement, 30% feature pixel agreement, 15% lettering and 15% registration. Shape compares edges, so a similar color field with missing illustrations can lose points. The last two terms average the browser shape readings at 340 and 460 px using the reference serial. Optional overlays stay off. Outlined lettering can also contribute to the artwork measurements.
+
+Each browser term requires a reading at both widths. When a term is unavailable, the page labels the result as partial or artwork only and rescales the available weights to 100%. Refresh browser checks and reload before comparing designs. A blank reference serial can leave registration unavailable even after refresh. Designs with insufficient artwork detail outside the frame remain unranked. The workshop score does not change saved pixel measurements, experiment comparisons or regression gates.
+
+Use **Check high pixel scores** to find designs with at least 80% pixel agreement and either less than 40% shape agreement or less than 30% coverage. Compare the illustration and lettering at both display sizes. A warning can reflect a low-contrast reference, a simple design or a scoring mask that hides the illustration. The percentages are review heuristics. They do not measure the probability that a design is accurate.
+
+Expand **Review first** to check source provenance, alignment, score before alignment, coverage warnings and excluded live text. Reference warnings are prompts to inspect the crop, lighting and anchor placement. A near-limit shift, high anchor error, unusually dark or tinted white patches, limited coverage, or a large alignment or shape/color gap can affect priority. Check the original crop before adjusting artwork. Prefer agency masters for fine contours, then documented scans or photos of the same issue. Verify retail samples against an issued design. Keep observations from alternate sources separate from the pinned scoring crop. Reconstructed display copies never enter scoring.
 
 Georgia has six additional diagnostic areas. Each rectangular area inherits the scoring exclusions and may include neighboring shapes. These measurements add no ranking weights or new regression gates.
 
@@ -109,7 +117,7 @@ bun run compare-plate --state=GA --reference="$run_dir/ga-plate-reference.jpg" -
 bun run compare-plate:check --baseline="$run_dir/before/ga-plate-report.json" --candidate="$run_dir/after/ga-plate-report.json"
 ```
 
-The individual prepare and compare commands still default to shared filenames under `/tmp` and can overwrite files. The dashboard reuses a pool of Bun processes for changed plates. Each worker reads a verified original crop directly and returns scores in memory. New profiles without a preserved crop still use the reference preparation command in a private temporary directory. `compare-plates` refreshes all designs across 96 jurisdictions, publishing progress to `.plate-comparisons/latest.json`. The workshop refresh button runs the same batch. Check each relevant row and compare it with the fresh direct report. A successful batch can contain failed rows. Only fresh ready rows with numeric scores participate in the ranking. Frame-only coverage can leave a ready state unranked.
+The individual prepare and compare commands still default to shared filenames under `/tmp` and can overwrite files. The dashboard reuses a pool of Bun processes for changed plates. Each worker reads a verified original crop directly and returns scores in memory. New profiles without a preserved crop still use the reference preparation command in a private temporary directory. `compare-plates` refreshes all designs across 96 jurisdictions, publishing progress to `.plate-comparisons/latest.json`. The workshop refresh button runs the same batch. Use `bun run review-plates:resume` with the workshop running to refresh browser measurements after artwork changes. Check each relevant row and compare it with the fresh direct report. A successful batch can contain failed rows. Only fresh ready rows with numeric scores participate in the ranking. Frame-only coverage can leave a ready state unranked.
 
 The dashboard fingerprint includes transitive local artwork inputs. The regression comparison key tracks the original reference pixels, sample registration, masks, scoring code and settings. Keep crop, thresholds, calibration, alignment options and exclusions fixed. If the setup was wrong, remeasure both versions after correction. If changing the type of lettering changes coverage, report the new baseline separately and compare matched close-ups. Avoid a numeric improvement claim across different keys.
 
@@ -122,7 +130,7 @@ bun run compare-plate --state=NY --reference=references/originals/ny.jpg --outpu
 bun run benchmark-plates --states=NY,ME --runs=5
 ```
 
-The benchmark checks metric equality and reports median in-process times for full image output, scores alone, scoring with a reused reference, and dashboard scoring. The dashboard skips regional diagnostics used only by full reports. Its displayed scores are checked against the full report. It excludes CLI startup, Chrome and the dashboard cache. Use the same machine and inputs when comparing timings.
+The benchmark checks metric equality and reports median in-process times for full image output, scores alone, scoring with a reused reference, and dashboard scoring. The dashboard skips regional diagnostics used only by full reports. The benchmark checks the underlying artwork measurements against the full report. It does not compute the combined workshop score. It excludes CLI startup, Chrome and the dashboard cache. Use the same machine and inputs when comparing timings.
 
 For a series of drawings in one Bun process, call `prepareComparison(state, referencePath)` from `tools/artwork/comparison/compare.tsx` once. The returned async function accepts an optional `render(plateText)` callback for each candidate and an optional `imageDirectory` for diagnostics. It returns the report in memory. It pins the decoded crop and reuses masks, reference edges and feature pixel ranges while lettering coverage stays fixed. A regional mismatch count can be reused only when the threshold and every scored pixel in that region match. Requested diff images are always generated. Prepare again after a reference or profile change. The reused-reference benchmark repeats the same drawing, so time a sweep to measure the cost of changing artwork.
 
