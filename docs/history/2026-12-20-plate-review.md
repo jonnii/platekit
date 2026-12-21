@@ -113,6 +113,80 @@ The old Virginia Scenic crop included white space above the plate and cut off th
 
 Seven plates passed every applicable artwork check. On Washington National Parks, upper-right shape agreement fell from 22.0% to 10.4%, lower-right shape agreement from 6.2% to 0.0%, and lower-right pixel agreement from 59.3% to 56.8%. The scoring regions include the bottom of the tab boxes and parts of the L and E in `SMPLE`. The artwork renderer omits both layers. The masks remain unchanged. At both widths the new ridgelines, fog and registration spacing more closely resemble the reference.
 
+## Artwork match above 40%
+
+On 21 December, 52 designs displayed an artwork match of 40.0% or less at `88a88fd`. Each improved against its matched baseline. The mean rose from 36.4% to 49.9%, with shape agreement up from 18.6% to 35.0% and feature pixels from 60.4% to 71.8%. Maine without the tree and Virginia Armed Forces gained through lettering and registration alone.
+
+A fresh browser review at 340 and 460 px covered all 305 designs. All 297 ranked designs exceeded 40%, with [Maryland Agriculture](http://localhost:3002/compare?state=MD-AGRICULTURE) lowest at 40.09%. Five scores are partial because the references have no registration (`TX-CLASSIC-BLACK-SILVER`, `TX-CLASSIC-BLACK`, `RI-OCEAN`, `TN-IN-GOD-WE-TRUST`, `TN-BLUE-NO-URL`). All 52 designs in this batch have both browser measurements. Eight designs have insufficient detail outside the frame and remain unranked (`GA-PEACH`, `IA-BLACKOUT`, `MI-GREAT-LAKE-STATE`, `MI-GREAT-LAKES`, `PA-LET-FREEDOM-RING`, `VA`, `WI-BLACKOUT`, `WI-RETRO`).
+
+Both sides of each comparison use identical reference pixels, coverage and scoring settings. Three corrections changed the starting values before the artwork was compared.
+
+- Virginia Don’t Tread on Me now uses the full plate in the same DMV source. The previous crop included a white margin above the plate and cut off the bottom. Correcting it raised the baseline from 34.3% to 45.2%.
+- New Jersey Shore to Please uses `SAMP` in place of `AMP`, moving its baseline from 35.8% to 35.7%.
+- New Jersey Animal Friendly uses `0000` in place of `000`, moving its baseline from 38.7% to 39.9%.
+
+Twenty-eight designs passed all applicable regression checks. The remaining 24 have local declines despite their overall gains. Review Oregon Wine Country’s vineyard and Indiana Bicentennial’s seal and lower band first. These checks measure individual regions separately from the workshop score.
+
+<details>
+<summary>52 designs by revised match, with checks below tolerance</summary>
+
+| Design | Match before → after | Shape before → after | Checks below tolerance |
+| --- | ---: | ---: | --- |
+| [Florida — Veterans of the US Armed Forces](http://localhost:3002/compare?state=FL-VETERANS) | 33.7% → 40.7% | 13.0% → 25.6% | Upper right pixels, Middle left pixels |
+| [Kentucky — In God We Trust](http://localhost:3002/compare?state=KY-IN-GOD-WE-TRUST) | 31.0% → 40.9% | 5.1% → 10.6% | — |
+| [Virginia — Veteran · Armed Forces](http://localhost:3002/compare?state=VA-ARMED-FORCES) | 34.9% → 40.9% | 7.1% → 7.1% | — |
+| [Maine — No Tree](http://localhost:3002/compare?state=ME-NO-TREE) | 39.7% → 41.5% | 17.7% → 17.7% | — |
+| [Delaware — Stainless steel](http://localhost:3002/compare?state=DE-STAINLESS-STEEL) | 30.5% → 41.8% | 5.2% → 6.0% | — |
+| [Iowa — Country and city skyline](http://localhost:3002/compare?state=IA-SKYLINE) | 37.6% → 42.1% | 15.3% → 22.7% | Upper left shape, Upper right shape, Middle right shape, Lower left pixels, Lower left shape |
+| [Delaware — Black porcelain](http://localhost:3002/compare?state=DE-BLACK-PORCELAIN) | 34.0% → 42.4% | 8.7% → 10.7% | — |
+| [Indiana — Indiana Bicentennial](http://localhost:3002/compare?state=IN-BICENTENNIAL) | 34.5% → 42.9% | 13.7% → 16.4% | Middle left pixels, Middle left shape, Lower left pixels, Lower left shape, Lower center pixels, Lower right pixels, Scenic SSIM |
+| [Florida — Walt Disney World](http://localhost:3002/compare?state=FL-WALT-DISNEY-WORLD) | 34.9% → 43.0% | 15.6% → 20.3% | Lower center pixels |
+| [New Jersey — Blue and buff](http://localhost:3002/compare?state=NJ-BLUE) | 34.4% → 43.0% | 14.0% → 19.0% | — |
+| [Florida — Miami Heat](http://localhost:3002/compare?state=FL-MIAMI-HEAT) | 37.2% → 43.1% | 22.6% → 33.7% | Middle left pixels |
+| [California — Blue and gold](http://localhost:3002/compare?state=CA-BLUE) | 39.7% → 43.1% | 9.3% → 13.1% | — |
+| [Arizona — In God We Trust](http://localhost:3002/compare?state=AZ-IN-GOD-WE-TRUST) | 33.4% → 44.0% | 12.6% → 18.7% | Lower center shape |
+| [California — Script without URL](http://localhost:3002/compare?state=CA-SCRIPT) | 33.6% → 44.5% | 17.1% → 20.1% | Middle left pixels, Middle center pixels, Lower left pixels, Lower center pixels |
+| [Virginia — Marine Corps · Semper Fidelis](http://localhost:3002/compare?state=VA-MARINE-CORPS) | 39.3% → 44.9% | 27.8% → 36.2% | — |
+| [Indiana — In God We Trust](http://localhost:3002/compare?state=IN-IN-GOD-WE-TRUST) | 35.0% → 46.3% | 12.5% → 25.8% | Upper left pixels |
+| [Alabama — Sweet Home Alabama · Gulf Coast](http://localhost:3002/compare?state=AL-SWEET-HOME) | 34.6% → 46.6% | 17.0% → 34.7% | Lower left pixels, Lower right pixels, Top Composite Similarity |
+| [Florida — Endless Summer](http://localhost:3002/compare?state=FL-ENDLESS-SUMMER) | 34.2% → 46.6% | 17.6% → 32.6% | Frame pixels, Top Composite Similarity |
+| [Tennessee — Green hills · Tennessee vacation](http://localhost:3002/compare?state=TN-GREEN-HILLS) | 34.3% → 46.6% | 14.7% → 16.7% | — |
+| [Texas — Panoramic Texas](http://localhost:3002/compare?state=TX-PANORAMIC) | 34.9% → 47.0% | 17.2% → 28.4% | Lower left pixels, Lower left shape |
+| [Hidalgo](http://localhost:3002/compare?state=MX-HID) | 31.5% → 47.1% | 15.1% → 38.8% | — |
+| [Virginia — Horse Enthusiast](http://localhost:3002/compare?state=VA-HORSE-ENTHUSIAST) | 34.8% → 47.7% | 18.3% → 31.3% | — |
+| [Tamaulipas](http://localhost:3002/compare?state=MX-TAM) | 33.7% → 47.9% | 16.9% → 33.2% | — |
+| [Oregon — Wine Country](http://localhost:3002/compare?state=OR-WINE-COUNTRY) | 38.5% → 48.1% | 19.8% → 30.6% | Frame shape, Middle left pixels, Middle right pixels, Lower center pixels, Lower right pixels, Bottom Band Similarity, Worst Bottom Diff% |
+| [Wyoming — Teton Range](http://localhost:3002/compare?state=WY-TETONS) | 39.0% → 48.2% | 17.3% → 29.9% | Upper center pixels, Lower left pixels |
+| [Florida — University of Florida](http://localhost:3002/compare?state=FL-UNIVERSITY-OF-FLORIDA) | 37.1% → 48.3% | 24.0% → 38.8% | Upper left shape, Upper right pixels |
+| [California — Sesquicentennial · 150 Years](http://localhost:3002/compare?state=CA-SESQUICENTENNIAL) | 38.5% → 49.1% | 20.8% → 31.4% | — |
+| [Washington — Endangered Wildlife · Orca](http://localhost:3002/compare?state=WA-ORCA) | 36.3% → 49.2% | 29.3% → 34.0% | Frame shape, Lower right shape |
+| [Utah — Greatest Snow on Earth · Mountain](http://localhost:3002/compare?state=UT-GREATEST-SNOW) | 34.6% → 49.3% | 10.4% → 31.9% | Upper left pixels, Upper center shape, Middle center pixels |
+| [British Columbia](http://localhost:3002/compare?state=CA-BC) | 38.5% → 50.1% | 17.5% → 22.8% | — |
+| [California — Kids](http://localhost:3002/compare?state=CA-KIDS) | 35.6% → 50.7% | 28.5% → 51.8% | Upper center pixels, Upper right pixels, Upper right shape, Lower center pixels, Lower right pixels |
+| [Virginia — Don’t Tread on Me](http://localhost:3002/compare?state=VA-DONT-TREAD-ON-ME) | 45.2% → 51.3% | 30.3% → 36.3% | — |
+| [Coahuila](http://localhost:3002/compare?state=MX-COA) | 35.8% → 51.4% | 19.2% → 41.7% | — |
+| [Virginia — Virginia Lighthouses](http://localhost:3002/compare?state=VA-LIGHTHOUSES) | 37.4% → 51.6% | 26.9% → 37.6% | — |
+| [Querétaro](http://localhost:3002/compare?state=MX-QUE) | 39.9% → 52.1% | 33.0% → 49.4% | — |
+| [Oklahoma — Blue scissortail flycatcher](http://localhost:3002/compare?state=OK-SCISSORTAIL) | 33.9% → 53.1% | 18.3% → 28.7% | Frame shape, Upper right shape |
+| [Kentucky — Unbridled Spirit](http://localhost:3002/compare?state=KY-UNBRIDLED-SPIRIT) | 37.0% → 53.4% | 14.9% → 37.3% | — |
+| [Arizona — Arizona Highways](http://localhost:3002/compare?state=AZ-ARIZONA-HIGHWAYS) | 34.7% → 53.7% | 18.0% → 36.9% | — |
+| [South Carolina — While I Breathe, I Hope](http://localhost:3002/compare?state=SC-WHILE-I-BREATHE-I-HOPE) | 38.0% → 54.5% | 16.1% → 46.8% | Upper center pixels, Upper right pixels, Middle center pixels, Middle center shape |
+| [Hawaii — Haleakalā National Park](http://localhost:3002/compare?state=HI-HALEAKALA) | 37.3% → 54.5% | 20.1% → 39.9% | — |
+| [Nuevo León](http://localhost:3002/compare?state=MX-NLE) | 39.5% → 54.8% | 23.7% → 42.2% | — |
+| [Arizona — Veterans](http://localhost:3002/compare?state=AZ-VETERANS) | 40.0% → 55.4% | 36.6% → 58.5% | Frame shape |
+| [Colima](http://localhost:3002/compare?state=MX-COL) | 39.7% → 56.4% | 33.5% → 50.6% | Frame shape, Lower left shape, Worst Bottom Diff% |
+| [Washington — Music Matters](http://localhost:3002/compare?state=WA-MUSIC) | 37.2% → 57.4% | 11.6% → 44.1% | — |
+| [Guanajuato](http://localhost:3002/compare?state=MX-GUA) | 34.6% → 57.5% | 16.5% → 58.2% | — |
+| [Washington — University of Washington](http://localhost:3002/compare?state=WA-UNIVERSITY-OF-WASHINGTON) | 37.1% → 57.6% | 0.0% → 32.4% | — |
+| [Morelos](http://localhost:3002/compare?state=MX-MOR) | 35.6% → 58.6% | 24.3% → 67.3% | — |
+| [Colorado — Green historical](http://localhost:3002/compare?state=CO-GREEN) | 38.5% → 59.6% | 25.2% → 63.3% | Lower right pixels, Lower right shape |
+| [Virginia — NASA Wallops Flight Facility](http://localhost:3002/compare?state=VA-WALLOPS) | 36.5% → 60.7% | 17.8% → 55.8% | Top Composite Similarity |
+| [New Jersey — Animal Friendly](http://localhost:3002/compare?state=NJ-ANIMAL-FRIENDLY) | 39.9% → 61.9% | 27.4% → 58.7% | Upper right pixels, Middle right pixels |
+| [Prince Edward Island](http://localhost:3002/compare?state=CA-PE) | 37.6% → 63.1% | 27.9% → 67.0% | — |
+| [New Jersey — Shore to Please](http://localhost:3002/compare?state=NJ-SHORE-TO-PLEASE) | 35.7% → 71.1% | 26.5% → 74.1% | — |
+
+</details>
+
 ## Reading the tables
 
 Match combines shape, pixels, lettering and registration. A dagger (†) means the registration term was unavailable. Eight designs with insufficient detail show a dash. Each group is sorted by ascending artwork match. Select **Match reference registration** in the workshop to reproduce the comparison.

@@ -10,19 +10,19 @@ const oregonDies: RegistrationFace = {
   },
 };
 
-// The two river scenes share a stacked issue code and five narrow oval dies.
+// The scenic specialties share a stacked issue code and five narrow oval dies.
 // Only the registration to the right of the fixed code is editable.
 export default function OregonSpecialtyRegistration({ plate, code, ink }: {
   plate: string;
-  code: "SM" | "CU";
+  code: "SM" | "CU" | "WC";
   ink: string;
 }) {
   const serial = cleanRegistration(plate);
-  const size = Math.min(346, 2660 / Math.max(serial.length, 1));
+  const size = Math.min(code === "WC" ? 330 : 346, 2660 / Math.max(serial.length, 1));
   return <>
     <Legend x={110} y={243} width={112} size={154} ink={ink} weight={500}>{code[0]!}</Legend>
     <Legend x={110} y={374} width={116} size={155} ink={ink} weight={500}>{code[1]!}</Legend>
-    <Registration text={serial} face={oregonDies} x={630} y={252 + size * .35} fontSize={size}
-      width={655} textAnchor="middle" fill={ink} fillRule="evenodd" />
+    <Registration text={serial} face={oregonDies} x={code === "WC" ? 625 : 630} y={(code === "WC" ? 265 : 252) + size * .35} fontSize={size}
+      width={code === "WC" ? 637 : 655} textAnchor="middle" fill={ink} fillRule="evenodd" />
   </>;
 }

@@ -2922,13 +2922,13 @@
       "h": 144
     },
     "plate": {
-      "x": 12,
-      "y": 11,
-      "w": 192,
-      "h": 102
+      "x": 11,
+      "y": 23,
+      "w": 193,
+      "h": 96
     },
     "src": "/plate-references/originals/va-dont-tread-on-me.jpg",
-    "sha256": "1519122092dcd59908e66a8fb82ed63aeac433346c26ed13298683718e71319b",
+    "sha256": "e101a4731c6094c2d143e34a76ce5c6930d83dc6eff374eebeae016fd574602a",
     "sourceSha256": "a04aa596c5ee1141acb37b0e1861091ab6d2aa36ebdded93ee44430fbae743ff",
     "credit": "Virginia agency sample (dmv.virginia.gov)"
   },

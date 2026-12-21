@@ -10,6 +10,15 @@ describe("refined plate lettering", () => {
   it.each([
     ["AZ", "route-66", "route–6*", "arizona-route-66"],
     ["OH", "ohio-pride", "gdf–41*2", "ohio-pride"],
+    ["CA", "script", "6fq–f*79", "california-script"],
+    ["CA", "sesquicentennial", "4ne–a4*8", "california-sesquicentennial"],
+    ["CA", "blue", "00*–zzz", "california-blue"],
+    ["VA", "horse-enthusiast", "sam–p*e", "virginia-chesapeake-bay"],
+    ["VA", "wallops", "sam–p*e", "virginia-chesapeake-bay"],
+    ["VA", "marine-corps", "sam–p*e", "virginia-chesapeake-bay"],
+    ["VA", "armed-forces", "sam–p*e", "virginia-chesapeake-bay"],
+    ["NJ", "animal-friendly", "00–0*", "new-jersey-animal-friendly"],
+    ["OR", "wine-country", "00–0*0", "oregon-specialty"],
     ["OR", "salmon", "00–0*0", "oregon-specialty"],
     ["OR", "cultural-trust", "00–0*0", "oregon-specialty"],
     ["HI", "volcanoes", "ny–9*3", "hawaii-volcanoes-dies"],
@@ -52,6 +61,33 @@ describe("refined plate lettering", () => {
         expect(runs.map(run => run.text)).toEqual(["1BC", "K40"]);
         expect(runs[0].right).toBeLessThan(runs[1].left);
       }
+    }
+  });
+
+  it.each([
+    ["DE", "black-porcelain", "77-970", "77", "970"],
+    ["DE", "black-porcelain", "123–45*", "123", "45*"],
+    ["NJ", "blue", "126-vwz", "126", "VWZ"],
+    ["TX", "panoramic", "b01–b*b", "B01", "B*B"],
+    ["VA", "dont-tread-on-me", "sam-ple", "SAM", "PLE"],
+    ["WY", "tetons", "22–43*6", "22", "43*6"],
+  ] as const)("keeps %s %s groups clear of the separator for %s", (state, variant, plate, left, right) => {
+    const runs = registrationRuns(renderToString(<LicensePlate state={state} variant={variant} plate={plate} />));
+    expect(runs.map(run => run.text)).toEqual([left, right]);
+    expect(runs[1].left - runs[0].right).toBeGreaterThan(30);
+  });
+
+  it.each([
+    ["shore-to-please", "SAMP", "SA"],
+    ["animal-friendly", "0000", "IM"],
+  ] as const)("keeps the NJ %s code separate from the variable registration", (variant, sample, code) => {
+    for (const plate of [sample, "A", "AB***12345", ""]) {
+      const html = renderToString(<LicensePlate state="NJ" variant={variant} plate={plate} />);
+      const letters = Array.from(html.matchAll(/<text [^>]*>([A-Z])<\/text>/g), match => match[1]);
+      expect(letters.join("")).toBe(code);
+      const runs = registrationRuns(html);
+      expect(runs.map(run => run.text).join("")).toBe(plate);
+      for (const run of runs) expect(run.left).toBeGreaterThan(420);
     }
   });
 

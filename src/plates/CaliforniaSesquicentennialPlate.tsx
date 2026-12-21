@@ -1,15 +1,101 @@
 "use client";
 
+import { useId } from "react";
 import type { PlateProps } from "../types.js";
-import SeriesPlate, { Legend } from "../internal/SeriesPlate.js";
-import { CA_NAME } from "../internal/traces/ca.js";
 import { TracedLettering } from "../internal/Lettering.js";
+import Registration, { cleanRegistration } from "../internal/Registration.js";
+import { BARLOW_CONDENSED_500, type RegistrationFace } from "../internal/registrationGlyphs.js";
+import VariantPlate, { Sticker } from "../internal/VariantPlate.js";
+
+const SCRIPT = `
+  M62.1 11C42.5 18.2 20 45.8 8.1 77C-1.3 101.8 12.4 123.8 32.7 116.6C38.2 114.7 63.8 94.2 68.4 88.1
+  C69.5 86.7 72.6 83.1 75.3 80.2C80.8 74.3 81.6 69.8 77.1 69.2C74.3 68.8 71.1 71.2 57.4 84.3C20.3 119.9 8.3 112.3 30.7 67.5
+  C33.7 61.5 38.1 53.6 40.5 50C42.8 46.4 45.3 42.5 45.9 41.2C55.2 23.3 78.9 12.1 71.2 29.2C70.1 31.6 68.9 34.6 68.5 35.9
+  C68.1 37.2 64.7 41.4 60.9 45C55 50.8 54 52.3 54 55.3C54 61.5 60.7 63.2 63.9 57.9C64.8 56.4 68 51.4 71.1 46.8
+  C74.2 42.1 77.4 36.5 78.1 34.4C78.8 32.3 79.7 30 80.1 29.5C80.5 28.9 81.2 25.7 81.5 22.4C82.8 11.2 74.6 6.3 62.1 11
+  M258.3 12.4C255.9 15.3 251.5 27 245.9 45C239.7 65 236.4 70 217.9 87.8C206 99.1 202.3 98.4 205.7 85.3
+  C207.9 76.7 207.2 72 203.1 69.3C197.8 65.7 196.5 66.3 187.7 75.8C159.5 106.1 153.9 109.3 153.2 95.5L152.9 89.7 159.8 83.1
+  C173.2 70.2 194 33.1 194.8 20.5C195.7 7.2 185.7 8.8 175.6 23.6C159.4 47.4 152.4 59.9 147 74.5
+  C142.9 85.3 140.6 88.7 133.5 93.5C124.4 99.8 122.6 95.8 128.6 82.6C132.5 74 129.1 69.2 121.9 73
+  C120.4 73.9 119.4 73.7 117.4 72.1C105 62.3 71.3 88.2 73.3 105.9C74.9 120 85.4 118.6 104.4 101.6
+  C111.4 95.4 113.5 95 114.5 99.7C116.6 109.9 123.6 110.8 134.9 102.3C140.6 98 141.7 98.1 144.1 103.4
+  C150.5 118 164.6 113.1 184.6 89.5C192.4 80.3 195.5 80.7 193.7 90.5C189.6 112.6 199.2 117.9 214.7 102
+  C227.7 88.6 227.8 90.1 216.4 123.1L208.6 145.8 210.3 148.4C215.6 156.4 241.8 135.3 250.5 116L252.3 111.9 250.4 106.2
+  C249.4 103.1 248.4 100 248.2 99.4C248.1 98.8 249.8 97.1 252.2 95.5C254.6 93.9 258.8 90.7 261.7 88.3
+  C267.8 83 269 83.4 269 90.2C269 111.1 294.8 112.5 306.2 92.3C307.8 89.4 311.5 85.2 314.3 82.9
+  C317.2 80.6 321.4 76.7 323.7 74.3C331.2 66.4 333.3 69.6 328.5 81.7C324.8 90.8 325.1 96 329.6 101
+  C336.2 108.3 340.9 106.3 357.8 89.3C369.8 77.2 373.5 76.8 367 88.3C363.6 94.4 363.2 98.9 365.8 101.3
+  C369.1 104.3 370.8 103.2 385.1 89.8C405.6 70.4 406.9 70 408.3 82.6C410.8 105.8 419.7 106.1 442.3 83.6
+  C456.1 70 456.3 70 457 84.5C457.6 96.8 459.9 103.6 464.3 106.5C469.7 110 474.9 106.3 471.7 101.3
+  C466.1 92.7 465.6 90.4 466.7 77C468.9 51.6 462.2 53.2 430.5 85.8C421.8 94.7 419.7 93.3 419.5 78.3
+  C419.3 61.5 411.5 58.2 397.7 69.3C387.1 77.9 385 78.5 385 72.5C385 68.5 381.1 64 377.6 64C374.7 64 371.1 66.9 357.5 80.1
+  C337 100 328.3 97.6 342.7 76L347.2 69.2 343.3 61.8C338.2 52.2 336 51.7 329.2 58.6C322.6 65.3 312.9 73.1 311.6 72.7
+  C311 72.5 309.8 70.3 308.9 67.9C305.7 59.3 295.1 56.6 285.1 61.8C281.6 63.6 262.2 77.5 249.8 87
+  C248.4 88.1 245.8 89.3 244 89.6L240.9 90.3 241.6 87.4C243.7 78.5 250.9 62.1 257.6 51C266.2 36.6 270.6 15.1 265.6 11.4
+  C262.7 9.4 260.4 9.7 258.3 12.4M473.2 22.2C471.6 23.8 471.6 31.2 473.2 32.8C476.4 36 482 32.2 482 26.7
+  C482 22.3 476.1 19.3 473.2 22.2M206.2 35.2C203.2 38.2 206.2 46 210.4 46C214.6 46 216.5 40.7 214 35.9
+  C212.8 33.7 208.1 33.3 206.2 35.2M175.3 40.9C172.5 44.8 169 50.3 163.7 59.4C161.9 62.4 161.2 64.6 161.8 65.2
+  C162.6 66 166.9 60.1 176.9 44.6C181.8 36.8 180.4 33.6 175.3 40.9M508 55.7C484.4 64.1 465.7 99 484.7 99
+  C490.6 99 507 88.3 515.9 78.6C519.9 74.4 521 75.2 521 82.3C521.1 106.8 537.2 114.6 577.5 109.6
+  C601.2 106.6 605.6 105.2 601.9 101.4C600.5 100.1 597.8 100 579.4 100.8C529.8 102.9 520.7 95.2 534.1 62.2
+  C536 57.6 534.5 55.6 528.9 55.3C526.5 55.1 521.8 54.8 518.5 54.6C514.4 54.2 511.1 54.6 508 55.7M506.4 70.1
+  C497.2 74.7 487 86 492.1 86C496.2 86 514 72.5 514 69.4C514 67 512.3 67.1 506.4 70.1M288.3 76.3
+  C277.5 87.7 279.4 104.1 290.6 97.1C295.3 94.2 300.4 83.3 299.7 78C298.6 69.4 295.2 68.9 288.3 76.3M102.5 85.4
+  C99.4 86.7 87 98.6 87 100.2C87 102.3 90.4 102 94.2 99.5C107.1 91 113 80.8 102.5 85.4M234.4 110.8
+  C233.5 113.9 231.7 118.5 230.5 121C229.2 123.5 227.9 127.5 227.6 130L226.9 134.5 230.5 130.5
+  C234.6 126 241 113.7 241 110.4C241 102.8 236.8 103 234.4 110.8
+`;
+const SESQUICENTENNIAL_DIES: RegistrationFace = {
+  id: "california-sesquicentennial",
+  glyphs: {
+    ...BARLOW_CONDENSED_500.glyphs,
+    4: [420, "M161 -683Q165 -700 183 -700H231Q248 -700 244 -681L141 -164Q138 -141 159 -141H256Q273 -141 273 -159V-241Q273 -268 289 -282L320 -312Q336 -326 347 -319Q355 -312 355 -294V-163Q355 -145 369 -145Q391 -145 391 -122V-95Q391 -78 372 -78H369Q355 -78 355 -61V-21Q355 0 335 0H292Q273 0 273 -20V-62Q273 -78 255 -78H79Q58 -78 60 -99Z"],
+    N: [420, "M46 -681Q46 -700 66 -700H108Q128 -700 136 -681L291 -278V-681Q291 -700 309 -700H352Q371 -700 371 -681V-19Q371 0 353 0H306Q290 0 281 -21L126 -436V-19Q126 0 107 0H65Q46 0 46 -19Z"],
+    E: [420, "M47 -681Q47 -700 66 -700H353Q371 -700 371 -681V-639Q371 -622 353 -622H146Q132 -622 132 -609V-394Q132 -383 147 -383H303Q320 -383 320 -365V-324Q320 -307 301 -307H146Q132 -307 132 -293V-92Q132 -79 146 -79H353Q371 -79 371 -61V-19Q371 0 352 0H66Q47 0 47 -20Z"],
+    A: [420, "M171 -682Q175 -700 194 -700H249Q265 -700 270 -682L377 -21Q381 0 362 0H315Q299 0 295 -18L272 -136Q268 -155 252 -155H182Q166 -155 162 -136L140 -17Q137 0 119 0H75Q56 0 60 -20ZM217 -498L180 -263Q177 -246 191 -246H246Q261 -246 258 -264Z"],
+    9: [420, "M209 -708C310 -708 374 -632 374 -527V-482Q352 -208 168 -25Q146 0 123 0H76Q54 0 72 -22Q178 -113 246 -293Q215 -281 182 -281Q46 -281 46 -431V-530C46 -635 107 -708 209 -708ZM211 -628C157 -628 128 -588 128 -526V-434Q128 -360 210 -360Q294 -360 294 -440V-528C294 -586 266 -628 211 -628Z"],
+    8: [420, "M209 -706C308 -706 374 -640 374 -540Q373 -442 309 -388Q374 -340 374 -217V-169C374 -64 310 3 211 3C111 3 46 -63 46 -169V-218Q46 -334 112 -388Q47 -443 47 -541C47 -643 112 -706 209 -706ZM209 -626Q129 -626 129 -538Q129 -445 210 -445Q292 -445 292 -538Q292 -626 209 -626ZM210 -365Q128 -365 128 -231V-172Q128 -77 210 -77Q293 -77 293 -172V-230Q293 -365 210 -365Z"],
+  },
+};
 
 export default function CaliforniaSesquicentennialPlate(props: PlateProps) {
-  return <SeriesPlate {...props} jurisdiction="California" field={["#7e7064", "#98928e", "#a09fa1", "#a6a7a9", "#9da0a3"]}
-    serial={{ ink: "#14234d", start: 64, end: 946, top: 173, bottom: 380, weight: 27 }} wells={[[43,46,126,70],[834,46,126,70]]}>
-    <rect x="27" y="27" width="946" height="445" rx="34" fill="none" stroke="#4d403a" strokeOpacity=".24" strokeWidth="7" />
-    <TracedLettering transform="translate(-6 2)" text="California" fill="#781b16" paths={[{ d: CA_NAME() }]} />
-    <Legend y={457} width={484} size={56} ink="#b21c22" font="condensed">SESQUICENTENNIAL - 150 YEARS</Legend>
-  </SeriesPlate>;
+  const id = useId();
+  const sheet = `${id}-sheet`, side = `${id}-side`, relief = `${id}-relief`;
+  const red = "#8e231e";
+  return (
+    <VariantPlate {...props} jurisdiction="California" background="#938c83">
+      <defs>
+        <linearGradient id={sheet} x1="0" x2="0" y1="0" y2="1">
+          <stop stopColor="#69574b" /><stop offset=".08" stopColor="#7c6d64" />
+          <stop offset=".29" stopColor="#8e8987" /><stop offset=".46" stopColor="#9c9b9d" />
+          <stop offset=".83" stopColor="#a6a9ac" /><stop offset="1" stopColor="#a3a7ab" />
+        </linearGradient>
+        <linearGradient id={side} x1="0" x2="1" y1="0" y2="0">
+          <stop stopColor="#312c27" stopOpacity=".45" /><stop offset=".06" stopColor="#362f2a" stopOpacity=".24" />
+          <stop offset=".26" stopColor="#362f2a" stopOpacity="0" /><stop offset=".72" stopColor="#272725" stopOpacity="0" />
+          <stop offset=".94" stopColor="#272725" stopOpacity=".18" /><stop offset="1" stopColor="#272725" stopOpacity=".24" />
+        </linearGradient>
+        <filter id={relief} x="-6%" y="-9%" width="112%" height="122%" colorInterpolationFilters="sRGB">
+          <feDropShadow dx="-2.4" dy="-5" stdDeviation="2.1" floodColor="#eeeeec" floodOpacity=".79" />
+          <feDropShadow dx="2.8" dy="3.9" stdDeviation="2.1" floodColor="#565758" floodOpacity=".4" />
+        </filter>
+      </defs>
+      <rect width="1000" height="500" fill={`url(#${sheet})`} />
+      <rect width="1000" height="500" fill={`url(#${side})`} />
+      <path d="M8 452V55Q8 12 56 12H944Q988 12 988 58" stroke="#493c30" strokeWidth="8" fill="none" opacity=".4" />
+      <path d="M30 449V63Q30 30 61 30H944Q970 30 970 60" stroke="#bbb2a5" strokeWidth="8" fill="none" opacity=".42" />
+      <path d="M22 450Q22 477 59 477H945Q970 477 977 448V60" stroke="#6e6f70" strokeWidth="8" fill="none" opacity=".51" />
+      <path d="M25 461Q34 480 61 480H951Q980 480 983 454" stroke="#bdc2c3" strokeWidth="5" fill="none" opacity=".51" />
+      <rect x="26" y="27" width="944" height="442" rx="34" fill="none" stroke="#56514b" strokeOpacity="0.46" strokeWidth="6" />
+      <TracedLettering transform="translate(211 36) scale(1 1.035)" text="California" fill={red} paths={[{ d: SCRIPT }]} />
+      <text x="504" y="467" fontFamily='"Arial Narrow", Arial, sans-serif' fontSize="62" fontWeight="600" fill="#a32223"
+        textAnchor="middle" textLength="492" lengthAdjust="spacingAndGlyphs">SESQUICENTENNIAL · 150 YEARS</text>
+      {props.registrationStickerAreas && <>
+        <Sticker x={41} y={48} width={144} height={77} color={red} />
+        <Sticker x={822} y={48} width={139} height={77} color={red} />
+      </>}
+      <Registration face={SESQUICENTENNIAL_DIES} text={cleanRegistration(props.plate)} x={501} y={414} fontSize={313}
+        textAnchor="middle" width={914} fixedPitch fill="#131e41" fillRule="evenodd" filter={`url(#${relief})`} />
+    </VariantPlate>
+  );
 }

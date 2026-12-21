@@ -1,15 +1,23 @@
 "use client";
 
 import type { PlateProps } from "../types.js";
-import SeriesPlate, { Legend } from "../internal/SeriesPlate.js";
+import { Legend } from "../internal/SeriesPlate.js";
+import VariantPlate, { Bead, Sticker } from "../internal/VariantPlate.js";
+import Registration, { cleanRegistration } from "../internal/Registration.js";
+import { VIRGINIA_SERIF_DIES } from "../internal/virginiaRegistration.js";
 
 export default function VirginiaArmedForcesPlate(props: PlateProps) {
-  return <SeriesPlate {...props} jurisdiction="Virginia" field="#fafbfe"
-    serial={{ ink: "#152a54", start: 195, end: 886, top: 162, bottom: 359, weight: 21 }} wells={[[53,65,98,30],[842,65,98,30]]}>
-    <Legend y={198} width={51} size={67} ink="#b32227" x={100}>V</Legend>
-    <Legend y={289} width={51} size={67} ink="#b32227" x={100}>E</Legend>
-    <Legend y={380} width={51} size={67} ink="#b32227" x={100}>T</Legend>
-    <Legend y={448} width={510} size={66} ink="#b32227" font="condensed">ARMED FORCES</Legend>
-    <Legend y={112} width={475} size={94} ink="#153b83" font="serif">VIRGINIA</Legend>
-  </SeriesPlate>;
+  const serial = cleanRegistration(props.plate);
+  const blue = "#183f63";
+  const red = "#b93f49";
+  return <VariantPlate {...props} jurisdiction="Virginia" background="#fafbfe">
+    <Bead opacity={.12} />
+    <Legend y={122} width={480} size={105} ink="#143f79" font="serif">VIRGINIA</Legend>
+    {Array.from("VET", (letter, i) => <Legend key={letter} y={203 + i * 91} x={77} width={52} size={73} ink={red}>{letter}</Legend>)}
+    <Legend y={471} width={532} size={74} ink={red}>ARMED FORCES</Legend>
+    <Registration text={serial} face={VIRGINIA_SERIF_DIES} x={538} y={367} width={691}
+      fontSize={Math.min(306, 2600 / Math.max(serial.length, 1))} letterSpacing={5}
+      textAnchor="middle" fill={blue} fillRule="evenodd" stroke={blue} strokeWidth="4" />
+    {props.registrationStickerAreas && <><Sticker x={56} y={68} width={97} height={29} color={blue} /><Sticker x={840} y={68} width={97} height={29} color={blue} /></>}
+  </VariantPlate>;
 }

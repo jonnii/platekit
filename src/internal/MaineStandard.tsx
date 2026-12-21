@@ -34,11 +34,11 @@ export default function MaineStandard({ tree, ...props }: PlateProps & { tree: b
     <rect x="17" y="17" width="966" height="466" rx="32" stroke={navy} strokeWidth="15" fill="none" />
     {!tree && <rect x="30" y="30" width="940" height="440" rx="28" fill="none" stroke="#fff9ef" strokeWidth="5" opacity=".62" />}
     {tree && <EasternPine />}
-    <g fill={green} fontFamily={PLATE_SANS} textAnchor="middle" fontWeight="750">
-      <text x="500" y="98" fontSize="86" textLength="285" lengthAdjust="spacingAndGlyphs">MAINE</text>
-      <text x="500" y="466" fontSize="60" textLength="498" lengthAdjust="spacingAndGlyphs">VACATIONLAND</text>
+    <g fill={tree ? green : "#162e23"} fontFamily={PLATE_SANS} textAnchor="middle" fontWeight="750">
+      <text x="500" y={tree ? 98 : 95} fontSize="86" textLength={tree ? 285 : 277} lengthAdjust="spacingAndGlyphs">MAINE</text>
+      <text x="500" y={tree ? 466 : 468} fontSize={tree ? 60 : 65} textLength="498" lengthAdjust="spacingAndGlyphs">VACATIONLAND</text>
     </g>
-    <Serial plate={props.plate} start={tree ? 198 : 148} end={tree ? 923 : 951} ink={navy} top={136} bottom={367} weight={28} square />
+    <Serial plate={props.plate} start={tree ? 198 : 154} end={tree ? 923 : 951} ink={tree ? navy : "#09112b"} top={136} bottom={tree ? 367 : 361} weight={tree ? 28 : 29} square />
     {props.registrationStickerAreas && <>
       <Sticker x={829} y={65} width={107} height={32} color={navy} />
       <Sticker x={829} y={405} width={107} height={32} color={navy} />

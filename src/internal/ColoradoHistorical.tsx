@@ -4,14 +4,13 @@ import type { PlateProps } from "../types.js";
 export default function ColoradoHistorical({ color, mountain = false, ...props }: PlateProps & { color: string; mountain?: boolean }) {
   return <VariantPlate {...props} jurisdiction="Colorado" background={color}>
     {mountain && <>
-      <path fill="#fff" d="M26 154V58Q26 24 55 24H945Q974 24 974 55V173L932 132L896 104L856 94L838 76L814 105L795 107
-        L772 91L733 87L701 64L680 70L646 91L618 94L563 137L528 125L501 119L462 124L430 135L397 107L367 96
-        L340 91L300 70L283 73L248 111L214 115L186 126L150 116L123 103L99 109L72 130Z" />
-      <rect x="24" y="24" width="952" height="452" rx="23" fill="none" stroke="#fff" strokeWidth="15" />
+      <path fill="#fff" d="M26 157V58Q26 25 55 25H947Q981 25 981 55V167L953 141L909 107L876 105L851 92L834 115L810 127
+        L780 111L731 106L697 77L668 68L633 87L594 92L544 135L482 120L416 134L373 105L336 96L301 76L284 78L252 113L214 115L179 127L133 112L116 112L72 138Z" />
+      <rect x="26" y="29" width="955" height="448" rx="16" fill="none" stroke="#fff" strokeWidth="10" />
     </>}
-    <Stamp text="COLORADO" top={mountain ? 391 : 40} height={mountain ? 60 : 58} width={495} ink="white" weight={mountain ? 95 : 60} />
-    <Serial plate={props.plate} ink="white" top={mountain ? 167 : 139} bottom={mountain ? 365 : 360}
-      start={mountain ? 123 : 99} end={mountain ? 877 : 901} weight={29} square gap={[455,545]}
-      separator={<rect x="482" y={mountain ? 254 : 237} width="36" height="36" fill="#fff" />} />
+    <Stamp text="COLORADO" top={mountain ? 396 : 40} height={58} width={mountain ? 478 : 495} ink="white" weight={mountain ? 119 : 60} />
+    <Serial plate={props.plate} ink="white" top={mountain ? 161 : 139} bottom={mountain ? 379 : 360}
+      start={mountain ? 123 : 99} end={mountain ? 893 : 901} weight={mountain ? 26 : 29} square gap={mountain ? [461,553] : [455,545]}
+      separator={<rect x={mountain ? 492 : 482} y={mountain ? 257 : 237} width="36" height={mountain ? 26 : 36} fill="#fff" />} />
   </VariantPlate>;
 }

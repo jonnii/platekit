@@ -2,21 +2,57 @@
 
 import type { PlateProps } from "../types.js";
 import SeriesPlate, { Legend } from "../internal/SeriesPlate.js";
-import { Hills } from "../internal/Landscape.js";
+
+const silverSwords = [[652,402,.18],[674,415,.21],[700,407,.17],[747,443,.51],[784,448,.85],[865,467,.49],[923,458,.32]];
 
 export default function HawaiiHaleakalaPlate(props: PlateProps) {
-  return <SeriesPlate {...props} jurisdiction="Hawaii" field={["#ee8940", "#fbe1bd", "#c6c1da", "#281f4b"]}
-    serial={{ ink: "#f6f4f0", start: 310, end: 949, top: 135, bottom: 353, weight: 27 }} wells={[[840,23,127,93]]}>
-    <Hills y={195} ink="#4a3866" /><Hills y={292} ink="#281e47" />
-    <path fill="#27212b" d="M42 119Q42 67 87 66Q126 66 133 91L172 109L125 126L95 165L48 164Z" />
-    <circle cx="78" cy="92" r="6" fill="#fcf2cf" />
-    <path fill="#ead5ba" d="M0 118Q91 144 87 264Q64 311 147 342Q260 366 322 500H0Z" />
-    <path d="M24 375Q227 285 293 471M24 413Q189 292 236 475" stroke="#c1a683" fill="none" strokeWidth="5" />
-    <Legend y={78} width={270} size={55} ink="#fff">HAWAII</Legend>
-    <Legend y={436} width={264} size={34} ink="#fff">ALOHA STATE</Legend>
-    <Legend y={471} width={505} size={29} ink="#fff">HALEAKALĀ NATIONAL PARK</Legend>
-    <g fill="none" stroke="#fff0d2" strokeWidth="4">
-      <path d="M109 197H254V295L177 335L109 295Z" /><path d="M87 269H276M108 227H254" /></g>
-    <Legend y={258} width={138} size={29} ink="#fff1c9" font="condensed" x={180}>SINCE 1916</Legend>
+  return <SeriesPlate {...props} jurisdiction="Hawaii" field={["#e7a06a", "#cf9978", "#ddaca2", "#575480", "#2e2b4e"]}
+    serial={{ ink: "#f3efe6", start: 298, end: 955, top: 133, bottom: 362, weight: 25, square: true }} wells={[[849,20,125,85]]} rim="#d6e1df">
+    <path fill="#e39b6d" opacity=".76" d="M19 18H632Q541 43 487 82Q427 106 374 125L307 159Q184 136 20 148Z" />
+    <path fill="#c0a8bb" d="M0 152L65 153L94 146L121 151L154 147L180 153L202 150L217 157L239 152
+      L259 157L281 152L309 156L339 152L353 157L383 154L419 157L435 140L457 140L469 129L482 134
+      L510 129L530 134L552 129L575 133L613 129L660 138L696 140L739 143L785 150L835 158L1002 180V368H0Z" />
+    <path fill="#dbbfc2" d="M-4 196L64 197L112 181L156 189L199 184L239 193L271 188L311 194L350 194
+      L399 180L449 178L499 191L548 189L600 197L654 198L703 207L744 209L777 204L829 212L1006 229
+      L1003 279L915 288L831 277L739 287L665 274L605 281L561 272L513 280L448 268L400 278L339 260
+      L270 260L219 249L150 252L93 242L0 244Z" />
+    <path fill="#606184" d="M0 199L56 185L93 172L116 184L145 175L163 190L183 187L205 203L233 202
+      L249 220L282 222L315 241L340 233L367 240L405 232L444 240L487 241L535 256L597 257
+      L635 250L677 253L714 247L733 232L754 217L768 197L791 203L827 205L855 177L901 199L955 206L1000 215V425H0Z" />
+    <path fill="#312f53" d="M448 286Q558 225 611 224Q677 188 718 172L751 150L767 141L792 128L809 125
+      L829 137L854 147L880 157L906 156L933 157L958 142L984 141L1000 145V501H80V355
+      Q209 317 279 319Q352 318 448 286Z" />
+    <path fill="#403a67" d="M65 252L107 237L139 247L180 243L218 253L254 252L299 277L337 269L390 275
+      L435 270L474 281L514 275L558 286L588 279L619 299L670 301L712 319L755 316L788 332L845 336
+      L884 342L927 338L965 346L1000 341V419L918 424L873 408L811 415L756 404L696 393L634 388
+      L579 381L527 380L470 359L407 362L359 344L305 346L252 326L211 333L175 322L126 325L80 307Z" />
+    <path fill="#272440" d="M129 330Q205 311 266 323L319 343L382 349L443 365L521 373L592 392
+      L653 393L722 409L791 409L859 416L930 411L1000 418V498H94Z" />
+    <g fill="none" stroke="#aaa478" opacity=".83" strokeWidth="3.2" strokeLinecap="round">
+      {silverSwords.map(([x,y,s]) => <path key={x} transform={`translate(${x} ${y}) scale(${s})`}
+        d="M0 0L-29 -29M0 0L-24 -36M0 0L-17 -40M0 0L-10 -44M0 0L-4 -44M0 0L4 -45M0 0L11 -38M0 0L18 -35M0 0L26 -31M0 0L30 -24M0 0L-33 -20" />)}
+    </g>
+    <path fill="#ccb294" d="M16 111L63 139Q76 165 79 207Q76 255 92 304Q110 324 147 327
+      Q207 340 254 381Q298 425 341 496H14Z" />
+    <path fill="#e2cca7" d="M18 114Q54 107 77 139L76 183L69 190L76 226L72 248L78 265L73 283L90 310
+      Q64 328 18 337Z" />
+    <path fill="#312721" d="M16 105Q22 82 38 69Q52 61 70 64Q92 64 99 79L106 96L127 112
+      L127 119L105 125L93 136L88 146L62 149L54 147L57 136L51 122L53 112L44 105L44 92L35 97L27 107Z" />
+    <circle cx="62" cy="92" r="7.4" fill="#d6c7a9" /><circle cx="64" cy="92" r="3.2" fill="#221f22" />
+    <path fill="none" stroke="#a8896e" strokeWidth="3.2" opacity=".92"
+      d="M21 205Q30 186 33 155M30 229Q46 205 44 175M48 242Q62 216 60 185M23 260Q36 238 40 221
+        M44 287L62 250M20 316Q38 302 44 281M25 353Q53 346 79 330M40 365Q78 360 105 338M60 375Q99 371 131 343
+        M96 379Q130 372 151 354M120 385Q161 374 176 360M155 391Q188 376 194 368M156 407Q198 395 213 380
+        M172 421Q211 405 231 398M212 424Q241 414 251 410M250 456L275 445M260 468L289 456" />
+    <path fill="#a88b74" d="M238 394Q296 434 341 495H269Q273 477 261 458L250 440L257 423Z" />
+    <g fill="none" stroke="#e2d7d9" strokeWidth="3.2">
+      <path d="M118 219H249M118 271H249M129 218L128 204L149 201L147 193Q177 174 208 190L206 200L232 201L236 219
+        M147 271Q159 294 184 312Q207 297 219 271" />
+    </g>
+    <path fill="#e9b682" d="M184 198l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1Z M184 281l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1Z" />
+    <Legend y={259} width={125} size={43} ink="#efe6e8" font="condensed" x={185}>SINCE 1916</Legend>
+    <Legend y={84} width={255} size={56} ink="#f3e9df" weight={800}>HAWAII</Legend>
+    <Legend y={427} width={234} size={30} ink="#f3e9df" weight={900}>ALOHA STATE</Legend>
+    <Legend y={462} width={460} size={28} ink="#f3e9df" weight={600}>HALEAKALĀ NATIONAL PARK</Legend>
   </SeriesPlate>;
 }
