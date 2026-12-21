@@ -8,7 +8,8 @@ import { registrationRuns } from "./registration.js";
 
 describe("refined plate lettering", () => {
   it.each([
-    ["MI", "lions", "sa–m*l", "michigan-lions"],
+    ["MI", "lions", "sa–m*l", "michigan-sports"],
+    ["MI", "tigers", "sa–m*l", "michigan-sports"],
     ["WA", "western-washington", "sm–p*", "western-washington"],
     ["NE", "sower", "wiz–9*8", "nebraska-sower"],
     ["CA", "yosemite", "6–c", "yosemite"],
@@ -65,6 +66,15 @@ describe("refined plate lettering", () => {
     expect(runs).toHaveLength(2);
     expect(runs[0].right).toBeLessThanOrEqual(left);
     expect(runs[1].left).toBeGreaterThanOrEqual(right);
+  });
+
+  it.each(["lions", "tigers"] as const)("keeps Michigan %s registrations clear of the team logo", variant => {
+    for (const plate of ["SAMPL", "AB12C", "A", "AB***", "CUSTOM12345"]) {
+      const runs = registrationRuns(renderToString(<LicensePlate state="MI" variant={variant} plate={plate} />));
+      expect(runs).toHaveLength(1);
+      expect(runs[0].left).toBeGreaterThan(285);
+      expect(runs[0].right).toBeLessThan(880);
+    }
   });
 
   it("keeps Cardinals registrations between the bird and the right edge of the printed panel", () => {
