@@ -1,24 +1,28 @@
 "use client";
 
 import BaselinePlate from "../internal/BaselinePlate.js";
+import MidwestSerial, { squareCaps } from "../internal/MidwestSerial.js";
 import type { PlateProps } from "../types.js";
 import { BEBAS_NEUE_400 } from "../internal/registrationGlyphs.js";
 
-// Disjoint board strokes share one path without changing their geometry or paint.
-const BRIDGE_BOARDS = Array.from({ length: 37 }, (_, i) => `M${304 + i * 9} 433 V451`).join(" ");
+// Evenly spaced slats and roof braces on the covered bridge.
+const boards = Array.from({ length: 40 }, (_, i) => `M${311 + i * 8.4} 404 V438`).join(" ");
+const trusses = Array.from({ length: 11 }, (_, i) => `M${345 + i * 24} 391 l12 13 12 -13`).join(" ");
 
-/** Reference-guided artwork; source and design caveats are in plate-compare/references.ts. */
+const dies = { id: "indiana-bridge", glyphs: { ...BEBAS_NEUE_400.glyphs, ...squareCaps } };
+
 export default function IndianaPlate(props: PlateProps) {
   return (
-    <BaselinePlate {...props} registrationFace={BEBAS_NEUE_400} state={props.state ?? "Indiana"}
+    <BaselinePlate {...props} registrationFace={dies} state={props.state ?? "Indiana"}
       rim={11}
       name="Indiana"
-      colors={["#9cd4e6", "#f6f7ed"]}
+      colors={["#a3d8f2", "#f6f7ed"]}
       stops={[0, 0.61]}
       heading="INDIANA"
-      headingStyle={{ size: 88, width: 464, y: 100 }}
-      serial={{ y: 350 }}
-      ink="#25296c"
+      headingStyle={{ size: 88, length: 460, x: 492, y: 100 }}
+      serial={{ custom: <MidwestSerial plate={props.plate} ink="#22266e" face={dies} size={302} y={340}
+        groups={[107, 460, 498, 885]} /> }}
+      ink="#22266e"
     >
       <path d="M0 459 Q160 448 246 469 T480 474 Q713 443 1000 450 V500 H0Z" fill="#61a650" />
       <path aria-label="Distant foliage" fill="#b1cc93" fillRule="evenodd" d="m602 482l7 1-1-2Zm-278-22l-5-2-5 4h10Zm-288-13l-1 1 2 2-3 6 5 9 6 6h9l1-10h-6 3l2 2-1 8h-8l-3-3-1-5-1 1-5-7 2-9 5-1 5 5-4 9 1-4 4-2v-2l-4-6Zm584 1l6-2h-5Zm-546-2l-9 3v3l5 8-5-10 8-4 5 7-1 4-3 3 1 2-7 9-6 1-3-4v-4l2-4h2l-1-2-4 7 4 8 2-2h5l7-10 2-8Zm263 4l3 2 3-2 1 4 12 4 4-1 5 7 9 1 6 4 11 3 6 4v2l-4 1-1 2h3l1-2 6-2-1-2 3-7 3 1v6l3 1 2-2h10l6-6 3 4 8-2 1-2h9l6-2-7-3h-9l-13-3-4 1-19-2 4 3v3l-6 2-4 5-9-3h-7l-6-6 3-3v-3l-8-2 1-2 7-1 1-5-2-6h-13l-12 6Zm13 3l2-2 5 1-2 3h-3Zm297-13l-12 4 5 1 2-3Zm-243 5v8l6 1h39l16 2 7-1 21 4 18-1 1 3 12 1 3 3 10 2 2 3-3 3h-3l2 1 8-1 5 3 9-2 2 2 6-2h12l8-5 22-9v-4l6-4-4-3 1-2-9-1-10-5h-14l-1 3 1-1 2 3-1 14 4 4v3l-3 3-8 2h-12l-1-2-7 1-4-4 5-8v-14l-5-2 3-2-3 1-12-2-1 2-14-2-3 4-4-3-13 1-3-2h-8l-2 2-14-1-3 1 2 2-3 1-2-4h-6l-2 2-2-2-3 1-12-2-1 2-34-1v2Zm72 6l5-1 2 2-4 1Zm130-1l3-1 1 2-2 1Zm54-13l5 2h9l-4-3Zm-377-1l16 2v-2Zm411 1l-5-3 2 1h-7l-6 4h7l1-1-3-2 1-1Zm-652 5l8 5 6-10 2 2-3-5 1-2h8l5 6-2 6-5 1-3-4v4h8l4-8h-2l-4-5h-12l3 3-3 7-4 4-7-5 7-9h2l-6 3Zm615-13l1 2 11 2Zm-3 0l-2-1-7 5-2 5 2-3 4-1 2-4 2 2Zm175-19l-2-1-6 5-5-1-4 2-6-2-17 10-10 1-4 2-16-1-3 2v3l-5 3-25 2-31-1 5 3 68-3 6 1 3-2h5l10-4-2-2v-3l1-1 2 2 4-6h3l1-2 2 1 2-3 4 2 1-3 2 3h3l2-4 1 2 5 1 1-4 2-1 4 15v6l-2 3-43 1h39l4-1 2-3Zm-82-4v4l3 3h3l3 3 4 1h12l8-5 5 1 3-5-2-10-15-16-10 1-10 12-1 6Zm-37-34l-12 2-8 9-3 1-3 5-1 9-3 6v9l2 6 7 8h13l8-4 3 3h4l5-6v-5l2-3v-10l-3-12 1-3-2-1-3-6-6-5Zm6 20l1-1 1 2-1 1Zm-595 41h5l11 5h20v10l1-11 3-2 72-2 3 1 3 3-1 1 19-1 5-3 3 1-3 2 11-2h-8l-1-1 3-2-14-4-2-2-14-3h-8l-5-5v-5l-6-8-2-10-4-8-8-9h-12l-2 6-4 3v6l-3 2-3-1-2-5-4-1-5-4-5-23-2 4 1 16-6 7-7 2 2 3 4 2v2l-4 4-6-1 7 6v2l-3 2 7 4-2 3-5 2 2 5-9 1-2 4h-4l1 2-5 3-7-3-2 2Zm45-7l1-1 3 3-2 1Zm1-3l1-1 1 2-1 1Zm6-4l1-1 1 2-1 1Zm3-1l1-2 2 1-2 2Zm-2-12l1-1 1 2-1 1Zm-17-9l1-1 1 2-1 1Zm670 10h2l5-8 4-3 5-1 72 1-39-1-6-8 2-1 7 2-1-6 1-1 5 4v-6l3 1 1 3 2-2 7 4v-4l2-3 4 4 4-1 3 2-1-7 3-2 2 6 2-1v-2l-6-4-4 7h-3l-4-4-4 5-7-2-10 1v4l-2 2-6 1-1 6-3-3-1-11-8-11-3-9-4-1-4 4-1 8-7 7v6l-4 6v5l-4 5v3Zm19-16l1 2-2 1-1-1Zm-2-6l11-2 5 4-6 4-2-2h-4l-1-1 3-1h-5Zm18-2l1-1 1 2-1 1Zm-6-3l1-1 6 3-3 3h-2Zm41-3l1-1 1 2-1 1Zm-47-5l1 2 2-1 2 4-3 4-2-1v2l-3 1-1-8 2-1 1 2-1-3Zm-530-13l-5-3-19-1-13 11-7 2-2 7-3 4v4l-3 10-2 2-1 7 3 1 4 4v2l6 3 12 1 12-2 1-10-9-12 3-10 2-1v-5l2-2 18-1 6-2v-4Zm625-38l-1 1 3 6-3 7 1 6-5 7 2 16-5 7v8l2 4-5 1-3-2 1-9-2-3h-4l-3 4v4l-2 2-2-1 4 3v-4l2-2-1-3 5-3 2 2v7l-2 5h6l1 4 4-1 2-4-5-6v-5l6-7v-3l-2-1 1-17 5-2-2-3v-4l4-4-1-5-3-1Zm32-4l-2 1v2h2Zm-951-48l-13 13-1 11 1-9 3-1 1 2-1-2 4-4-1-2 2-2 1 1 6-7 4 12-1 6h4l4 4v12l3-2 3 1-2 11 4 5-3 4 3 3-6 6v8l4-2 2 1-2 5h2l3 3v3l5 1v-2l3-2 4 2 1 11 3 4-4 4-1 4 5 3v3l2 1 5-9 4-4 5 5 1 11-3 3h-2l-1 3 3 2h4l2-2-4-1 2-2-1-3 3-2v-3l9-10 2-6 4-4v10l2 2-5 4 3 4 10-1 3-4-2-4 4-4 3 4v8l2 1-1 4 3 2-3 4v4h4v2l-5 3 1 3h3v2l-4 1-1 2 2 3-1 5 5 6h3l2 2-4 3-1 4 2 2h9l-3-3 3-6-9-2-5-6v-7l4-5-2-4 1-6-2-3 1-7-4-8v-7l-2-3-5 3v8l-5 3-5-1-2-2 4-4-1-7 2-5-3-3-6 6-1 4-10 12-3-4-2-10-5 4-6 9h-2l-4-4v-2l3-3v-4l-4-8 1-5-2-3-3-1-6 2-5-4v-4l-4-3v-4l4-6v-8l-3-6 1-9-6-3 1-8-8-8v-7l-3-7Zm108 149l1 1-4 5-3-4Zm841-171v9l2 4-1 8-1 1-2-3h-4l-3 2 4 3h3l3 4v3l2 2-2 11h-8l-4-3v-5l7 1 3 3-2-3v-4l-2-2h-3l-2 3h-2v3l-8 1-2 3v5l-4 9v4l-4 7v6l4-16 3-3v-4l3-3-1-6 3-2h5l3 7h3l5 5-2 2v3l3 2v4l-3 2v2l6 2 1-4 2 2-1 9 3 2-1 6 5 10v125-126l-3-7 1-11-4-3v-3l2-2-1-8 3-5-2-5 1-8-4-3 1-6 5-7v-4l-3-2-1-9-3-4h-2Zm6 52l1 2-4 8-1-7Zm-2-11l1 10-2 2-1-11Zm-10-6l1-1 1 2-1 1Zm14-13l1 2-4 2v4l-2 2-1-5 2-3Zm-5-12l3 4-2 7-2-8Z" />
@@ -31,20 +35,18 @@ export default function IndianaPlate(props: PlateProps) {
       <g aria-label="Split rail fences" fill="none" stroke="#789b69" strokeWidth="2.5">
         <path d="M244 439 V460 M265 438 V457 M285 439 V458 M243 444 L295 449 M243 451 L295 456 M652 437 V466 M670 439 V468 M691 442 V470 M712 445 V472 M649 445 L715 454 M650 454 L716 463" />
       </g>
-      <g aria-label="Covered bridge, siding and stone piers" transform="translate(0 -8)">
-        <path d="M308 447 H337 V478 H308Z M567 447 H592 V480 H567Z" fill="#aaa58d" />
-        <path d="M309 456 H337 M309 466 H337 M567 457 H592 M567 469 H592 M322 449 V456 M329 457 V465 M319 466 V478 M578 449 V456 M583 458 V469 M575 470 V480" fill="none" stroke="#7f8973" strokeWidth="2" />
-        <path d="M300 409 H639 V451 H300Z" fill="#b95141" />
-        <path d="M299 390 H639 L652 405 H288Z" fill="#dddcd5" stroke="#898b85" strokeWidth="2" />
-        <path d="M295 403 H646 V410 H295Z" fill="#f4f3e9" />
-        <path d="M301 412 H636 V429 H301Z" fill="#e9e8de" />
-        <path d="M305 412 H636 M305 430 H636 M316 412 L332 430 348 412 364 430 380 412 396 430 412 412 428 430 444 412 460 430 476 412 492 430 508 412 524 430 540 412 556 430 572 412 588 430 604 412 620 430" fill="none" stroke="#86897e" strokeWidth="2.5" />
-        <path d="M305 432 H636" stroke="#923e35" strokeWidth="6" />
-        <path d={BRIDGE_BOARDS} stroke="#923e35" strokeWidth="1.5" />
-        <path d="M325 437 H360 V444 H325Z M394 437 H420 V445 H394Z" fill="#584d41" />
-        <path d="M329 438 H357 M398 438 H417" stroke="#e6d7bd" strokeWidth="2" />
-        <path d="M627 410 V449 M619 433 V452 M610 433 V452" stroke="#e0aa8d" strokeWidth="2" />
-        <path d="M300 451 H639" stroke="#7f6549" strokeWidth="3" />
+      <g transform="translate(0 2)" aria-label="Covered bridge, siding and stone piers">
+        <path d="M381 437H404V469H381Z M551 437H575V468H551Z" fill="#928f89" />
+        <path d="M381 446H404M381 456H404M551 446H575M551 456H575M395 439V446M389 447V455M399 456V466M562 439V446M569 446V455M559 456V466" fill="none" stroke="#615d5a" strokeWidth="3" />
+        <path d="M299 385H657L649 404H307Z" fill="#b53730" />
+        <path d="M337 404L345 389H613L624 404Z" fill="#f5f3ef" />
+        <path d={trusses} fill="none" stroke="#525258" strokeWidth="3" />
+        <path d="M307 404H644V439L621 446L591 438H369L337 447L307 439Z" fill="#b54239" />
+        <path d="M525 404H644V439L621 446L591 438H525Z" fill="#d89d8d" />
+        <path d={boards} stroke="#923e35" strokeWidth="2" />
+        <path d="M343 413H401L397 423H350Z M465 413H491V423H470Z M556 413H613V423H562Z" fill="#67413f" />
+        <path d="M343 414H401M465 414H492M556 414H613" stroke="#e6dfdc" strokeWidth="5" />
+        <path d="M305 371H652L662 390H296Z" fill="#f0eeea" stroke="#928e89" strokeWidth="2" />
       </g>
       <path aria-label="Birds over the bridge" d="M734 383 l7 7 8 -12 M756 378 l7 6 7 -11" fill="none" stroke="#b7746a" strokeWidth="2.5" />
       <g fill="none" stroke="#8ba67a" strokeWidth="2">

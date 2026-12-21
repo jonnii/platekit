@@ -5,7 +5,7 @@ import type { PlateProps } from "../types.js";
 import { Legend } from "../internal/SeriesPlate.js";
 import VariantPlate, { Sticker } from "../internal/VariantPlate.js";
 import Registration, { cleanRegistration } from "../internal/Registration.js";
-import { VIRGINIA_SERIF_DIES } from "../internal/virginiaRegistration.js";
+import { VIRGINIA_SPECIALTY_DIES } from "../internal/virginiaSpecialtyRegistration.js";
 
 const eelgrass = [
   [207, 350, 25], [232, 316, 38], [262, 299, 62], [279, 252, 63], [304, 235, 94],
@@ -99,9 +99,10 @@ export default function VirginiaChesapeakeBayPlate(props: PlateProps) {
     <BayShells id={id} />
 
     <Legend x={516} y={100} width={494} size={109} ink={ink} font="serif">VIRGINIA</Legend>
-    <Legend x={514} y={456} width={522} size={37} ink={ink} font="serif">FRIEND OF THE CHESAPEAKE</Legend>
-    <Registration text={serial} face={VIRGINIA_SERIF_DIES} x={609} y={370} fontSize={Math.min(320, 2650 / Math.max(serial.length, 1))}
-      width={702} textAnchor="middle" letterSpacing={5} fill={ink} fillRule="evenodd" />
+    <Legend x={514} y={457} width={514} size={39} ink={ink} font="serif">FRIEND OF THE CHESAPEAKE</Legend>
+    <Registration text={serial} face={VIRGINIA_SPECIALTY_DIES} x={611} y={372} width={698}
+      fontSize={Math.min(317, 2550 / Math.max(serial.length, 1))} letterSpacing={2} textAnchor="middle"
+      fill={ink} fillRule="evenodd" />
     {props.registrationStickerAreas && <>
       <Sticker x={53} y={65} width={98} height={30} color={ink} />
       <Sticker x={842} y={65} width={98} height={30} color={ink} />

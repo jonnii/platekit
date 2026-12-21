@@ -36,8 +36,8 @@ export default function KentuckyUnbridledSpiritPlate(props: PlateProps) {
     <path fill="#e8ebeb" stroke={blue} strokeWidth="2.3" strokeLinejoin="round"
       transform="translate(0 -8)" d="M436 274L442 264 438 260 442 257 449 259 453 254 454 249 463 249 468 244 474 245 480 239 486 244 493 238 496 232 502 234 509 227 515 227 515 220 520 217 527 221 534 222 538 226 545 226 550 223 554 230 561 232 563 239 567 242 563 250 558 255 555 263 542 272 460 272 459 275Z" />
     <rect x="267" y="391" width="479" height="62" rx="5" fill="#1b508a" />
-    <Serial plate={props.plate} ink={blue} start={103} end={914} top={159} bottom={346} weight={25}
-      gap={[432, 572]} split={[3,3]} reserveGap stampedFace={bluegrass} />
+    <Serial plate={props.plate} ink={blue} start={104} end={906} top={148} bottom={357} weight={21}
+      gap={[436, 572]} split={[3,3]} reserveGap stampedFace={bluegrass} />
     {props.registrationStickerAreas && <>
       <Sticker x={58} y={373} width={121} height={83} color="#2d6b91" />
       <Sticker x={826} y={376} width={109} height={78} color="#2d6b91" />

@@ -5,7 +5,7 @@ import type { PlateProps } from "../types.js";
 import { Legend } from "../internal/SeriesPlate.js";
 import VariantPlate, { Sticker } from "../internal/VariantPlate.js";
 import Registration, { cleanRegistration } from "../internal/Registration.js";
-import { VIRGINIA_SERIF_DIES } from "../internal/virginiaRegistration.js";
+import { VIRGINIA_SPECIALTY_DIES } from "../internal/virginiaSpecialtyRegistration.js";
 
 function TigerSwallowtail({ id }: { id: string }) {
   const gold = `url(#${id}-gold)`;
@@ -55,8 +55,9 @@ export default function VirginiaButterflyHeritagePlate(props: PlateProps) {
     <Legend x={490} y={99} width={487} size={104} ink={navy} font="serif">VIRGINIA</Legend>
     <Legend x={489} y={408} width={380} size={37} ink="#3c4b63" font="serif">TIGER SWALLOWTAIL</Legend>
     <Legend x={489} y={446} width={244} size={37} ink="#3c4b63" font="serif">STATE INSECT</Legend>
-    <Registration text={serial} face={VIRGINIA_SERIF_DIES} x={393} y={365} fontSize={Math.min(312, 2550 / Math.max(serial.length, 1))}
-      width={706} fixedPitch letterSpacing={10} textAnchor="middle" fill="#0d0d13" stroke="#0d0d13" strokeWidth={3} strokeLinejoin="round" fillRule="evenodd" />
+    <Registration text={serial} face={VIRGINIA_SPECIALTY_DIES} x={400} y={365} width={706}
+      fontSize={Math.min(312, 2550 / Math.max(serial.length, 1))} fixedPitch textAnchor="middle"
+      fill="#0d0d13" stroke="#0d0d13" strokeWidth={2} strokeLinejoin="round" fillRule="evenodd" />
     {props.registrationStickerAreas && <>
       <Sticker x={37} y={44} width={98} height={29} color={navy} />
       <Sticker x={839} y={41} width={98} height={29} color={navy} />

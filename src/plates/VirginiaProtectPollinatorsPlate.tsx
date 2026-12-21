@@ -3,7 +3,10 @@
 import { useId } from "react";
 import type { PlateProps } from "../types.js";
 import { PLATE_SANS } from "../internal/BaselinePlate.js";
-import SeriesPlate, { Legend } from "../internal/SeriesPlate.js";
+import { Legend } from "../internal/SeriesPlate.js";
+import VariantPlate, { Sticker } from "../internal/VariantPlate.js";
+import Registration, { cleanRegistration } from "../internal/Registration.js";
+import { VIRGINIA_SPECIALTY_DIES } from "../internal/virginiaSpecialtyRegistration.js";
 
 const azaleaBlooms = [
   [61, 343, .89], [79, 346, .77], [105, 340, .68], [99, 361, .83],
@@ -147,13 +150,16 @@ function SmallBees() {
 
 export default function VirginiaProtectPollinatorsPlate(props: PlateProps) {
   const print = useId();
+  const frame = useId();
   const meadow = useId();
   const sky = useId();
   const ink = "#203364";
-  return <SeriesPlate {...props} jurisdiction="Virginia" field={["#c4c8c2", "#e6e8e2", "#c1bfb9"]} rim="transparent"
-    serial={{ ink, start: 230, end: 955, top: 154, bottom: 367, weight: 29 }}
-    wells={[[53,58,101,30],[842,63,99,30]]}>
+  const serial = cleanRegistration(props.plate);
+  return <VariantPlate {...props} jurisdiction="Virginia" background={`url(#${frame})`}>
     <defs>
+      <linearGradient id={frame} x2="0" y2="1">
+        <stop stopColor="#c4c8c2" /><stop offset=".5" stopColor="#e6e8e2" /><stop offset="1" stopColor="#c1bfb9" />
+      </linearGradient>
       <clipPath id={print}><rect x="15" y="10" width="968" height="473" rx="41" /></clipPath>
       <linearGradient id={meadow} x2="0" y2="1">
         <stop stopColor="#daddb0" />
@@ -184,9 +190,16 @@ export default function VirginiaProtectPollinatorsPlate(props: PlateProps) {
       </g>
     </g>
     <rect x="15" y="10" width="968" height="473" rx="41" fill="none" stroke="#fdfdf0" strokeOpacity=".52" strokeWidth="4" />
-    <Legend y={114} width={493} size={113} ink={ink} font="serif" outline="#e3edf2">VIRGINIA</Legend>
-    <text x="499" y="463" fill="#dda74e" stroke="#6a713b" strokeWidth="5" paintOrder="stroke"
+    <Legend y={113} width={489} size={110} ink={ink} font="serif" outline="#e3edf2">VIRGINIA</Legend>
+    <text x="496" y="467" fill="#dda74e" stroke="#6a713b" strokeWidth="5" paintOrder="stroke"
       textAnchor="middle" textLength="524" lengthAdjust="spacingAndGlyphs"
       fontFamily={PLATE_SANS} fontSize="56" fontWeight="800">Protect Pollinators</text>
-  </SeriesPlate>;
+    <Registration text={serial} face={VIRGINIA_SPECIALTY_DIES} x={600} y={377} width={700}
+      fontSize={Math.min(323, 2550 / Math.max(serial.length, 1))} textAnchor="middle"
+      fill={ink} stroke={ink} strokeWidth={2} strokeLinejoin="round" fillRule="evenodd" />
+    {props.registrationStickerAreas && <>
+      <Sticker x={53} y={58} width={101} height={30} color={ink} />
+      <Sticker x={842} y={63} width={99} height={30} color={ink} />
+    </>}
+  </VariantPlate>;
 }

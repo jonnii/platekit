@@ -2,33 +2,47 @@
 
 import { useId } from "react";
 import BaselinePlate, { PLATE_SANS } from "../internal/BaselinePlate.js";
+import MidwestSerial from "../internal/MidwestSerial.js";
 import type { PlateProps } from "../types.js";
-import { BEBAS_NEUE_400 } from "../internal/registrationGlyphs.js";
+import { BEBAS_NEUE_400, type RegistrationFace } from "../internal/registrationGlyphs.js";
 
-/** First artwork pass; source and design caveats are in plate-compare/references.ts. */
+// The Kentucky dies have softened corners and a low, rounded counter in the A.
+const dies = {
+  id: "kentucky-bluegrass-base",
+  glyphs: {
+    ...BEBAS_NEUE_400.glyphs,
+    A: [431, "M66 0Q58 0 64 -39L168 -674Q172 -700 194 -700H236Q257 -700 261 -674L365 -36Q369 0 344 0H293Q274 0 272 -22L267 -72Q264 -109 238 -109H192Q168 -109 164 -72L157 -22Q154 0 134 0ZM192 -193Q179 -193 181 -216L199 -328Q214 -370 229 -328L247 -216Q250 -193 237 -193Z"],
+    N: [431, "M63 -18V-680Q63 -700 87 -700H122Q138 -700 144 -676L260 -366Q277 -320 277 -367V-676Q277 -700 301 -700H340Q362 -700 362 -677V-22Q362 0 342 0H300Q283 0 276 -24L166 -344Q146 -388 146 -342V-20Q146 0 124 0H84Q63 0 63 -18Z"],
+    Y: [431, "M57 -671Q46 -700 78 -700H125Q142 -700 148 -678L204 -477Q216 -448 228 -477L284 -679Q290 -700 307 -700H353Q387 -700 374 -668L261 -314V-22Q261 0 240 0H190Q170 0 170 -22V-314Z"],
+    T: [429, "M57 -681Q57 -700 76 -700H354Q372 -700 372 -681V-629Q372 -610 354 -610H260V-14Q260 0 246 0H183Q169 0 169 -14V-610H76Q57 -610 57 -629Z"],
+    E: [429, "M56 -22V-679Q56 -700 78 -700H340Q363 -700 363 -678V-635Q363 -614 340 -614H143V-420Q143 -410 153 -410H257Q278 -410 278 -389V-347Q278 -325 257 -325H153Q143 -325 143 -315V-86H340Q363 -86 363 -64V-22Q363 0 340 0H78Q56 0 56 -22Z"],
+    X: [429, "M54 -672Q43 -700 72 -700H120Q139 -700 147 -676L200 -546Q214 -513 229 -546L282 -676Q289 -700 309 -700H357Q386 -700 375 -672L256 -350L375 -28Q386 0 357 0H309Q289 0 282 -24L229 -154Q214 -187 200 -154L147 -24Q139 0 120 0H72Q43 0 54 -28L171 -350Z"],
+  },
+} satisfies RegistrationFace;
 export default function KentuckyPlate(props: PlateProps) {
   const id = useId();
   return (
-    <BaselinePlate {...props} registrationFace={BEBAS_NEUE_400} state={props.state ?? "Kentucky"}
+    <BaselinePlate {...props} registrationFace={dies} state={props.state ?? "Kentucky"}
       name="Kentucky"
       frame={false}
-
       colors={["#5291a7", "#c4d4de", "#d7e6e8"]}
       stops={[0, 0.48, 1]}
       heading="Kentucky"
-      headingStyle={{ y: 90, size: 88, color: "#101a21" }}
+      headingStyle={{ y: 109, size: 98, length: 475, italic: true, color: "#11121c" }}
+      serial={{ custom: <MidwestSerial plate={props.plate} ink="#0a2152" face={dies} size={279} y={351}
+        groups={[52, 417, 463, 944]} /> }}
       ink="#142853"
     >
-      <defs><filter id={`ky-hills-${id}`} x="-1%" y="-3%" width="102%" height="106%"><feGaussianBlur stdDeviation=".8" /></filter></defs>
+      <defs><filter id={`ky-hills-${id}`} x="-1%" y="-3%" width="102%" height="106%"><feGaussianBlur stdDeviation="0.1" /></filter></defs>
       <path d="M75 350 L89 322 84 310 94 292 102 286 102 272 124 267 124 254 141 250 157 230 181 224 190 214 208 216 226 203 244 206 262 195 278 205 301 200 321 214 339 202 352 195 365 209 382 200 394 197 402 189 416 187 418 177 431 167 444 166 453 185 465 195 479 186 491 184 496 166 508 154 521 148 534 132 548 134 563 115 579 108 589 89 608 81 607 70 601 54 Q605 38 619 40 L642 35 658 39 678 53 692 67 705 85 729 87 751 99 778 95 801 100 825 97 849 95 869 104 882 119 892 132 886 148 908 174 916 201 939 224 964 238 944 260 934 275 914 285 895 311 904 344 L753 354 654 359 501 354 352 350 199 350Z" fill="#eaeef0" />
       <g filter={`url(#ky-hills-${id})`}>
-      <path d="M0 354 Q18 348 31 356 T64 355 T97 360 T130 359 T164 357 T201 364 T236 363 T272 359 T307 365 T342 365 T374 363 T409 360 T442 354 T477 361 T512 365 T545 364 T580 368 T615 365 T650 365 T685 359 T720 353 T755 349 T790 347 T825 352 T860 350 T895 354 T930 351 T965 360 T1000 366 V500 H0Z" fill="#789f99" />
+      <path d="M0 354 Q18 348 31 356 T64 355 T97 360 T130 359 T164 357 T201 364 T236 363 T272 359 T307 365 T342 365 T374 363 T409 360 T442 354 T477 361 T512 365 T545 364 T580 368 T615 365 T650 365 T685 359 T720 353 T755 349 T790 347 T825 352 T860 350 T895 354 T930 351 T965 360 T1000 366 V500 H0Z" fill="#799694" />
       <path d="M0 393 Q17 387 27 381 L44 391 56 387 69 391 83 400 97 399 109 389 124 392 138 398 150 394 163 393 175 403 190 406 204 402 220 405 236 400 252 400 274 387 296 390 317 393 338 390 359 390 380 387 401 388 422 390 444 382 465 390 488 387 511 391 536 383 560 385 584 392 609 387 635 388 660 383 686 385 711 382 733 378 751 390 774 386 793 395 812 394 835 405 859 406 883 409 907 405 931 406 953 402 976 403 1000 400 V500 H0Z" fill="#3d7d6b" />
       <path d="M0 430 Q28 425 48 433 L65 435 79 445 92 442 107 448 121 442 133 433 147 429 161 429 175 416 190 414 205 408 220 420 235 426 253 414 280 419 307 420 335 412 364 415 391 418 420 416 449 417 478 412 507 417 536 414 565 416 594 420 623 418 652 412 681 414 710 416 739 409 756 411 760 420 775 418 789 428 804 426 820 432 835 431 850 438 866 436 882 447 896 441 911 449 928 441 944 445 962 445 980 437 1000 437 V500 H0Z" fill="#003b2b" />
       </g>
       {props.registrationStickerAreas && <g data-plate-registration-sticker-area=""><rect x="254" y="386" width="489" height="67" rx="3" fill="#033d40" stroke="#76a59c" strokeWidth="4" /></g>}
       <path d="M0 0 H1000 V500 H0Z M42 16 Q14 16 14 43 V460 Q14 486 40 486 H960 Q986 486 986 460 V43 Q986 16 960 16Z" fill="#f4f6f5" fillRule="evenodd" />
-      <text x="500" y="115" textAnchor="middle" fontFamily={PLATE_SANS} fontSize="19" fill="#142d3c">BLUEGRASS STATE</text>
+      <text x="500" y="130" textAnchor="middle" fontFamily={PLATE_SANS} fontSize="18" fontStyle="italic" fontWeight="700" textLength="220" lengthAdjust="spacingAndGlyphs" fill="#142d3c">BLUEGRASS STATE</text>
     </BaselinePlate>
   );
 }

@@ -11,17 +11,25 @@ export default function NorthCarolinaFirstInFreedomPlate(props: PlateProps) {
   return <VariantPlate {...props} jurisdiction="North Carolina" background="#daddde">
     <defs>
       <linearGradient id={sheet} x2="0" y2="1">
-        <stop stopColor="#c4c1ba" /><stop offset=".48" stopColor="#f3f4f8" /><stop offset="1" stopColor="#d6ddec" />
+        <stop stopColor="#b4afa1" /><stop offset=".48" stopColor="#f3f4f8" /><stop offset="1" stopColor="#d6ddec" />
       </linearGradient>
     </defs>
     <rect width="1000" height="500" fill={`url(#${sheet})`} />
     <Bead />
-    <g fontFamily={PLATE_SERIF} textAnchor="middle">
-      <text x="500" y="64" fontSize="41" fill="#193569" fontStyle="italic" textLength="542" lengthAdjust="spacingAndGlyphs">May 20, 1775 · April 12, 1776</text>
-      <text x="500" y="120" fontSize="58" fill="#ac1e36" fontWeight="bold" textLength="674" lengthAdjust="spacingAndGlyphs">FIRST IN FREEDOM</text>
+    <path d="M47 480Q260 481 466 480H953V493H48Z" fill="#29a3db" />
+    <path d="M54 482H947" stroke="#83c0de" strokeWidth="2.7" />
+    <g transform="translate(0 3)">
+      <path fill="#c84827" stroke="#132039" strokeWidth="2"
+        d="M372 146L393 129 383 113 390 108 403 118 435 91 453 82 469 65 477 67 499 55 517 45 528 47 546 34 552 38 566 29 570 18 574 23 568 44 559 54 568 51 551 67 537 68 523 81 504 86 486 107 470 111 455 129 445 136 433 129 417 140 418 146 411 148 402 137 378 151Z" />
+      <path stroke="#edb58a" strokeWidth="3" strokeLinecap="round" d="M373 149Q453 106 552 52M401 124L397 116M424 119L424 105M450 104L450 88M473 91L475 73M491 81L496 64M521 65L526 51M543 54L550 39" />
     </g>
-    <path fill="#c94926" stroke="#9c292a" strokeWidth="2" d="M382 141L406 110L453 82L478 60L501 58L522 43L568 25L573 9L578 40L556 67L530 63L519 80L489 91L470 111L434 117L418 130Z" />
-    <path stroke="#f2b175" strokeWidth="4" d="M368 153L562 35" />
+    <g fontFamily={PLATE_SERIF} textAnchor="middle">
+      <g fontSize="43" fill="#193569" fontStyle="italic">
+        <text x="350" y="67" textLength="224" lengthAdjust="spacingAndGlyphs">May 20, 1775</text>
+        <text x="665" y="67" textLength="224" lengthAdjust="spacingAndGlyphs">April 12, 1776</text>
+      </g>
+      <text x="507" y="121" fontSize="58" fill="#ac1e36" fontWeight="bold" textLength="674" lengthAdjust="spacingAndGlyphs">FIRST IN FREEDOM</text>
+    </g>
     <path stroke="#85b4d7" strokeWidth="7" d="M40 397H960" />
     <CarolinaLegends {...props} />
   </VariantPlate>;

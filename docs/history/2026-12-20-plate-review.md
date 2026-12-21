@@ -305,6 +305,61 @@ All 33 revised designs improved against `b8b9e44` and passed every applicable re
 
 </details>
 
+## Third pass toward 70%
+
+On 21 December, 8 more plates cleared 70%, bringing the total to 117 of 297 ranked designs. Of the 180 still below the target, Nayarit is closest at 69.3%. Eight more designs lack enough detail for a score.
+
+All 37 designs improved over the artwork in `3f7c089`. Mean artwork match rose from 54.8% to 62.2%, shape agreement from 49.8% to 54.2% and feature pixel agreement from 67.8% to 70.5%. All 37 passed the applicable artwork regression checks. We used the same original image, comparison settings and scoring coverage on both sides and reviewed each pair at 340 and 460 px.
+
+- Virginia Disabled Veteran reads `SAMPLE` and Connecticut Preserve the Sound reads `630MPJ`. Correcting those transcriptions changed the starting matches from 48.6% to 51.3% and from 61.6% to 61.3%, respectively. The table compares both renders with the corrected registrations.
+- Georgia America 250, Indiana, Iowa, Maine Pine Tree, Massachusetts Green, Massachusetts 250, Minnesota and North Carolina First in Freedom cleared the target. Iowa's skyline and grass, Indiana's covered bridge and Maine's pine tree were redrawn alongside their registration lettering.
+- All ten Mexican plates and eight Virginia plates improved, but remain below 70%. The county names on the Iowa, Kentucky and Mississippi specimens are variable and remain blank in the components.
+
+<details>
+<summary>37 designs by revised match</summary>
+
+| Design | Match before → after | Shape before → after | Registration before → after |
+| --- | ---: | ---: | ---: |
+| [Maine — No Tree](http://localhost:3002/compare?state=ME-NO-TREE) | 41.5% → 43.8% | 17.7% → 17.7% | 32.7% → 47.7% |
+| [Nevada — The Silver State](http://localhost:3002/compare?state=NV-SILVER-STATE) | 42.1% → 45.6% | 16.9% → 16.9% | 27.5% → 50.8% |
+| [Indiana — In God We Trust](http://localhost:3002/compare?state=IN-IN-GOD-WE-TRUST) | 46.3% → 48.0% | 25.8% → 25.8% | 39.7% → 51.4% |
+| [Iowa — Country and city skyline](http://localhost:3002/compare?state=IA-SKYLINE) | 42.1% → 48.8% | 22.7% → 22.7% | 32.7% → 61.5% |
+| [North Carolina — National and State Motto](http://localhost:3002/compare?state=NC-NATIONAL-AND-STATE-MOTTO) | 43.0% → 49.2% | 23.8% → 30.0% | 27.8% → 29.1% |
+| [Virginia — Disabled Veteran](http://localhost:3002/compare?state=VA-DISABLED-VETERAN) | 51.3% → 53.0% | 33.5% → 33.5% | 32.0% → 43.8% |
+| [Nevada — Blue and gold · County](http://localhost:3002/compare?state=NV-BLUE) | 52.1% → 54.2% | 56.7% → 56.7% | 24.5% → 38.3% |
+| [Kentucky — Unbridled Spirit](http://localhost:3002/compare?state=KY-UNBRIDLED-SPIRIT) | 53.4% → 56.1% | 37.3% → 37.3% | 34.0% → 52.3% |
+| [Virginia — Heritage · State Bird](http://localhost:3002/compare?state=VA-HERITAGE) | 46.1% → 56.9% | 50.4% → 54.2% | 21.4% → 73.6% |
+| [Virginia — Animal Friendly](http://localhost:3002/compare?state=VA-ANIMAL-FRIENDLY) | 54.8% → 58.0% | 45.9% → 45.9% | 48.5% → 69.4% |
+| [Virginia — Chesapeake Bay](http://localhost:3002/compare?state=VA-CHESAPEAKE-BAY) | 58.4% → 58.7% | 59.1% → 59.1% | 48.4% → 50.4% |
+| [Veracruz](http://localhost:3002/compare?state=MX-VER) | 55.1% → 60.2% | 57.6% → 57.6% | 36.1% → 62.1% |
+| [Campeche](http://localhost:3002/compare?state=MX-CAM) | 59.0% → 61.1% | 53.3% → 53.3% | 46.7% → 61.2% |
+| [Virginia — Butterfly Heritage](http://localhost:3002/compare?state=VA-BUTTERFLY-HERITAGE) | 56.1% → 61.3% | 44.5% → 44.5% | 59.2% → 93.8% |
+| [Virginia — United We Stand](http://localhost:3002/compare?state=VA-UNITED-WE-STAND) | 43.3% → 61.7% | 46.3% → 54.6% | 16.2% → 78.0% |
+| [Connecticut — Preserve the Sound](http://localhost:3002/compare?state=CT-PRESERVE-THE-SOUND) | 61.3% → 62.0% | 58.2% → 58.2% | 43.0% → 48.1% |
+| [Virginia — NASA Wallops Flight Facility](http://localhost:3002/compare?state=VA-WALLOPS) | 60.7% → 62.3% | 55.8% → 55.8% | 37.4% → 48.3% |
+| [Morelos](http://localhost:3002/compare?state=MX-MOR) | 58.6% → 62.7% | 67.3% → 67.3% | 27.0% → 54.8% |
+| [Guerrero](http://localhost:3002/compare?state=MX-GRO) | 60.6% → 63.4% | 64.1% → 64.1% | 36.1% → 55.1% |
+| [Mississippi](http://localhost:3002/compare?state=MS) | 58.6% → 63.6% | 53.7% → 54.9% | 21.8% → 51.1% |
+| [Michoacán](http://localhost:3002/compare?state=MX-MIC) | 57.8% → 63.7% | 56.1% → 56.1% | 30.2% → 61.7% |
+| [Virginia — Protect Pollinators](http://localhost:3002/compare?state=VA-PROTECT-POLLINATORS) | 59.9% → 64.1% | 62.1% → 62.1% | 28.6% → 55.9% |
+| [Mexico City](http://localhost:3002/compare?state=MX-CMX) | 59.1% → 64.9% | 58.3% → 58.3% | 36.0% → 66.9% |
+| [Sonora](http://localhost:3002/compare?state=MX-SON) | 57.8% → 65.2% | 59.9% → 59.9% | 32.2% → 73.5% |
+| [Kentucky](http://localhost:3002/compare?state=KY) | 51.5% → 65.6% | 47.9% → 47.9% | 23.4% → 71.7% |
+| [New Hampshire](http://localhost:3002/compare?state=NH) | 65.6% → 65.8% | 46.3% → 46.3% | 57.4% → 58.6% |
+| [Quintana Roo](http://localhost:3002/compare?state=MX-ROO) | 66.5% → 66.8% | 66.9% → 66.9% | 65.5% → 65.2% |
+| [Guanajuato](http://localhost:3002/compare?state=MX-GUA) | 57.5% → 67.2% | 58.2% → 58.2% | 30.6% → 81.9% |
+| [Nayarit](http://localhost:3002/compare?state=MX-NAY) | 65.8% → 69.3% | 75.4% → 75.4% | 42.1% → 64.9% |
+| [Indiana](http://localhost:3002/compare?state=IN) | 57.7% → 70.3% | 61.6% → 64.9% | 24.0% → 69.9% |
+| [Minnesota](http://localhost:3002/compare?state=MN) | 64.3% → 70.3% | 55.6% → 64.8% | 57.7% → 65.1% |
+| [Georgia — America 250](http://localhost:3002/compare?state=GA-AMERICA-250) | 61.2% → 70.8% | 58.7% → 61.6% | 38.8% → 69.8% |
+| [Massachusetts — Green lettering](http://localhost:3002/compare?state=MA-GREEN) | 51.3% → 71.2% | 53.5% → 68.2% | 16.9% → 68.2% |
+| [Iowa](http://localhost:3002/compare?state=IA) | 53.2% → 71.9% | 43.0% → 67.1% | 42.5% → 66.6% |
+| [Maine — Pine Tree](http://localhost:3002/compare?state=ME-PINE-TREE) | 57.5% → 72.6% | 63.0% → 77.8% | 25.8% → 63.9% |
+| [Massachusetts — Massachusetts 250](http://localhost:3002/compare?state=MA-MASSACHUSETTS-250) | 40.5% → 74.4% | 28.8% → 68.0% | 22.2% → 64.9% |
+| [North Carolina — First in Freedom](http://localhost:3002/compare?state=NC-FIRST-IN-FREEDOM) | 55.5% → 78.5% | 58.7% → 91.9% | 36.9% → 39.7% |
+
+</details>
+
 ## Reading the tables
 
 Match combines shape, pixels, lettering and registration. A dagger (†) means the registration term was unavailable. Eight designs with insufficient detail show a dash. Each group is sorted by ascending artwork match. Select **Match reference registration** in the workshop to reproduce the comparison.

@@ -4,9 +4,23 @@ import type { PlateProps } from "../types.js";
 import SeriesPlate, { Legend } from "../internal/SeriesPlate.js";
 import { Star } from "../internal/BaselinePlate.js";
 
+import { ROUNDED_DIES } from "../internal/StampedSerial.js";
+import type { RegistrationFace } from "../internal/registrationGlyphs.js";
+
+const dies: RegistrationFace = {
+  id: "indiana-trust",
+  glyphs: {
+    ...ROUNDED_DIES.glyphs,
+    2: [360, "M91 -550Q91 -660 181 -660Q270 -660 270 -555V-533Q270 -471 238 -406L88 -98V-40H270"],
+    8: [360, "M180 -381Q99 -381 99 -475V-551Q99 -660 180 -660Q264 -660 264 -551V-475Q264 -381 180 -381Q99 -381 99 -282V-144Q99 -40 180 -40Q264 -40 264 -144V-282Q264 -381 180 -381"],
+    5: [360, "M246 -660H97V-354Q128 -396 181 -396Q262 -396 262 -312V-145Q262 -40 181 -40Q97 -40 97 -145V-166"],
+    4: [360, "M222 -40V-660H194L78 -240V-218H282"],
+  },
+};
+
 export default function IndianaInGodWeTrustPlate(props: PlateProps) {
   return <SeriesPlate {...props} jurisdiction="Indiana" field={["#414ba4", "#28328a", "#131d6e", "#071481", "#203b8c"]}
-    serial={{ ink: "#fff", start: 525, end: 944, top: 146, bottom: 346, weight: 33, square: true }} wells={[[33,28,112,84],[851,35,121,91],[855,401,110,69]]}>
+    serial={{ ink: "#fff", start: 524, end: 943, top: 140, bottom: 348, weight: 25, stampedFace: dies, square: true }} wells={[[33,28,112,84],[851,35,121,91],[855,401,110,69]]}>
     <path fill="#b71e20" d="M318 329Q494 358 673 338T1000 335V500H207Z" />
     <path fill="#ece8d7" d="M371 347Q551 401 777 400L1000 373V500H895Q741 423 356 386Z" />
     <path fill="#f6eee1" d="M246 423Q501 469 773 460L999 475V500H228Z" />

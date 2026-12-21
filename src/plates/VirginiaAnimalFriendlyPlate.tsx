@@ -5,7 +5,7 @@ import type { PlateProps } from "../types.js";
 import { Legend } from "../internal/SeriesPlate.js";
 import VariantPlate, { Sticker } from "../internal/VariantPlate.js";
 import Registration, { cleanRegistration } from "../internal/Registration.js";
-import { VIRGINIA_SERIF_DIES } from "../internal/virginiaRegistration.js";
+import { VIRGINIA_SPECIALTY_DIES } from "../internal/virginiaSpecialtyRegistration.js";
 
 const navy = "#0d2375";
 
@@ -52,8 +52,9 @@ export default function VirginiaAnimalFriendlyPlate(props: PlateProps) {
           d="M-4 0Q0-5 4 0Q7 6 1 5Q-7 6-4 0Z M-7-3Q-5-7-3-3Q-4 1-7-3Z M-3-7Q-1-11 1-7Q0-3-3-7Z M2-7Q5-9 6-5Q4-1 2-7Z M6-2Q9-5 9-1Q7 2 6-2Z" />)}
       </g>
     </g>
-    <Registration text={serial} face={VIRGINIA_SERIF_DIES} x={580} y={365} fontSize={Math.min(313, 2550 / Math.max(serial.length, 1))}
-      width={702} fixedPitch letterSpacing={10} textAnchor="middle" fill="#101f58" stroke="#101f58" strokeWidth={3} strokeLinejoin="round" fillRule="evenodd" />
+    <Registration text={serial} face={VIRGINIA_SPECIALTY_DIES} x={587} y={365} width={694}
+      fontSize={Math.min(313, 2550 / Math.max(serial.length, 1))} fixedPitch textAnchor="middle"
+      fill="#101f58" stroke="#101f58" strokeWidth={2} strokeLinejoin="round" fillRule="evenodd" />
     {props.registrationStickerAreas && <>
       <Sticker x={43} y={52} width={98} height={30} color={navy} />
       <Sticker x={843} y={48} width={98} height={30} color={navy} />

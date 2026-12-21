@@ -3,9 +3,25 @@
 import type { PlateProps } from "../types.js";
 import SeriesPlate, { Legend } from "../internal/SeriesPlate.js";
 
+import { ROUNDED_DIES } from "../internal/StampedSerial.js";
+import type { RegistrationFace } from "../internal/registrationGlyphs.js";
+
+const dies: RegistrationFace = {
+  id: "iowa-skyline",
+  glyphs: {
+    ...ROUNDED_DIES.glyphs,
+    D: [370, "M94 -40V-660H167Q277 -660 277 -547V-152Q277 -40 167 -40Z"],
+    M: [370, "M91 -41V-657L185 -351L279 -657V-41"],
+    H: [370, "M87 -657V-41M283 -657V-41M87 -351H283"],
+    8: [370, "M185 -364Q101 -364 101 -456V-552Q101 -663 185 -663Q269 -663 269 -552V-456Q269 -364 185 -364Q101 -364 101 -270V-148Q101 -37 185 -37Q269 -37 269 -148V-270Q269 -364 185 -364"],
+    3: [370, "M101 -558Q101 -664 185 -664Q269 -664 269 -558V-461Q269 -364 185 -364Q269 -364 269 -271V-143Q269 -36 185 -36Q101 -36 101 -143"],
+    5: [370, "M254 -660H101V-340Q129 -396 186 -396Q269 -396 269 -289V-141Q269 -37 185 -37Q101 -37 101 -141"],
+  },
+};
+
 export default function IowaSkylinePlate(props: PlateProps) {
   return <SeriesPlate {...props} jurisdiction="Iowa" field={["#297eb6", "#aed2e7", "#dadce0", "#e4e1de", "#e1dfe1"]}
-    serial={{ ink: "#393741", start: 126, end: 862, top: 172, bottom: 379, weight: 30, square: true }} wells={[[38,392,126,70],[280,391,440,76]]}>
+    serial={{ ink: "#393741", start: 124, end: 867, top: 165, bottom: 384, weight: 25, stampedFace: dies, gap: [468, 524], square: true }} wells={[[38,392,126,70],[280,391,440,76]]}>
     <path opacity=".65" fill="#075991" d="M0 0H1000V44Q431 93 0 72Z" />
     <path fill="#d9d9de" d="M18 206H278V112L352 79L400 112H530V82H670V75H711V91H745V148H761V126H788L819 94L849 124H875V149H981V398H18Z" />
     <g fill="none" stroke="#aaa9a6" strokeWidth="4">

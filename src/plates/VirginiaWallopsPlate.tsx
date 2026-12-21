@@ -5,7 +5,7 @@ import type { PlateProps } from "../types.js";
 import { Legend } from "../internal/SeriesPlate.js";
 import VariantPlate, { Sticker } from "../internal/VariantPlate.js";
 import Registration, { cleanRegistration } from "../internal/Registration.js";
-import { VIRGINIA_SERIF_DIES } from "../internal/virginiaRegistration.js";
+import { VIRGINIA_SPECIALTY_DIES } from "../internal/virginiaSpecialtyRegistration.js";
 
 export default function VirginiaWallopsPlate(props: PlateProps) {
   const id = useId();
@@ -33,10 +33,10 @@ export default function VirginiaWallopsPlate(props: PlateProps) {
     <g fill="#d1deeb"><circle cx="88" cy="248" r="2" /><circle cx="142" cy="261" r="2" /><circle cx="137" cy="325" r="2" /><circle cx="90" cy="335" r="2" /><circle cx="72" cy="315" r="1.5" /></g>
     <Legend x={118} y={315} width={125} size={39} ink="#fff" font="serif">NASA</Legend>
     <Legend x={500} y={120} width={488} size={107} ink="#255286" font="serif">VIRGINIA</Legend>
-    <Legend x={498} y={438} width={488} size={40} ink="#172234">WALLOPS FLIGHT FACILITY</Legend>
-    <Registration text={serial} face={VIRGINIA_SERIF_DIES} x={575} y={365} width={620}
-      fontSize={Math.min(279, 2380 / Math.max(serial.length, 1))} letterSpacing={3} textAnchor="middle"
-      fill={ink} fillRule="evenodd" stroke="#e4e9f2" strokeWidth="1.4" paintOrder="stroke" />
+    <Legend x={498} y={437} width={490} size={40} ink="#172234">WALLOPS FLIGHT FACILITY</Legend>
+    <Registration text={serial} face={VIRGINIA_SPECIALTY_DIES} x={579} y={368} width={612}
+      fontSize={Math.min(280, 2550 / Math.max(serial.length, 1))} letterSpacing={-1} textAnchor="middle"
+      fill={ink} stroke="#82889d" strokeWidth={3} strokeLinejoin="round" paintOrder="stroke" fillRule="evenodd" />
     <rect x="12" y="12" width="976" height="476" rx="32" fill="none" stroke="#edf0ec" strokeWidth="5" />
     {props.registrationStickerAreas && <><Sticker x={58} y={65} width={98} height={30} color={ink} /><Sticker x={842} y={68} width={98} height={30} color={ink} /></>}
   </VariantPlate>;

@@ -12,12 +12,12 @@ const graniteDies: RegistrationFace = {
   id: "new-hampshire",
   glyphs: {
     ...BARLOW_CONDENSED_500.glyphs,
-    A: [360, "M44 0L136 -700H226L316 0H237L219 -100H139L121 0ZM153 -185H207L181 -407Z"],
-    N: [360, "M42 0V-700H115L238 -330V-700H318V0H243L122 -359V0Z"],
-    Y: [360, "M43 -700H119L180 -457L241 -700H319L221 -365V0H138V-365Z"],
+    A: [360, "M41 -24L132 -677Q136 -700 156 -700H205Q224 -700 228 -677L319 -24Q319 0 297 0H257Q235 0 231 -20L221 -84Q217 -106 194 -106H166Q143 -106 139 -84L129 -20Q125 0 103 0H63Q41 0 41 -24ZM148 -215Q145 -191 161 -191H199Q215 -191 212 -215L195 -325Q180 -366 165 -325Z"],
+    N: [360, "M40 -19V-681Q40 -700 62 -700H98Q115 -700 121 -684L218 -363Q239 -317 239 -369V-681Q239 -700 258 -700H300Q320 -700 320 -681V-19Q320 0 298 0H264Q244 0 239 -18L143 -337Q121 -387 121 -331V-19Q121 0 102 0H60Q40 0 40 -19Z"],
+    Y: [360, "M36 -675Q31 -700 57 -700H89Q111 -700 116 -676L164 -489Q180 -452 196 -489L245 -676Q250 -700 272 -700H303Q329 -700 324 -675L221 -328V-19Q221 0 201 0H159Q139 0 139 -19V-328Z"],
     T: [360, "M36 -700H324V-611H220V0H139V-611H36Z"],
     E: [360, "M41 0V-700H319V-614H120V-406H243V-321H120V-85H319V0Z"],
-    X: [360, "M38 -700H119L180 -469L241 -700H319L219 -350L323 0H240L180 -222L117 0H36L144 -350Z"],
+    X: [360, "M38 -700H119L180 -507L241 -700H319L219 -350L323 0H240L180 -185L117 0H36L144 -350Z"],
   },
 };
 
@@ -38,14 +38,14 @@ export default function NewHampshirePlate(props: PlateProps) {
       serial={{ y: 332, custom: text.length === 7 ? (
         <>
           <Registration {...run} x={220} width={339} text={text.slice(0, 3)} />
-          <Registration {...run} x={725} width={452} text={text.slice(3)} />
+          <Registration {...run} x={727} width={452} text={text.slice(3)} />
         </>
       ) : undefined }}
       footer={{ text: "New Hampshire", paths: [{ d: NH_NAME() }] }}
     >
       <defs><filter id={`${id}-cloud`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16" /></filter></defs>
       {/* Soft cumulus low on the left, behind the cliff, as in the reference. */}
-      <g aria-label="Clouds" fill="#e6ebef" opacity=".85" filter={`url(#${id}-cloud)`}>
+      <g aria-label="Clouds" fill="#e6ebef" opacity="0.65" filter={`url(#${id}-cloud)`}>
         <ellipse cx="290" cy="400" rx="150" ry="75" />
         <ellipse cx="190" cy="448" rx="115" ry="50" />
         <ellipse cx="410" cy="440" rx="80" ry="45" />

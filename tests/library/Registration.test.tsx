@@ -53,12 +53,15 @@ it("keeps the full stroke of a Mexican suffix when adding the embossed shadow", 
 it.each(PLATE_STATES)("draws %s registrations in its selected face", (state) => {
   // Face overrides used for this seven-character sample.
   const overrides: Record<string, string> = {
+    IN: "indiana-bridge", IA: "iowa-skyline-base", KY: "kentucky-bluegrass-base", MS: "mississippi-magnolia",
     AL: "alabama-beach", HI: "rainbow-dies", KS: "kansas-serial", MI: "michigan-dies",
     NC: "north-carolina-flight", ND: "north-dakota-serial", NH: "new-hampshire", NM: "new-mexico-turquoise",
     SD: "dakota-dies", WA: "evergreen-dies", WI: "wisconsin-dies", WV: "west-virginia-mountain",
     "CA-NS": "nova-scotia-passenger", "CA-PE": "prince-edward-island",
-    "MX-BCS": "mx-bcs-passenger", "MX-CAM": "campeche-passenger", "MX-NAY": "mx-nay-passenger",
-    "MX-ROO": "mx-roo-passenger", "MX-ZAC": "mx-zac-passenger",
+    "MX-BCS": "mx-bcs-passenger", "MX-CAM": "campeche-passenger", "MX-CMX": "mx-cmx-passenger",
+    "MX-GRO": "mx-gro-passenger", "MX-GUA": "mx-gua-passenger", "MX-MIC": "mx-mic-passenger",
+    "MX-MOR": "mx-mor-passenger", "MX-NAY": "mx-nay-passenger", "MX-ROO": "mx-roo-passenger",
+    "MX-SON": "mx-son-passenger", "MX-VER": "mx-ver-passenger", "MX-ZAC": "mx-zac-passenger",
   };
   const expected = overrides[state] ?? (state.includes("-") ? "rounded-dies"
     : FONT_PROBE_SELECTIONS[`${state.toLowerCase()}-registration`]?.candidate ?? "bebas-neue-400");

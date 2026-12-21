@@ -22,6 +22,18 @@ describe("refined plate lettering", () => {
     ["OR", "salmon", "00–0*0", "oregon-specialty"],
     ["OR", "cultural-trust", "00–0*0", "oregon-specialty"],
     ["HI", "volcanoes", "ny–9*3", "hawaii-volcanoes-dies"],
+    ["VA", "disabled-veteran", "pl*–123", "virginia-chesapeake-bay"],
+    ["CT", "preserve-the-sound", "630–m*j", "connecticut-sound"],
+    ["MA", "massachusetts-250", "5*0", "massachusetts-250"],
+    ["ME", "no-tree", "new–12*3", "maine-no-tree"],
+    ["ME", "pine-tree", "new–1*3", "maine-pine-tree"],
+    ["NC", "first-in-freedom", "abc–12*3", "north-carolina-specialty"],
+    ["NC", "national-and-state-motto", "obx–12*34", "north-carolina-specialty"],
+    ["IN", "in-god-we-trust", "2*–45", "indiana-trust"],
+    ["IA", "skyline", "hd*–583", "iowa-skyline"],
+    ["KY", "unbridled-spirit", "9*4–vhb", "kentucky-bluegrass"],
+    ["NV", "silver-state", "c*0–728", "nevada-silver-state"],
+    ["NV", "blue", "46*–alf", "nevada-blue"],
     ["IN", "blackout", "new–pl*", "indiana-blackout"],
     ["VA", "animal-friendly", "sam–p*e", "virginia-chesapeake-bay"],
     ["VA", "butterfly-heritage", "sam–p*e", "virginia-chesapeake-bay"],
@@ -79,6 +91,8 @@ describe("refined plate lettering", () => {
   });
 
   it.each([
+    ["CT", "preserve-the-sound", "630–mpj", "630", "MPJ"],
+    ["CT", "preserve-the-sound", "abc–1*", "ABC", "1*"],
     ["DE", "black-porcelain", "77-970", "77", "970"],
     ["DE", "black-porcelain", "123–45*", "123", "45*"],
     ["NJ", "blue", "126-vwz", "126", "VWZ"],
@@ -129,6 +143,37 @@ describe("refined plate lettering", () => {
       expect(withTab.includes("data-plate-registration-sticker-area")).toBe(variant !== "disabled-veteran");
     },
   );
+
+  it.each([
+    ["GA", "america-250", "abc–12*", "georgia-america-250"],
+    ["MA", "green", "123–a*c", "massachusetts-green"],
+  ] as const)("fits the wide registration area on %s %s", (state, variant, sample, face) => {
+    for (const plate of [sample, "0", "", "ABC–123456789"]) {
+      const html = renderToString(<LicensePlate state={state} variant={variant} plate={plate} />);
+      const runs = registrationRuns(html);
+      expect(runs.map(run => run.text).join("")).toBe(plate.replace("–", "").toUpperCase());
+      if (plate === sample) expect(html).toContain(`data-face="${face}"`);
+      for (const run of runs) {
+        expect(run.left).toBeGreaterThanOrEqual(30);
+        expect(run.right).toBeLessThanOrEqual(980);
+      }
+    }
+  });
+
+  it.each(["IN", "IA", "KY"] as const)("keeps the center gap on seven-character %s registrations", state => {
+    for (const plate of ["new–1*23", "wide", "custom–12345678"]) {
+      const runs = registrationRuns(renderToString(<LicensePlate state={state} plate={plate} />));
+      expect(runs.map(run => run.text).join("")).toBe(plate.replace("–", "").toUpperCase());
+      if (plate === "new–1*23") {
+        expect(runs.map(run => run.text)).toEqual(["NEW", "1*23"]);
+        expect(runs[0].right).toBeLessThan(runs[1].left);
+      }
+      for (const run of runs) {
+        expect(run.left).toBeGreaterThanOrEqual(40);
+        expect(run.right).toBeLessThanOrEqual(960);
+      }
+    }
+  });
 
   it("separates six-character Indiana Blackout plates into two groups", () => {
     const runs = (plate: string) => registrationRuns(renderToString(<LicensePlate state="IN" variant="blackout" plate={plate} />));
