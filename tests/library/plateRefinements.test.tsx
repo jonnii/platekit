@@ -10,6 +10,12 @@ describe("refined plate lettering", () => {
   it.each([
     ["NV", "lake-tahoe", "lt–0*3", "tahoe"],
     ["SD", "rushmore-blue", "1bc k40", "rushmore-blue"],
+    ["WA", "pets", "sm–pl*", "washington-pets"],
+    ["MN", "moose", "aaa–0*0", "minnesota-habitat"],
+    ["MS", "guitar", "hjc–1*7", "mississippi-blues"],
+    ["NJ", "liberty-state-park", "sa–m*", "liberty-park"],
+    ["NV", "conserve-wildlife", "0*00", "wildlife"],
+    ["AZ", "diamondbacks", "0*0–000", "arizona-specialty"],
     ["AZ", "education", "az–0*234", "arizona-specialty"],
     ["AZ", "pet-friendly", "az–0*23", "arizona-specialty"],
   ] as const)("preserves custom and masked registrations on %s %s", (state, variant, sample, face) => {
@@ -29,7 +35,10 @@ describe("refined plate lettering", () => {
     }
   });
 
-  it.each(["panther", "springs", "sea-turtles", "florida-state"] as const)(
+  it.each([
+    "panther", "springs", "sea-turtles", "florida-state",
+    "wildflower", "state-parks", "dont-tread-on-me", "tampa-bay-buccaneers",
+  ] as const)(
     "uses Florida dies and preserves punctuation on the %s specialty plate", variant => {
       const stamped = renderToString(<LicensePlate state="FL" variant={variant} plate="sm*–123" />);
       const custom = renderToString(<LicensePlate state="FL" variant={variant} plate="a/b–12" />);
@@ -39,6 +48,37 @@ describe("refined plate lettering", () => {
       expect(registrationRuns(custom).map(run => run.text).join("")).toBe("A/B12");
     },
   );
+
+  it("keeps Mississippi registrations on either side of the guitar", () => {
+    for (const plate of ["HJC187", "ab–****", "CUSTOM12345", "A"]) {
+      const runs = registrationRuns(renderToString(<LicensePlate state="MS" variant="guitar" plate={plate} />));
+      expect(runs[0]!.right).toBeLessThan(390);
+      if (plate.length > 1) {
+        expect(runs).toHaveLength(2);
+        expect(runs[1]!.left).toBeGreaterThan(610);
+      }
+    }
+  });
+
+  it("keeps curved lettering on each Mississippi plate linked to its own paths", () => {
+    const html = renderToString(<>
+      <LicensePlate state="MS" variant="guitar" plate="HJC187" />
+      <LicensePlate state="MS" variant="guitar" plate="ABC123" />
+    </>);
+    const ids = new Set<string>();
+    const plates = html.match(/<svg\b[\s\S]*?<\/svg>/g)!;
+    expect(plates).toHaveLength(2);
+    for (const svg of plates) {
+      const links = [...svg.matchAll(/<textPath\b[^>]*href="#([^"]+)"/g)];
+      expect(links.length).toBeGreaterThan(0);
+      const paths = new Set([...svg.matchAll(/<path\b[^>]*\bid="([^"]+)"/g)].map(match => match[1]));
+      for (const [, id] of links) {
+        expect(paths.has(id)).toBe(true);
+        expect(ids.has(id!)).toBe(false);
+        ids.add(id!);
+      }
+    }
+  });
 
   it("uses the Northwest Territories numeric dies only for six-digit registrations", () => {
     for (const plate of ["331-758", "001 234", "ab–**34", "12345", "1234567", ""]) {

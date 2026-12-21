@@ -230,7 +230,7 @@ const designReferences = {
   "MI-GREAT-LAKES": { serial: "SAMPLE", notes: "WLUC, Michigan legacy plate samples." },
   "MI-AMERICA-250": { serial: "AFAUX", notes: "Plate Shack, issued plate photograph." },
   "MN-LOON": { serial: "AA000", notes: "Minnesota agency sample (images.dnr.state.mn.us). Small source. Fine detail is approximate." },
-  "MN-MOOSE": { serial: "AA000", notes: "Minnesota agency sample (images.dnr.state.mn.us). Small source. Fine detail is approximate." },
+  "MN-MOOSE": { serial: "AAA000", notes: "Minnesota agency sample (images.dnr.state.mn.us). Small source. Fine detail is approximate." },
   "MN-DEER": { serial: "6AA000", notes: "Minnesota agency sample (images.dnr.state.mn.us). Small source. Fine detail is approximate." },
   "MN-POLLINATOR": { serial: "AAA000", notes: "Minnesota agency sample (images.dnr.state.mn.us). Small source. Fine detail is approximate." },
   "NV-LAKE-TAHOE": { serial: "00000", notes: "Nevada agency sample (dmv.nv.gov). The specimen-only SAMPLE mark is omitted. Small source. Fine detail is approximate." },

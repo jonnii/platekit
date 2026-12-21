@@ -13,7 +13,7 @@ Use the [workshop](http://localhost:3002/compare) to check each design again bef
 
 ## First follow-up
 
-The first redraw batch covered Lake Tahoe and the nine lowest-scoring designs in the high-priority group. **24 of the 34 high-priority designs remain**, beginning with Florida State Parks. The original review tables below preserve the starting observations.
+The first redraw batch covered Lake Tahoe and the nine lowest-scoring designs in the high-priority group. That left 24 of the 34 high-priority designs, beginning with Florida State Parks. The original review tables below preserve the starting observations.
 
 | Design | Match before → after | Shape before → after |
 | --- | ---: | ---: |
@@ -29,6 +29,27 @@ The first redraw batch covered Lake Tahoe and the nine lowest-scoring designs in
 | [South Dakota — Mount Rushmore · Blue](http://localhost:3002/compare?state=SD-RUSHMORE-BLUE) | 34.7% → 65.5% | 14.6% → 45.9% |
 
 Both captures of South Dakota’s blue Mount Rushmore design use the photographed registration `1BCK40`. Correcting the previous transcription `1BC840` raised the starting match from 34.5% to 34.7% before the redraw. The reference crops and scoring masks stayed fixed across the batch. Only 28.5% of Lake Tahoe’s artwork area was unmasked, so inspect its lettering and registration in the browser alongside the score.
+
+## Second follow-up
+
+The next ten high-priority redraws raised mean match from 35.9% to 67.1% and mean shape agreement from 20.4% to 61.1%. **14 of the 34 high-priority designs remain**, beginning with [Nebraska — Sower](http://localhost:3002/compare?state=NE-SOWER). Both captures used the same original crops, scoring coverage and registration at 340 and 460 px.
+
+| Design | Match before → after | Shape before → after |
+| --- | ---: | ---: |
+| [Florida — Explore Our State Parks](http://localhost:3002/compare?state=FL-STATE-PARKS) | 34.7% → 60.6% | 16.8% → 46.4% |
+| [Florida — Don’t Tread on Me](http://localhost:3002/compare?state=FL-DONT-TREAD-ON-ME) | 35.0% → 62.7% | 17.8% → 58.1% |
+| [Washington — Spay, Neuter and Adopt](http://localhost:3002/compare?state=WA-PETS) | 35.3% → 55.9% | 16.5% → 33.6% |
+| [Florida — State Wildflower](http://localhost:3002/compare?state=FL-WILDFLOWER) | 35.4% → 59.3% | 19.5% → 47.6% |
+| [Arizona — Arizona Diamondbacks](http://localhost:3002/compare?state=AZ-DIAMONDBACKS) | 35.6% → 71.5% | 23.9% → 74.5% |
+| [Mississippi — Blues guitar](http://localhost:3002/compare?state=MS-GUITAR) | 36.2% → 67.7% | 20.2% → 54.9% |
+| [Minnesota — Critical Habitat · Moose](http://localhost:3002/compare?state=MN-MOOSE) | 36.1% → 68.1% | 22.5% → 56.8% |
+| [Nevada — Conserve Wildlife](http://localhost:3002/compare?state=NV-CONSERVE-WILDLIFE) | 36.6% → 70.9% | 16.3% → 68.0% |
+| [New Jersey — Liberty State Park](http://localhost:3002/compare?state=NJ-LIBERTY-STATE-PARK) | 36.8% → 85.4% | 29.4% → 93.4% |
+| [Florida — Tampa Bay Buccaneers](http://localhost:3002/compare?state=FL-TAMPA-BAY-BUCCANEERS) | 37.6% → 68.7% | 21.5% → 77.7% |
+
+The Minnesota Moose reference reads `AAA000`. Correcting the transcription from `AA000` changed the original design’s match from 36.6% to 36.1% before the redraw. Mississippi’s county and expiration fields remain blank because they vary by vehicle.
+
+Nine designs passed every applicable artwork check. On Washington Pets, top-band similarity fell from 91.1% to 87.8%. The comparator shifted the render down four pixels, widening the white margin against the reference sky. We kept the new dog and tabby portraits and Mount Rainier scene after inspecting both sizes. All other checks on this design passed.
 
 ## Reading the tables
 
