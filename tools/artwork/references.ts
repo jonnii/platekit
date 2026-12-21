@@ -254,7 +254,7 @@ const designReferences = {
   "TN-BLUE-NO-URL": { serial: "", notes: "Tennessee Vehicle Services, County Clerk Guide. Blank example. Use the preview sample to inspect registration placement." },
   "TX-CLASSIC-BLACK": { serial: "", notes: "My Plates, Texas. Blank example. Use the preview sample to inspect registration placement." },
   "TX-CLASSIC-BLACK-SILVER": { serial: "", notes: "My Plates, Texas. Blank example. Use the preview sample to inspect registration placement." },
-  "TX-BLACK-WHITE-PREMIUM": { serial: "LIGHTSBR", notes: "cloudfront-us-east-1.images.arcpublishing.com, Black & White Premium Embossed." },
+  "TX-BLACK-WHITE-PREMIUM": { serial: "LGHTSBR", notes: "cloudfront-us-east-1.images.arcpublishing.com, Black & White Premium Embossed." },
   "UT-HISTORIC-BLACK-WHITE": { serial: "00000A", notes: "Utah agency sample (dmv.utah.gov). Small source. Fine detail is approximate." },
   "VA-SCENIC": { serial: "SAMPLE", notes: "Virginia agency sample (dmv.virginia.gov). Small source. Fine detail is approximate." },
   "VA-DONT-TREAD-ON-ME": { serial: "SAMPLE", notes: "Virginia agency sample (dmv.virginia.gov). Small source. Fine detail is approximate." },

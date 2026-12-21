@@ -1,10 +1,10 @@
 "use client";
 
 import { useId } from "react";
-import { FLORIDA_DIES } from "../internal/floridaDies.js";
+import { FLORIDA_SPECIALTY_DEEP_M_DIES } from "../internal/floridaSpecialtyDies.js";
 import type { PlateProps } from "../types.js";
 import { PLATE_SANS } from "../internal/BaselinePlate.js";
-import SeriesPlate, { Legend } from "../internal/SeriesPlate.js";
+import SeriesPlate from "../internal/SeriesPlate.js";
 
 function SpringBanks() {
   const water = useId();
@@ -12,8 +12,8 @@ function SpringBanks() {
   return <>
     <defs>
       <linearGradient id={water} x1=".25" x2=".51" y2="1">
-        <stop stopColor="#c5d5d6" /><stop offset=".34" stopColor="#b5ccd2" />
-        <stop offset=".73" stopColor="#88b3c1" /><stop offset="1" stopColor="#65a5ba" />
+        <stop stopColor="#c4d1d5" /><stop offset=".34" stopColor="#adbac6" />
+        <stop offset=".73" stopColor="#77a8bd" /><stop offset="1" stopColor="#61a0b6" />
       </linearGradient>
       <g id={grass}>
         <path fill="#3d7685" d="M0 0Q-7 -21 -18 -41Q-8 -36 1 -12Q-1 -43 -6 -64Q3 -59 7 -17
@@ -22,11 +22,11 @@ function SpringBanks() {
       </g>
     </defs>
     <rect width="1000" height="500" fill={`url(#${water})`} />
-    <path fill="#20385e" d="M0 19H274L268 24L248 29L235 34L229 42L215 45L203 51L185 51L178 57L171 64
+    <path fill="#23375e" d="M0 19H274L268 24L248 29L235 34L229 42L215 45L203 51L185 51L178 57L171 64
       L154 69L144 73L131 80L128 90L122 96L105 97L90 105L85 114L80 121L78 131L76 139L69 148L60 155L52 166L42 169L43 186
       L38 199L42 221L34 243L39 262L36 279L33 294L41 310L38 326L29 338L33 353L28 363L33 380
       L26 397L36 409L32 430L37 451L31 462L0 462Z" />
-    <path fill="#273855" d="M760 18H1000V386L978 379L968 364L968 343L961 328L966 317L960 300
+    <path fill="#253854" d="M760 18H1000V386L978 379L968 364L968 343L961 328L966 317L960 300
       L964 283L956 265L953 250L941 237L946 215L939 207L936 192L930 181L932 167L918 157L917 148
       L905 137L897 119L889 117L885 104L867 93L866 80L851 74L849 64L829 53L819 42L822 34L806 26Z" />
     <path fill="#556d83" opacity=".57" d="M33 144L45 125L63 111L51 140L52 155L37 186L40 224L28 260
@@ -36,11 +36,11 @@ function SpringBanks() {
     <path fill="#8ebcc3" opacity=".42" d="M44 353Q135 330 220 353Q313 349 415 366Q533 386 617 365
       Q704 359 831 345L933 333L958 362Q865 368 790 389Q706 398 625 395L489 405Q398 392 297 398
       Q193 384 47 413Z" />
-    <path fill="#6ba5ae" d="M13 468L34 452L59 451L84 444L106 452L131 452L150 463L173 463L192 452
+    <path fill="#5597ab" d="M13 468L34 452L59 451L84 444L106 452L131 452L150 463L173 463L192 452
       L213 452L236 440L254 455L280 448L311 461L341 451L371 463L397 449L425 459L451 445L470 455L493 447
       L512 460L540 449L562 460L593 447L617 454L648 446L677 452L697 439L732 445L765 431L784 431
       L808 426L842 430L866 419L883 424L916 409L932 411L961 391L981 384V485H10Z" />
-    <path fill="#397b8c" opacity=".76" d="M73 478L105 470L143 473L171 465L206 478L263 471L296 475L318 469
+    <path fill="#397d91" opacity=".76" d="M73 478L105 470L143 473L171 465L206 478L263 471L296 475L318 469
       L361 478L413 466L454 473L498 466L552 476L594 465L619 476L675 468L723 474L748 464L792 467
       L817 456L853 461L893 446L928 449L973 428L987 460L987 485H13Z" />
     <path fill="none" stroke="#b3d0cb" strokeWidth="2.6" opacity=".86" d="M32 435Q160 424 235 449M56 455Q160 445 216 459
@@ -95,15 +95,16 @@ function UnderwaterWildlife() {
 
 export default function FloridaSpringsPlate(props: PlateProps) {
   const scene = useId();
-  return <SeriesPlate {...props} jurisdiction="Florida" field="#adbec0"
-    serial={{ stampedFace: FLORIDA_DIES, ink: "#252c2b", start: 42, end: 937, top: 151, bottom: 375, weight: 24, square: true, gap: [379, 605], reserveGap: true }}
+  return <SeriesPlate {...props} jurisdiction="Florida" field="#a9bac1"
+    serial={{ stampedFace: FLORIDA_SPECIALTY_DEEP_M_DIES, ink: "#252c2b", start: 37, end: 938, top: 155, bottom: 377, weight: 22, square: true, gap: [381, 595], reserveGap: true }}
     wells={[[838,55,101,43]]}>
     <defs><clipPath id={scene}><rect x="11" y="19" width="971" height="465" rx="23" /></clipPath></defs>
     <g clipPath={`url(#${scene})`}>
       <SpringBanks />
-      <UnderwaterWildlife />
+      <g transform="translate(3 0)"><UnderwaterWildlife /></g>
     </g>
-    <Legend y={95} width={397} size={88} ink="#152b32">FLORIDA</Legend>
+    <text x="500" y="96" fill="#152b32" fontFamily="Arial, sans-serif" fontSize="88" fontWeight="700"
+      textAnchor="middle" textLength="391" lengthAdjust="spacingAndGlyphs">FLORIDA</text>
     <text x="490" y="458" fontFamily={PLATE_SANS} fontStyle="italic" fontWeight="600"
       fontSize="44" fill="#ebf3e9" stroke="#547f8a" strokeWidth="2.2" paintOrder="stroke"
       textAnchor="middle" textLength="501" lengthAdjust="spacingAndGlyphs">Protect Florida Springs</text>

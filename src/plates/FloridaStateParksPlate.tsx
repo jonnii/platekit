@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 import type { PlateProps } from "../types.js";
-import { FLORIDA_DIES } from "../internal/floridaDies.js";
+import { FLORIDA_SPECIALTY_DIES } from "../internal/floridaSpecialtyDies.js";
 import SeriesPlate, { Legend } from "../internal/SeriesPlate.js";
 
 const westBank = [
@@ -119,7 +119,7 @@ function Canoe() {
 export default function FloridaStateParksPlate(props: PlateProps) {
   const scene = useId();
   return <SeriesPlate {...props} jurisdiction="Florida" field="#bcc4ba"
-    serial={{ stampedFace: FLORIDA_DIES, ink: "#f8fbf1", start: 40, end: 948, top: 151, bottom: 386,
+    serial={{ stampedFace: FLORIDA_SPECIALTY_DIES, ink: "#f8fbf1", start: 40, end: 948, top: 151, bottom: 386,
       weight: 23, gap: [375, 610], reserveGap: true, square: true }}
     wells={[[845,56,114,44]]}>
     <defs><clipPath id={scene}><rect x="10" y="17" width="980" height="471" rx="21" /></clipPath></defs>
@@ -127,7 +127,7 @@ export default function FloridaStateParksPlate(props: PlateProps) {
       <RiverPark />
       <Canoe />
     </g>
-    <Legend y={88} width={376} size={66} ink="#e0e3d5">FLORIDA</Legend>
+    <Legend x={502} y={88} width={380} size={63} ink="#e0e3d5">FLORIDA</Legend>
     <Legend y={459} width={528} size={43} ink="#e4ede2">EXPLORE OUR STATE PARKS</Legend>
   </SeriesPlate>;
 }

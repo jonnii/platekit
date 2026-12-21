@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { FLORIDA_DIES } from "../internal/floridaDies.js";
+import { FLORIDA_SPECIALTY_DEEP_M_DIES } from "../internal/floridaSpecialtyDies.js";
 import type { PlateProps } from "../types.js";
 import { PLATE_SANS } from "../internal/BaselinePlate.js";
 import SeriesPlate from "../internal/SeriesPlate.js";
@@ -126,7 +126,7 @@ function Hatchlings() {
 export default function FloridaSeaTurtlesPlate(props: PlateProps) {
   const scene = useId();
   return <SeriesPlate {...props} jurisdiction="Florida" field="#b4c2bc"
-    serial={{ stampedFace: FLORIDA_DIES, ink: "#252723", start: 65, end: 944, top: 155, bottom: 375, weight: 24, reserveGap: true, gap: [390, 610], square: true }}
+    serial={{ stampedFace: FLORIDA_SPECIALTY_DEEP_M_DIES, ink: "#252723", start: 59, end: 938, top: 159, bottom: 379, weight: 23, reserveGap: true, gap: [391, 621], square: true }}
     wells={[[831,59,118,45]]}>
     <defs><clipPath id={scene}><rect x="16" y="15" width="968" height="470" rx="19" /></clipPath></defs>
     <g clipPath={`url(#${scene})`}>

@@ -4,8 +4,8 @@ import { useId } from "react";
 import type { PlateProps } from "../types.js";
 import { PLATE_SANS } from "../internal/BaselinePlate.js";
 import { TracedLettering } from "../internal/Lettering.js";
-import { FLORIDA_DIES } from "../internal/floridaDies.js";
-import SeriesPlate, { Legend } from "../internal/SeriesPlate.js";
+import { FLORIDA_SPECIALTY_DIES } from "../internal/floridaSpecialtyDies.js";
+import SeriesPlate from "../internal/SeriesPlate.js";
 
 // Coreopsis signature from the pinned reference crop, normalized to plate units.
 const coreopsisSignature = [{ d: `M 31.3 11.9 C 26.9 12.7, 24.5 14.6, 20 21.3 C 17.9 24.3, 16.9 25, 13.5 25.2 C 9.2 25.5, 8.4 27.2, 12.2 28
@@ -193,8 +193,8 @@ function Monarch() {
 export default function FloridaWildflowerPlate(props: PlateProps) {
   const print = useId();
   return <SeriesPlate {...props} jurisdiction="Florida" field="#c5d0c6"
-    serial={{ stampedFace: FLORIDA_DIES, ink: "#1b2420", start: 44, end: 950, top: 134, bottom: 376,
-      weight: 24, gap: [374, 610], reserveGap: true, square: true }}
+    serial={{ stampedFace: FLORIDA_SPECIALTY_DIES, ink: "#1b2420", start: 44, end: 950, top: 134, bottom: 376,
+      weight: 24, gap: [380, 606], reserveGap: true, square: true }}
     wells={[[834,54,118,42]]}>
     <defs><clipPath id={print}><rect x="10" y="14" width="980" height="473" rx="20" /></clipPath></defs>
     <g clipPath={`url(#${print})`}>

@@ -1,19 +1,245 @@
 "use client";
 
+import { useId } from "react";
 import type { PlateProps } from "../types.js";
-import SeriesPlate, { Legend } from "../internal/SeriesPlate.js";
+import Registration, { cleanRegistration } from "../internal/Registration.js";
+import { BARLOW_CONDENSED_500, type RegistrationFace } from "../internal/registrationGlyphs.js";
+import VariantPlate, { Sticker } from "../internal/VariantPlate.js";
+import { CaliforniaRaisedInk } from "../internal/CaliforniaStock.js";
+
+// Stamp contours from the issued reference, with the condensed family for the remaining alphabet.
+const GOLDEN_DIES: RegistrationFace = {
+  id: "california-golden-state",
+  glyphs: {
+    ...BARLOW_CONDENSED_500.glyphs,
+    "2": [407, `M 162 -692
+      C 160 -691, 150 -688, 141 -685
+      C 86 -671, 34 -602, 68 -589
+      C 72 -588, 82 -583, 89 -578
+      C 107 -567, 115 -567, 121 -579
+      C 160 -655, 278 -629, 278 -543
+      L 278 -519 247 -472
+      C 212 -419, 190 -388, 183 -381
+      C 181 -378, 179 -373, 179 -371
+      C 179 -368, 176 -363, 173 -360
+      C 164 -352, 156 -340, 156 -336
+      C 156 -333, 154 -330, 151 -329
+      C 147 -326, 132 -306, 132 -303
+      C 132 -302, 128 -295, 123 -289
+      C 118 -282, 113 -274, 111 -271
+      C 109 -268, 102 -257, 94 -246
+      C 70 -210, 51 -166, 46 -136
+      C 43 -111, 42 -13, 46 -7
+      C 49 -2, 353 -1, 358 -6
+      C 360 -8, 361 -19, 359 -33
+      C 356 -70, 362 -68, 244 -68
+      C 130 -68, 124 -69, 119 -93
+      C 114 -114, 126 -165, 138 -179
+      C 140 -182, 142 -187, 142 -190
+      C 142 -193, 144 -196, 145 -197
+      C 148 -198, 175 -237, 184 -251
+      C 187 -256, 200 -276, 223 -309
+      C 231 -320, 238 -331, 240 -334
+      C 247 -346, 257 -359, 258 -361
+      C 259 -362, 263 -367, 267 -373
+      C 271 -378, 279 -390, 286 -400
+      C 293 -409, 298 -418, 298 -419
+      C 298 -420, 308 -434, 320 -449
+      C 331 -464, 341 -478, 341 -480
+      C 341 -483, 343 -487, 346 -490
+      C 359 -505, 359 -584, 346 -600
+      C 343 -602, 341 -606, 341 -608
+      C 341 -610, 334 -621, 324 -634
+      C 302 -663, 280 -677, 235 -692
+      C 221 -696, 170 -697, 162 -692`],
+    "G": [407, `M 144 -688
+      C 133 -684, 119 -677, 112 -672
+      C 105 -667, 99 -662, 97 -662
+      C 91 -662, 67 -633, 56 -613
+      L 45 -591 45 -351
+      L 45 -111 52 -96
+      C 57 -88, 62 -78, 64 -74
+      C 72 -60, 91 -41, 106 -32
+      C 114 -27, 123 -22, 126 -20
+      C 182 15, 297 -13, 322 -68
+      C 326 -77, 332 -88, 337 -93
+      C 349 -108, 354 -320, 343 -331
+      C 336 -337, 218 -336, 214 -330
+      C 199 -306, 216 -275, 243 -275
+      C 284 -275, 290 -258, 282 -156
+      C 274 -63, 176 -33, 122 -107
+      L 109 -123 109 -354
+      L 110 -584 122 -598
+      C 159 -639, 221 -646, 254 -614
+      C 257 -611, 260 -609, 262 -609
+      C 263 -609, 266 -606, 267 -602
+      C 268 -598, 271 -593, 273 -591
+      C 276 -589, 278 -583, 279 -576
+      C 286 -540, 287 -538, 295 -534
+      C 300 -532, 309 -531, 321 -533
+      L 339 -535 340 -561
+      C 341 -584, 340 -591, 333 -606
+      C 316 -642, 309 -651, 283 -668
+      C 273 -674, 264 -680, 263 -682
+      C 262 -684, 258 -685, 254 -685
+      C 250 -685, 245 -687, 242 -689
+      C 235 -697, 167 -696, 144 -688`],
+    "A": [407, `M 190 -695
+      C 141 -694, 137 -693, 137 -687
+      C 136 -681, 128 -632, 118 -575
+      C 115 -558, 113 -535, 113 -524
+      C 113 -513, 111 -500, 109 -494
+      C 105 -484, 97 -426, 81 -301
+      C 79 -279, 75 -253, 73 -244
+      C 71 -235, 70 -221, 70 -213
+      C 70 -205, 67 -190, 65 -180
+      C 62 -169, 59 -146, 57 -127
+      C 55 -109, 52 -88, 50 -81
+      C 48 -74, 46 -54, 46 -37
+      C 46 -2, 45 -4, 80 -4
+      C 107 -5, 107 -5, 111 -33
+      C 115 -53, 118 -71, 126 -116
+      C 128 -126, 131 -141, 132 -150
+      C 135 -176, 140 -179, 201 -179
+      C 256 -179, 263 -177, 267 -156
+      C 268 -151, 270 -141, 272 -132
+      C 274 -124, 276 -105, 278 -89
+      C 280 -74, 283 -57, 285 -52
+      C 286 -47, 288 -37, 288 -30
+      C 288 -12, 294 -8, 322 -6
+      C 354 -3, 356 -5, 353 -34
+      C 352 -47, 349 -59, 347 -62
+      C 345 -64, 343 -81, 342 -98
+      C 341 -116, 339 -133, 337 -135
+      C 335 -137, 333 -153, 332 -171
+      C 331 -189, 329 -213, 326 -225
+      C 319 -261, 308 -335, 308 -350
+      C 308 -358, 306 -368, 305 -371
+      C 303 -375, 300 -390, 298 -406
+      C 295 -438, 291 -463, 281 -518
+      C 278 -539, 275 -561, 275 -569
+      C 275 -577, 273 -594, 270 -607
+      C 268 -620, 264 -641, 263 -654
+      C 261 -678, 253 -699, 247 -698
+      C 245 -698, 220 -696, 190 -695
+      M 193 -501
+      C 187 -496, 178 -474, 175 -457
+      C 174 -447, 171 -433, 169 -425
+      C 167 -418, 166 -405, 166 -396
+      C 166 -387, 163 -373, 161 -366
+      C 158 -359, 156 -344, 156 -334
+      C 156 -323, 154 -307, 152 -298
+      C 142 -252, 185 -225, 232 -248
+      C 249 -257, 252 -304, 238 -351
+      C 237 -357, 235 -369, 235 -377
+      C 235 -385, 234 -394, 232 -398
+      C 230 -401, 227 -416, 225 -430
+      C 224 -444, 220 -461, 217 -467
+      C 215 -473, 212 -482, 211 -487
+      C 209 -496, 198 -504, 193 -501`],
+    "T": [407, `M 179 -696
+      C 24 -695, 37 -698, 36 -665
+      C 36 -633, 39 -631, 93 -633
+      C 148 -634, 147 -634, 154 -627
+      C 158 -623, 159 -590, 159 -316
+      L 159 -10 166 -5
+      C 176 1, 224 -3, 229 -10
+      C 230 -13, 232 -146, 232 -321
+      C 232 -534, 233 -628, 235 -631
+      C 237 -633, 258 -634, 291 -634
+      L 343 -634 346 -646
+      C 348 -654, 348 -666, 346 -678
+      L 343 -697 329 -697
+      C 322 -697, 254 -697, 179 -696`],
+    "1": [407, `M 177 -696
+      C 148 -694, 147 -694, 112 -648
+      C 94 -624, 75 -602, 71 -598
+      C 62 -592, 61 -583, 66 -573
+      C 69 -567, 74 -566, 102 -566
+      L 134 -566 140 -555
+      C 149 -539, 150 -98, 141 -85
+      C 130 -67, 88 -61, 59 -73
+      C 46 -78, 30 -69, 30 -57
+      C 30 -52, 29 -40, 28 -31
+      C 24 -2, 21 -3, 135 -5
+      C 189 -6, 253 -6, 277 -4
+      C 335 -1, 333 0, 335 -32
+      C 338 -71, 335 -74, 308 -71
+      C 257 -64, 233 -67, 222 -79
+      L 212 -91 214 -169
+      C 215 -229, 220 -634, 219 -680
+      C 219 -695, 210 -699, 177 -696`],
+    "3": [407, `M 144 -692
+      C 94 -675, 41 -626, 48 -601
+      C 49 -595, 90 -566, 98 -566
+      C 101 -566, 116 -581, 116 -584
+      C 117 -595, 152 -623, 166 -623
+      C 169 -623, 173 -624, 174 -626
+      C 181 -637, 236 -620, 253 -601
+      C 274 -577, 281 -466, 263 -437
+      C 246 -410, 222 -392, 204 -393
+      C 200 -393, 192 -391, 185 -388
+      L 174 -382 173 -353
+      C 172 -318, 175 -311, 195 -312
+      C 264 -312, 297 -239, 275 -134
+      C 265 -88, 199 -52, 160 -73
+      C 153 -76, 146 -79, 144 -79
+      C 140 -79, 115 -103, 103 -119
+      C 96 -127, 96 -127, 86 -122
+      C 80 -119, 74 -116, 71 -116
+      C 69 -116, 65 -113, 63 -109
+      C 60 -104, 57 -103, 53 -104
+      C 31 -109, 43 -80, 74 -50
+      C 95 -31, 109 -24, 153 -10
+      C 211 8, 304 -33, 331 -88
+      C 335 -97, 341 -109, 343 -114
+      C 347 -122, 348 -137, 347 -197
+      C 346 -279, 347 -273, 315 -322
+      C 298 -347, 297 -358, 312 -375
+      C 318 -382, 328 -397, 335 -410
+      L 347 -432 349 -492
+      C 354 -599, 333 -644, 262 -680
+      C 234 -695, 172 -701, 144 -692`],
+  },
+};
 
 export default function CaliforniaGoldenStatePlate(props: PlateProps) {
-  return <SeriesPlate {...props} jurisdiction="California" field="#cec3ab"
-    serial={{ ink: "#162253", start: 80, end: 925, top: 200, bottom: 403, weight: 24 }} wells={[[47,55,125,52],[830,55,125,52]]}>
-    <rect x="24" y="24" width="952" height="452" rx="25" fill="none" stroke="#806442" strokeOpacity="0.45" strokeWidth="5" />
-    <rect x="0" y="111" width="1000" height="7" fill="#b87932" rx="0" />
-    <rect x="0" y="132" width="1000" height="9" fill="#bc7827" rx="0" />
-    <rect x="0" y="153" width="1000" height="17" fill="#c78021" rx="0" />
-    <rect x="211" y="18" width="578" height="115" fill="#cec3ab" rx="0" />
-    <circle cx="522" cy="68" r="60" fill="#e39c35" />
-    <path d="M210 115H485M556 115H790M210 136H791" fill="none" stroke="#b66823" strokeWidth="5" />
-    <Legend y={132} width={531} size={105} ink="#a52b1c" font="condensed">CALIFORNIA</Legend>
-    <Legend y={463} width={373} size={34} ink="#936018" font="sans">The Golden State</Legend>
-  </SeriesPlate>;
+  const dusk = useId();
+  const stock = useId();
+  const emboss = useId();
+  const disc = useId();
+  const horizon = useId();
+  return <VariantPlate {...props} jurisdiction="California" background={`url(#${stock})`}>
+    <defs>
+      <linearGradient id={stock} x1=".03" y1="0" x2=".42" y2="1">
+        <stop stopColor="#bdb8a1" /><stop offset=".15" stopColor="#d2c3a7" />
+        <stop offset=".49" stopColor="#c7c0ab" /><stop offset=".85" stopColor="#c6c3ad" />
+        <stop offset="1" stopColor="#c0bda6" />
+      </linearGradient>
+      <linearGradient id={dusk} gradientUnits="userSpaceOnUse" x1="0" y1="106" x2="0" y2="174">
+        <stop stopColor="#bd9a6d" /><stop offset=".1" stopColor="#a7783b" />
+        <stop offset=".62" stopColor="#b17b32" /><stop offset=".87" stopColor="#ba8336" />
+        <stop offset="1" stopColor="#c59953" />
+      </linearGradient>
+      <clipPath id={disc}><ellipse cx="523" cy="94" rx="63" ry="66" /></clipPath>
+      <mask id={horizon}><rect width="1000" height="500" fill="#fff" /><ellipse cx="523" cy="94" rx="63" ry="66" /></mask>
+      <CaliforniaRaisedInk id={emboss} highlight="#fff8e8" shadow="#514e43" glow={.9} />
+    </defs>
+    <rect x="26" y="26" width="948" height="448" rx="25" fill="none" stroke="#896f47" strokeOpacity=".45" strokeWidth="5" />
+    <path d="M0 111H1000V118H0ZM0 131H1000V140.5H0ZM0 153H1000V170H0Z"
+      fill={`url(#${dusk})`} mask={`url(#${horizon})`} />
+    <path d="M34 55Q36 35 60 35H940Q957 35 966 52M33 448Q36 472 62 472H936Q961 472 968 449" stroke="#fffde6" strokeWidth="4" strokeOpacity="0.52" fill="none" />
+    <path d="M454 26H593V111H454ZM454 120H593V130H454ZM454 140H593V150H454Z"
+      clipPath={`url(#${disc})`} fill="#b7843d" />
+    <text x="499" y="133" textLength="528" lengthAdjust="spacingAndGlyphs" textAnchor="middle"
+      fill="#a72b20" fontFamily="'Futura', 'Trebuchet MS', Arial, sans-serif" fontSize="102" fontWeight="720">CALIFORNIA</text>
+    <text x="498" y="470" textLength="331" lengthAdjust="spacingAndGlyphs" textAnchor="middle"
+      fill="#a57732" fontFamily="'Futura', 'Trebuchet MS', Arial, sans-serif" fontSize="43" fontWeight="600">The Golden State</text>
+    {props.registrationStickerAreas && <>
+      <Sticker x={52} y={77} width={162} height={88} color="#9a6a37" />
+      <Sticker x={786} y={78} width={155} height={88} color="#9a6a37" />
+    </>}
+    <Registration text={cleanRegistration(props.plate)} face={GOLDEN_DIES} x={504.5} y={407} width={861}
+      fontSize={302} textAnchor="middle" fixedPitch fill="#141e57" fillRule="evenodd" filter={`url(#${emboss})`} />
+  </VariantPlate>;
 }

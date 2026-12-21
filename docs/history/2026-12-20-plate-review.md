@@ -254,6 +254,57 @@ The Michigan specialty designs now share the frame and lettering used for the sp
 
 </details>
 
+## Second pass toward 70%
+
+On 21 December, 19 more designs cleared 70%, bringing the total from 90 to 109 of 297 ranked designs. Of the 188 remaining, California Golden State is closest at 68.5%. Eight designs still lack enough detail for a score.
+
+All 33 revised designs improved against `b8b9e44` and passed every applicable regression check. Mean artwork match rose from 54.3% to 72.2%, shape agreement from 45.5% to 65.3% and feature pixel agreement from 72.0% to 81.0%. The comparison uses the same reference pixels, coverage and scoring settings for both versions. Both were reviewed in the workshop at 340 and 460 px.
+
+- The Texas Black & White Premium photo reads `LGHTSBR`. Correcting `LIGHTSBR` raised its starting score from 42.9% to 44.9% before the artwork changes. The table uses the corrected registration on both sides.
+- Both Tennessee variants and both Texas Classic variants use blank specimens. Their scores omit registration. All four cleared 70%. The other 29 have complete scores.
+- The browser comparisons include lettering and registration changes outside the artwork mask. California Script and Sesquicentennial gained primarily through the registration. The historical Colorado plates and the Michigan Wonderland pair also gained through new lettering and artwork.
+
+<details>
+<summary>33 designs by revised match</summary>
+
+| Design | Match before → after | Shape before → after | Registration before → after |
+| --- | ---: | ---: | ---: |
+| [California — Script without URL](http://localhost:3002/compare?state=CA-SCRIPT) | 44.5% → 49.1% | 20.1% → 20.1% | 43.7% → 74.2% |
+| [California — Block lettering](http://localhost:3002/compare?state=CA-BLOCK) | 41.7% → 54.3% | 9.2% → 9.7% | 27.0% → 69.3% |
+| [California — Blue and gold](http://localhost:3002/compare?state=CA-BLUE) | 43.1% → 54.7% | 13.1% → 18.7% | 42.7% → 66.3% |
+| [California — Sesquicentennial · 150 Years](http://localhost:3002/compare?state=CA-SESQUICENTENNIAL) | 49.1% → 57.2% | 31.4% → 31.4% | 24.1% → 78.2% |
+| [Florida — Protect the Panther](http://localhost:3002/compare?state=FL-PANTHER) | 58.3% → 59.1% | 42.1% → 42.1% | 50.0% → 53.3% |
+| [Florida — State Wildflower](http://localhost:3002/compare?state=FL-WILDFLOWER) | 59.3% → 60.2% | 47.6% → 47.6% | 46.1% → 52.6% |
+| [Florida — Protect Wild Dolphins](http://localhost:3002/compare?state=FL-WILD-DOLPHINS) | 60.1% → 60.6% | 62.1% → 62.1% | 45.2% → 46.8% |
+| [Florida — Helping Sea Turtles Survive](http://localhost:3002/compare?state=FL-SEA-TURTLES) | 60.1% → 60.9% | 47.3% → 47.3% | 38.5% → 43.9% |
+| [Florida — Explore Our State Parks](http://localhost:3002/compare?state=FL-STATE-PARKS) | 60.6% → 61.2% | 46.4% → 46.4% | 50.8% → 53.4% |
+| [Florida — Florida State University](http://localhost:3002/compare?state=FL-FLORIDA-STATE) | 58.9% → 62.1% | 50.2% → 50.2% | 31.6% → 48.4% |
+| [Florida — Protect Florida Springs](http://localhost:3002/compare?state=FL-SPRINGS) | 57.9% → 62.5% | 54.3% → 58.2% | 34.2% → 42.4% |
+| [Florida — Don’t Tread on Me](http://localhost:3002/compare?state=FL-DONT-TREAD-ON-ME) | 62.7% → 64.2% | 58.1% → 58.1% | 39.0% → 46.5% |
+| [Colorado — Collector Series · Collector Vehicle](http://localhost:3002/compare?state=CO-COLLECTOR-SERIES) | 51.7% → 66.0% | 44.6% → 55.6% | 41.0% → 72.6% |
+| [California — The Golden State · Sunset](http://localhost:3002/compare?state=CA-GOLDEN-STATE) | 60.9% → 68.5% | 50.1% → 56.2% | 59.3% → 72.3% |
+| [Florida — Tampa Bay Buccaneers](http://localhost:3002/compare?state=FL-TAMPA-BAY-BUCCANEERS) | 68.7% → 70.1% | 77.7% → 77.7% | 50.3% → 57.0% |
+| [Colorado — Red historical](http://localhost:3002/compare?state=CO-RED) | 51.6% → 71.6% | 51.0% → 68.1% | 38.8% → 76.9% |
+| [New Mexico](http://localhost:3002/compare?state=NM) | 62.8% → 71.9% | 72.9% → 72.9% | 20.4% → 45.0% |
+| [New Mexico — Red and Yellow](http://localhost:3002/compare?state=NM-YELLOW) | 53.9% → 73.3% | 58.1% → 75.1% | 31.9% → 61.4% |
+| [Colorado — Blue historical](http://localhost:3002/compare?state=CO-BLUE) | 49.4% → 74.2% | 47.0% → 75.6% | 28.5% → 90.3% |
+| [New Mexico — Chile](http://localhost:3002/compare?state=NM-CHILE) | 58.5% → 75.0% | 66.9% → 80.2% | 27.6% → 35.5% |
+| [Utah — Historic Black & White](http://localhost:3002/compare?state=UT-HISTORIC-BLACK-WHITE) | 43.0% → 75.6% | 20.2% → 72.5% | 23.5% → 54.2% |
+| [Colorado — Black historical](http://localhost:3002/compare?state=CO-BLACK) | 50.0% → 76.8% | 48.7% → 68.3% | 32.6% → 96.0% |
+| [Michigan — Water-Winter Wonderland](http://localhost:3002/compare?state=MI-WATER-WINTER-WONDERLAND) | 51.8% → 78.2% | 48.0% → 72.4% | 28.8% → 69.8% |
+| [Colorado — 150th Anniversary · 13+](http://localhost:3002/compare?state=CO-150TH-13-PLUS) | 60.4% → 80.0% | 61.7% → 83.8% | 27.8% → 61.4% |
+| [California — 1960s Legacy](http://localhost:3002/compare?state=CA-LEGACY-1960S) | 47.5% → 80.3% | 41.0% → 71.7% | 26.0% → 83.1% |
+| [Minnesota — Blackout](http://localhost:3002/compare?state=MN-BLACKOUT) | 49.8% → 81.9% | 40.5% → 96.2% | 28.8% → 65.0% |
+| [Colorado — Green historical](http://localhost:3002/compare?state=CO-GREEN) | 59.6% → 84.9% | 63.3% → 82.8% | 34.7% → 90.2% |
+| [Texas — Classic Black](http://localhost:3002/compare?state=TX-CLASSIC-BLACK) | 44.6% → 90.0% | 30.1% → 95.1% | Blank reference |
+| [Texas — Classic Black Silver](http://localhost:3002/compare?state=TX-CLASSIC-BLACK-SILVER) | 44.5% → 90.0% | 28.9% → 96.1% | Blank reference |
+| [Texas — Black & White Premium Embossed](http://localhost:3002/compare?state=TX-BLACK-WHITE-PREMIUM) | 44.9% → 90.6% | 23.7% → 93.0% | 36.6% → 95.3% |
+| [Michigan — Water Wonderland](http://localhost:3002/compare?state=MI-WATER-WONDERLAND) | 59.0% → 91.4% | 56.4% → 88.3% | 31.5% → 92.9% |
+| [Tennessee — In God We Trust](http://localhost:3002/compare?state=TN-IN-GOD-WE-TRUST) | 60.9% → 92.5% | 44.2% → 90.2% | Blank reference |
+| [Tennessee — Blue without travel URL](http://localhost:3002/compare?state=TN-BLUE-NO-URL) | 61.1% → 93.0% | 44.2% → 90.2% | Blank reference |
+
+</details>
+
 ## Reading the tables
 
 Match combines shape, pixels, lettering and registration. A dagger (†) means the registration term was unavailable. Eight designs with insufficient detail show a dash. Each group is sorted by ascending artwork match. Select **Match reference registration** in the workshop to reproduce the comparison.

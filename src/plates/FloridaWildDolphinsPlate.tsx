@@ -113,10 +113,10 @@ export default function FloridaWildDolphinsPlate(props: PlateProps) {
     </defs>
     <Sunset id={id} />
     <Dolphins id={id} />
-    <Legend y={79} width={439} size={74} ink={ink}>FLORIDA</Legend>
+    <Legend x={502} y={78} width={434} size={76} ink={ink}>FLORIDA</Legend>
     <Legend y={455} width={526} size={57} ink={ink} font="serif" outline="#e6d064">Protect Wild Dolphins</Legend>
     <rect x="10" y="1" width="988" height="490" rx="26" fill="none" stroke={`url(#${id}-rim)`} strokeWidth="18" />
     {props.registrationStickerAreas && <Sticker x={835} y={39} width={119} height={60} color={ink} />}
-    <Serial plate={props.plate} ink={ink} start={400} end={956} top={151} bottom={378} weight={27} square />
+    <Serial plate={props.plate} ink={ink} start={400} end={954} top={156} bottom={379} weight={21} square />
   </VariantPlate>;
 }

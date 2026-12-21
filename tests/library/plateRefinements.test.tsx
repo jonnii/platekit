@@ -31,6 +31,17 @@ describe("refined plate lettering", () => {
     ["LA", "bicentennial", "wqg–0*9", "louisiana-bicentennial"],
     ["WY", "green-river-lakes", "2–4*3c", "wyoming-lakes"],
     ["SD", "rushmore-gold", "1dj–0*6", "rushmore-gold"],
+    ["MI", "water-wonderland", "sa–m*le", "michigan-wonderland"],
+    ["MI", "water-winter-wonderland", "sa–m*le", "michigan-wonderland"],
+    ["UT", "historic-black-white", "000–0*a", "utah-historic"],
+    ["TX", "black-white-premium", "lgh–ts*r", "texas-premium"],
+    ["NM", "yellow", "00*–aaa", "new-mexico-yellow"],
+    ["NM", "chile", "aaa–a*0", "new-mexico-chile"],
+    ["CO", "green", "xxx–x0*", "colorado-historical-green"],
+    ["CO", "black", "xxx–x0*", "colorado-historical"],
+    ["CO", "blue", "xxx–x0*", "colorado-historical"],
+    ["CO", "red", "xxx–x0*", "colorado-historical"],
+    ["CA", "legacy-1960s", "sam–12*", "california-legacy"],
     ["MI", "lions", "sa–m*l", "michigan-sports"],
     ["MI", "tigers", "sa–m*l", "michigan-sports"],
     ["WA", "western-washington", "sm–p*", "western-washington"],
@@ -71,6 +82,8 @@ describe("refined plate lettering", () => {
     ["DE", "black-porcelain", "77-970", "77", "970"],
     ["DE", "black-porcelain", "123–45*", "123", "45*"],
     ["NJ", "blue", "126-vwz", "126", "VWZ"],
+    ["MN", "blackout", "aaa–00*", "AAA", "00*"],
+    ["NM", "yellow", "00*–aaa", "00*", "AAA"],
     ["TX", "panoramic", "b01–b*b", "B01", "B*B"],
     ["VA", "dont-tread-on-me", "sam-ple", "SAM", "PLE"],
     ["WY", "tetons", "22–43*6", "22", "43*6"],
@@ -91,6 +104,16 @@ describe("refined plate lettering", () => {
       const runs = registrationRuns(html);
       expect(runs.map(run => run.text).join("")).toBe(plate);
       for (const run of runs) expect(run.left).toBeGreaterThan(420);
+    }
+  });
+
+  it("keeps short turquoise registrations clear of the Zia sun", () => {
+    for (const plate of ["A", "AB", "ABC", "ABCD"]) {
+      const html = renderToString(<LicensePlate state="NM" plate={plate} />);
+      const runs = registrationRuns(html);
+      expect(runs.map(run => run.text).join("")).toBe(plate);
+      expect(runs[0]!.right).toBeLessThan(390);
+      if (plate.length > 1) expect(runs[1]!.left).toBeGreaterThan(610);
     }
   });
 

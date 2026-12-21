@@ -54,7 +54,7 @@ it.each(PLATE_STATES)("draws %s registrations in its selected face", (state) => 
   // Face overrides used for this seven-character sample.
   const overrides: Record<string, string> = {
     AL: "alabama-beach", HI: "rainbow-dies", KS: "kansas-serial", MI: "michigan-dies",
-    NC: "north-carolina-flight", ND: "north-dakota-serial", NH: "new-hampshire",
+    NC: "north-carolina-flight", ND: "north-dakota-serial", NH: "new-hampshire", NM: "new-mexico-turquoise",
     SD: "dakota-dies", WA: "evergreen-dies", WI: "wisconsin-dies", WV: "west-virginia-mountain",
     "CA-NS": "nova-scotia-passenger", "CA-PE": "prince-edward-island",
     "MX-BCS": "mx-bcs-passenger", "MX-CAM": "campeche-passenger", "MX-NAY": "mx-nay-passenger",

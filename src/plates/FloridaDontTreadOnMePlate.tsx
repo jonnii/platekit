@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { FLORIDA_DIES } from "../internal/floridaDies.js";
+import { FLORIDA_SPECIALTY_DIES } from "../internal/floridaSpecialtyDies.js";
 import SeriesPlate, { Legend } from "../internal/SeriesPlate.js";
 import type { PlateProps } from "../types.js";
 
@@ -15,7 +15,7 @@ export default function FloridaDontTreadOnMePlate(props: PlateProps) {
 
   return (
     <SeriesPlate {...props} jurisdiction="Florida" field="#d5d6d3" rim="transparent"
-      serial={{ stampedFace: FLORIDA_DIES, ink: "#fffcf5", start: 387, end: 935, top: 156, bottom: 381, weight: 20, square: true }}
+      serial={{ stampedFace: FLORIDA_SPECIALTY_DIES, ink: "#fffcf5", start: 388, end: 926, top: 158, bottom: 378, weight: 23, square: true }}
       wells={[[837,37,118,66]]}>
       <defs>
         <linearGradient id={enamel} x1=".2" y1="0" x2=".63" y2="1">
@@ -59,7 +59,7 @@ export default function FloridaDontTreadOnMePlate(props: PlateProps) {
       <g transform="rotate(4 196 348)">
         <Legend x={196} y={366} width={239} size={31} font="serif" weight={830} ink="#191c15">DON’T TREAD ON ME</Legend>
       </g>
-      <Legend x={498} y={121} width={382} size={85} weight={780} ink="#ddc136">FLORIDA</Legend>
+      <Legend x={496} y={121} width={377} size={85} weight={780} ink="#ddc136">FLORIDA</Legend>
       <Legend x={499} y={459} width={440} size={56} weight={800} ink="#ddc136" font="condensed">DON’T TREAD ON ME</Legend>
     </SeriesPlate>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { FLORIDA_DIES } from "../internal/floridaDies.js";
+import { FLORIDA_SPECIALTY_DIES } from "../internal/floridaSpecialtyDies.js";
 import SeriesPlate, { Legend } from "../internal/SeriesPlate.js";
 import type { PlateProps } from "../types.js";
 
@@ -14,7 +14,7 @@ export default function FloridaTampaBayBuccaneersPlate(props: PlateProps) {
 
   return (
     <SeriesPlate {...props} jurisdiction="Florida" field="#222827"
-      serial={{ stampedFace: FLORIDA_DIES, ink: "#fcfdf8", start: 381, end: 952, top: 139, bottom: 388, weight: 25, square: true }}
+      serial={{ stampedFace: FLORIDA_SPECIALTY_DIES, ink: "#fcfdf8", start: 382, end: 951.5, top: 138.5, bottom: 387.5, weight: 25, square: true }}
       wells={[[837,37,118,66]]}>
       <defs>
         <linearGradient id={cloth} x1=".14" y1=".12" x2=".94" y2="1">
@@ -54,7 +54,7 @@ export default function FloridaTampaBayBuccaneersPlate(props: PlateProps) {
         <path d="M166 279Q186 276 207 289M164 289Q175 281 186 282M174 279L180 289M180 279L186 288M186 280L192 289"
           fill="none" stroke="#f3b763" strokeWidth="2.6" />
       </g>
-      <Legend x={500} y={101} width={400} size={90} weight={760} ink="#edf1ed">FLORIDA</Legend>
+      <Legend x={498.5} y={101.5} width={404.5} size={93.5} weight={760} ink="#edf1ed">FLORIDA</Legend>
     </SeriesPlate>
   );
 }

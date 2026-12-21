@@ -158,7 +158,7 @@ function Panthers() {
 export default function FloridaPantherPlate(props: PlateProps) {
   const scene = useId();
   return <SeriesPlate {...props} jurisdiction="Florida" field="#b4beb5" rim="transparent"
-    serial={{ stampedFace: FLORIDA_DIES, ink: "#f9fcf1", start: 386, end: 960, top: 142, bottom: 373, weight: 24, square: true }}
+    serial={{ stampedFace: FLORIDA_DIES, ink: "#f9fcf1", start: 387, end: 955, top: 148, bottom: 375, weight: 23, square: true }}
     wells={[[846,56,118,42]]}>
     <defs><clipPath id={scene}><rect x="10" y="19" width="980" height="464" rx="21" /></clipPath></defs>
     <g clipPath={`url(#${scene})`}>
@@ -166,7 +166,8 @@ export default function FloridaPantherPlate(props: PlateProps) {
       <Panthers />
     </g>
     <rect x="10" y="19" width="980" height="464" rx="21" fill="none" stroke="#7c8976" strokeWidth="4" />
-    <Legend y={106} width={400} size={86} ink="#e2e7dc">FLORIDA</Legend>
+    <text x="500" y="107" fill="#e2e7dc" fontFamily="Arial, sans-serif" fontSize="86" fontWeight="700"
+      textAnchor="middle" textLength="394" lengthAdjust="spacingAndGlyphs">FLORIDA</text>
     <Legend y={458} width={515} size={46} ink="#dedfce">PROTECT THE PANTHER</Legend>
   </SeriesPlate>;
 }

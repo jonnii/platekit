@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { FLORIDA_DIES } from "../internal/floridaDies.js";
+import { FLORIDA_SPECIALTY_DEEP_M_DIES } from "../internal/floridaSpecialtyDies.js";
 import type { PlateProps } from "../types.js";
 import SeriesPlate, { Legend } from "../internal/SeriesPlate.js";
 import { PLATE_SANS } from "../internal/BaselinePlate.js";
@@ -30,7 +30,7 @@ function UniversityEmblem({ id }: { id: string }) {
 export default function FloridaStatePlate(props: PlateProps) {
   const id = useId();
   return <SeriesPlate {...props} jurisdiction="Florida" field={`url(#${id}-stock)`}
-    serial={{ stampedFace: FLORIDA_DIES, ink: "#1d281f", start: 387, end: 945, top: 151, bottom: 377, weight: 24, square: true }} wells={[[837,37,118,66]]}>
+    serial={{ stampedFace: FLORIDA_SPECIALTY_DEEP_M_DIES, ink: "#1d281f", start: 385, end: 932, top: 158, bottom: 381, weight: 22, square: true }} wells={[[837,37,118,66]]}>
     <defs>
       <linearGradient id={`${id}-stock`} x2=".62" y2="1">
         <stop stopColor="#cbb895" /><stop offset=".51" stopColor="#d5c5a6" /><stop offset="1" stopColor="#c2ad8b" />
@@ -44,7 +44,7 @@ export default function FloridaStatePlate(props: PlateProps) {
     </defs>
     <path fill={`url(#${id}-garnet)`} d="M0 0H1000V106H0Z M0 400H1000V500H0Z" />
     <UniversityEmblem id={id} />
-    <Legend y={94} width={382} size={88} ink="#e6d4aa">FLORIDA</Legend>
+    <Legend x={502} y={94} width={386} size={88} ink="#e6d4aa">FLORIDA</Legend>
     <text x="500" y="465" textAnchor="middle" fontFamily={PLATE_SANS} fontSize="66" fontWeight="800" fill="none"
       stroke="#ead6b1" strokeWidth="2.8" strokeLinejoin="round" textLength="784" lengthAdjust="spacingAndGlyphs">NATIONAL CHAMPIONS</text>
     <rect x="12" y="11" width="976" height="478" rx="25" fill="none" stroke={`url(#${id}-rim)`} strokeWidth="18" />
