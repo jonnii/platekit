@@ -46,7 +46,7 @@ const designReferences = {
   "IN-BICENTENNIAL": { serial: "801BMK", notes: "Plate Shack, issued Indiana plate photograph. Fine detail is approximate." },
   "KY-UNBRIDLED-SPIRIT": { serial: "694VHB", notes: "Plate Shack, issued Kentucky plate photograph. County field left blank." },
   "MO-BLUEBIRD": { serial: "UL3J0G", notes: "Plate Shack, issued Missouri plate photograph. Fine detail is approximate." },
-  "MS-GOLD-SEAL": { serial: "HAC973", notes: "Plate Shack, issued Mississippi plate photograph. County field left blank." },
+  "MS-GOLD-SEAL": { serial: "HAC9373", notes: "Plate Shack, issued Mississippi plate photograph. County field left blank." },
   "MS-GUITAR": { serial: "HJC187", notes: "Plate Shack, issued Mississippi plate photograph. County field left blank." },
   "ND-DISCOVER-THE-SPIRIT": { serial: "JXJ557", notes: "Plate Shack, issued North Dakota plate photograph. Fine detail is approximate." },
   "NE-SOWER": { serial: "WIZ988", notes: "Plate Shack, issued Nebraska plate photograph. Fine detail is approximate." },

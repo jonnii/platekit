@@ -53,7 +53,7 @@ Nine designs passed every applicable artwork check. On Washington Pets, top-band
 
 ## Third follow-up
 
-The next four redraws raised mean match from 40.7% to 71.8% and mean shape agreement from 20.7% to 59.8%. **10 of the 34 high-priority designs remain**, beginning with [Campeche](http://localhost:3002/compare?state=MX-CAM).
+The next four redraws raised mean match from 40.7% to 71.8% and mean shape agreement from 20.7% to 59.8%. That left 10 high-priority designs, beginning with [Campeche](http://localhost:3002/compare?state=MX-CAM).
 
 | Design | Match before → after | Shape before → after |
 | --- | ---: | ---: |
@@ -63,6 +63,21 @@ The next four redraws raised mean match from 40.7% to 71.8% and mean shape agree
 | [California — Yosemite](http://localhost:3002/compare?state=CA-YOSEMITE) | 40.3% → 69.2% | 24.5% → 59.4% |
 
 All four designs passed the applicable artwork checks. The comparisons used the same reference crops and scoring masks before and after, with browser captures at 340 and 460 px. Both Nebraska captures use the photographed registration `WIZ988`, correcting the earlier transcription `WTZ988`. Western Washington’s 280 × 138 px reference limits how closely we can check the Viking’s facial details.
+
+## Fourth follow-up
+
+These four redraws raised mean match from 42.7% to 68.2% and mean shape agreement from 25.1% to 55.3%. **6 of the 34 high-priority designs remain**. All four passed the applicable artwork checks with the original crops, scoring masks and coverage unchanged.
+
+| Design | Match before → after | Shape before → after |
+| --- | ---: | ---: |
+| [Mississippi — Gold state seal](http://localhost:3002/compare?state=MS-GOLD-SEAL) | 46.4% → 73.8% | 30.9% → 53.7% |
+| [Louisiana — Louisiana Bicentennial](http://localhost:3002/compare?state=LA-BICENTENNIAL) | 40.5% → 75.7% | 26.6% → 76.6% |
+| [Wyoming — Green River Lakes · Squaretop Mountain](http://localhost:3002/compare?state=WY-GREEN-RIVER-LAKES) | 43.1% → 66.1% | 25.5% → 52.1% |
+| [South Dakota — Mount Rushmore · Gold](http://localhost:3002/compare?state=SD-RUSHMORE-GOLD) | 41.0% → 57.4% | 17.4% → 38.7% |
+
+Mississippi’s photograph shows `HAC9373`. Correcting `HAC973` raised the original match from 46.0% to 46.4% before the redraw. Both browser comparisons use the seven-character registration at 340 and 460 px. The county stays blank. Only 30.3% of the plate is scored, and the registration mask covers most of the eagle. Hide the registration to inspect the seal and the reconstructed portions of Mount Rushmore’s faces.
+
+The remaining designs are [Campeche](http://localhost:3002/compare?state=MX-CAM), [Oregon Salmon](http://localhost:3002/compare?state=OR-SALMON), [Virginia Chesapeake Bay](http://localhost:3002/compare?state=VA-CHESAPEAKE-BAY), [Arizona Route 66](http://localhost:3002/compare?state=AZ-ROUTE-66), [Oregon Cultural Trust](http://localhost:3002/compare?state=OR-CULTURAL-TRUST) and [Ohio Pride](http://localhost:3002/compare?state=OH-OHIO-PRIDE).
 
 ## Reading the tables
 

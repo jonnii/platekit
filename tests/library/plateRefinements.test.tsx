@@ -8,6 +8,10 @@ import { registrationRuns } from "./registration.js";
 
 describe("refined plate lettering", () => {
   it.each([
+    ["MS", "gold-seal", "hac–93*3", "mississippi-gold"],
+    ["LA", "bicentennial", "wqg–0*9", "louisiana-bicentennial"],
+    ["WY", "green-river-lakes", "2–4*3c", "wyoming-lakes"],
+    ["SD", "rushmore-gold", "1dj–0*6", "rushmore-gold"],
     ["MI", "lions", "sa–m*l", "michigan-sports"],
     ["MI", "tigers", "sa–m*l", "michigan-sports"],
     ["WA", "western-washington", "sm–p*", "western-washington"],
@@ -87,6 +91,19 @@ describe("refined plate lettering", () => {
         expect(run.right).toBeLessThan(950);
       }
     }
+  });
+
+  it.each([
+    ["MS", "gold-seal", "HAC9373", "HAC", "9373", 375, 510],
+    ["MS", "gold-seal", "abc–123", "ABC", "123", 375, 510],
+    ["WY", "green-river-lakes", "2463C", "2", "463C", 165, 425],
+    ["WY", "green-river-lakes", "10–AB*D", "10", "AB*D", 165, 425],
+    ["SD", "rushmore-gold", "1DJ016", "1DJ", "016", 470, 510],
+  ] as const)("splits %s %s registration %s around the artwork", (state, variant, plate, first, last, left, right) => {
+    const runs = registrationRuns(renderToString(<LicensePlate state={state} variant={variant} plate={plate} />));
+    expect(runs.map(run => run.text)).toEqual([first, last]);
+    expect(runs[0].right).toBeLessThan(left);
+    expect(runs[1].left).toBeGreaterThan(right);
   });
 
   it("keeps Mississippi registrations on either side of the guitar", () => {
