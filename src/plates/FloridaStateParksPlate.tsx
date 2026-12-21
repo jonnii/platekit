@@ -29,7 +29,7 @@ function RiverPark() {
         <stop stopColor="#369dbb" /><stop offset=".6" stopColor="#469bb4" /><stop offset="1" stopColor="#76b5bb" />
       </linearGradient>
       <linearGradient id={water} x2="0" y2="1">
-        <stop stopColor="#0e737b" /><stop offset=".55" stopColor="#15838f" /><stop offset="1" stopColor="#238d9b" />
+        <stop stopColor="#18878b" /><stop offset=".55" stopColor="#15838f" /><stop offset="1" stopColor="#238d9b" />
       </linearGradient>
       <linearGradient id={sun} x2="0" y2="1">
         <stop stopColor="#c8ad91" /><stop offset="1" stopColor="#b59a7d" />
@@ -60,7 +60,7 @@ function RiverPark() {
       L656 234L686 236L707 252H302Z" />
     <path fill={`url(#${water})`} d="M0 297Q80 280 178 285Q285 281 394 249Q445 241 499 241
       Q563 241 605 250Q761 280 1000 300V500H0Z" />
-    <path fill="#d2ad89" opacity=".74" d="M424 258L444 251L467 247L491 242L522 242L544 247L563 257
+    <path fill="#d2ad89" opacity="0.66" d="M424 258L444 251L467 247L491 242L522 242L544 247L563 257
       L540 257L548 262L529 267L538 273L514 276L524 281L510 286L522 292L509 298L519 301L498 310
       L483 301L488 295L476 290L481 283L465 284L466 276L456 274L468 268L441 270L455 263Z" />
     <path fill="none" stroke="#85b4ae" strokeWidth="2.3" opacity=".76"
@@ -86,6 +86,9 @@ function RiverPark() {
       L895 386L872 390L854 386ZM922 405L939 392L952 390L949 405L947 411ZM959 411L967 384L976 402L974 412Z" />
     <path fill="#1e5947" d="M19 482L42 460L41 444L57 427L74 422L104 418L124 404L129 409L107 435L112 447
       L131 454L167 465L165 483ZM927 405L935 391L947 386L943 406ZM959 409L965 383L971 393L973 411Z" />
+    {/* Narrow reflections below the cypresses on the far bank. */}
+    <path fill="none" stroke="#116b59" strokeWidth="4" strokeLinecap="round" opacity="0.68"
+      d="M377 284L408 286M387 290L426 289M402 297L420 297M577 272L610 271M581 277L614 278M597 283L633 285M650 288L687 291M669 296L716 299" />
     {/* A waterbird crossing the opening. */}
     <path fill="#185850" d="M468 187L480 182L480 165Q479 155 485 151L491 163L489 176L501 164L516 149
       L512 167L503 181L516 185L501 190L487 191L475 195L466 193Z" />

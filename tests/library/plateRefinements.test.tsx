@@ -29,6 +29,10 @@ describe("refined plate lettering", () => {
     ["ME", "pine-tree", "new–1*3", "maine-pine-tree"],
     ["NC", "first-in-freedom", "abc–12*3", "north-carolina-specialty"],
     ["NC", "national-and-state-motto", "obx–12*34", "north-carolina-specialty"],
+    ["CO", "columbine", "0*0–xxx", "colorado-columbine"],
+    ["MD", "chesapeake-bay", "33*–08", "maryland-bay"],
+    ["MN", "loon", "az–0*0", "minnesota-loon"],
+    ["UT", "greatest-snow", "d60–9*v", "utah-snow"],
     ["IN", "in-god-we-trust", "2*–45", "indiana-trust"],
     ["IA", "skyline", "hd*–583", "iowa-skyline"],
     ["KY", "unbridled-spirit", "9*4–vhb", "kentucky-bluegrass"],
@@ -100,6 +104,10 @@ describe("refined plate lettering", () => {
     ["NM", "yellow", "00*–aaa", "00*", "AAA"],
     ["TX", "panoramic", "b01–b*b", "B01", "B*B"],
     ["VA", "dont-tread-on-me", "sam-ple", "SAM", "PLE"],
+    ["CO", "columbine", "012–x*z", "012", "X*Z"],
+    ["CO", "collector-series", "12*–xyz", "12*", "XYZ"],
+    ["UT", "greatest-snow", "a34–5b*", "A34", "5B*"],
+    ["WY", "green-river-lakes", "2–46*c", "2", "46*C"],
     ["WY", "tetons", "22–43*6", "22", "43*6"],
   ] as const)("keeps %s %s groups clear of the separator for %s", (state, variant, plate, left, right) => {
     const runs = registrationRuns(renderToString(<LicensePlate state={state} variant={variant} plate={plate} />));
@@ -205,7 +213,7 @@ describe("refined plate lettering", () => {
 
   it.each([
     "panther", "springs", "sea-turtles", "florida-state",
-    "wildflower", "state-parks", "dont-tread-on-me", "tampa-bay-buccaneers",
+    "wildflower", "save-the-manatee", "state-parks", "dont-tread-on-me", "tampa-bay-buccaneers",
   ] as const)(
     "uses Florida dies and preserves punctuation on the %s specialty plate", variant => {
       const stamped = renderToString(<LicensePlate state="FL" variant={variant} plate="sm*–123" />);

@@ -1,6 +1,7 @@
 import RefreshComparisons from "./RefreshComparisons";
 import { useState } from "react";
 import Diagnostics from "./Diagnostics";
+import PlateSize from "./PlateSize";
 import { MatchBreakdown, MatchWarnings, matchExplanation, percent, Score } from "./ArtworkMatch";
 import { matchDetails } from "../../../tools/artwork/comparison/match";
 import { PLATE_METADATA, type ArtworkKey } from "../../../tools/artwork/metadata";
@@ -100,6 +101,7 @@ export default function ComparisonOverview() {
                   <a href={`/compare?state=${row.state}#plate-detail`} className="underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900">
                     {scoredStateName(row.state)} <span className="text-xs text-zinc-400">{row.state}</span>
                   </a>
+                  <PlateSize design={row.state} className="mt-1" />
                 </th>
                 <td className="px-3 py-3 font-semibold tabular-nums" title={matchExplanation}>
                   {match ? <>

@@ -2,12 +2,12 @@ import { Masthead } from "../../site/Brand";
 import icon from "../../site/public/favicon.svg?url";
 import { lazy, Suspense } from "react";
 import HistoryPage from "./HistoryPage";
-import ComparePage from "./ComparePage";
 import ContactSheetPage from "./ContactSheetPage";
 import FontProbePage from "./FontProbePage";
 import Experiments from "./Experiments";
 
 const BeforeAfterPage = lazy(() => import("./BeforeAfterPage"));
+const ComparePage = lazy(() => import("./ComparePage"));
 const Gallery = lazy(() => import("./Gallery"));
 
 export default function App() {
@@ -35,7 +35,9 @@ export default function App() {
       <Gallery initialPlate={plate} />
     </Suspense>
       : route === "/history" ? <HistoryPage state={state} plate={plate} />
-      : route === "/compare" ? <ComparePage state={state} plate={plate} showAll={url.searchParams.get("view") === "all"} />
+      : route === "/compare" ? <Suspense fallback={<p className="p-8" role="status">Loading comparisons…</p>}>
+        <ComparePage state={state} plate={plate} showAll={url.searchParams.get("view") === "all"} />
+      </Suspense>
       : route === "/before-after" ? <Suspense fallback={<p className="p-8" role="status">Loading release plates…</p>}>
         <BeforeAfterPage state={state} plate={plate} slider={url.searchParams.get("view") === "slider"} blank={url.searchParams.get("blank") === "1"} />
       </Suspense>

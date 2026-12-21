@@ -24,8 +24,8 @@ function Meadow() {
       </linearGradient>
       <linearGradient id={red} x2="0" y2="1">
         <stop stopColor="#a53628" />
-        <stop offset=".5" stopColor="#bf4b37" />
-        <stop offset="1" stopColor="#bb6f50" />
+        <stop offset=".5" stopColor="#ae483f" />
+        <stop offset="1" stopColor="#a66b50" />
       </linearGradient>
       <g id={flower}>
         <path d="M-4 12Q-3 35 -14 54M2 23Q13 23 18 14M-3 32Q-14 29 -20 20" fill="none"
@@ -57,6 +57,10 @@ function Meadow() {
       M932 201L942 172" />
     <path fill={`url(#${red})`} d="M0 164Q83 184 165 188Q222 188 283 198Q385 214 482 219
       Q596 223 702 214Q844 199 1000 209V500H0Z" />
+    <g fill="none" strokeLinecap="round">
+      <path d="M33 224l18 1m11 14 28 3m-54 23 29 1m91-64 33 5m-4 12 23 1m226 9 33 3m30 3 30-3m11 13 22-4m25 4 40-8m49 3 36-4m-282 37 27-4m50 15 24-4m28-6 37 5m42-10 27 3m50-7 24-1m-334 45 23 4m21 5 39 3m32-18 31 3m80 3 19-5m31 12 31-4m29 11 25 4m-329 30 20-1m57 4 26-5m45 0 19 2m12 5 43-4m48 13 24-5" stroke="#db9274" strokeWidth="2.7" opacity=".39" />
+      <path d="M37 294l26-4m68-17 26 4m256-26 38 5m26-15 19 3m68 12 31-7m40 1 19 4m42-18 25 2m-301 63 20 3m23-3 34 5m53 7 43-4m19 24 23-7m42-18 29-4m24-22 23 5m32 47 29 3m-394 21 28 3m38 4 31-1m24-11 32 3m38 6 24-3m-188 22 35 7m42 2 41-7m58 6 30 4m57-20 22-1" stroke="#773c34" strokeWidth="2.2" opacity=".45" />
+    </g>
     <path fill="#736f44" opacity=".57" d="M14 355L40 351L55 360L71 353L91 366L104 359L113 376L84 383L58 376
       L22 385ZM105 327L115 318L120 328L141 324L143 337L125 342L122 352L97 343ZM161 365L189 368
       L202 361L206 369L221 377L211 384L179 381ZM483 372L502 368L515 377L509 387L484 391L470 382Z

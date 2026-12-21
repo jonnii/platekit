@@ -3,6 +3,7 @@
 import { useId } from "react";
 import type { PlateProps } from "../types.js";
 import { PLATE_SANS } from "../internal/BaselinePlate.js";
+import { OREGON_SCENIC_DIES } from "../internal/oregonScenicDies.js";
 import SeriesPlate, { Legend } from "../internal/SeriesPlate.js";
 
 const green = "#143633";
@@ -15,7 +16,7 @@ const trees = [
     [376, 96, 144, .53], [414, 91, 141, .65], [443, 93, 163, .82],
     [475, 96, 153, .63], [521, 97, 156, .66], [556, 88, 158, .71],
     [595, 94, 147, .73], [620, 78, 170, .78], [653, 51, 178, .75],
-    [732, 42, 177, .82], [755, 36, 181, .76], [824, 17, 183, 1.03],
+    [720, 34, 176, .95], [740, 44, 168, .82], [814, 17, 183, 1.03],
     [869, 52, 141, .67], [886, 60, 149, .75], [922, 17, 177, .87], [975, 17, 172, 1],
   ] },
   { color: "#355c4e", positions: [
@@ -44,7 +45,7 @@ function ForestBackdrop() {
     {trees.map(({ color, positions }) =>
       <g key={color} fill={color}>
         {positions.map(([x, y, height, width]) =>
-          <use key={x} href={`#${firId}`} transform={`translate(${x} ${y}) scale(${width} ${height / 96})`} />)}
+          <use key={x} href={`#${firId}`} transform={`translate(${x} ${y}) scale(${width * 1.7} ${height / 96})`} />)}
       </g>)}
     <path fill={green} d="M0 124L324 132L350 157L393 174L422 174L454 166L479 165L515 183L561 165
       L575 177L619 137L670 142L697 158L747 139L799 168L842 160L871 138L913 142L960 120L1000 131V500H0Z" />
@@ -157,7 +158,7 @@ function SmokeyBear() {
 export default function OregonSmokeyBearPlate(props: PlateProps) {
   const printPanel = useId();
   return <SeriesPlate {...props} jurisdiction="Oregon" field={paper}
-    serial={{ ink: "#fdfefd", start: 304, end: 955, top: 135, bottom: 362, weight: 30 }}
+    serial={{ ink: "#fdfefd", stampedFace: OREGON_SCENIC_DIES, start: 305, end: 955, top: 126, bottom: 373, weight: 25 }}
     wells={[[53,391,127,69],[820,391,126,69]]}>
     <defs><clipPath id={printPanel}><rect x="17" y="17" width="966" height="466" rx="24" /></clipPath></defs>
     <g clipPath={`url(#${printPanel})`}>

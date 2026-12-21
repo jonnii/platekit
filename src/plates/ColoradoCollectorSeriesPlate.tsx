@@ -102,7 +102,7 @@ export default function ColoradoCollectorSeriesPlate(props: PlateProps) {
       <defs>
         <linearGradient id={blue} x2="0" y2="1">
           <stop stopColor="#d4e2e6" /><stop offset=".15" stopColor="#4285b3" /><stop offset=".31" stopColor="#145bb1" />
-          <stop offset=".69" stopColor="#06318e" /><stop offset="1" stopColor="#092878" />
+          <stop offset=".69" stopColor="#0335a2" /><stop offset="1" stopColor="#092878" />
         </linearGradient>
         <linearGradient id={snow} x2=".21" y2="1">
           <stop stopColor="#f0f1ef" /><stop offset=".4" stopColor="#dce3e3" /><stop offset="1" stopColor="#eef0ee" />
@@ -110,7 +110,7 @@ export default function ColoradoCollectorSeriesPlate(props: PlateProps) {
       </defs>
       <rect width="1000" height="204" fill={`url(#${blue})`} />
       <g transform="translate(0 -1)"><CommemorativeRange tint={`url(#${snow})`} /></g>
-      <path d={TITLE} fillRule="evenodd" transform="translate(265 36)" fill="#f5fcf8" stroke="#244b77" strokeWidth="4"
+      <path d={TITLE} fillRule="evenodd" transform="translate(265 36)" fill="#f5fcf8" stroke="#f5fcf8" strokeWidth="3"
         paintOrder="stroke" strokeLinejoin="round" aria-label="Colorado" />
       <g transform="translate(0 -2)">
         <path d="M0 455H1000V500H0Z" fill="#0c3d98" />
@@ -118,14 +118,18 @@ export default function ColoradoCollectorSeriesPlate(props: PlateProps) {
         <path d="M0 458H1000" stroke="#9baea7" strokeWidth="3.5" />
         <path d="M0 486H1000" stroke="#2355a2" strokeWidth="8" opacity=".8" />
       </g>
-      <g aria-label="Vintage touring car">
+      <g aria-label="Vintage touring car" transform="translate(3 -4)">
         <path d="M418 272Q432 257 454 258L473 255L508 253L535 261L562 257L583 270L595 294L584 319L481 323L432 309Z" fill="#969683" />
         <path d={CAR} transform="translate(409 220)" fill="#20242a" fillRule="evenodd" />
         <path d="M421 252Q419 243 434 236L485 230Q515 226 529 235L530 253L498 257Z" fill="#1b263e" />
-        <path d="M442 259L473 258L482 281L448 294L435 286Z" fill="#8a8d76" />
+        <path d="M442 259L473 258L482 281L448 294L435 286Z" fill="#6e756a" />
         <path d="M475 264L514 259L537 272L518 291L493 290Z" fill="#757967" />
         <path d="M514 261L541 258L556 262L554 271L537 270Z" fill="#d5bd76" />
         <path d="M545 280Q572 269 584 278L588 288L565 282L552 287Z" fill="#65583b" />
+        <path fill="#161a25" d="M433 253L441 251L448 284L442 288ZM471 251H476L485 280L481 285ZM500 251H504L516 276L510 278Z" />
+        <path fill="none" stroke="#c4b395" strokeWidth="1.5" d="M433 246L447 239L503 236L523 242M487 284L515 278L536 285M544 295L552 310H578L583 301" />
+        <path fill="#e2c18a" d="M538 287L546 286L548 294H539ZM577 288H585V296H578Z" />
+        <path stroke="#252a34" strokeWidth="3" d="M556 290L558 306M563 290L565 306M571 290L573 305" />
         <circle cx="518" cy="316" r="10" fill="#343634" stroke="#11141b" strokeWidth="6" />
         <circle cx="430" cy="293" r="9" fill="#4d5046" stroke="#202523" strokeWidth="4" />
       </g>

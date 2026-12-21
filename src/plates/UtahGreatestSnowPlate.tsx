@@ -2,10 +2,25 @@
 
 import type { PlateProps } from "../types.js";
 import SeriesPlate, { Legend } from "../internal/SeriesPlate.js";
+import { ROUNDED_DIES } from "../internal/StampedSerial.js";
+import type { RegistrationFace } from "../internal/registrationGlyphs.js";
+
+const snowDies: RegistrationFace = {
+  id: "utah-snow",
+  glyphs: {
+    ...ROUNDED_DIES.glyphs,
+    D: [382, "M85 -657H239Q294 -657 294 -596V-106Q294 -43 239 -43H85M106 -650V-50"],
+    0: [382, "M85 -549C85 -696 297 -696 297 -549V-153C297 -4 85 -4 85 -153Z"],
+    6: [382, "M293 -657Q84 -456 84 -151C84 -6 297 -6 297 -151V-209C297 -354 85 -354 85 -209"],
+    9: [382, "M90 -43Q298 -244 298 -549C298 -694 85 -694 85 -549V-491C85 -346 297 -346 297 -491"],
+    B: [382, "M84 -657H237Q294 -657 294 -596V-426Q294 -350 226 -350H106M106 -650V-43H237Q294 -43 294 -106V-274Q294 -350 226 -350M84 -43H108"],
+    V: [382, "M85 -657L180 -43H202L297 -657"],
+  },
+};
 
 export default function UtahGreatestSnowPlate(props: PlateProps) {
   return <SeriesPlate {...props} jurisdiction="Utah" field={["#e9e7e4", "#d6d9e7", "#e7e9f0", "#e9e9ec"]}
-    serial={{ ink: "#152a54", start: 64, end: 949, top: 177, bottom: 403, weight: 32, gap: [434, 567], reserveGap: true }} wells={[[43,46,126,70],[834,46,126,70]]}>
+    serial={{ ink: "#152a54", start: 66, end: 943, top: 174, bottom: 406, weight: 30, stampedFace: snowDies, gap: [441, 568], reserveGap: true }} wells={[[43,46,126,70],[834,46,126,70]]}>
     <path fill="#9e3e13" d="M25 157V42Q25 16 50 16H948Q977 16 977 48V157H731Q498 94 281 154Z" />
     <g fill="none" stroke="#c56727" strokeWidth="7" opacity=".41">
       {[187,256,704,794].map(x => <path key={x} transform={`translate(${x})`} d="M0 63L16 79L31 61L48 77L63 60M2 89L17 105L32 90L47 105L63 88M30 116V144M49 30V57" />)}
@@ -22,6 +37,6 @@ export default function UtahGreatestSnowPlate(props: PlateProps) {
     <rect x="14" y="14" width="972" height="472" rx="35" fill="none" stroke="#e6e2e0" strokeWidth="11" />
     <Legend y={116} width={328} size={100} font="serif" ink="#e9e5e1" outline="#201a1a">UTAH</Legend>
     <Legend y={151} width={273} size={17} ink="#1a2537">LIFE ELEVATED</Legend>
-    <Legend y={455} width={533} size={23} ink="#152a54" font="sans">GREATEST SNOW ON EARTH</Legend>
+    <Legend y={455} width={528} size={23} ink="#152a54" font="sans">GREATEST SNOW ON EARTH</Legend>
   </SeriesPlate>;
 }

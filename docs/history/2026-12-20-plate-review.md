@@ -360,6 +360,49 @@ All 37 designs improved over the artwork in `3f7c089`. Mean artwork match rose f
 
 </details>
 
+## Fourth pass toward 70%
+
+On 21 December, California Golden State and Nayarit cleared 70%, bringing the total to 119 of 297 ranked designs. Of the 178 still below the target, Maryland Chesapeake Bay is closest at 67.7%. Eight designs still lack enough detail for a score.
+
+All 25 revised designs improved over `94e9ce0` and passed the applicable artwork regression checks. Mean artwork match rose from 59.9% to 62.7%, shape agreement from 52.7% to 55.5% and feature pixel agreement from 72.6% to 74.7%. Both versions used the same original images, sample registrations, scoring settings and coverage. We reviewed the browser comparisons at 340 and 460 px.
+
+- California's sunset issue now has rounded A arches and extended crossbars. Nayarit's gains came from the printed colors and the raised registration. The supporting photo still shows more texture in the woven border.
+- Montana 2000 and Utah In God We Trust gained the most. The registration on Montana 2000 fits the county prefix and skull more closely. Utah's main improvement came from the flag and lettering.
+- Minnesota's loon has a striped collar and a darker reflection below the autumn trees. Several gains were smaller, especially the reflections on Florida State Parks. The Colorado Collector Series zero lost stray fragments, and the shared component still renders the 150th Anniversary 13+ variant with the same score.
+
+<details>
+<summary>25 designs by revised match</summary>
+
+| Design | Match before → after | Shape before → after | Registration before → after |
+| --- | ---: | ---: | ---: |
+| [Utah — Greatest Snow on Earth · Mountain](http://localhost:3002/compare?state=UT-GREATEST-SNOW) | 49.3% → 51.2% | 31.9% → 31.9% | 40.8% → 52.6% |
+| [Oregon — Oregon Zoo](http://localhost:3002/compare?state=OR-ZOO) | 52.7% → 53.5% | 35.2% → 35.2% | 45.5% → 49.8% |
+| [Montana — 2006 Big Sky](http://localhost:3002/compare?state=MT-2006) | 52.7% → 57.1% | 45.5% → 49.6% | 25.1% → 40.1% |
+| [Utah — Life Elevated Skier](http://localhost:3002/compare?state=UT-SKIER) | 50.7% → 58.7% | 42.9% → 51.8% | 23.1% → 34.3% |
+| [Alaska — Grizzly Bear](http://localhost:3002/compare?state=AK-GRIZZLY-BEAR) | 52.9% → 59.1% | 48.1% → 61.0% | 30.2% → 30.1% |
+| [Oregon — Crater Lake](http://localhost:3002/compare?state=OR-CRATER-LAKE) | 58.1% → 59.9% | 46.1% → 48.2% | 51.5% → 53.2% |
+| [Colorado — Columbine · Respect Life](http://localhost:3002/compare?state=CO-COLUMBINE) | 57.9% → 60.1% | 54.5% → 54.5% | 38.3% → 52.7% |
+| [Florida — Explore Our State Parks](http://localhost:3002/compare?state=FL-STATE-PARKS) | 61.2% → 61.3% | 46.4% → 46.4% | 53.4% → 53.4% |
+| [Florida — Protect Wild Dolphins](http://localhost:3002/compare?state=FL-WILD-DOLPHINS) | 60.6% → 61.7% | 62.1% → 62.1% | 46.8% → 51.0% |
+| [Oregon — Salmon](http://localhost:3002/compare?state=OR-SALMON) | 61.9% → 62.3% | 47.7% → 48.4% | 61.4% → 61.5% |
+| [Utah — In God We Trust](http://localhost:3002/compare?state=UT-IN-GOD-WE-TRUST) | 52.8% → 62.7% | 53.0% → 65.1% | 41.6% → 39.4% |
+| [Oregon — Keep Oregon Green · Smokey Bear](http://localhost:3002/compare?state=OR-SMOKEY-BEAR) | 59.8% → 62.8% | 54.5% → 57.2% | 49.5% → 57.1% |
+| [Florida — Helping Sea Turtles Survive](http://localhost:3002/compare?state=FL-SEA-TURTLES) | 60.9% → 62.9% | 47.3% → 47.3% | 43.9% → 57.0% |
+| [Minnesota — Critical Habitat · Common Loon](http://localhost:3002/compare?state=MN-LOON) | 58.9% → 63.4% | 57.0% → 60.4% | 34.0% → 50.4% |
+| [Florida — Protect Florida Springs](http://localhost:3002/compare?state=FL-SPRINGS) | 62.5% → 63.5% | 58.2% → 60.4% | 42.4% → 42.4% |
+| [Florida — Save the Manatee](http://localhost:3002/compare?state=FL-SAVE-THE-MANATEE) | 63.8% → 64.2% | 61.5% → 61.6% | 53.9% → 55.7% |
+| [Oregon — Pollinator Paradise](http://localhost:3002/compare?state=OR-POLLINATORS) | 63.7% → 64.3% | 59.5% → 59.3% | 58.4% → 58.5% |
+| [Oregon — Watch for Wildlife](http://localhost:3002/compare?state=OR-WATCH-FOR-WILDLIFE) | 64.1% → 64.5% | 61.0% → 61.0% | 54.2% → 56.6% |
+| [Montana — 2000 Big Sky](http://localhost:3002/compare?state=MT-2000) | 52.8% → 65.0% | 41.1% → 54.2% | 17.9% → 53.6% |
+| [Florida — Don’t Tread on Me](http://localhost:3002/compare?state=FL-DONT-TREAD-ON-ME) | 64.2% → 65.9% | 58.1% → 59.5% | 46.5% → 52.2% |
+| [Wyoming — Green River Lakes · Squaretop Mountain](http://localhost:3002/compare?state=WY-GREEN-RIVER-LAKES) | 66.1% → 66.7% | 52.1% → 52.4% | 55.3% → 56.6% |
+| [Colorado — Collector Series · Collector Vehicle](http://localhost:3002/compare?state=CO-COLLECTOR-SERIES) | 66.0% → 67.1% | 55.6% → 56.9% | 72.6% → 72.0% |
+| [Maryland — Chesapeake Bay](http://localhost:3002/compare?state=MD-CHESAPEAKE-BAY) | 67.0% → 67.7% | 67.2% → 67.6% | 59.4% → 60.5% |
+| [Nayarit](http://localhost:3002/compare?state=MX-NAY) | 69.3% → 70.1% | 75.4% → 75.4% | 64.9% → 65.9% |
+| [California — The Golden State · Sunset](http://localhost:3002/compare?state=CA-GOLDEN-STATE) | 68.5% → 71.7% | 56.2% → 60.4% | 72.3% → 72.3% |
+
+</details>
+
 ## Reading the tables
 
 Match combines shape, pixels, lettering and registration. A dagger (†) means the registration term was unavailable. Eight designs with insufficient detail show a dash. Each group is sorted by ascending artwork match. Select **Match reference registration** in the workshop to reproduce the comparison.

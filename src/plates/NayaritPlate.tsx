@@ -75,7 +75,7 @@ const DIES: RegistrationFace = {
 const REGISTRATION = {
   face: DIES, y: 340, size: 298,
   groups: [[40, 326], [443, 334], [868, 92]], dividerY: 224, dividers: [[373, 55], [796, 52]],
-  bevel: ["#dadadb", 6.8],
+  bevel: ["#dadadb", 10],
 } as const;
 
 function Crest() {
@@ -173,7 +173,7 @@ export default function NayaritPlate(props: PlateProps) {
     <defs>
       <clipPath id={panel}><rect x="13" y="12" width="975" height="475" rx="32" /></clipPath>
       <linearGradient id={paper} x2="0" y2="1">
-        <stop stopColor="#fbfbfc" /><stop offset=".5" stopColor="#f4f3f3" /><stop offset="1" stopColor="#e2dbd8" />
+        <stop stopColor="#fbfbfc" /><stop offset=".5" stopColor="#eae9ea" /><stop offset="1" stopColor="#d8d2d0" />
       </linearGradient>
       <linearGradient id={ribbon} x2="0" y2="1">
         <stop stopColor="#7aede2" /><stop offset="1" stopColor="#22a99e" />
@@ -188,14 +188,14 @@ export default function NayaritPlate(props: PlateProps) {
       <rect width="1000" height="49" fill={`url(#${ribbon})`} />
       <rect y="10" width="1000" height="39" fill={`url(#${lattice})`} />
       <path fill="#d7ced6" d="M12 49H987V75H12Z" />
-      <path stroke="#afa7b4" strokeWidth="18" strokeDasharray="3 5" d="M12 59H986" />
+      <path stroke="#b9b0bd" strokeWidth="18" strokeDasharray="3 5" d="M12 59H986" />
       <path stroke="#897c94" opacity=".8" strokeWidth="7" d="M12 74H988" />
       <path fill="#fafafa" d="M349 79V53L374 37L407 34L431 61L450 55L500 32L513 38L525 32L566 59
         L620 55L644 35L666 40L652 83Z" />
       <Crest />
-      <rect x="285" y="363" width="404" height="24" rx="12" fill="#aa735e" />
+      <rect x="285" y="363" width="404" height="24" rx="12" fill="#b87963" />
       <WovenBorder />
-      <path d="M13 375H988V489H13Z" fill="#eec3b6" opacity=".13" />
+      <path d="M13 375H988V489H13Z" fill="#d8ad9f" opacity="0.17" />
     </g>
     <Legend x={550} y={98} width={215} size={69} ink="#5c4d35" font="script">Nayarit</Legend>
     <Legend x={487} y={381} width={361} size={17} ink="#fff5e7">TRANSPORTE PRIVADO AUTOMÓVIL</Legend>

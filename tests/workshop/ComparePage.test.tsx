@@ -1,11 +1,18 @@
-import { expect, it } from "bun:test";
+import { expect, it, mock } from "bun:test";
 import { renderToStaticMarkup as render } from "react-dom/server";
-import ComparePage from "../../workshop/src/ComparePage.tsx";
-import { MatchBreakdown, MatchWarnings, Score } from "../../workshop/src/components/ArtworkMatch.tsx";
 import { artworkMatch, matchDetails } from "../../tools/artwork/comparison/match.ts";
 import type { ComparisonRow } from "../../tools/artwork/comparison/data.ts";
 import { loadComparisons } from "../../tools/artwork/comparison/store.ts";
 import { COMPARISON_WIDTHS } from "../../tools/artwork/config.ts";
+
+mock.module("virtual:plate-component-sizes", () => ({
+  default: {
+    GA: { bytes: 12345, gzipBytes: 4321 },
+    "GA-PEACH": { bytes: 23456, gzipBytes: 5678 },
+  },
+}));
+const { default: ComparePage } = await import("../../workshop/src/ComparePage.tsx");
+const { MatchBreakdown, MatchWarnings, Score } = await import("../../workshop/src/components/ArtworkMatch.tsx");
 
 it("opens priorities without rendering every comparison", () => {
   const page = render(<ComparePage />);
@@ -28,6 +35,15 @@ it("keeps the selected design and capture targets together without the ranking t
   for (const width of COMPARISON_WIDTHS) expect(detail).toContain(`data-review-width="${width}"`);
   expect(detail).toContain('data-preview="blank"');
   expect(detail).toContain('data-preview="sample"');
+});
+
+it("shows the selected variant's JS and gzip sizes before scores load", () => {
+  const page = render(<ComparePage state="GA-PEACH" />);
+  expect(page).toContain(">JS</dt>");
+  expect(page).toContain("23.5 kB");
+  expect(page).toContain(">gzip</dt>");
+  expect(page).toContain("5.7 kB");
+  expect(page).not.toContain("12.3 kB");
 });
 
 it("shows the workshop score and partial measurements, preserving zero and excluding stale results", () => {

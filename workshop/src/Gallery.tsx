@@ -1,9 +1,7 @@
 import { useState } from "react";
 import { getPlateVariants, LicensePlate, type PlateState } from "../../src";
 import { ARTWORK_KEYS, artworkProps, PLATE_METADATA } from "../../tools/artwork/metadata";
-import componentSizes from "virtual:plate-component-sizes";
-
-const formatSize = (bytes: number) => `${(bytes / 1000).toFixed(1)} kB`;
+import PlateSize from "./components/PlateSize";
 
 const designs = [...ARTWORK_KEYS].sort((a, b) =>
   artworkProps(a).state.localeCompare(artworkProps(b).state)
@@ -33,10 +31,7 @@ export default function Gallery({ initialPlate = "" }: { initialPlate?: string }
             <span className="font-normal text-zinc-500">{props.state}</span>
           </h2>
           <LicensePlate plate={plate.trim() || metadata.sample} {...props} />
-          <dl className="mt-4 flex flex-wrap gap-x-5 gap-y-1 border-t border-zinc-100 pt-3 text-xs tabular-nums">
-            <div className="flex gap-2"><dt className="text-zinc-500">JS</dt><dd className="font-medium text-zinc-700">{formatSize(componentSizes[design].bytes)}</dd></div>
-            <div className="flex gap-2"><dt className="text-zinc-500">gzip</dt><dd className="font-medium text-zinc-700">{formatSize(componentSizes[design].gzipBytes)}</dd></div>
-          </dl>
+          <PlateSize design={design} className="mt-4 border-t border-zinc-100 pt-3" />
         </article>;
       })}
     </div>

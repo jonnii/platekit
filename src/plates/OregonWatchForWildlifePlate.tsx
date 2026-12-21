@@ -7,6 +7,14 @@ import { Legend } from "../internal/SeriesPlate.js";
 import VariantPlate, { Serial, Sticker } from "../internal/VariantPlate.js";
 import type { PlateProps } from "../types.js";
 
+const wildlifeDies: typeof OREGON_SCENIC_DIES = {
+  ...OREGON_SCENIC_DIES,
+  glyphs: {
+    ...OREGON_SCENIC_DIES.glyphs,
+    0: [420, "M210 -35Q114 -35 97 -144Q67 -350 97 -556Q114 -665 210 -665T323 -556Q353 -350 323 -144Q306 -35 210 -35Z"],
+  },
+};
+
 const INK = "#191d46";
 const HOOD = "M237 355L312 308L355 283L371 287L416 266L452 241L485 235L517 220L557 186L599 181L624 157L657 157L684 128L707 139L727 117L760 100L775 87L810 76L842 78L867 94L892 126L927 143L947 153L989 170V442H237Z";
 const ANTLERS = "M209 176C187 165 162 149 140 130C122 112 122 96 132 82C142 75 152 72 159 64M141 131C128 107 124 80 137 59C143 49 145 36 144 22M125 101C111 83 110 52 114 36M205 175C216 160 208 147 214 138M268 177C295 153 322 139 344 122C357 111 349 91 344 81C336 62 329 35 329 18M340 126C347 105 347 82 360 56M340 112C325 98 314 66 301 49M269 173C267 161 269 148 263 140";
@@ -55,6 +63,8 @@ export default function OregonWatchForWildlifePlate(props: PlateProps) {
           <path d="M343 312L363 288L373 284L375 304L357 318ZM680 146L688 129L703 136L701 145L683 166L670 170ZM849 115L861 126L862 138L853 133L846 122ZM743 109L762 98L752 111Z" fill="#c78862" />
         </g>
         <path d="M0 376Q118 332 213 370T398 399Q540 432 617 409C688 401 749 432 793 430Q843 426 889 413Q953 390 996 393V500H0Z" fill={`url(#${trees})`} />
+        <path fill="none" stroke="#e6e1e3" strokeWidth="2.7" opacity=".56"
+          d="M617 239l39-26 17 2 27-22m-4 32 22-10 22-20 18-4m-36 46 41-22 24-27m-24 62 22-26 17-5 13-30m-3 68 24-34 8-21m9 85 12-33 11-19m10 38 17-27 23 7m-223 36 45-29 21-7m4 35 22-9 14-18m22 26 26-11 21 2 23-17m21 33 23-10 25 6m-480-49 26-14 16 3 19-17m-34 45 22-13 13 1 33-19m-8 30 31-13 21 5 26-17m-29 37 25-18 27 0 14-9m-386 0 24-16 31-5 30-16m-67 52 25-13 20 2 28-16m-43 39 22-9 25-1 22-9" />
         <path d="M677 408Q741 406 792 418Q820 422 862 416Q814 428 788 428Q728 417 677 419Z" fill="#b7bdba" opacity=".55" />
         <g opacity=".67">
           {Array.from({ length: 24 }, (_, i) => <Pine key={i} x={i * 23} y={370 + (i * 19 % 34)}
@@ -98,8 +108,8 @@ export default function OregonWatchForWildlifePlate(props: PlateProps) {
       <Legend x={112} y={372} width={102} size={151} weight={680} ink={INK}>W</Legend>
       <Legend x={501} y={444} width={482} size={41} weight={800} ink="#fff">WATCH FOR WILDLIFE</Legend>
       {props.registrationStickerAreas && <g><Sticker x={41} y={382} width={139} height={83} color="#fff" /><Sticker x={819} y={382} width={140} height={83} color="#fff" /></g>}
-      <Serial plate={props.plate} ink={INK} stampedFace={OREGON_SCENIC_DIES} start={307} end={954}
-        top={129} bottom={372} weight={24} />
+      <Serial plate={props.plate} ink={INK} stampedFace={wildlifeDies} start={307} end={954}
+        top={130} bottom={373} weight={26} />
     </VariantPlate>
   );
 }

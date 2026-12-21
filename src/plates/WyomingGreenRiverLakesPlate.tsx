@@ -201,7 +201,7 @@ function LakeAndMeadow() {
         <stop offset=".69" stopColor="#9ebfdc" /><stop offset="1" stopColor="#7795bb" />
       </linearGradient>
       <linearGradient id={sand} x1=".12" y1=".13" x2=".63" y2="1">
-        <stop stopColor="#d8c9ab" /><stop offset=".56" stopColor="#e6d2b3" />
+        <stop stopColor="#d8c9ab" /><stop offset=".56" stopColor="#e8d5b9" />
         <stop offset="1" stopColor="#dfbe8b" />
       </linearGradient>
       <g id={pine}>
@@ -238,10 +238,10 @@ function LakeAndMeadow() {
       L420 302L439 293L450 301L469 299L484 291L496 301L516 297L525 306L544 301L559 306L579 305
       L595 314L610 311L631 317L646 317L669 326L692 334L708 333L729 350L748 351L774 377L788 387
       L706 404L345 379Z" />
-    <g opacity=".77">
+    <g opacity="0.94">
       {distantPines.map(([x, y, size, lean], index) => <use key={x} href={`#${pine}`}
         color={["#829782", "#90a38a", "#a3aa91", "#748b7a"][index % 4]}
-        transform={`translate(${x} ${y}) rotate(${lean}) scale(${size * .54} ${size})`} />)}
+        transform={`translate(${x} ${y}) rotate(${lean}) scale(${size * .43} ${size})`} />)}
     </g>
     <path fill={`url(#${sand})`} d="M0 273L48 267L75 271L116 273L151 280L178 287L209 297L233 301
       L260 309L297 317L319 324L347 330L373 333L399 338L426 339L458 341L483 342L510 347L545 351
@@ -290,9 +290,9 @@ function RopeBorder() {
         <path d="M1 -1L8 6M-1 3L4 8" stroke="#ffe0a1" strokeWidth=".75" opacity=".68" />
       </pattern>
     </defs>
-    <rect x="29.5" y="28" width="944.5" height="443" rx="16.5" fill="none" stroke="#422b26" strokeWidth="12.6" />
-    <rect x="29.5" y="28" width="944.5" height="443" rx="16.5" fill="none" stroke={`url(#${gold})`} strokeWidth="9.4" />
-    <rect x="29.5" y="28" width="944.5" height="443" rx="16.5" fill="none" stroke={`url(#${weave})`} strokeWidth="8.4" />
+    <rect x="29.5" y="28" width="944.5" height="443" rx="16.5" fill="none" stroke="#422b26" strokeWidth="13" />
+    <rect x="29.5" y="28" width="944.5" height="443" rx="16.5" fill="none" stroke={`url(#${gold})`} strokeWidth="9" />
+    <rect x="29.5" y="28" width="944.5" height="443" rx="16.5" fill="none" stroke={`url(#${weave})`} strokeWidth="7" />
   </>;
 }
 

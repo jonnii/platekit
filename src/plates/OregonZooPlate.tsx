@@ -2,7 +2,8 @@
 
 import { useId } from "react";
 import type { PlateProps } from "../types.js";
-import SeriesPlate, { Legend, Stack } from "../internal/SeriesPlate.js";
+import { OREGON_SCENIC_DIES } from "../internal/oregonScenicDies.js";
+import SeriesPlate, { Legend } from "../internal/SeriesPlate.js";
 import { Pine } from "../internal/BaselinePlate.js";
 
 const forest = [[69,-72,281],[170,-60,248],[288,-75,305],[409,-51,372],[510,120,210],[562,131,247],[625,93,299],[677,79,351],[803,-25,377],[900,-23,437],[961,-60,467]];
@@ -19,7 +20,7 @@ function Rose({ x, y, scale, id }: { x: number; y: number; scale: number; id: st
 export default function OregonZooPlate(props: PlateProps) {
   const id = useId();
   return <SeriesPlate {...props} jurisdiction="Oregon" field={["#b4cba6", "#8aa57c", "#403b34"]}
-    serial={{ ink: "#fffdf5", start: 309, end: 955, top: 139, bottom: 376, weight: 25 }} wells={[[60,391,132,75],[819,391,128,75]]}>
+    serial={{ ink: "#fffdf5", stampedFace: OREGON_SCENIC_DIES, start: 313, end: 955, top: 130, bottom: 375, weight: 25 }} wells={[[60,391,132,75],[819,391,128,75]]}>
     <defs>
       <linearGradient id={`${id}-elephant`} x2=".78" y2="1"><stop stopColor="#a39087" /><stop offset=".4" stopColor="#82706e" /><stop offset=".73" stopColor="#a18c83" /><stop offset="1" stopColor="#5b4e50" /></linearGradient>
       <radialGradient id={`${id}-rose`} cx=".35" cy=".32" r=".77"><stop stopColor="#bd576f" /><stop offset=".72" stopColor="#c66a7d" /><stop offset="1" stopColor="#ad5269" /></radialGradient>
@@ -28,7 +29,7 @@ export default function OregonZooPlate(props: PlateProps) {
     </defs>
     <path fill="none" stroke="#568a67" strokeWidth="8" opacity=".55" d="M89 0Q70 96 0 133 M231 0Q208 121 96 170T-17 351 M342 0Q336 108 240 156Q174 190 153 265 M450 0Q424 113 325 179 M567 0Q536 119 420 154Q303 206 301 277 M650 0Q637 89 560 154Q486 231 468 289 M735 0Q701 159 611 183 M801 0Q777 114 721 238 M914 0Q894 148 817 237 M997 73Q949 264 845 293 M995 238Q960 274 921 274 M1000 294Q927 353 863 342 M1000 366Q949 378 904 364" />
     <path d="M10 369Q177 348 374 366Q563 358 693 372Q851 340 992 347V495H10Z" fill="#444039" />
-    {forest.map(([x,y,size],i)=><Pine key={x} x={x} y={y} size={size} fill={i%3===0?"#465447":"#303c32"} />)}
+    {forest.map(([x,y,size],i)=><Pine key={x} x={x} y={y} size={size} fill={i%3===0?"#45513f":"#343d31"} />)}
     <use href={`#${id}-trunk`} fill={`url(#${id}-elephant)`} stroke="#6d5b58" strokeWidth="4" />
     <path fill="#796666" d="M24 123Q67 116 99 102Q151 91 180 123Q209 109 238 136Q221 167 218 207Q215 248 186 278Q140 316 94 274Q57 247 24 234Z" />
     <path fill="none" stroke="#b49c90" strokeWidth="4" opacity=".68" d="M24 130Q85 116 101 105Q138 89 182 119M182 123Q205 137 218 159M232 211Q245 182 268 185Q282 193 291 209M241 230Q257 210 274 216M243 250Q260 237 280 238M306 170Q288 154 278 155M305 205Q324 256 352 281M281 327Q311 352 354 355M376 369Q431 384 483 357M511 327Q571 233 621 204" />
@@ -37,8 +38,9 @@ export default function OregonZooPlate(props: PlateProps) {
     <path d="M238 342Q240 389 242 448" stroke="#ba8b8d" strokeWidth="10" strokeLinecap="round" />
     {roses.map(([x,y,scale])=><Rose key={x} x={x} y={y} scale={scale} id={id} />)}
     <Legend y={102} width={345} size={99} ink="#fffdf5" font="serif" outline="#414741">Oregon</Legend>
-    <Stack code="OZ" x={116} ink="#fffdf5" size={138} />
-    <Legend y={452} width={341} size={63} ink="#fffdf5">Oregon Zoo</Legend>
+    <Legend x={113} y={241} width={104} size={152} weight={500} ink="#fffdf5">O</Legend>
+    <Legend x={113} y={372} width={101} size={151} weight={500} ink="#fffdf5">Z</Legend>
+    <Legend y={455} width={348} size={65} weight={500} ink="#fffdf5">Oregon Zoo</Legend>
     <rect x="15" y="14" width="970" height="472" rx="24" fill="none" stroke="#f7f6f0" strokeWidth="26" />
   </SeriesPlate>;
 }

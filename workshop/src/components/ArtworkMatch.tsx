@@ -1,6 +1,7 @@
 import { createContext, useContext, type ReactNode } from "react";
 import type { ComparisonRow } from "../../../tools/artwork/comparison/data";
 import { useComparisons } from "../useComparisons";
+import PlateSize from "./PlateSize";
 import { matchDetails, matchWeights } from "../../../tools/artwork/comparison/match";
 
 export const matchExplanation = `Shape ${matchWeights.shape}%, pixels ${matchWeights.pixels}%, lettering ${matchWeights.lettering}% and registration ${matchWeights.registration}%. Higher is closer to the reference.`;
@@ -66,25 +67,28 @@ export default function ArtworkMatch({ state }: { state: string }) {
   const row = rows.get(state);
   const match = matchDetails(row);
   const retry = row ? ["stale", "not-run", "error"].includes(row.status) : refresh.error;
-  return <div className="flex max-w-full flex-wrap items-center gap-4 sm:ml-auto" aria-live="polite" title={matchExplanation}>
-    <div>
-      <p className="text-sm font-semibold">Artwork match</p>
-      {match && <>
-        <MatchBreakdown match={match} />
-        <MatchWarnings match={match} />
-      </>}
-    </div>
-    {match ? (
-      <strong className="w-24 shrink-0 text-right text-2xl font-semibold leading-7 tabular-nums">
-        <Score value={match.score} />
-      </strong>
-    ) : (
-      <div className="min-w-24 text-right text-xs text-zinc-600">
-        <p>{row ? status[row.status] : refresh.error ? "Unavailable" : "Loading…"}</p>
-        {retry && <button type="button" disabled={refresh.running} onClick={onRefresh} className="font-medium underline">
-          {refresh.running ? "Refreshing…" : "Refresh scores"}
-        </button>}
+  return <>
+    <PlateSize design={state} />
+    <div className="flex max-w-full flex-wrap items-center gap-4 sm:ml-auto" aria-live="polite" title={matchExplanation}>
+      <div>
+        <p className="text-sm font-semibold">Artwork match</p>
+        {match && <>
+          <MatchBreakdown match={match} />
+          <MatchWarnings match={match} />
+        </>}
       </div>
-    )}
-  </div>;
+      {match ? (
+        <strong className="w-24 shrink-0 text-right text-2xl font-semibold leading-7 tabular-nums">
+          <Score value={match.score} />
+        </strong>
+      ) : (
+        <div className="min-w-24 text-right text-xs text-zinc-600">
+          <p>{row ? status[row.status] : refresh.error ? "Unavailable" : "Loading…"}</p>
+          {retry && <button type="button" disabled={refresh.running} onClick={onRefresh} className="font-medium underline">
+            {refresh.running ? "Refreshing…" : "Refresh scores"}
+          </button>}
+        </div>
+      )}
+    </div>
+  </>;
 }

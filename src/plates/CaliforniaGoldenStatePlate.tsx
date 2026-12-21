@@ -231,8 +231,18 @@ export default function CaliforniaGoldenStatePlate(props: PlateProps) {
     <path d="M34 55Q36 35 60 35H940Q957 35 966 52M33 448Q36 472 62 472H936Q961 472 968 449" stroke="#fffde6" strokeWidth="4" strokeOpacity="0.52" fill="none" />
     <path d="M454 26H593V111H454ZM454 120H593V130H454ZM454 140H593V150H454Z"
       clipPath={`url(#${disc})`} fill="#b7843d" />
-    <text x="499" y="133" textLength="528" lengthAdjust="spacingAndGlyphs" textAnchor="middle"
-      fill="#a72b20" fontFamily="'Futura', 'Trebuchet MS', Arial, sans-serif" fontSize="102" fontWeight="720">CALIFORNIA</text>
+    {/* Rounded A arches and extended crossbars on the golden-sun issue. */}
+    <g transform="translate(-6 2)" aria-label="California" fill="#a91f14" fillRule="evenodd">
+      <path d="M308 76L298 83A26 26 0 1 0 298 109L309 116A39 39 0 1 1 308 76Z
+        M327 134V115H315L322 102H327V77A20 20 0 0 1 367 77V134H354V115H340V134Z
+        M340 102H354V77A7 7 0 0 0 340 77Z M379 57H392V121H407V134H379Z M418 57H431V134H418Z
+        M451 134V90H439L446 77H451V57H486V70H464V77H479V90H464V134Z" />
+      <circle cx="526" cy="96" r="31" fill="none" stroke="#a91f14" strokeWidth="13" />
+      <path d="M578 134V71H569L576 58H599C628 59 633 96 610 109L626 134H610L592 101H597C614 101 614 71 597 71H591V134Z
+        M634 134V57L661 92V58H674V134L647 99V134Z M687 58H700V134H687Z
+        M720 134V115H708L715 102H720V77A20 20 0 0 1 760 77V134H747V115H733V134Z
+        M733 102H747V77A7 7 0 0 0 733 77Z" />
+    </g>
     <text x="498" y="470" textLength="331" lengthAdjust="spacingAndGlyphs" textAnchor="middle"
       fill="#a57732" fontFamily="'Futura', 'Trebuchet MS', Arial, sans-serif" fontSize="43" fontWeight="600">The Golden State</text>
     {props.registrationStickerAreas && <>

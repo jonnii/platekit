@@ -145,6 +145,8 @@ export default function OregonSalmonPlate(props: PlateProps) {
       <rect x="19" y="18" width="962" height="466" fill={`url(#${id}-water)`} />
       <rect x="20" y="18" width="960" height="225" fill={`url(#${id}-surface)`} />
       <path fill={`url(#${id}-current)`} d="M16 55Q132 40 255 99Q437 165 692 185Q842 197 985 241L985 252Q860 226 718 222Q443 197 241 124Q105 75 16 67Z M232 15Q348 56 467 94Q606 141 794 139Q890 139 991 181V193Q888 161 796 158Q586 161 443 110Q319 68 180 15Z M591 16Q723 54 835 47Q930 41 986 39V60Q877 74 809 67Q689 63 570 16Z M13 172Q104 135 174 157Q236 176 339 198L321 202Q151 173 121 171Q77 157 13 186Z M13 231Q105 219 194 251L184 260Q96 235 13 244Z M807 267Q887 267 989 293V304Q918 282 818 276Z" />
+      <path fill="none" stroke="#7ba7bc" strokeWidth="2.6" strokeLinecap="round" opacity=".12"
+        d="M20 46q121 21 242 72m-221-48q110 30 160 51m-173-12q65 13 154 39m-158-10q62 6 127 25m-133-2q54 9 113 23m-110 3 85 13m-84 10 68 11m-70 9 87 12m-87 12 104 14m504-237 119 17m-51-15q93 17 188 25m-96-19 181 22m-139 4 126 18m-102 1 86 14m-73 6 77 17m-85 9 80 13m-77 32 79 15m-75 20 72 12m-68 14 65 12" />
       <path fill="none" stroke="#38667b" opacity=".55" strokeWidth="4" strokeLinecap="round"
         d="M22 94Q127 86 229 125M20 108Q99 102 166 122M87 34Q171 36 234 56M397 32Q530 64 580 64M702 71Q844 95 982 80M813 102Q893 103 976 111M31 205Q74 190 126 196M830 184Q887 197 972 204M876 254L975 274M817 308Q888 291 962 320" />
       <Riverbed id={id} />
@@ -153,7 +155,7 @@ export default function OregonSalmonPlate(props: PlateProps) {
     </g>
     <rect x="19" y="18" width="962" height="466" rx="16" fill="none" stroke="#233f4b" strokeWidth="3.7" />
     <Legend y={94} width={346} size={101} ink={ink} font="serif">Oregon</Legend>
-    <Legend y={457} width={249} size={54} ink={ink}>SALMON</Legend>
+    <Legend y={457} width={250} size={55} weight={750} ink={ink}>SALMON</Legend>
     <OregonSpecialtyRegistration plate={props.plate} code="SM" ink={ink} />
     {props.registrationStickerAreas && <>
       <Sticker x={42} y={393} width={121} height={76} color={ink} />

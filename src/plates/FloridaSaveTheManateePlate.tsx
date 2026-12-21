@@ -5,6 +5,18 @@ import type { PlateProps } from "../types.js";
 import { Legend } from "../internal/SeriesPlate.js";
 import { FLORIDA_DIES } from "../internal/floridaDies.js";
 import VariantPlate, { Serial, Sticker } from "../internal/VariantPlate.js";
+import type { RegistrationFace } from "../internal/registrationGlyphs.js";
+
+const manateeDies: RegistrationFace = {
+  id: FLORIDA_DIES.id,
+  glyphs: {
+    ...FLORIDA_DIES.glyphs,
+    S: [340, "M271 -606Q271 -665 228 -665H109Q63 -665 63 -608V-407Q63 -353 110 -353H227Q271 -353 271 -299V-92Q271 -35 226 -35H109Q63 -35 63 -96"],
+    A: [340, "M62 -35L141 -665H199L278 -35M76 -135H260"],
+    M: [340, "M62 -35V-665L170 -270L278 -665V-35M124 -492L170 -363L216 -492"],
+    P: [340, "M62 -35V-665H225Q279 -665 279 -604V-413Q279 -351 225 -351H62"],
+  },
+};
 
 function Palm({ transform }: { transform: string }) {
   return <path transform={transform} d="M0 0Q-6-23-9-44Q-14-37-15-27L-18-34-24-26Q-24-38-16-44Q-25-43-32-36Q-29-48-18-50Q-27-54-33-50Q-28-58-16-55Q-21-63-27-64Q-17-67-10-58Q-10-68-16-73Q-6-71-4-61Q1-69 9-68Q2-62 0-55Q10-62 20-53Q11-55 2-48Q14-49 21-37Q10-43 3-42Q11-36 12-24Q5-35-3-43Q-1-20 7 0Z" />;
@@ -118,7 +130,7 @@ export default function FloridaSaveTheManateePlate(props: PlateProps) {
       <linearGradient id={`${id}-rim`} x2="0" y2="1">
         <stop stopColor="#c3d1cb" />
         <stop offset=".43" stopColor="#c2d9da" />
-        <stop offset="1" stopColor="#b1c8cb" />
+        <stop offset="1" stopColor="#bbc8b8" />
       </linearGradient>
     </defs>
     <Marsh id={id} />
@@ -134,6 +146,6 @@ export default function FloridaSaveTheManateePlate(props: PlateProps) {
     <Legend y={459} width={468} size={58} ink={ink}>Save the Manatee</Legend>
     <rect x="12" y="3" width="978" height="488" rx="26" fill="none" stroke={`url(#${id}-rim)`} strokeWidth="17" />
     {props.registrationStickerAreas && <Sticker x={835} y={39} width={119} height={60} color={ink} />}
-    <Serial plate={props.plate} ink={ink} start={57} end={958} top={157} bottom={374} weight={25} stampedFace={FLORIDA_DIES} reserveGap gap={[396, 615]} square />
+    <Serial plate={props.plate} ink={ink} start={59} end={960} top={153} bottom={382} weight={25} stampedFace={manateeDies} reserveGap gap={[396, 615]} square />
   </VariantPlate>;
 }

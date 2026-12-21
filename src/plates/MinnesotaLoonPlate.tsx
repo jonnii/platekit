@@ -3,6 +3,17 @@
 import { useId } from "react";
 import type { PlateProps } from "../types.js";
 import SeriesPlate, { Legend } from "../internal/SeriesPlate.js";
+import { ROUNDED_DIES } from "../internal/StampedSerial.js";
+import type { RegistrationFace } from "../internal/registrationGlyphs.js";
+
+const dies: RegistrationFace = {
+  id: "minnesota-loon",
+  glyphs: {
+    ...ROUNDED_DIES.glyphs,
+    A: [436, "M66 -35L214 -665H222L371 -35M107 -205H330"],
+    0: [436, "M218 -654C73 -654 73 -46 218 -46C363 -46 363 -654 218 -654Z"],
+  },
+};
 
 const forest = Array.from({ length: 65 }, (_, i) => ({
   x: 9 + i * 15.4,
@@ -16,7 +27,7 @@ const brightLeaves = [[432,130,11],[445,120,12],[456,123,10],[463,111,9],[475,11
 export default function MinnesotaLoonPlate(props: PlateProps) {
   const id = useId();
   return <SeriesPlate {...props} jurisdiction="Minnesota" field={`url(#${id}-lake)`}
-    serial={{ ink: "#14548b", start: 289, end: 907, top: 162, bottom: 367, weight: 25, square: true }} wells={[[36,389,115,84],[843,389,114,81]]}>
+    serial={{ ink: "#0748a1", start: 292, end: 914, top: 164, bottom: 368, weight: 24, stampedFace: dies, square: true }} wells={[[36,389,115,84],[843,389,114,81]]}>
     <defs>
       <linearGradient id={`${id}-lake`} x2="0" y2="1"><stop stopColor="#a9d6d9" /><stop offset=".31" stopColor="#d8eee5" /><stop offset=".58" stopColor="#c7e4e9" /><stop offset=".78" stopColor="#acc8d9" /><stop offset=".84" stopColor="#336f9d" /><stop offset="1" stopColor="#275b87" /></linearGradient>
       <linearGradient id={`${id}-mist`} x2="0" y2="1"><stop stopColor="#e9e7d6" stopOpacity=".05" /><stop offset=".47" stopColor="#dce2d9" stopOpacity=".92" /><stop offset="1" stopColor="#e9e7d6" stopOpacity="0" /></linearGradient>
@@ -39,14 +50,24 @@ export default function MinnesotaLoonPlate(props: PlateProps) {
     <path fill="#385e42" d="M364 139l5-20 2-8 5 17 3 11z M391 142l6-17 3-11 5 16 2 9z M408 139l7-22 4-10 5 18 2 13z M513 137l5-18 4-15 4 8 5 21z" />
     {brightLeaves.map(([x,y,r],i)=><path key={x} transform={`translate(${x} ${y+2}) scale(${r/10})`}
       opacity=".52" fill={["#e87945","#cf5533","#edb675","#e08b47","#c45637"][i%5]} d="M-10 2L-7-5-4-4-2-9 1-7 4-10 7-5 6-2 10 1 9 5 4 7 0 6-2 11-5 7-10 7Z" />)}
+    <g opacity="0.55" aria-label="Pines along the autumn shore" fill="#224d3b">
+      {[[38,151,34],[69,146,31],[104,147,29],[351,150,27],[397,139,31],[520,128,24],
+        [761,122,90],[782,106,54],[802,84,57],[819,75,59],[854,61,48],[892,62,36]].map(([x, y, h]) =>
+        <path key={x} transform={`translate(${x} ${y}) scale(${h / 80})`}
+          d="M0 -80L7 -54L4 -55L11 -38L7 -40L15 -21L10 -23L17 -3L2 -8V0H-2V-8L-15 -4L-10 -20L-14 -19L-6 -40L-10 -37L-4 -54L-6 -53Z" />)}
+    </g>
+    <path fill="#bc3429" opacity="0.58" d="M726 132L733 115L751 112L762 102L781 112L787 83L798 87L804 63L818 69L823 52L837 65L851 48L865 55L877 41L890 50L904 29L916 43L928 26L948 20L962 36L980 34V162L954 137L933 108L908 103L875 97L845 108L823 103L785 141Z" />
+    {brightLeaves.map(([x,y,r],i) => <path key={x} transform={`translate(${x+341} ${y-43-i%5*8}) scale(${r/9})`}
+      fill={["#f29351","#c32430","#e76333","#862031"][i%4]} d="M-13 9L-10 0L-5 1L-9 -6L-3 -5L3 -13L6 -6L13 -7L10 2L17 7L5 13L2 9L-6 12Z" />)}
     <path fill={`url(#${id}-mist)`} d="M6 104Q233 149 433 121Q653 115 795 106L991 120V306H6Z" />
     <path fill="#d89168" opacity=".42" d="M935 170L974 185 982 211 966 229 978 249 959 279 975 283 986 306 980 337 963 351 944 344 932 331 911 324 924 307 910 295 935 283 936 255 923 233 941 204Z" />
     <path fill="#8eb8cd" opacity=".63" d="M249 396Q430 393 552 391Q650 391 723 387L828 391 898 388 984 374V410Q901 398 819 405Q707 401 609 407Q462 408 311 401Z" />
-    <path fill="#214d63" opacity=".6" d="M9 380Q100 373 193 395L219 411 199 425 190 479H14Z" />
+    <path fill="#102b46" opacity=".85" d="M9 376Q100 373 193 395L223 411L206 421L217 423L195 438L190 479H99L103 444L14 451Z" />
     <g fill="none" stroke="#62bad3" strokeWidth="3" opacity=".58">{ripples.map((r)=><path key={r} d={`M5 ${351+r*9}Q143 ${405+r*5} ${267+r*14} ${359+r*2}`} />)}</g>
     <path fill={`url(#${id}-loon)`} d="M8 376V259Q43 244 103 274Q87 227 92 177Q99 129 142 114Q169 105 199 111L235 129Q266 124 326 124Q300 143 263 156L218 183Q178 215 195 264Q202 284 226 305L238 337Q251 372 226 374Q135 391 8 376Z" />
-    <path fill="#cbdcdd" d="M105 268Q153 268 185 250L191 272Q161 295 111 292Z M170 327Q196 323 222 305Q239 325 242 348Q248 369 226 374L176 373Q184 349 170 327Z" />
-    <path fill="none" stroke="#26343a" strokeWidth="3.5" strokeDasharray="3 4" d="M106 281Q145 278 188 260" />
+    <path fill="#cbdcdd" d="M170 327Q196 323 222 305Q239 325 242 348Q248 369 226 374L176 373Q184 349 170 327Z" />
+    <path fill="none" stroke="#e5e6dc" strokeWidth="4" d="M105 273L111 301M111 272L118 299M118 270L125 297M125 268L132 294M132 268L139 292M140 268L146 290M148 267L154 287M156 268L161 285M164 269L169 283M173 267L177 280M179 266L182 278" />
+    <path fill="none" stroke="#e5e6dc" strokeWidth="4" strokeDasharray="4 3" d="M154 218L189 216" />
     <use href={`#${id}-loon-back`} fill={`url(#${id}-checks)`} />
     <path d="M193 163Q244 137 315 127M100 240Q88 166 133 134" stroke="#457978" strokeWidth="4" fill="none" opacity=".64" />
     <ellipse cx="178" cy="146" rx="9.7" ry="7.9" fill="#824e50" /><circle cx="179" cy="145" r="4.2" fill="#181c23" /><circle cx="181" cy="143" r="1.7" fill="#d5d1ca" />

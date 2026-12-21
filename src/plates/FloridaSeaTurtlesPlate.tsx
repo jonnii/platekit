@@ -1,10 +1,24 @@
 "use client";
 
 import { useId } from "react";
+import type { RegistrationFace } from "../internal/registrationGlyphs.js";
 import { FLORIDA_SPECIALTY_DEEP_M_DIES } from "../internal/floridaSpecialtyDies.js";
 import type { PlateProps } from "../types.js";
 import { PLATE_SANS } from "../internal/BaselinePlate.js";
 import SeriesPlate from "../internal/SeriesPlate.js";
+
+/** Stamped letter profiles used on this specialty issue. */
+const PRINTED_DIES: RegistrationFace = {
+  ...FLORIDA_SPECIALTY_DEEP_M_DIES,
+  glyphs: {
+    ...FLORIDA_SPECIALTY_DEEP_M_DIES.glyphs,
+    A: [340, "M73 -34L144 -666H191L268 -34M92 -147H250"],
+    E: [340, "M268 -666H73V-34H268M73 -354H261"],
+    L: [340, "M73 -666V-34H268"],
+    P: [340, "M73 -34V-666H243L268 -635V-405L243 -368H73"],
+    S: [340, "M268 -587V-628L245 -666H97L73 -628V-439L264 -239Q268 -234 268 -217V-73L245 -34H97L73 -73V-113"],
+  },
+};
 
 const wetSand = [
   [127, 415, .65], [163, 415, 1], [201, 415, .94], [237, 407, .96], [272, 413, .98], [306, 411, .85],
@@ -25,7 +39,7 @@ function Beach() {
     <defs>
       <linearGradient id={sand} x2=".12" y2="1">
         <stop stopColor="#cecdb2" /><stop offset=".38" stopColor="#d4d2b9" />
-        <stop offset=".69" stopColor="#c7c8ae" /><stop offset=".92" stopColor="#bebfab" />
+        <stop offset=".69" stopColor="#c4c5ad" /><stop offset=".92" stopColor="#bebfab" />
         <stop offset="1" stopColor="#a8b3a1" />
       </linearGradient>
       <linearGradient id={water} x2="0" y2="1">
@@ -126,7 +140,7 @@ function Hatchlings() {
 export default function FloridaSeaTurtlesPlate(props: PlateProps) {
   const scene = useId();
   return <SeriesPlate {...props} jurisdiction="Florida" field="#b4c2bc"
-    serial={{ stampedFace: FLORIDA_SPECIALTY_DEEP_M_DIES, ink: "#252723", start: 59, end: 938, top: 159, bottom: 379, weight: 23, reserveGap: true, gap: [391, 621], square: true }}
+    serial={{ stampedFace: PRINTED_DIES, ink: "#252723", start: 62, end: 938, top: 157, bottom: 376, weight: 21, reserveGap: true, gap: [391, 621], square: true }}
     wells={[[831,59,118,45]]}>
     <defs><clipPath id={scene}><rect x="16" y="15" width="968" height="470" rx="19" /></clipPath></defs>
     <g clipPath={`url(#${scene})`}>

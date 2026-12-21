@@ -3,6 +3,18 @@
 import { useId } from "react";
 import type { PlateProps } from "../types.js";
 import SeriesPlate, { Legend } from "../internal/SeriesPlate.js";
+import { ROUNDED_DIES } from "../internal/StampedSerial.js";
+import type { RegistrationFace } from "../internal/registrationGlyphs.js";
+
+const dies: RegistrationFace = {
+  id: "maryland-bay",
+  glyphs: {
+    ...ROUNDED_DIES.glyphs,
+    3: [405, "M86 -575C122 -708 310 -691 310 -545V-460Q310 -371 248 -350Q310 -332 310 -242V-141C310 -10 117 6 86 -116"],
+    0: [405, "M92 -544C92 -701 307 -701 307 -544V-155C307 1 92 1 92 -155Z"],
+    8: [405, "M202 -347Q92 -347 92 -463V-542C92 -699 312 -699 312 -542V-463Q312 -347 202 -347Q92 -347 92 -232V-153C92 5 312 5 312 -153V-232Q312 -347 202 -347"],
+  },
+};
 
 function BayBridge() {
   return <g fill="none" stroke="#563630" strokeLinejoin="round">
@@ -94,14 +106,14 @@ export default function MarylandChesapeakeBayPlate(props: PlateProps) {
   const clouds = useId();
   const ink = "#090d17";
   return <SeriesPlate {...props} jurisdiction="Maryland" field="#e3e4e8"
-    serial={{ ink, start: 169, end: 831, top: 149, bottom: 378, weight: 26 }} wells={[[39,43,125,81],[836,40,124,86]]}>
+    serial={{ ink, start: 171, end: 828, top: 148, bottom: 381, weight: 24, stampedFace: dies }} wells={[[39,43,125,81],[836,40,124,86]]}>
     <defs>
       <clipPath id={panel}><rect x="19" y="22" width="961" height="463" rx="24" /></clipPath>
       <linearGradient id={field} x2="0" y2="1">
         <stop stopColor="#0071c9" /><stop offset=".18" stopColor="#169ce0" />
         <stop offset=".42" stopColor="#c3cddd" /><stop offset=".51" stopColor="#ccd0d8" />
         <stop offset=".52" stopColor="#8bbadb" /><stop offset=".62" stopColor="#0ca8da" />
-        <stop offset=".79" stopColor="#00a5d8" /><stop offset=".85" stopColor="#488fa9" />
+        <stop offset=".79" stopColor="#008ccc" /><stop offset=".85" stopColor="#488fa9" />
         <stop offset=".9" stopColor="#b18a51" /><stop offset="1" stopColor="#dfaf6b" />
       </linearGradient>
       <linearGradient id={clouds} x2="0" y2="1">
@@ -121,7 +133,7 @@ export default function MarylandChesapeakeBayPlate(props: PlateProps) {
           M814 229Q863 201 906 205Q938 163 960 190Q967 160 993 168V251H823Z" />
       </g>
       <path fill="#005499" opacity=".52" d="M685 21H955Q980 21 980 46V246Q974 178 974 48Q974 27 953 27Z" />
-      <BayBridge />
+      <g transform="translate(0 -3)"><BayBridge /></g>
       <path fill="#c8d6e0" opacity=".7" d="M0 254Q91 249 155 267T335 269Q201 284 126 271T0 274Z
         M6 277Q108 266 180 284T350 287Q310 302 156 290T6 286Z
         M236 265Q373 259 488 276T729 272Q577 292 450 278T236 265Z
@@ -136,8 +148,8 @@ export default function MarylandChesapeakeBayPlate(props: PlateProps) {
       <Eelgrass />
     </g>
     <Legend y={102} width={428} size={77} weight={800} ink={ink} outline="#ececf1">MARYLAND</Legend>
-    <g data-lettering="CM" fill="none" stroke={ink} strokeWidth="20" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M932 158C851 130 842 263 930 238M867 367V283H873L900 329L927 283H933V367" />
+    <g data-lettering="CM" fill="none" stroke={ink} strokeWidth="21" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M932 156C858 120 837 272 930 239M866 367V284H875L900 325L927 284H932V367" />
     </g>
     <Legend y={439} width={198} size={35} ink="#fff" outline="#39312a">Protect the</Legend>
     <Legend y={472} width={493} size={35} ink="#fff" outline="#39312a">Chesapeake &amp; Coastal Bays</Legend>

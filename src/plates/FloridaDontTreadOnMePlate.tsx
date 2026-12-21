@@ -1,9 +1,22 @@
 "use client";
 
 import { useId } from "react";
+import type { RegistrationFace } from "../internal/registrationGlyphs.js";
 import { FLORIDA_SPECIALTY_DIES } from "../internal/floridaSpecialtyDies.js";
 import SeriesPlate, { Legend } from "../internal/SeriesPlate.js";
 import type { PlateProps } from "../types.js";
+
+const PRINTED_DIES: RegistrationFace = {
+  ...FLORIDA_SPECIALTY_DIES,
+  glyphs: {
+    ...FLORIDA_SPECIALTY_DIES.glyphs,
+    A: [340, "M57 -34L144 -666H191L282 -34M76 -147H264"],
+    E: [340, "M282 -666H57V-34H282M57 -354H275"],
+    L: [340, "M57 -666V-34H282"],
+    P: [340, "M57 -34V-666H257L282 -635V-405L257 -368H57"],
+    S: [340, "M282 -587V-628L259 -666H81L57 -628V-439L278 -239Q282 -234 282 -217V-73L259 -34H81L57 -73V-113"],
+  },
+};
 
 const FLAG = "M43 156C108 129 169 157 231 162Q291 169 347 154V378C291 399 232 387 169 378Q103 366 43 380Z";
 
@@ -15,7 +28,7 @@ export default function FloridaDontTreadOnMePlate(props: PlateProps) {
 
   return (
     <SeriesPlate {...props} jurisdiction="Florida" field="#d5d6d3" rim="transparent"
-      serial={{ stampedFace: FLORIDA_SPECIALTY_DIES, ink: "#fffcf5", start: 388, end: 926, top: 158, bottom: 378, weight: 23, square: true }}
+      serial={{ stampedFace: PRINTED_DIES, ink: "#fffcf5", start: 389, end: 934, top: 158, bottom: 378, weight: 20, square: true }}
       wells={[[837,37,118,66]]}>
       <defs>
         <linearGradient id={enamel} x1=".2" y1="0" x2=".63" y2="1">
@@ -30,7 +43,7 @@ export default function FloridaDontTreadOnMePlate(props: PlateProps) {
       </defs>
       <rect x="18" y="28" width="960" height="458" rx="20" fill={`url(#${enamel})`} stroke="#a5a7a0" strokeWidth="5" />
       <path d="M20 459V52Q20 29 43 29H952Q975 29 975 53" stroke="#edeeea" strokeWidth="2.7" opacity=".44" fill="none" />
-      <path d={FLAG} fill={`url(#${gold})`} stroke="#8f781c" strokeWidth="2" />
+      <path d={FLAG} transform="translate(0 -3)" fill={`url(#${gold})`} stroke="#8f781c" strokeWidth="2" />
       <path d="M47 158Q96 145 140 152L192 157Q216 167 245 169T344 159M46 375Q94 365 134 369L192 376Q287 392 344 375"
         fill="none" stroke="#f3d652" strokeWidth="2.5" opacity=".5" />
       <g aria-label="Coiled rattlesnake">

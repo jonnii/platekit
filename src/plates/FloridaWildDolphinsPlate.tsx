@@ -7,7 +7,7 @@ import VariantPlate, { Serial, Sticker } from "../internal/VariantPlate.js";
 
 function Sunset({ id }: { id: string }) {
   return <>
-    <path fill={`url(#${id}-dusk)`} d="M5 92H995V297H5Z" />
+    <path fill={`url(#${id}-dusk)`} d="M5 66H995V297H5Z" />
     <path fill={`url(#${id}-sun)`} stroke="#e5a046" strokeWidth="2.5" d="M163 298C178 259 214 235 253 235C292 235 327 258 344 298Z" />
     <rect x="5" y="297" width="990" height="197" fill={`url(#${id}-ocean)`} />
     <path fill={`url(#${id}-sea-glow)`} d="M5 297H995V479H5Z" />
@@ -117,6 +117,6 @@ export default function FloridaWildDolphinsPlate(props: PlateProps) {
     <Legend y={455} width={526} size={57} ink={ink} font="serif" outline="#e6d064">Protect Wild Dolphins</Legend>
     <rect x="10" y="1" width="988" height="490" rx="26" fill="none" stroke={`url(#${id}-rim)`} strokeWidth="18" />
     {props.registrationStickerAreas && <Sticker x={835} y={39} width={119} height={60} color={ink} />}
-    <Serial plate={props.plate} ink={ink} start={400} end={954} top={156} bottom={379} weight={21} square />
+    <Serial plate={props.plate} ink={ink} start={402} end={954} top={152} bottom={380} weight={23} square />
   </VariantPlate>;
 }
