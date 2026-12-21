@@ -54,7 +54,7 @@ it.each(PLATE_STATES)("draws %s registrations in its selected face", (state) => 
   // Face overrides used for this seven-character sample.
   const overrides: Record<string, string> = {
     KS: "kansas-serial", MI: "michigan-dies", ND: "north-dakota-serial", WI: "wisconsin-dies",
-    "CA-NS": "barlow-condensed-500",
+    "CA-NS": "barlow-condensed-500", "MX-CAM": "campeche-passenger",
   };
   const expected = overrides[state] ?? (state.includes("-") ? "rounded-dies"
     : FONT_PROBE_SELECTIONS[`${state.toLowerCase()}-registration`]?.candidate ?? "bebas-neue-400");

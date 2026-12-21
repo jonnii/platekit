@@ -191,7 +191,7 @@ const designReferences = {
   "MX-YUC": { serial: "ZBP180F", notes: "2025 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
   "MX-ZAC": { serial: "ZFD004E", notes: "2022 passenger issue from the Jim Moini collection. Small source (250 × 125). Seals, security marks and fine print are simplified." },
   "AZ-ARIZONA-HIGHWAYS": { serial: "OAH0001", notes: "Plate Shack, issued plate photograph." },
-  "AZ-ROUTE-66": { serial: "ROUT66", notes: "cdn11.bigcommerce.com, Route 66." },
+  "AZ-ROUTE-66": { serial: "ROUTE66", notes: "cdn11.bigcommerce.com, Route 66." },
   "AZ-FREEDOM": { serial: "RMBRGOD", notes: "Wikimedia Commons, Arizona 'Freedom' Specialty License Plate(cropped).jpg." },
   "AZ-FIRST-RESPONDER": { serial: "OUTC4ST", notes: "Plate Shack, issued plate photograph." },
   "AZ-VETERANS": { serial: "V4T510", notes: "Issued plate photo, eBay." },

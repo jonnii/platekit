@@ -8,6 +8,11 @@ import { registrationRuns } from "./registration.js";
 
 describe("refined plate lettering", () => {
   it.each([
+    ["AZ", "route-66", "route–6*", "arizona-route-66"],
+    ["OH", "ohio-pride", "gdf–41*2", "ohio-pride"],
+    ["OR", "salmon", "00–0*0", "oregon-specialty"],
+    ["OR", "cultural-trust", "00–0*0", "oregon-specialty"],
+    ["VA", "chesapeake-bay", "sam–p*e", "virginia-chesapeake-bay"],
     ["MS", "gold-seal", "hac–93*3", "mississippi-gold"],
     ["LA", "bicentennial", "wqg–0*9", "louisiana-bicentennial"],
     ["WY", "green-river-lakes", "2–4*3c", "wyoming-lakes"],
@@ -104,6 +109,52 @@ describe("refined plate lettering", () => {
     expect(runs.map(run => run.text)).toEqual([first, last]);
     expect(runs[0].right).toBeLessThan(left);
     expect(runs[1].left).toBeGreaterThan(right);
+  });
+
+  it("keeps the Campeche dividers outside the editable registration", () => {
+    for (const plate of ["DKZ-894-B", "ab*–1*2–x", "A/B", "CUSTOM12345", ""]) {
+      const runs = registrationRuns(renderToString(<LicensePlate state="MX-CAM" plate={plate} />));
+      const text = plate.replace(/[–-]/g, "").toUpperCase();
+      expect(runs.map(run => run.text).join("")).toBe(text);
+      if (text.length === 7) {
+        expect(runs.map(run => run.text)).toEqual([text.slice(0, 3), text.slice(3, 6), text.slice(6)]);
+        expect(runs[0].right).toBeLessThan(runs[1].left);
+        expect(runs[1].right).toBeLessThan(runs[2].left);
+      }
+    }
+  });
+
+  it.each([
+    ["salmon", "S", "M"],
+    ["cultural-trust", "C", "U"],
+  ] as const)("keeps the Oregon %s issue code separate from the serial", (variant, top, bottom) => {
+    for (const plate of ["00000", "ABC*1", "CUSTOM12345", ""]) {
+      const html = renderToString(<LicensePlate state="OR" variant={variant} plate={plate} />);
+      expect(html).toContain(`>${top}</text>`);
+      expect(html).toContain(`>${bottom}</text>`);
+      const runs = registrationRuns(html);
+      expect(runs.map(run => run.text).join("")).toBe(plate);
+      expect(runs.every(run => run.left >= 300 && run.right <= 960)).toBe(true);
+    }
+  });
+
+  it("keeps the Route 66 word and digits apart and clear of the shield", () => {
+    for (const plate of ["ROUTE66", "TRAIL12", "AZ*1", "CUSTOM12345"]) {
+      const runs = registrationRuns(renderToString(<LicensePlate state="AZ" variant="route-66" plate={plate} />));
+      expect(runs.map(run => run.text).join("")).toBe(plate);
+      expect(runs[0].left).toBeGreaterThan(265);
+      if (plate.length === 7) {
+        expect(runs.map(run => run.text)).toEqual([plate.slice(0, 5), plate.slice(5)]);
+        expect(runs[0].right).toBeLessThan(runs[1].left);
+      }
+    }
+  });
+
+  it("keeps the Ohio Pride word collage visible with a blank registration", () => {
+    const html = renderToString(<LicensePlate state="OH" variant="ohio-pride" plate="" />);
+    expect(html).toContain("THE BUCKEYE STATE");
+    expect(html).toContain("DISCOVEROHIO.COM");
+    expect(registrationRuns(html).map(run => run.text).join("")).toBe("");
   });
 
   it("keeps Mississippi registrations on either side of the guitar", () => {

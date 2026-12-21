@@ -66,7 +66,7 @@ All four designs passed the applicable artwork checks. The comparisons used the 
 
 ## Fourth follow-up
 
-These four redraws raised mean match from 42.7% to 68.2% and mean shape agreement from 25.1% to 55.3%. **6 of the 34 high-priority designs remain**. All four passed the applicable artwork checks with the original crops, scoring masks and coverage unchanged.
+These four redraws raised mean match from 42.7% to 68.2% and mean shape agreement from 25.1% to 55.3%. That left six high-priority designs. All four passed the applicable artwork checks with the original crops, scoring masks and coverage unchanged.
 
 | Design | Match before → after | Shape before → after |
 | --- | ---: | ---: |
@@ -77,7 +77,22 @@ These four redraws raised mean match from 42.7% to 68.2% and mean shape agreemen
 
 Mississippi’s photograph shows `HAC9373`. Correcting `HAC973` raised the original match from 46.0% to 46.4% before the redraw. Both browser comparisons use the seven-character registration at 340 and 460 px. The county stays blank. Only 30.3% of the plate is scored, and the registration mask covers most of the eagle. Hide the registration to inspect the seal and the reconstructed portions of Mount Rushmore’s faces.
 
-The remaining designs are [Campeche](http://localhost:3002/compare?state=MX-CAM), [Oregon Salmon](http://localhost:3002/compare?state=OR-SALMON), [Virginia Chesapeake Bay](http://localhost:3002/compare?state=VA-CHESAPEAKE-BAY), [Arizona Route 66](http://localhost:3002/compare?state=AZ-ROUTE-66), [Oregon Cultural Trust](http://localhost:3002/compare?state=OR-CULTURAL-TRUST) and [Ohio Pride](http://localhost:3002/compare?state=OH-OHIO-PRIDE).
+## Fifth follow-up
+
+**All 34 high-priority designs have had a redraw.** The final six raised mean match from 45.7% to 69.6% and mean shape agreement from 34.0% to 67.2%. All six passed the applicable artwork checks with unchanged reference crops and scoring coverage. The results below include browser measurements at 340 and 460 px.
+
+| Design | Match before → after | Shape before → after |
+| --- | ---: | ---: |
+| [Campeche](http://localhost:3002/compare?state=MX-CAM) | 39.1% → 59.0% | 23.5% → 53.3% |
+| [Oregon — Salmon](http://localhost:3002/compare?state=OR-SALMON) | 40.5% → 61.9% | 19.3% → 47.7% |
+| [Virginia — Chesapeake Bay](http://localhost:3002/compare?state=VA-CHESAPEAKE-BAY) | 41.1% → 58.4% | 33.7% → 59.1% |
+| [Arizona — Route 66](http://localhost:3002/compare?state=AZ-ROUTE-66) | 41.6% → 86.2% | 28.4% → 88.6% |
+| [Oregon — Cultural Trust](http://localhost:3002/compare?state=OR-CULTURAL-TRUST) | 46.9% → 70.4% | 37.1% → 72.0% |
+| [Ohio — Ohio Pride](http://localhost:3002/compare?state=OH-OHIO-PRIDE) | 65.0% → 81.8% | 61.8% → 82.4% |
+
+Arizona’s retail sample reads `ROUTE 66`. Using `ROUTE66` in both captures corrected the previous transcription `ROUT66` and moved the original match from 41.5% to 41.6%.
+
+Hide the registration to inspect Ohio’s word collage and Oregon’s illustrations. [Ohio’s blank sheet, attachment 3](https://dam.assets.ohio.gov/image/upload/procure.ohio.gov/pdf/1130201695213OT904417.pdf#page=29) helped identify words under the registration. The Cultural Trust artwork includes a selection of the [symbols in the artist’s key](https://www.culturaltrust.org/celebrateoregon/). Only 21.5% of Cultural Trust and 22.7% of Salmon were scored. The 250 × 125 px Campeche and 188 × 94 px Virginia references limit the detail visible in the seals, crab and shells.
 
 ## Reading the tables
 
