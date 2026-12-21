@@ -15,6 +15,7 @@ describe("refined plate lettering", () => {
     ["MS", "guitar", "hjc–1*7", "mississippi-blues"],
     ["NJ", "liberty-state-park", "sa–m*", "liberty-park"],
     ["NV", "conserve-wildlife", "0*00", "wildlife"],
+    ["AZ", "cardinals", "0*0–000", "arizona-cardinals"],
     ["AZ", "diamondbacks", "0*0–000", "arizona-specialty"],
     ["AZ", "education", "az–0*234", "arizona-specialty"],
     ["AZ", "pet-friendly", "az–0*23", "arizona-specialty"],
@@ -48,6 +49,18 @@ describe("refined plate lettering", () => {
       expect(registrationRuns(custom).map(run => run.text).join("")).toBe("A/B12");
     },
   );
+
+  it("keeps Cardinals registrations between the bird and the right edge of the printed panel", () => {
+    for (const plate of ["000000", "ABC123", "A", "AZ*1", "AB***34", "CUSTOM12345", "A/B", ""]) {
+      const html = renderToString(<LicensePlate state="AZ" variant="cardinals" plate={plate} />);
+      const runs = registrationRuns(html);
+      expect(runs.map(run => run.text).join("")).toBe(plate);
+      for (const run of runs) {
+        expect(run.left).toBeGreaterThan(280);
+        expect(run.right).toBeLessThan(950);
+      }
+    }
+  });
 
   it("keeps Mississippi registrations on either side of the guitar", () => {
     for (const plate of ["HJC187", "ab–****", "CUSTOM12345", "A"]) {

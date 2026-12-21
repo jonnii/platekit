@@ -34,6 +34,23 @@ it("keeps printed lettering fixed when adding slots to Florida specialty plates"
   }
 });
 
+it("keeps the Cardinals year sticker clear of the mounting slots", () => {
+  for (const mountingHoles of [true, "slots"] as const) {
+    const html = renderToStaticMarkup(
+      <LicensePlate state="AZ" variant="cardinals" plate="ABC123" mountingHoles={mountingHoles} registrationStickerAreas />,
+    );
+    const sticker = html.match(/<rect data-plate-registration-sticker-area=""[^>]*>/)![0];
+    const hardware = html.split('data-plate-mounting-holes="slots"')[1]!;
+    const attr = (rect: string, name: string) => Number(rect.match(new RegExp(name + '="([^"]+)"'))![1]);
+    const slots = hardware.match(/<rect\b[^>]*>/g)!;
+    expect(slots).toHaveLength(4);
+    for (const slot of slots) {
+      expect(attr(slot, "x") + attr(slot, "width") <= attr(sticker, "x") ||
+        attr(slot, "y") >= attr(sticker, "y") + attr(sticker, "height")).toBe(true);
+    }
+  }
+});
+
 it("supports optional features on direct imports and does not forward them to the DOM", () => {
   for (const state of PLATE_STATES) {
     const Component = PLATES[state].component;
