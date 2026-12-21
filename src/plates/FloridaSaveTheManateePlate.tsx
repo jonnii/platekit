@@ -3,6 +3,7 @@
 import { useId } from "react";
 import type { PlateProps } from "../types.js";
 import { Legend } from "../internal/SeriesPlate.js";
+import { FLORIDA_DIES } from "../internal/floridaDies.js";
 import VariantPlate, { Serial, Sticker } from "../internal/VariantPlate.js";
 
 function Palm({ transform }: { transform: string }) {
@@ -133,6 +134,6 @@ export default function FloridaSaveTheManateePlate(props: PlateProps) {
     <Legend y={459} width={468} size={58} ink={ink}>Save the Manatee</Legend>
     <rect x="12" y="3" width="978" height="488" rx="26" fill="none" stroke={`url(#${id}-rim)`} strokeWidth="17" />
     {props.registrationStickerAreas && <Sticker x={835} y={39} width={119} height={60} color={ink} />}
-    <Serial plate={props.plate} ink={ink} start={58} end={955} top={151} bottom={381} weight={27} reserveGap gap={[396, 615]} square />
+    <Serial plate={props.plate} ink={ink} start={57} end={958} top={157} bottom={374} weight={25} stampedFace={FLORIDA_DIES} reserveGap gap={[396, 615]} square />
   </VariantPlate>;
 }

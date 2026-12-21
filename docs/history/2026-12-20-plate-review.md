@@ -187,6 +187,73 @@ Twenty-eight designs passed all applicable regression checks. The remaining 24 h
 
 </details>
 
+## First pass toward 70%
+
+On 21 December, 39 more designs cleared 70% in the workshop, bringing the total from 51 to 90 of 297 ranked designs. That leaves 207 at or below 70%. The five partial scores and eight unranked designs listed above are unchanged.
+
+All 49 revised designs improved against the working tree at `9bc66d6`. Their mean artwork match rose from 60.3% to 72.6%, shape agreement from 56.3% to 68.7% and feature pixel agreement from 73.0% to 79.0%. Both versions use the same reference pixels, coverage, registrations and scoring settings. All 49 have complete browser measurements at 340 and 460 px.
+
+The Michigan specialty designs now share the frame and lettering used for the sports plates. The Lions and Tigers kept their existing scores and are excluded from the 49. The remaining work includes the two photographed Michigan designs, where the elk, Spartan helmet and lettering still differ from the references.
+
+42 designs passed every applicable regression check. The other 7 improved overall but lost agreement in individual checks. Michigan Wildlife Habitat Elk has the most warnings, particularly around the background, frame and lower band.
+
+<details>
+<summary>49 designs by revised match, with checks below tolerance</summary>
+
+| Design | Match before → after | Shape before → after | Checks below tolerance |
+| --- | ---: | ---: | --- |
+| [Michigan — Wildlife Habitat · Elk](http://localhost:3002/compare?state=MI-WILDLIFE-HABITAT-ELK) | 46.2% → 50.0% | 29.2% → 33.6% | Background color agreement, Frame shape, Upper center pixels, Upper right pixels, Lower left pixels, Lower left shape, Bottom Band Similarity |
+| [Michigan — Michigan State University](http://localhost:3002/compare?state=MI-MICHIGAN-STATE) | 47.7% → 53.5% | 38.3% → 46.3% | Upper left pixels, Upper center shape |
+| [Oregon — Pollinator Paradise](http://localhost:3002/compare?state=OR-POLLINATORS) | 63.69% → 63.73% | 59.5% → 59.5% | — |
+| [Florida — Save the Manatee](http://localhost:3002/compare?state=FL-SAVE-THE-MANATEE) | 63.5% → 63.8% | 61.5% → 61.5% | — |
+| [Oregon — Watch for Wildlife](http://localhost:3002/compare?state=OR-WATCH-FOR-WILDLIFE) | 63.6% → 64.1% | 61.0% → 61.0% | — |
+| [Minnesota](http://localhost:3002/compare?state=MN) | 63.0% → 64.3% | 52.9% → 55.6% | Top Composite Similarity |
+| [New Hampshire](http://localhost:3002/compare?state=NH) | 62.3% → 65.6% | 46.3% → 46.3% | — |
+| [Nayarit](http://localhost:3002/compare?state=MX-NAY) | 63.3% → 65.8% | 75.3% → 75.4% | — |
+| [Quintana Roo](http://localhost:3002/compare?state=MX-ROO) | 61.5% → 66.5% | 66.9% → 66.9% | — |
+| [Maryland — Chesapeake Bay](http://localhost:3002/compare?state=MD-CHESAPEAKE-BAY) | 66.3% → 67.0% | 67.2% → 67.2% | — |
+| [Mississippi — Blues guitar](http://localhost:3002/compare?state=MS-GUITAR) | 67.7% → 70.1% | 54.9% → 56.7% | — |
+| [Nova Scotia](http://localhost:3002/compare?state=CA-NS) | 67.9% → 70.1% | 72.9% → 72.9% | — |
+| [South Dakota — Mount Rushmore · Blue](http://localhost:3002/compare?state=SD-RUSHMORE-BLUE) | 65.5% → 70.1% | 45.9% → 49.0% | — |
+| [Alabama](http://localhost:3002/compare?state=AL) | 63.8% → 70.2% | 48.6% → 48.7% | — |
+| [West Virginia](http://localhost:3002/compare?state=WV) | 65.0% → 70.2% | 64.5% → 64.5% | — |
+| [Minnesota — Critical Habitat · Moose](http://localhost:3002/compare?state=MN-MOOSE) | 68.1% → 70.3% | 56.8% → 58.2% | — |
+| [California — Yosemite](http://localhost:3002/compare?state=CA-YOSEMITE) | 69.2% → 70.4% | 59.4% → 60.9% | — |
+| [Baja California Sur](http://localhost:3002/compare?state=MX-BCS) | 65.5% → 70.4% | 67.3% → 67.6% | — |
+| [Zacatecas](http://localhost:3002/compare?state=MX-ZAC) | 63.8% → 70.6% | 63.3% → 63.3% | — |
+| [Michigan — Navy Veteran](http://localhost:3002/compare?state=MI-NAVY-VETERAN) | 57.5% → 70.6% | 60.5% → 69.5% | Scenic Edge F1 |
+| [Nebraska — Sower · 1867–2017](http://localhost:3002/compare?state=NE-SOWER) | 67.6% → 70.7% | 50.4% → 57.4% | Middle center shape, Lower center pixels |
+| [Vermont](http://localhost:3002/compare?state=VT) | 68.1% → 71.0% | 61.5% → 66.0% | — |
+| [Michigan — Coast Guard Veteran](http://localhost:3002/compare?state=MI-COAST-GUARD-VETERAN) | 52.1% → 71.1% | 51.8% → 69.9% | — |
+| [Montana — 1991 Big Sky](http://localhost:3002/compare?state=MT-1991) | 63.4% → 71.2% | 65.7% → 73.3% | — |
+| [Minnesota — Critical Habitat · White-tailed Deer](http://localhost:3002/compare?state=MN-DEER) | 65.6% → 71.4% | 71.4% → 71.4% | — |
+| [North Carolina](http://localhost:3002/compare?state=NC) | 68.8% → 71.8% | 76.1% → 76.1% | — |
+| [Wisconsin](http://localhost:3002/compare?state=WI) | 62.4% → 71.9% | 68.4% → 77.3% | Frame shape, Scenic Edge F1, Scenic SSIM |
+| [Arizona](http://localhost:3002/compare?state=AZ) | 69.3% → 71.9% | 61.1% → 61.1% | — |
+| [Michigan — Army Veteran](http://localhost:3002/compare?state=MI-ARMY-VETERAN) | 60.2% → 72.8% | 70.9% → 75.3% | — |
+| [Michigan — Marine Corps Veteran](http://localhost:3002/compare?state=MI-MARINE-CORPS-VETERAN) | 56.0% → 72.9% | 59.2% → 73.7% | — |
+| [Michigan — Air Force Veteran](http://localhost:3002/compare?state=MI-AIR-FORCE-VETERAN) | 55.4% → 74.3% | 54.7% → 71.4% | — |
+| [South Dakota](http://localhost:3002/compare?state=SD) | 69.8% → 74.4% | 74.2% → 74.2% | — |
+| [Washington](http://localhost:3002/compare?state=WA) | 64.9% → 74.4% | 63.0% → 63.0% | — |
+| [Michigan — Lighthouse Preservation](http://localhost:3002/compare?state=MI-LIGHTHOUSES) | 48.6% → 75.4% | 42.8% → 75.2% | — |
+| [Hawaii](http://localhost:3002/compare?state=HI) | 64.1% → 75.7% | 64.2% → 64.2% | — |
+| [Michigan — Central Michigan University](http://localhost:3002/compare?state=MI-CENTRAL-MICHIGAN) | 49.7% → 75.7% | 37.2% → 69.9% | — |
+| [Massachusetts](http://localhost:3002/compare?state=MA) | 68.5% → 75.9% | 65.6% → 74.4% | — |
+| [Michigan](http://localhost:3002/compare?state=MI) | 70.0% → 77.4% | 76.2% → 76.2% | — |
+| [Nevada](http://localhost:3002/compare?state=NV) | 65.8% → 78.4% | 54.4% → 74.5% | Background color agreement |
+| [Michigan — Disabled Veteran](http://localhost:3002/compare?state=MI-DISABLED-VETERAN) | 55.0% → 78.9% | 52.5% → 87.4% | — |
+| [Prince Edward Island](http://localhost:3002/compare?state=CA-PE) | 63.1% → 79.5% | 67.0% → 79.6% | — |
+| [Michigan — Wildlife Habitat · Kirtland’s Warbler](http://localhost:3002/compare?state=MI-WILDLIFE-HABITAT) | 53.1% → 81.6% | 49.7% → 79.5% | — |
+| [Michigan — University of Michigan · Go Blue](http://localhost:3002/compare?state=MI-UNIVERSITY-OF-MICHIGAN) | 56.0% → 82.2% | 46.5% → 80.4% | — |
+| [Michigan — Agricultural Heritage](http://localhost:3002/compare?state=MI-AGRICULTURAL-HERITAGE) | 44.0% → 83.5% | 32.8% → 82.4% | — |
+| [Michigan — Patriotic · Proud to Be an American](http://localhost:3002/compare?state=MI-PATRIOTIC) | 45.0% → 83.7% | 39.1% → 85.4% | — |
+| [Michigan — Water Quality · Protecting Our Waters](http://localhost:3002/compare?state=MI-WATER-QUALITY) | 43.7% → 83.9% | 33.0% → 84.6% | — |
+| [Michigan — Breast Cancer Awareness](http://localhost:3002/compare?state=MI-BREAST-CANCER) | 43.8% → 84.1% | 30.8% → 81.5% | — |
+| [Michigan — Western Michigan University](http://localhost:3002/compare?state=MI-WESTERN-MICHIGAN) | 55.6% → 85.2% | 51.7% → 82.9% | — |
+| [Michigan — Donate Life](http://localhost:3002/compare?state=MI-DONATE-LIFE) | 49.9% → 87.7% | 35.0% → 91.7% | — |
+
+</details>
+
 ## Reading the tables
 
 Match combines shape, pixels, lettering and registration. A dagger (†) means the registration term was unavailable. Eight designs with insufficient detail show a dash. Each group is sorted by ascending artwork match. Select **Match reference registration** in the workshop to reproduce the comparison.

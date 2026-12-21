@@ -5,21 +5,131 @@ import type { PlateProps } from "../types.js";
 import VariantPlate, { Serial, Sticker } from "../internal/VariantPlate.js";
 import { Legend } from "../internal/SeriesPlate.js";
 import Registration, { cleanRegistration } from "../internal/Registration.js";
-import { ROUNDED_DIES } from "../internal/StampedSerial.js";
-import type { RegistrationFace } from "../internal/registrationGlyphs.js";
+import { BEBAS_NEUE_400, type RegistrationFace } from "../internal/registrationGlyphs.js";
 
 const navy = "#151d55";
 const red = "#ba1c22";
-const dakotaDies: RegistrationFace = {
+// Letter contours drawn from the issued reference. Other characters use the same condensed family.
+const RUSHMORE_DIES: RegistrationFace = {
   id: "rushmore-blue",
   glyphs: {
-    ...ROUNDED_DIES.glyphs,
-    1: [420, "M133 -600H162L206 -666H213V-34M79 -34H341"],
-    B: [420, "M80 -34V-666H258Q338 -666 338 -561V-438Q338 -366 267 -366H80M256 -366Q338 -366 338 -267V-122Q338 -34 251 -34H80"],
-    C: [420, "M337 -575V-592Q337 -666 253 -666H165Q83 -666 83 -576V-129Q83 -34 165 -34H253Q337 -34 337 -111V-131"],
-    K: [420, "M89 -666V-34M321 -648L90 -221M215 -452L323 -46"],
-    4: [420, "M282 -34V-666H247L72 -185V-147H327"],
-    0: [420, "M210 -666C314 -666 332 -546 332 -350S314 -34 210 -34S88 -154 88 -350S106 -666 210 -666Z"],
+    ...BEBAS_NEUE_400.glyphs,
+    "1": [420, `M 160 -686
+      C 150 -676, 135 -664, 123 -659
+      C 113 -654, 103 -649, 103 -648
+      C 100 -646, 99 -612, 101 -605
+      C 103 -600, 107 -599, 133 -599
+      C 159 -599, 164 -598, 166 -594
+      C 169 -587, 171 -93, 167 -87
+      C 165 -85, 147 -83, 102 -83
+      L 40 -82 40 -48
+      C 41 -29, 42 -11, 43 -8
+      C 45 -4, 61 -3, 215 -4
+      L 385 -5 385 -40
+      C 385 -59, 385 -77, 385 -79
+      C 385 -82, 370 -83, 322 -83
+      L 260 -83 259 -92
+      C 259 -97, 259 -228, 258 -383
+      C 258 -538, 257 -674, 257 -685
+      L 256 -705 217 -705
+      L 178 -704 160 -686`],
+    "B": [420, `M 41 -703
+      C 39 -702, 41 -6, 43 -4
+      C 46 -1, 285 -2, 296 -6
+      C 374 -32, 388 -65, 386 -224
+      C 386 -332, 385 -340, 368 -368
+      L 361 -380 369 -391
+      C 383 -410, 385 -421, 387 -490
+      C 390 -623, 372 -670, 309 -696
+      C 291 -703, 47 -710, 41 -703 M 132 -526
+      L 133 -428 197 -427
+      C 300 -426, 302 -429, 296 -564
+      C 294 -604, 294 -604, 283 -615
+      L 273 -625 202 -625
+      L 131 -625 132 -526 M 135 -338
+      C 132 -336, 131 -308, 131 -210
+      L 131 -83 145 -83
+      C 312 -80, 295 -67, 295 -204
+      C 295 -313, 295 -313, 273 -329
+      L 262 -338 201 -339
+      C 167 -339, 138 -339, 135 -338`],
+    "C": [420, `M 115 -698
+      C 83 -686, 56 -663, 44 -635
+      C 37 -620, 37 -619, 37 -353
+      L 37 -85 46 -67
+      C 73 -12, 100 -2, 216 -2
+      L 306 -2 327 -12
+      C 379 -38, 404 -96, 392 -157
+      L 390 -167 347 -166
+      L 303 -165 301 -133
+      C 299 -83, 294 -80, 217 -80
+      C 160 -80, 146 -83, 134 -95
+      L 127 -103 127 -351
+      C 127 -656, 117 -626, 220 -624
+      C 296 -623, 301 -619, 301 -567
+      L 301 -538 346 -538
+      L 391 -538 391 -576
+      C 391 -637, 374 -667, 328 -690
+      L 306 -700 216 -701
+      C 148 -702, 124 -701, 115 -698`],
+    "K": [420, `M 41 -700
+      C 40 -690, 42 -1, 44 1
+      C 47 6, 127 4, 129 -2
+      C 131 -5, 131 -56, 131 -117
+      L 131 -226 155 -269
+      C 185 -324, 185 -324, 200 -277
+      C 217 -222, 291 -2, 293 -1
+      C 295 1, 382 1, 384 -1
+      C 386 -3, 383 -12, 329 -171
+      C 301 -253, 270 -343, 261 -372
+      L 243 -426 269 -475
+      C 283 -502, 315 -563, 339 -610
+      C 364 -658, 385 -698, 385 -699
+      C 385 -701, 363 -702, 336 -701
+      L 287 -700 277 -681
+      C 272 -671, 238 -606, 204 -538
+      C 169 -471, 138 -413, 136 -410
+      C 132 -406, 131 -426, 131 -554
+      L 131 -702 87 -702
+      C 62 -702, 42 -701, 41 -700`],
+    "4": [420, `M 271 -694
+      C 268 -690, 266 -685, 266 -684
+      C 266 -683, 259 -666, 250 -648
+      C 242 -629, 226 -594, 215 -569
+      C 204 -544, 191 -517, 187 -508
+      C 183 -499, 170 -469, 157 -441
+      C 111 -338, 70 -250, 55 -218
+      C 44 -195, 43 -192, 42 -155
+      L 41 -115 155 -115
+      L 269 -115 270 -105
+      C 271 -99, 272 -74, 272 -48
+      C 273 -18, 274 -1, 276 0
+      C 279 2, 310 2, 348 0
+      C 351 0, 353 -15, 353 -57
+      L 354 -114 372 -115
+      L 389 -117 389 -129
+      C 389 -136, 389 -153, 388 -168
+      L 388 -195 371 -196
+      L 354 -197 354 -450
+      L 354 -702 315 -702
+      C 277 -702, 276 -702, 271 -694 M 255 -453
+      C 254 -450, 208 -344, 196 -314
+      C 189 -298, 159 -229, 152 -212
+      C 149 -207, 148 -200, 149 -199
+      C 151 -195, 255 -194, 258 -198
+      C 261 -204, 264 -455, 260 -455
+      C 258 -455, 256 -454, 255 -453`],
+    "0": [420, `M 175 -698
+      C 81 -674, 45 -576, 45 -343
+      C 45 -87, 88 0, 215 0
+      C 352 0, 398 -105, 390 -396
+      C 384 -586, 353 -666, 274 -694
+      C 253 -701, 196 -703, 175 -698 M 202 -620
+      C 154 -603, 139 -547, 136 -380
+      C 132 -165, 150 -91, 210 -80
+      C 248 -73, 279 -107, 290 -169
+      C 305 -249, 303 -477, 287 -545
+      C 274 -602, 239 -633, 202 -620`],
   },
 };
 
@@ -31,8 +141,14 @@ function Granite() {
       L347 137L431 132Q480 151 496 191L533 200L545 212L606 208L645 222L693 227L701 201L733 191
       L772 183L844 177Q873 119 923 121L938 108L972 102V466H30Z" />
     <path fill="#c1cad4" d="M30 110L74 129L128 152L118 183L74 224L107 189L150 153L150 197L72 275L34 282Z
-      M923 122L882 163L933 141L951 145L940 115L958 144L970 140V264L905 240L847 256L879 201Z
-      M40 401L139 309L165 296L204 321L171 361L116 408L268 402L307 377L393 353L435 391L211 456L42 456Z" />
+      M923 122L882 163L933 141L951 145L940 115L958 144L970 140V264L905 240L847 256L879 201Z" />
+    <path fill="#d0dbe6" d="M37 397L54 388L80 389L104 383L132 387L156 380L187 387L217 389L241 380
+      L267 384L294 375L324 369L354 364L388 348L404 367L421 386L389 403L343 419L313 432L271 448
+      L238 460L182 465L149 452L114 456L80 444L52 445L37 436Z" />
+    <path fill="none" opacity=".77" stroke="#c7d4e0" strokeWidth="3.3" strokeLinecap="round"
+      d="M38 415Q72 409 104 415L121 424L149 425L166 431L201 430
+        M66 399L88 397L104 402L125 399L144 402M43 438L65 434L96 437L112 446
+        M162 395L186 398L207 391M243 380L264 375L286 377L303 369" />
     {/* Washington, with the high forehead and long nose in three-quarter view. */}
     <path fill="#e5ebf5" d="M145 150Q177 75 214 72L239 72Q284 85 307 112L325 147L296 191L316 225L297 272
       L263 316L216 319L207 296L155 272L151 231L165 197Z" />
@@ -94,6 +210,7 @@ function Granite() {
       M724 284L748 277L774 284L756 283L750 289Z
       M726 319L753 309L783 314L759 315L748 319Z" />
     <path fill="#c8d3e0" d="M822 242L853 269L834 277L850 315L828 307L823 357L801 388L829 378L863 337L856 363L837 400L873 383L932 304L910 318L929 287L890 306L874 322L850 276L876 233L853 254Z" />
+
   </>;
 }
 
@@ -103,9 +220,9 @@ function RushmoreRegistration({ plate }: { plate: string }) {
     return <Serial plate={serial} ink={navy} start={45} end={955} top={152} bottom={371}
       weight={27} square gap={[430, 562]} reserveGap />;
   }
-  return <g fill="none" stroke={navy} strokeLinecap="square" strokeLinejoin="round">
-    <Registration face={dakotaDies} text={serial.slice(0, 3)} x={40} y={371} fontSize={310} width={396} strokeWidth={27} />
-    <Registration face={dakotaDies} text={serial.slice(3)} x={561} y={372} fontSize={310} width={399} strokeWidth={27} />
+  return <g fill={navy} fillRule="evenodd">
+    <Registration face={RUSHMORE_DIES} text={serial.slice(0, 3)} x={40} y={372} fontSize={312} width={394} />
+    <Registration face={RUSHMORE_DIES} text={serial.slice(3)} x={564} y={372} fontSize={312} width={393} />
   </g>;
 }
 
@@ -129,10 +246,13 @@ export default function SouthDakotaRushmoreBluePlate(props: PlateProps) {
       <path d="M464 120Q579 97 720 120Q589 103 468 131Q454 133 464 120Z" fill={red} stroke={navy} strokeWidth="3" />
       <Legend y={107} width={445} size={91} font="script" ink={red} outline="#141734">South Dakota</Legend>
     </g>
-    <text x="502" y="453" textAnchor="middle" textLength="401" lengthAdjust="spacingAndGlyphs" fill={red}
-      fontFamily="var(--font-plate-ny, sans-serif)" fontSize="43">
-      <tspan fontSize="58">G</tspan>REAT <tspan fontSize="58">F</tspan>ACES. <tspan fontSize="58">G</tspan>REAT <tspan fontSize="58">P</tspan>LACES.
-    </text>
+    <g fill={red} fontFamily="var(--font-plate-ny, sans-serif)" fontSize="43">
+      {([[301, 81, "GREAT"], [397, 90, "FACES."], [497, 82, "GREAT"], [593, 108, "PLACES."]] as const).map(([x, width, word]) => (
+        <text key={x} x={x} y="453" textLength={width} lengthAdjust="spacingAndGlyphs">
+          <tspan fontSize="58">{word.slice(0, 1)}</tspan>{word.slice(1)}
+        </text>
+      ))}
+    </g>
     {props.registrationStickerAreas && <Sticker x={842} y={380} width={123} height={83} color={navy} />}
     <RushmoreRegistration plate={props.plate} />
   </VariantPlate>;

@@ -1,6 +1,6 @@
 "use client";
 
-import MichiganSportsPlate from "../internal/MichiganSportsPlate.js";
+import MichiganSpecialty from "../internal/MichiganSpecialty.js";
 import type { PlateProps } from "../types.js";
 
 // Separate far legs keep the white breaks at the shoulder and haunch.
@@ -42,7 +42,7 @@ function LeapingLion() {
 }
 
 export default function MichiganLionsPlate(props: PlateProps) {
-  return <MichiganSportsPlate {...props}>
+  return <MichiganSpecialty {...props} series="sports">
     <LeapingLion />
     <text y="445" textAnchor="middle" fill="#095a80" fontFamily="var(--font-plate-ny, sans-serif)"
       fontWeight="700" fontSize="36" transform="translate(76 0) skewX(-10)">
@@ -52,5 +52,5 @@ export default function MichiganLionsPlate(props: PlateProps) {
       ))}
     </text>
     <path stroke="#095a80" strokeWidth="4" d="M464 421H480M460 443H476M602 421H618M598 443H614" />
-  </MichiganSportsPlate>;
+  </MichiganSpecialty>;
 }

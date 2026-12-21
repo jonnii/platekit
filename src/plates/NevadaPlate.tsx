@@ -9,24 +9,137 @@ import Lettering, { TracedLettering } from "../internal/Lettering.js";
 import { NV_MOTTO } from "../internal/wordmarks.js";
 import { NV_NAME } from "../internal/traces/nv.js";
 import { BEBAS_NEUE_400, type RegistrationFace } from "../internal/registrationGlyphs.js";
-import stampedSerial, { ROUNDED_DIES } from "../internal/StampedSerial.js";
 
 const INK = "#080b13";
-const NEVADA_DIES: RegistrationFace = {
-  id: "nevada-dies",
-  glyphs: {
-    ...ROUNDED_DIES.glyphs,
-    0: [420, "M95 -613Q95 -666 144 -666H276Q325 -666 325 -613V-87Q325 -34 276 -34H144Q95 -34 95 -87Z"],
-    2: [420, "M107 -606C152 -712 322 -680 322 -548C322 -314 96 -373 96 -91V-34H316"],
-    3: [420, "M102 -666H316V-621L176 -412C332 -465 395 -102 99 -34"],
-    6: [420, "M322 -666Q105 -489 110 -229V-149C110 5 322 5 322 -149V-210C322 -370 110 -370 110 -210"],
-    9: [420, "M104 -34Q322 -188 322 -448V-547C322 -705 98 -705 98 -547V-479C98 -317 322 -317 322 -479"],
-    C: [420, "M320 -570C320 -694 109 -705 109 -538V-158C109 3 310 -1 310 -118"],
-  },
-};
+
 
 // Low-poly ranges traced from the issued plate in plate units: each [colour, path] layer covers every later
 // layer's area too, so facets meet without seams. Facets behind the motto and mounting holes are inferred.
+// Letter contours drawn from the issued reference. Other characters use the same condensed family.
+const NEVADA_PRINTED_DIES: RegistrationFace = {
+  id: "nevada-printed-dies",
+  glyphs: {
+    ...BEBAS_NEUE_400.glyphs,
+    "0": [434, `M 93 -691
+      L 81 -679 81 -367
+      C 81 -15, 79 -42, 107 -24
+      L 120 -15 222 -15
+      C 376 -16, 366 -5, 369 -189
+      C 372 -363, 372 -634, 369 -652
+      C 366 -671, 357 -686, 345 -692
+      C 331 -698, 130 -700, 127 -694
+      C 125 -689, 107 -681, 105 -685
+      C 103 -688, 106 -694, 114 -698
+      C 121 -702, 121 -702, 113 -702
+      C 109 -702, 100 -697, 93 -691 M 166 -638
+      C 146 -633, 146 -641, 147 -356
+      C 147 -154, 148 -96, 152 -90
+      C 166 -64, 267 -64, 290 -90
+      C 301 -102, 301 -106, 302 -368
+      C 302 -638, 303 -628, 284 -635
+      C 273 -640, 179 -642, 166 -638 M 353 -15
+      C 323 -6, 310 -4, 276 0
+      C 241 4, 225 9, 246 9
+      C 253 9, 260 11, 261 12
+      C 264 16, 325 17, 323 14
+      C 322 12, 327 12, 334 14
+      C 348 17, 354 15, 359 3
+      C 360 1, 360 2, 360 7
+      C 359 16, 359 17, 371 17
+      L 383 17 383 -2
+      C 382 -22, 381 -23, 353 -15`],
+    "9": [434, `M 199 -687
+      C 120 -673, 83 -588, 102 -464
+      C 113 -394, 162 -350, 240 -341
+      C 272 -338, 281 -332, 281 -315
+      C 281 -275, 203 -173, 127 -114
+      L 99 -92 99 -54
+      C 99 -31, 98 -17, 96 -17
+      C 94 -17, 95 -12, 98 -7
+      C 102 1, 104 3, 112 1
+      C 127 -1, 132 -4, 132 -7
+      C 132 -9, 135 -10, 137 -10
+      C 140 -10, 143 -12, 146 -15
+      C 148 -18, 151 -19, 151 -18
+      C 152 -18, 155 -18, 157 -20
+      C 159 -22, 167 -29, 175 -35
+      C 205 -59, 204 -65, 172 -53
+      C 149 -44, 151 -51, 178 -71
+      C 321 -179, 398 -350, 390 -544
+      C 385 -655, 314 -709, 199 -687 M 210 -624
+      C 175 -608, 168 -591, 168 -514
+      L 168 -456 178 -443
+      C 215 -390, 285 -391, 314 -445
+      C 321 -458, 324 -556, 318 -578
+      C 306 -622, 253 -645, 210 -624`],
+    "3": [434, `M 136 -696
+      C 105 -694, 106 -695, 106 -666
+      C 106 -630, 101 -632, 196 -633
+      C 294 -634, 300 -632, 298 -604
+      C 297 -593, 290 -580, 255 -526
+      C 170 -395, 169 -392, 202 -376
+      L 223 -365 240 -375
+      C 284 -399, 312 -375, 316 -307
+      C 324 -205, 233 -97, 130 -83
+      C 100 -79, 101 -81, 101 -53
+      C 101 -21, 104 -19, 135 -23
+      C 232 -37, 329 -109, 364 -195
+      C 404 -288, 380 -408, 316 -439
+      C 288 -452, 292 -465, 342 -544
+      L 382 -608 384 -650
+      C 384 -683, 384 -692, 380 -694
+      C 375 -695, 160 -698, 136 -696`],
+    "2": [434, `M 206 -680
+      C 155 -666, 81 -582, 113 -575
+      C 164 -563, 164 -563, 172 -580
+      C 197 -629, 274 -630, 299 -582
+      C 313 -554, 310 -486, 293 -443
+      C 280 -412, 268 -396, 209 -334
+      C 121 -243, 105 -218, 92 -154
+      C 88 -133, 87 -20, 91 -17
+      C 93 -15, 150 -13, 219 -12
+      C 287 -11, 346 -9, 349 -8
+      C 359 -4, 364 -15, 364 -41
+      C 364 -74, 370 -72, 280 -75
+      C 236 -76, 198 -77, 195 -78
+      C 193 -79, 186 -79, 181 -79
+      C 142 -80, 148 -160, 192 -224
+      C 198 -233, 229 -266, 260 -298
+      C 355 -396, 376 -440, 374 -538
+      C 371 -639, 295 -704, 206 -680`],
+    "C": [434, `M 196 -669
+      C 145 -652, 105 -603, 99 -550
+      C 97 -526, 94 -354, 94 -184
+      L 94 -104 105 -82
+      C 161 32, 334 14, 363 -109
+      C 373 -149, 368 -159, 339 -161
+      C 311 -164, 306 -160, 303 -137
+      C 294 -56, 182 -40, 159 -116
+      C 151 -143, 161 -554, 170 -571
+      C 206 -641, 297 -617, 310 -534
+      C 314 -506, 367 -504, 373 -531
+      C 388 -613, 280 -698, 196 -669`],
+    "6": [434, `M 311 -644
+      C 280 -621, 237 -582, 222 -564
+      C 215 -556, 206 -545, 202 -539
+      C 113 -429, 76 -319, 76 -169
+      C 76 -101, 81 -80, 100 -55
+      C 154 13, 243 20, 304 -39
+      C 337 -72, 345 -102, 344 -192
+      L 343 -253 332 -275
+      C 312 -316, 274 -341, 224 -347
+      C 192 -351, 181 -358, 179 -375
+      C 176 -410, 240 -498, 316 -564
+      C 346 -589, 347 -592, 348 -625
+      C 348 -669, 347 -670, 311 -644 M 184 -279
+      C 148 -266, 138 -244, 138 -172
+      L 137 -117 147 -101
+      C 181 -46, 265 -53, 281 -112
+      C 288 -136, 286 -228, 278 -244
+      C 261 -278, 221 -293, 184 -279`],
+  },
+};
+
 const FACETS: [string, string][] = [["#cbd6e8", "m1000 318v27l-5 1h-16l-38-13-85-33-8-2-28 21-69 59-27-7-52 6-49-24-2 1-23 18-13 7-44-5h-8l-16 11-17 9-62 2-54-7-94-30-12-6-74-55h-3l-4 1-98 69-5-2-65-59-7-2-22-2v197h1000v-182Zm-1000 84v60-60Z"],
   ["#d9c5a6", "m206 299l9 9 12 7-21-16Zm-14 4l-6 5 8-5 2-2-4 2Zm-192 2v2h25l11 9-4 2-4 3h-28v179h1000v-180 168l-1-142h-20l-103-38-11 6-6-2-4 6-2 1-5-7-6 3-9-2-2-1-80 66-27-7-51 6-12-4 2 2-1 2h-7l-6 6-2-1-7-9-11-1-4 4-3 1-7-7-10 2-3-3-17 10-44-5h-8l-16 11-17 9-51 2h-18l-45-6-96-31-12-6-43-32-2 2-11-2-6 5-7-3-2 1-6 10h-3l-4-12h-2l-7 4-5-3-3-6 2-4-76 53-4 2h-2l-68-61-7-2-21-1-1 1Zm0 106v55-55Z"],
   ["#abc1de", "m206 299l9 9 12 7-21-16Zm-14 4l-6 5 8-5 2-2-4 2Zm-192 2v2h25l11 9-4 2-4 3h-28v179l812-1v-33l4-5 1 1-1 7v30l184 1v-180 168l-1-142h-20l-103-38-11 6-6-2-4 6-2 1-5-7-6 3-9-2-2-1-80 66-27-7-51 6-12-4 2 2-1 2h-7l-6 6-2-1-7-9-11-1-4 4-3 1-7-7-10 2-3-3-17 10-44-5h-8l-16 11-17 9-51 2h-18l-45-6-96-31-12-6-43-32-2 2-11-2-6 5-7-3-2 1-6 10h-3l-4-12h-2l-7 4-5-3-3-6 2-4-76 53-4 2h-2l-68-61-7-2-21-1-1 1Zm0 106v55-55Zm873-72v4l7 17v6l24-12h4l1 2-3 12-11 25 2 3 41-30-29-14-32-14h-3l-1 1Zm-32 25l-32 21 26 20 18 15 4 5 3 13 2 2h2l14-7 11-26-5-5-31-21-3-4-4-14-5 1Zm-517 10v3l3-1v-3l-3 1Zm204 7l-5 5 4 8 7 8 2-3 3-20-2-2h-3l-6 4Zm-200 1l1 3h3l-2-4-2 1Zm249 7l-14 15v2l1 2 7 3 5 2 5-2 9-1 25 4 9 7 14 13 2-1 1-5 8-1 3-3v-4l6-1 1-1-7-2-13 1-2 2-2 7h-2l-43-43-5-1-8 7Zm276-2v7l3 18 6 20 3 4 10-5 1-2 9-22-28-20-1-1-3 1Zm-470 5l19 37 5 6 4-5 9-15 62-15-3-2-27 2-5-2-32-1-32-5Zm295 14l-3 1 1 2 6-1-1-3-3 1Zm26 2l1 3 3-2-2-2-2 1Zm-63 13l-1 3 2 2 3-3-1-2h-3Zm179 24l3 2-1-2h-2Z"],
@@ -53,11 +166,15 @@ export default function NevadaPlate({ plate, state = "Nevada", className, style,
       <PlateSvg viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg" role="img" preserveAspectRatio="xMidYMid meet" style={{ width: "100%", height: "auto" }}>
         <title>{`Nevada license plate: ${plate}`}</title>
         <defs>
-          <clipPath id={`nvClip-${id}`}><rect x="17" y="28" width="971" height="446" rx={PLATE_INSET_RADIUS} /></clipPath>
+          <clipPath id={`nvClip-${id}`}><rect x="17" y="25" width="971" height="455" rx={PLATE_INSET_RADIUS} /></clipPath>
           <linearGradient id={`nvSky-${id}`}>
             <stop stopColor="#108ad3" /><stop offset=".5" stopColor="#228cd0" />
             <stop offset="1" stopColor="#1492d9" />
           </linearGradient>
+          <filter id={`nvInk-${id}`} x="-6%" y="-8%" width="112%" height="118%">
+            <feDropShadow dx="-1.4" dy="-2.8" stdDeviation="1.4" floodColor="#d8edff" floodOpacity=".7" />
+            <feDropShadow dx="1.6" dy="2.2" stdDeviation="1.6" floodColor="#273f65" floodOpacity=".42" />
+          </filter>
           <linearGradient id={`nvRim-${id}`} x2="0" y2="1">
             <stop stopColor="#e7ebf0" /><stop offset=".055" stopColor="#d9e2ef" />
             <stop offset=".92" stopColor="#d9e2ef" /><stop offset="1" stopColor="#e7ebf0" />
@@ -79,10 +196,14 @@ export default function NevadaPlate({ plate, state = "Nevada", className, style,
         </g>
         {registrationStickerAreas && <g data-plate-registration-sticker-area=""><rect x="852" y="29" width="118" height="89" rx="2" fill="none" stroke="#c0dae0" strokeWidth="1.5" opacity="0.7" /></g>}
         <TracedLettering text="NEVADA" fill="#080b0c" paths={[{ d: NV_NAME() }]} />
-        {stampedSerial({ plate, face: NEVADA_DIES, ink: INK, left: 246, right: 774, width: 372,
-          baseline: 383, size: 294, weight: 21, cap: "square",
-          separator: <path aria-label="Nevada separator" fill={INK} stroke="none" d="M494 242 H537.5 V304 L533 309 L494 274 Z" /> }) ??
-          <Registration face={BEBAS_NEUE_400} text={cleaned} x={500} y={380} fill={INK} textAnchor="middle" fontSize={Math.min(300, 2050 / Math.max(cleaned.length, 1))} width={Math.min(880, cleaned.length * 122)} />}
+        {/^[A-Z0-9*]{6}$/.test(cleaned) ? <g fill={INK} fillRule="evenodd" filter={`url(#nvInk-${id})`}>
+          <Registration face={NEVADA_PRINTED_DIES} text={cleaned.slice(0, 3)} x={240.5} y={386}
+            width={393} fontSize={302} textAnchor="middle" />
+          <path aria-label="Nevada separator" d="M494 242H537.5V304L533 309L494 274Z" />
+          <Registration face={NEVADA_PRINTED_DIES} text={cleaned.slice(3)} x={773.5} y={386}
+            width={373} fontSize={302} textAnchor="middle" />
+        </g> : <Registration face={BEBAS_NEUE_400} text={cleaned} x={500} y={380} fill={INK} textAnchor="middle"
+          fontSize={Math.min(300, 2050 / Math.max(cleaned.length, 1))} width={Math.min(880, cleaned.length * 122)} />}
         <Lettering run={NV_MOTTO} x={510} y={466} textAnchor="middle" fill="#080a08" fontSize={49} textLength={539} />
       </PlateSvg>
     </PlateFrame>

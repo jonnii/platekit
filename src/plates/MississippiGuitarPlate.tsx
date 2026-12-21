@@ -14,19 +14,19 @@ const bluesDies: RegistrationFace = {
   id: "mississippi-blues",
   glyphs: {
     ...ROUNDED_DIES.glyphs,
-    1: [420, "M122 -570V-595L177 -621L201 -666H222V-34M106 -34H324"],
-    7: [420, "M92 -666H330V-627Q159 -233 170 -34"],
-    J: [420, "M312 -666V-160C312 7 94 7 94 -138"],
-    H: [420, "M94 -666V-34M320 -666V-34M94 -344H320"],
-    C: [420, "M322 -561C322 -697 90 -697 90 -548V-151C90 -1 322 -1 322 -139"],
-    8: [420, "M210 -376Q92 -376 92 -487V-554C92 -704 328 -704 328 -554V-487Q328 -376 210 -376Q92 -376 92 -259V-146C92 4 328 4 328 -146V-259Q328 -376 210 -376Z"],
+    1: [420, "M122 -570V-595L177 -621L201 -666H222V-34M86 -34H336"],
+    7: [420, "M92 -666H347V-627Q159 -233 170 -34"],
+    J: [420, "M331 -666V-160C331 7 77 7 77 -138"],
+    H: [420, "M75 -666V-34M322 -666V-34M75 -344H322"],
+    C: [420, "M344 -561C344 -697 90 -697 90 -548V-151C90 -1 344 -1 344 -139"],
+    8: [420, "M217 -376Q98 -376 98 -487V-554C98 -704 335 -704 335 -554V-487Q335 -376 217 -376Q98 -376 98 -259V-146C98 4 335 4 335 -146V-259Q335 -376 217 -376Z"],
   },
 };
 
 // The guitar sits just off vertical on the seal. The tuning keys and strings
 // continue above the circular lettering into the space between the ribbons.
 function BluesSeal({ id }: { id: string }) {
-  return <g transform="rotate(4 502 277)">
+  return <g transform="translate(8 0) rotate(3 502 277)">
     <defs>
       <radialGradient id={id + "-brass"}>
         <stop stopColor="#dda749" /><stop offset="1" stopColor="#a7c3d6" />
@@ -109,9 +109,9 @@ export default function MississippiGuitarPlate(props: PlateProps) {
         M500 490L0 79V14H59ZM500 490L120 0H189ZM500 490L245 0H309ZM500 490L371 0H424Z
         M500 490L466 0H530ZM500 490L574 0H634ZM500 490L695 0H755ZM500 490L809 0H887Z
         M500 490L965 0H1000V68ZM500 490L1000 183V258ZM500 490L1000 319V378ZM500 490L1000 415V476Z" />
-      <BluesSeal id={id} />
+      <g transform="translate(0 1)"><BluesSeal id={id} /></g>
       <Ribbons id={id} />
-      <Legend y={81} width={386} size={66} ink="#132f67" font="serif">MISSISSIPPI</Legend>
+      <Legend y={79} width={379} size={63} ink="#132f67" font="serif">MISSISSIPPI</Legend>
       <path fill="none" d="M420 72C382 82 407 117 442 102C461 93 449 72 434 78C407 90 442 125 465 120
         C497 115 501 84 482 79M530 74C483 61 464 120 517 120C551 120 562 80 541 78C521 76 528 111 562 103Q587 99 573 79"
         stroke="#132f67" strokeWidth="5" />
@@ -120,7 +120,7 @@ export default function MississippiGuitarPlate(props: PlateProps) {
       <Sticker x={280} y={391} width={440} height={76} color={ink} />
       <Sticker x={844} y={377} width={116} height={91} color={ink} />
     </>}
-    <Serial plate={props.plate} ink={ink} start={40} end={960} top={158} bottom={364}
-      stampedFace={bluesDies} weight={22} square gap={[381, 616]} reserveGap />
+    <Serial plate={props.plate} ink={ink} start={40} end={960} top={157} bottom={366}
+      stampedFace={bluesDies} weight={26} square gap={[378, 618]} reserveGap />
   </VariantPlate>;
 }

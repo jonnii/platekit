@@ -2,10 +2,9 @@
 
 import { useId } from "react";
 import { Pine } from "../internal/BaselinePlate.js";
-import Registration, { cleanRegistration } from "../internal/Registration.js";
-import { BARLOW_CONDENSED_500 } from "../internal/registrationGlyphs.js";
+import { OREGON_SCENIC_DIES } from "../internal/oregonScenicDies.js";
 import { Legend } from "../internal/SeriesPlate.js";
-import VariantPlate, { Sticker } from "../internal/VariantPlate.js";
+import VariantPlate, { Serial, Sticker } from "../internal/VariantPlate.js";
 import type { PlateProps } from "../types.js";
 
 const INK = "#191d46";
@@ -99,8 +98,8 @@ export default function OregonWatchForWildlifePlate(props: PlateProps) {
       <Legend x={112} y={372} width={102} size={151} weight={680} ink={INK}>W</Legend>
       <Legend x={501} y={444} width={482} size={41} weight={800} ink="#fff">WATCH FOR WILDLIFE</Legend>
       {props.registrationStickerAreas && <g><Sticker x={41} y={382} width={139} height={83} color="#fff" /><Sticker x={819} y={382} width={140} height={83} color="#fff" /></g>}
-      <Registration text={cleanRegistration(props.plate)} face={BARLOW_CONDENSED_500} x={633} y={369}
-        width={652} fontSize={341} letterSpacing={12} textAnchor="middle" fill={INK} />
+      <Serial plate={props.plate} ink={INK} stampedFace={OREGON_SCENIC_DIES} start={307} end={954}
+        top={129} bottom={372} weight={24} />
     </VariantPlate>
   );
 }

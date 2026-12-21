@@ -4,11 +4,28 @@ import { useId } from "react";
 import BaselinePlate from "../internal/BaselinePlate.js";
 import type { PlateProps } from "../types.js";
 import { NH_MOTTO, NH_NAME } from "../internal/traces/nh.js";
-import { BARLOW_CONDENSED_500 } from "../internal/registrationGlyphs.js";
+import Registration, { cleanRegistration } from "../internal/Registration.js";
+import { BARLOW_CONDENSED_500, type RegistrationFace } from "../internal/registrationGlyphs.js";
 
-/** Reference-guided artwork; source and design caveats are in plate-compare/references.ts. */
+// Seven characters straddle the Old Man of the Mountain, in two fixed-pitch runs.
+const graniteDies: RegistrationFace = {
+  id: "new-hampshire",
+  glyphs: {
+    ...BARLOW_CONDENSED_500.glyphs,
+    A: [360, "M44 0L136 -700H226L316 0H237L219 -100H139L121 0ZM153 -185H207L181 -407Z"],
+    N: [360, "M42 0V-700H115L238 -330V-700H318V0H243L122 -359V0Z"],
+    Y: [360, "M43 -700H119L180 -457L241 -700H319L221 -365V0H138V-365Z"],
+    T: [360, "M36 -700H324V-611H220V0H139V-611H36Z"],
+    E: [360, "M41 0V-700H319V-614H120V-406H243V-321H120V-85H319V0Z"],
+    X: [360, "M38 -700H119L180 -469L241 -700H319L219 -350L323 0H240L180 -222L117 0H36L144 -350Z"],
+  },
+};
+
 export default function NewHampshirePlate(props: PlateProps) {
   const id = useId();
+  const text = cleanRegistration(props.plate);
+  const run = { face: graniteDies, y: 333, fontSize: 317, fill: "#07513d", fillRule: "evenodd" as const,
+    textAnchor: "middle" as const, fixedPitch: true };
   return (
     <BaselinePlate {...props} registrationFace={BARLOW_CONDENSED_500} state={props.state ?? "New Hampshire"}
       name="New Hampshire"
@@ -18,7 +35,12 @@ export default function NewHampshirePlate(props: PlateProps) {
       heading={{ text: "LIVE FREE OR DIE", paths: [{ d: NH_MOTTO() }] }}
       headingStyle={{ color: "#155142" }}
       ink="#07513d"
-      serial={{ y: 332 }}
+      serial={{ y: 332, custom: text.length === 7 ? (
+        <>
+          <Registration {...run} x={220} width={339} text={text.slice(0, 3)} />
+          <Registration {...run} x={725} width={452} text={text.slice(3)} />
+        </>
+      ) : undefined }}
       footer={{ text: "New Hampshire", paths: [{ d: NH_NAME() }] }}
     >
       <defs><filter id={`${id}-cloud`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16" /></filter></defs>

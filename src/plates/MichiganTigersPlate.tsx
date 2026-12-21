@@ -1,6 +1,6 @@
 "use client";
 
-import MichiganSportsPlate from "../internal/MichiganSportsPlate.js";
+import MichiganSpecialty from "../internal/MichiganSpecialty.js";
 import type { PlateProps } from "../types.js";
 
 // The two spurs on the left feed into separate stems. Three open counters
@@ -21,7 +21,7 @@ const teamName = "DETROIT TIGERS";
 const centers = [287, 325, 363, 402, 440, 468, 496, 522, 549, 577, 605, 643, 680, 718];
 
 export default function MichiganTigersPlate(props: PlateProps) {
-  return <MichiganSportsPlate {...props}>
+  return <MichiganSpecialty {...props} series="sports">
     <path fill="#0b1b39" fillRule="evenodd" d={oldEnglishD} />
     <path fill="#0b1b39" d="M252 362H258V363.5H256V368H254V363.5H252ZM259 368V362H261L262.5 365L264 362H266V368H264.5V365L263 368H262L260.5 365V368Z" />
     <text y="453" textAnchor="middle" fill="#0a1733" fontFamily="var(--font-plate-ny, sans-serif)"
@@ -31,5 +31,5 @@ export default function MichiganTigersPlate(props: PlateProps) {
           lengthAdjust="spacingAndGlyphs">{letter}</tspan>
       ))}
     </text>
-  </MichiganSportsPlate>;
+  </MichiganSpecialty>;
 }

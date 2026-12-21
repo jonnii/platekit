@@ -13,7 +13,7 @@ export default function MassachusettsPlate(props: PlateProps) {
   return (
     <BaselinePlate {...props} registrationFace={BEBAS_NEUE_400} state={props.state ?? "Massachusetts"}
       name="Massachusetts"
-      colors={["#c7c6c0", "#d9d8d8", "#e2e2e7", "#e7e8eb", "#dddde0"]}
+      colors={["#c2c2bd", "#c2c1c1", "#ceced2", "#d0d1d5", "#c6c7c9"]}
       stops={[0, .08, .48, .92, 1]}
       frame={false}
       heading={{ text: "Massachusetts", paths: [{ d: MA_NAME() }], transform: "translate(-42 3) scale(1.09 1.24)" }}
@@ -24,7 +24,7 @@ export default function MassachusettsPlate(props: PlateProps) {
       footer={{ text: "The Spirit of America", paths: [{ d: MA_MOTTO() }], transform: "translate(-3 12) scale(.992 .945)" }}
       footerStyle={{ color: "#0d5794" }}
     >
-      <rect x="13" y="19" width="968" height="461" rx="23" fill="none" stroke="#99999a" strokeOpacity=".4" strokeWidth="5" />
+      <rect x="14" y="19" width="970" height="461" rx="23" fill="none" stroke="#99999a" strokeOpacity="0.6" strokeWidth="5" />
       <path d="M27 25H962M33 482H957" stroke="#fff" strokeOpacity=".42" strokeWidth="3" />
       <path d="M494 114q-13 17 4 36t0 36t0 36t0 36t0 36t0 36t0 36t0 36 M504 114q13 17 -4 36t0 36t0 36t0 36t0 36t0 36t0 36t0 36"
         stroke="#a5a3a1" strokeWidth="4" opacity=".10" fill="none" />

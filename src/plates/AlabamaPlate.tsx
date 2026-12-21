@@ -5,9 +5,19 @@ import PlateSvg, { PLATE_INSET_RADIUS, PLATE_OUTLINE } from "../internal/PlateSv
 import { useId } from "react";
 import type { PlateProps } from "../types.js";
 import Registration, { cleanRegistration } from "../internal/Registration.js";
-import { BARLOW_CONDENSED_500 } from "../internal/registrationGlyphs.js";
+import { BARLOW_CONDENSED_500, type RegistrationFace } from "../internal/registrationGlyphs.js";
 
 /** Alabama's beach sunrise: layered clouds, Gulf surf and sea-oat dunes. */
+const beachDies: RegistrationFace = { id: "alabama-beach", glyphs: {
+  ...BARLOW_CONDENSED_500.glyphs,
+  A: [357, "M20-7L105-692Q106-700 115-700H208Q216-700 217-692L309-7Q309 0 301 0H234Q225 0 223-8L211-89Q210-96 201-96H129Q120-96 119-89L104-8Q103 0 95 0H28Q20 0 20-7Z M135-187Q133-178 143-178H191Q201-178 199-188L176-380Q172-420 163-420Q155-420 151-381Z"],
+  N: [358, "M20-8V-692Q20-700 28-700H92Q101-700 104-692L219-368Q224-354 224-379V-693Q224-700 232-700H305Q313-700 313-692V-8Q313 0 305 0H241Q233 0 230-8L121-276Q118-283 115-273V-8Q115 0 107 0H28Q20 0 20-8Z"],
+  Y: [362, "M14-690Q11-700 23-700H92Q99-700 101-691L156-503Q161-487 169-504L223-692Q225-700 234-700H302Q314-700 311-690L208-370Q206-361 206-352V-8Q206 0 198 0H126Q118 0 118-8V-352Q118-364 114-374Z"],
+  T: [354, "M16-692Q16-700 24-700H305Q313-700 313-692V-623Q313-615 305-615H217Q205-615 205-600V-8Q205 0 197 0H131Q123 0 123-8V-601Q123-615 111-615H24Q16-615 16-623Z"],
+  E: [355, "M20-692Q20-700 28-700H306Q314-700 314-692V-622Q314-615 306-615H117Q108-615 108-605V-399Q108-389 117-389H226Q235-389 235-381V-317Q235-308 226-308H117Q108-308 108-298V-90Q108-81 117-81H306Q314-81 314-73V-8Q314 0 306 0H28Q20 0 20-8Z"],
+  X: [355, "M17-688Q12-700 23-700H92Q99-700 102-692L156-502Q164-479 170-501L226-692Q229-700 238-700H304Q315-700 311-688L214-368Q211-357 215-345L311-12Q315 0 305 0H236Q228 0 225-8L170-172Q164-189 157-170L101-8Q99 0 91 0H23Q13 0 16-12L114-344Q118-356 114-369Z"],
+}};
+
 export default function AlabamaPlate({ plate, state = "Alabama", className, style, ...rest }: PlateProps) {
   const id = useId();
   const paint = (name: string) => `url(#al-${name}-${id})`;
@@ -19,12 +29,12 @@ export default function AlabamaPlate({ plate, state = "Alabama", className, styl
         <title>{`Alabama license plate: ${plate}`}</title>
         <defs>
           <linearGradient id={`al-sky-${id}`} x2="0" y2="1">
-            <stop stopColor="#e9d985" /><stop offset=".38" stopColor="#f0e8a0" /><stop offset=".76" stopColor="#f4e994" /><stop offset="1" stopColor="#f8dc8d" />
+            <stop stopColor="#e5d789" /><stop offset=".38" stopColor="#ece49b" /><stop offset=".76" stopColor="#f4e994" /><stop offset="1" stopColor="#f8dc8d" />
           </linearGradient>
           <linearGradient id={`al-cloud-${id}`} x2=".2" y2="1">
             <stop stopColor="#f0eee2" /><stop offset=".4" stopColor="#e5d6d6" /><stop offset="1" stopColor="#dfb4af" />
           </linearGradient>
-          <linearGradient id={`al-sea-${id}`} x2="0" y2="1"><stop stopColor="#163f9c" /><stop offset="1" stopColor="#2462b4" /></linearGradient>
+          <linearGradient id={`al-sea-${id}`} x2="0" y2="1"><stop stopColor="#15409e" /><stop offset="1" stopColor="#2550aa" /></linearGradient>
           <radialGradient id={`al-glow-${id}`}><stop stopColor="#fff9d9" /><stop offset=".35" stopColor="#f8d3c4" /><stop offset="1" stopColor="#eca6ab" stopOpacity="0" /></radialGradient>
           <linearGradient id={`al-rim-${id}`} x2=".15" y2="1"><stop stopColor="#f4f4f0" /><stop offset=".5" stopColor="#e0e5e8" /><stop offset="1" stopColor="#f1f2f4" /></linearGradient>
           <clipPath id={`al-clip-${id}`}><rect x="20" y="20" width="960" height="460" rx={PLATE_INSET_RADIUS} /></clipPath>
@@ -74,7 +84,11 @@ export default function AlabamaPlate({ plate, state = "Alabama", className, styl
           <text x="899" y="453" fill="#fff" fontFamily="Arial, sans-serif" fontWeight="700" fontSize="10" textAnchor="middle">DIXIE</text>
         </g>
         <text x="500" y="98" textAnchor="middle" fill="#285498" fontFamily='Baskerville, "Times New Roman", serif' fontSize="98" textLength="474" lengthAdjust="spacingAndGlyphs">ALABAMA</text>
-        <Registration face={BARLOW_CONDENSED_500} text={cleaned} x={500} y={375 - (316 - size) * .35} fill="#080a08" fontSize={size} textAnchor="middle" width={Math.min(886, cleaned.length * 122)} />
+        {/^[A-Z0-9*]{7}$/.test(cleaned) ? <g fill="#050605" fillRule="evenodd">
+          <Registration face={beachDies} text={cleaned.slice(0, 3)} x={232} y={374} width={359} fontSize={337} textAnchor="middle" />
+          <Registration face={beachDies} text={cleaned.slice(3)} x={717} y={374} width={480} fontSize={337} textAnchor="middle" />
+        </g> :
+          <Registration face={BARLOW_CONDENSED_500} text={cleaned} x={500} y={375 - (316 - size) * .35} fill="#080a08" fontSize={size} textAnchor="middle" width={Math.min(886, cleaned.length * 122)} />}
         <text x="505" y="460" fill="#fff" fontFamily="Arial, sans-serif" fontSize="33" fontStyle="italic" textAnchor="middle" textLength="310" lengthAdjust="spacingAndGlyphs">www.alabama.travel</text>
       </PlateSvg>
     </PlateFrame>

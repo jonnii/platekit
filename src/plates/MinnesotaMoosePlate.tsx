@@ -3,17 +3,7 @@
 import { useId } from "react";
 import type { PlateProps } from "../types.js";
 import SeriesPlate, { Legend } from "../internal/SeriesPlate.js";
-import { ROUNDED_DIES } from "../internal/StampedSerial.js";
-import type { RegistrationFace } from "../internal/registrationGlyphs.js";
-
-const habitatDies: RegistrationFace = {
-  id: "minnesota-habitat",
-  glyphs: {
-    ...ROUNDED_DIES.glyphs,
-    A: [420, "M77 -43L180 -660H240L343 -43M107 -144H313"],
-    0: [420, "M210 -38C102 -38 73 -120 73 -350S102 -662 210 -662S347 -580 347 -350S318 -38 210 -38Z"],
-  },
-};
+import { habitatDies } from "../internal/minnesotaHabitat.js";
 
 const distantBirds = [
   [728,82,6], [757,80,8], [775,92,7], [785,68,9], [806,94,6], [810,77,10], [827,64,7],
@@ -23,6 +13,7 @@ const distantBirds = [
 function Marsh({ id }: { id: string }) {
   return <>
     <path fill={`url(#${id}-fog)`} d="M13 46H304V440H13Z" />
+    <path fill={`url(#${id}-haze)`} d="M13 12H394L319 130H13Z" />
     <path fill="#a9c7c5" opacity=".7" d="M15 84L24 109 29 140 39 153 45 184 52 199 58 219 63 243 78 216 87 209 97 219 109 194 124 205 143 209 164 221 188 212 211 233 230 225 254 241 269 229 292 244V408H15Z" />
     <path fill="#a7bed0" opacity=".69" d="M15 372L73 351 121 364 164 362 215 344 281 352 290 403 269 417 241 417 234 434 207 445 167 439 138 463 72 476 18 472Z" />
     <path fill="#91afae" opacity=".64" d="M17 83L25 151 29 199 34 222 51 229 31 235 36 277 31 318 19 329Z M40 68L48 68 51 189 54 236 53 273 47 285 46 256 45 190Z M256 169L260 154 269 204 271 248 277 280 287 307 285 326 292 365 286 374 277 345 274 309 264 280 262 233Z" />
@@ -36,6 +27,10 @@ function Marsh({ id }: { id: string }) {
     <path fill="#baaa7b" opacity=".64" d="M19 452L42 452 64 458 81 454 108 464 125 464 147 479H34Z M169 467L192 464 218 469 213 474 190 475 178 482 151 482Z" />
     <path fill="none" stroke="#77908a" strokeWidth="2.3" opacity=".56"
       d="M180 424Q187 414 183 402M186 419Q195 409 196 398M202 451Q196 437 201 431M217 458Q219 449 229 439M235 465Q245 460 251 451" />
+    <g fill="none" stroke="#698a88" strokeWidth="3" opacity="0.22">
+      <path d="M41 75L48 165 55 213M45 116L27 104M45 132L65 116M47 148L22 140M50 166L73 146M51 181L23 174M53 195L81 174M282 197L290 302 287 383M282 232L260 215M286 258L277 249M289 283L263 261M289 321L277 309M289 344L272 338" />
+      <path d="M39 103L42 98M48 107L54 101M40 130L35 124M51 135L67 127M51 156L60 147M42 162L26 157M44 170L30 167M54 181L73 158M45 188L22 185M62 186L75 181" />
+    </g>
     {distantBirds.map(([x,y,size])=><path key={x} transform={`translate(${x} ${y}) scale(${size/10})`}
       fill="#4e7183" d="M-4 1Q-2-2 0 0Q1-4 3-3Q4-2 6 0Q2-1 1 2L0 3Q-1 0-4 1Z" />)}
   </>;
@@ -47,7 +42,7 @@ function Moose({ id }: { id: string }) {
       d="M15 224Q26 232 39 226Q53 203 78 197Q106 190 129 199Q150 200 165 211Q181 218 193 219L213 212Q220 209 231 196Q230 211 215 223Q223 233 223 247Q223 258 228 269Q237 284 230 299Q223 309 212 305L200 298Q196 325 186 342L179 342 176 355Q165 345 169 323L159 314Q156 334 147 350Q135 367 136 391L130 422 127 463H116L111 449 111 411 106 391 99 389Q83 374 77 359L59 363Q41 364 37 377L29 411 27 443 15 443Z" />
     <path fill="#604634" d="M16 243Q42 245 54 232Q77 216 109 213L115 227Q91 236 80 255Q66 277 61 303L58 328Q75 343 88 358L94 378Q74 371 64 359Q51 366 37 366L28 382 24 412H15Z M127 265Q139 235 156 220Q174 218 188 233L183 262 171 280 165 312Q157 342 143 360L136 388L121 399 111 379Q111 350 123 337Q130 309 124 301Z" />
     <path fill="#a87854" d="M43 226Q56 206 80 202Q105 195 128 203L166 216 179 223Q165 222 158 228Q135 219 110 218L84 224 64 234 47 234 31 242 18 238Z M85 239Q105 224 129 230Q119 242 118 257L105 251 93 262 82 259 73 279 60 284Q78 260 85 239Z M121 316Q137 274 150 251Q162 235 178 233L174 249 160 267 157 294 144 321 134 340 126 366 116 381Q115 355 119 344Z" />
-    <path fill="#75533c" d="M175 227Q188 223 211 225Q220 234 219 253L216 265Q224 275 226 286Q233 300 222 304L210 302 202 295 192 282 183 275Q177 265 176 248Z" />
+    <path fill="#673e2b" d="M175 227Q188 223 211 225Q220 234 219 253L216 265Q224 275 226 286Q233 300 222 304L210 302 202 295 192 282 183 275Q177 265 176 248Z" />
     <path fill="#ab7958" d="M185 235Q191 227 204 230Q218 235 216 252L215 269 222 285Q225 294 221 302L210 297 203 286 192 277 185 260Q180 247 185 235Z" />
     <path fill="none" stroke="#d0a180" opacity=".67" strokeWidth="3" strokeLinecap="round"
       d="M30 244Q55 225 84 211 M180 240Q174 253 175 270M188 229Q187 243 192 257L201 273 M198 231Q199 245 206 255L210 271M129 239Q123 263 127 277 M117 328Q106 348 112 376 M129 343Q121 359 123 376 M37 280Q47 301 45 313L37 330" />
@@ -65,26 +60,29 @@ export default function MinnesotaMoosePlate(props: PlateProps) {
   const id = useId();
   const ink = "#242322";
   return <SeriesPlate {...props} jurisdiction="Minnesota" field={`url(#${id}-field)`}
-    serial={{ ink, stampedFace: habitatDies, start: 322, end: 945, top: 151, bottom: 383, weight: 27, square: true }}
+    serial={{ ink, stampedFace: habitatDies, start: 321, end: 945, top: 151, bottom: 383, weight: 29, square: true }}
     wells={[[36,389,115,84],[843,389,114,81]]}>
     <defs>
       <linearGradient id={`${id}-field`} x2="0" y2="1">
         <stop stopColor="#9ad3e8" /><stop offset=".18" stopColor="#a5d7e9" /><stop offset=".27" stopColor="#fcfbf7" />
         <stop offset=".76" stopColor="#fcfbf8" /><stop offset=".91" stopColor="#b8dceb" /><stop offset="1" stopColor="#a9cee1" />
       </linearGradient>
+      <radialGradient id={`${id}-haze`} cx=".18" cy=".21" r=".79">
+        <stop offset=".42" stopColor="#fff" stopOpacity="1" /><stop offset="1" stopColor="#fff" stopOpacity="0" />
+      </radialGradient>
       <linearGradient id={`${id}-fog`}>
         <stop stopColor="#e2ece3" /><stop offset=".8" stopColor="#eff5ec" stopOpacity=".94" /><stop offset="1" stopColor="#f6f8f2" stopOpacity="0" />
       </linearGradient>
       <linearGradient id={`${id}-coat`} x2=".62" y2="1">
-        <stop stopColor="#ab7d5b" /><stop offset=".4" stopColor="#8d6246" /><stop offset=".7" stopColor="#775537" /><stop offset="1" stopColor="#543e2e" />
+        <stop stopColor="#ab7d5b" /><stop offset=".4" stopColor="#935e44" /><stop offset=".7" stopColor="#77422d" /><stop offset="1" stopColor="#543e2e" />
       </linearGradient>
       <linearGradient id={`${id}-antler`} x2=".56" y2="1">
         <stop stopColor="#ebc4a5" /><stop offset=".66" stopColor="#c08966" /><stop offset="1" stopColor="#945f43" />
       </linearGradient>
     </defs>
     <Marsh id={id} />
-    <Moose id={id} />
-    <Legend x={497} y={98} width={405} size={87} ink={ink} font="serif">Minnesota</Legend>
+    <g transform="translate(6 5.8) scale(.98)"><Moose id={id} /></g>
+    <Legend x={499} y={98} width={398} size={84} ink={ink} font="serif">Minnesota</Legend>
     <Legend x={177} y={98} width={182} size={28} ink={ink} font="serif">REINVEST IN</Legend>
     <Legend y={466} width={389} size={44} ink={ink} font="serif">CRITICAL HABITAT</Legend>
     <rect x="12" y="13" width="976" height="473" rx="25" stroke="#f9f9f5" strokeWidth="20" fill="none" />

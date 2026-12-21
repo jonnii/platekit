@@ -6,7 +6,7 @@ import { Legend } from "../internal/SeriesPlate.js";
 import { Star } from "../internal/BaselinePlate.js";
 
 export default function MichiganArmyVeteranPlate(props: PlateProps) {
-  return <MichiganSpecialty {...props} footer="VETERAN" color="#141414">
+  return <MichiganSpecialty {...props} series="veteran" footer="VETERAN" color="#141414">
     <g fill="#080909" stroke="#080909" strokeWidth="7">
       <rect x="93" y="157" width="192" height="180" rx="11" />
       <rect x="93" y="348" width="192" height="65" rx="9" />

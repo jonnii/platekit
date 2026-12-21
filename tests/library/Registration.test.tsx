@@ -53,8 +53,12 @@ it("keeps the full stroke of a Mexican suffix when adding the embossed shadow", 
 it.each(PLATE_STATES)("draws %s registrations in its selected face", (state) => {
   // Face overrides used for this seven-character sample.
   const overrides: Record<string, string> = {
-    KS: "kansas-serial", MI: "michigan-dies", ND: "north-dakota-serial", WI: "wisconsin-dies",
-    "CA-NS": "barlow-condensed-500", "CA-PE": "prince-edward-island", "MX-CAM": "campeche-passenger",
+    AL: "alabama-beach", HI: "rainbow-dies", KS: "kansas-serial", MI: "michigan-dies",
+    NC: "north-carolina-flight", ND: "north-dakota-serial", NH: "new-hampshire",
+    SD: "dakota-dies", WA: "evergreen-dies", WI: "wisconsin-dies", WV: "west-virginia-mountain",
+    "CA-NS": "nova-scotia-passenger", "CA-PE": "prince-edward-island",
+    "MX-BCS": "mx-bcs-passenger", "MX-CAM": "campeche-passenger", "MX-NAY": "mx-nay-passenger",
+    "MX-ROO": "mx-roo-passenger", "MX-ZAC": "mx-zac-passenger",
   };
   const expected = overrides[state] ?? (state.includes("-") ? "rounded-dies"
     : FONT_PROBE_SELECTIONS[`${state.toLowerCase()}-registration`]?.candidate ?? "bebas-neue-400");

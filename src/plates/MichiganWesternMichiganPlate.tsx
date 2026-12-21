@@ -2,11 +2,10 @@
 
 import type { PlateProps } from "../types.js";
 import MichiganSpecialty from "../internal/MichiganSpecialty.js";
-import { Legend } from "../internal/SeriesPlate.js";
 
 export default function MichiganWesternMichiganPlate(props: PlateProps) {
-  return <MichiganSpecialty {...props} start={331} end={872} footer="WESTERN MICHIGAN UNIVERSITY" color="#522c19" width={511}>
-    <circle cx="158" cy="258" r="110" fill="#502b1c" stroke="#e8b646" strokeWidth="7" />
-    <Legend x={158} y={318} width={151} size={160} font="serif" weight={900} ink="#edc448">W</Legend>
+  return <MichiganSpecialty {...props} series="college" footer="WESTERN MICHIGAN UNIVERSITY" color="#522c19" width={511}>
+    <circle cx="162" cy="258" r="110" fill="#432318" stroke="#ebc444" strokeWidth="8" />
+    <path fill="#f6cc38" d="M92 203H133V226H127L136 267L150 203H173L187 267L197 226H190V203H232V226H226L200 324H177L162 262L146 324H123L98 226H92Z" />
   </MichiganSpecialty>;
 }

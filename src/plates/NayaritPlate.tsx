@@ -1,9 +1,26 @@
 "use client";
 
 import { useId } from "react";
+import Registration, { cleanRegistration } from "../internal/Registration.js";
+import { BARLOW_CONDENSED_500, type RegistrationFace } from "../internal/registrationGlyphs.js";
+import VariantPlate, { Bead } from "../internal/VariantPlate.js";
 import type { PlateProps } from "../types.js";
-import MexicoPassenger, { Seal } from "../internal/MexicoPassenger.js";
+import { Seal } from "../internal/MexicoPassenger.js";
 import { Legend } from "../internal/SeriesPlate.js";
+
+const DIES: RegistrationFace = {
+  id: "mx-nay-passenger",
+  glyphs: {
+    ...BARLOW_CONDENSED_500.glyphs,
+    R: [365, "M13 0V-668H148Q265 -668 265 -532V-422Q265 -349 220 -314L257 0H203L164 -281H67V0ZM67 -609V-341H146Q210 -341 210 -431V-514Q210 -609 148 -609Z"],
+    E: [365, "M5 0V-665H265V-611H61V-365H195V-310H61V-56H265V0Z"],
+    F: [365, "M0 0V-665H268V-610H57V-365H193V-310H57V0Z"],
+    8: [374, "M66 -185Q66 -293 115 -349Q69 -399 69 -491Q69 -663 201 -663Q332 -663 332 -491Q332 -399 287 -349Q337 -293 337 -185Q337 -4 201 -4Q66 -4 66 -185ZM122 -185Q122 -57 201 -57Q279 -57 279 -185Q279 -318 201 -318Q122 -318 122 -185ZM126 -491Q126 -378 201 -378Q277 -378 277 -491Q277 -608 201 -608Q126 -608 126 -491Z"],
+    1: [374, "M131 -583L202 -664H257V-8H200V-554H131Z"],
+    0: [309, "M48 -410Q48 -659 181 -659Q316 -659 316 -410V-242Q316 -6 181 -6Q48 -6 48 -242ZM107 -412V-245Q107 -62 181 -62Q258 -62 258 -245V-412Q258 -605 181 -605Q107 -605 107 -412Z"],
+    "C": [308.725, "M200 -688C90 -688 55 -601 55 -470V-218C55 -81 95 -2 202 -2C267 -2 306 -48 318 -105L268 -123C259 -77 236 -59 204 -59C138 -59 117 -115 117 -218V-470C117 -579 142 -630 202 -630C238 -630 260 -608 268 -572L317 -588C303 -648 265 -688 200 -688Z"],
+  },
+};
 
 function Crest() {
   return <g strokeLinejoin="round">
@@ -96,8 +113,10 @@ export default function NayaritPlate(props: PlateProps) {
   const ribbon = useId();
   const lattice = useId();
   const paper = useId();
-  return <MexicoPassenger {...props} jurisdiction="Nayarit" ink="#0a4833" markerInk="#716441"
-    top={136} bottom={337} field="#f6f5f4" markerY={72} serialWeight={18}>
+  const plate = cleanRegistration(props.plate);
+  const registration = { face: DIES, y: 338, fontSize: 298, fill: "#0a4833",
+    textAnchor: "middle" as const, fixedPitch: true, fillRule: "evenodd" as const };
+  return <VariantPlate {...props} jurisdiction="Nayarit" background="#f6f5f4">
     <defs>
       <clipPath id={panel}><rect x="13" y="12" width="975" height="475" rx="32" /></clipPath>
       <linearGradient id={paper} x2="0" y2="1">
@@ -123,8 +142,18 @@ export default function NayaritPlate(props: PlateProps) {
       <Crest />
       <rect x="285" y="363" width="404" height="24" rx="12" fill="#aa735e" />
       <WovenBorder />
+      <path d="M13 375H988V489H13Z" fill="#eec3b6" opacity=".13" />
     </g>
-    <Legend x={550} y={99} width={218} size={78} ink="#574930" font="script" outline="#f9f8f5">Nayarit</Legend>
+    <Legend x={550} y={98} width={215} size={69} ink="#5c4d35" font="script">Nayarit</Legend>
     <Legend x={487} y={381} width={361} size={17} ink="#fff5e7">TRANSPORTE PRIVADO AUTOMÓVIL</Legend>
-  </MexicoPassenger>;
+        <Bead opacity={.16} />
+      <Legend x={69} y={72} width={32} size={60} ink="#716441">F</Legend>
+      {plate.length === 7 ? <>
+        <Registration {...registration} text={plate.slice(0, 3)} x={203} width={326} y={340} />
+        <Registration {...registration} text={plate.slice(3, 6)} x={610} width={334} y={340} />
+        <Registration {...registration} text={plate.slice(6)} x={914} width={92} y={340} />
+        <rect x="374" y="238" width="51" height="19" fill="#0a4833" rx="6" />
+        <rect x="797" y="238" width="51" height="19" fill="#0a4833" rx="6" />
+      </> : <Registration {...registration} text={plate} x={500} width={914} />}
+    </VariantPlate>;
 }

@@ -1,15 +1,32 @@
 "use client";
 
 import { useId } from "react";
+import Registration, { cleanRegistration } from "../internal/Registration.js";
+import { BARLOW_CONDENSED_500, type RegistrationFace } from "../internal/registrationGlyphs.js";
+import VariantPlate, { Bead } from "../internal/VariantPlate.js";
 import type { PlateProps } from "../types.js";
-import MexicoPassenger from "../internal/MexicoPassenger.js";
 import { Legend } from "../internal/SeriesPlate.js";
+
+const DIES: RegistrationFace = {
+  id: "mx-zac-passenger",
+  glyphs: {
+    ...BARLOW_CONDENSED_500.glyphs,
+    "Z": [378.316, "M127-696L66-695 56-682C43-666 42-653 53-642L62-633 141-633L220-633 227-625C239-613 239-610 234-596C230-589 227-578 225-571C223-564 218-548 213-535C208-521 202-503 199-495C197-486 193-476 191-472C189-468 185-458 182-450C173-422 166-403 163-396C158-386 149-361 144-343C141-334 137-322 134-317C131-311 128-303 128-299C128-295 126-289 123-285C121-282 117-272 115-265C110-246 98-212 92-198C89-192 87-186 87-184C87-182 83-174 80-167C76-160 73-151 73-148C73-145 70-136 66-129C62-122 59-112 59-108C59-103 57-97 54-94C43-81 41-13 52-2C55 1 89 2 177 2C313 2 307 3 311-26C314-52 316-52 217-52C110-52 109-52 110-86C110-97 113-111 116-117C119-122 126-142 133-161C139-180 151-213 159-235C167-257 176-283 178-292C181-301 185-311 187-313C188-315 192-323 193-331C195-338 204-365 213-389C222-414 234-450 241-470C247-490 254-509 257-513C259-517 262-528 265-536C271-556 293-618 299-632C309-653 305-680 289-691C279-697 249-698 127-696"],
+    "F": [378.316, "M32-691C18-674 17-667 19-586C20-543 21-418 22-310C26 34 23 0 51 1C83 2 81 12 82-162C82-245 82-315 83-317C84-327 102-334 130-334C145-335 161-335 165-335C181-336 191-351 189-371C187-393 191-391 140-394L97-395 89-406C78-422 76-610 87-624L94-633 185-633L276-633 283-642C293-654 293-670 284-684L277-696 156-696C64-696 35-694 32-691"],
+    "D": [378.316, "M5-682L-3-668-2-550C-1-484 1-349 2-249C4-149 5-54 5-38C5 3-1 0 86 0C198 0 214-8 244-78C248-87 254-119 263-190C267-221 267-502 263-528C253-594 250-605 239-626C209-682 178-696 82-696L14-696 5-682M60-629C59-627 58-499 58-345C58-26 55-55 91-52C174-43 199-65 205-151C206-175 209-213 211-235C216-303 215-394 208-467C204-504 201-545 201-557C201-583 192-604 172-621L159-633 111-633C77-633 62-632 60-629"],
+    "0": [371.396, "M147-675C106-655 80-608 69-531C54-429 62-170 81-133C83-127 87-117 88-111C93-88 115-62 143-45C162-34 227-36 240-48C244-52 250-55 252-55C271-55 318-151 318-191C318-199 321-217 324-230C338-294 328-548 310-583C307-589 305-595 305-597C305-599 300-606 294-613C289-619 284-627 284-629C284-636 257-661 251-661C248-661 241-665 236-670C228-677 219-680 202-682C170-686 170-686 147-675M169-620C123-598 112-497 123-224C126-137 149-93 192-93C242-93 263-131 270-234C277-354 271-525 258-554C255-561 253-570 253-573C252-608 201-636 169-620"],
+    "4": [371.396, "M156-672C150-667 145-660 145-656C145-651 144-647 142-645C140-644 134-633 128-620C122-607 116-595 114-592C112-589 109-583 107-578C105-573 102-567 100-564C98-561 95-555 93-550C91-545 88-539 86-536C84-533 81-527 79-522C77-518 72-507 69-500C65-492 62-484 62-483C62-481 60-477 57-474C55-471 48-458 42-445L32-420 30-330C28-247 28-239 34-232L40-225 114-227C230-232 222-239 220-132C218-41 218-41 250-42L272-43 274-57C276-65 277-105 277-147L277-223 286-230C300-241 301-265 288-280L279-292 278-477C278-579 277-665 276-667C266-682 172-686 156-672M182-609C172-601 149-567 149-561C149-559 147-552 144-546C141-540 133-519 124-500C109-463 98-439 91-425C88-420 87-397 86-359L85-301 95-291L104-282 150-283C203-284 213-285 218-295C221-299 222-345 222-428C222-498 223-562 225-569C229-585 218-607 202-613C191-617 193-617 182-609"],
+    "E": [339.100, "M58-695C52-691 52-663 53-352L54-13 135-14C180-15 229-15 244-16C259-16 279-16 287-17L303-17 308-35C314-61 317-60 214-62C154-62 121-64 118-67C104-78 103-86 104-210L104-330 115-340L126-350 159-348C197-346 199-346 202-367C206-388 200-392 159-394C127-396 124-397 115-406L106-415 107-522L108-628 117-638L127-648 209-647C301-647 304-648 304-670C304-693 303-694 180-694C119-694 68-696 67-697C65-698 61-697 58-695"],
+  },
+};
 
 export default function ZacatecasPlate(props: PlateProps) {
   const sheet = useId();
   const hills = useId();
-  return <MexicoPassenger {...props} jurisdiction="Zacatecas" marker="T" ink="#74372c"
-    markerInk="#ad3f42" top={133} bottom={350} field="#f1f5e7">
+  const plate = cleanRegistration(props.plate);
+  const registration = { face: DIES, y: 347, fontSize: 289, fill: "#74372c",
+    textAnchor: "middle" as const, fixedPitch: true, fillRule: "evenodd" as const };
+  return <VariantPlate {...props} jurisdiction="Zacatecas" background="#f1f5e7">
     <defs>
       <linearGradient id={sheet} x2="0" y2="1">
         <stop stopColor="#a6a897" /><stop offset=".1" stopColor="#d8ddc9" />
@@ -28,8 +45,8 @@ export default function ZacatecasPlate(props: PlateProps) {
     <path d="M16 456L144 453L231 445L264 443Q312 416 357 413L366 404L367 390L371 390L371 380
       L375 380V392L383 397L383 408Q433 408 460 430Q482 439 519 451L718 453Q872 446 988 456V485H16Z" fill="#a4503b" opacity=".77" />
     <path d="M281 120H725" stroke="#b34554" strokeWidth="8" opacity=".83" />
-    <Legend y={83} width={442} size={67} ink="#9e3742" x={503}>ZACATECAS</Legend>
-    <Legend y={111} width={438} size={25} ink="#6e6260" x={503}>TRANSPORTE PRIVADO AUTOMÓVIL</Legend>
+    <Legend x={505} y={83} width={445} size={65} weight={800} ink="#963741">ZACATECAS</Legend>
+    <Legend x={503} y={112} width={439} size={23} weight={750} ink="#75665f">TRANSPORTE PRIVADO AUTOMÓVIL</Legend>
     <g transform="translate(92 447)" fill="none">
       <circle r="34" fill="#99a79b" stroke="#eeece3" strokeWidth="5" />
       <circle r="26" stroke="#e1e2d5" strokeWidth="2.6" strokeDasharray="4 3" />
@@ -39,5 +56,14 @@ export default function ZacatecasPlate(props: PlateProps) {
       <path d="M0 0H57L55 44Q49 65 29 68Q7 63 2 44Z" strokeWidth="4" />
       <path d="M7 8H50M9 29L19 23L28 27L38 19L49 23" strokeWidth="3" />
     </g>
-  </MexicoPassenger>;
+        <Bead opacity={.16} />
+      <Legend x={69} y={96} width={32} size={60} ink="#ad3f42">T</Legend>
+      {plate.length === 7 ? <>
+        <Registration {...registration} text={plate.slice(0, 3)} x={204} width={328} y={347} />
+        <Registration {...registration} text={plate.slice(3, 6)} x={609} width={322} y={349} />
+        <Registration {...registration} text={plate.slice(6)} x={911} width={98} y={347} />
+        <rect x="377" y="233" width="51" height="19" fill="#74372c" rx="6" />
+        <rect x="788" y="233" width="51" height="19" fill="#74372c" rx="6" />
+      </> : <Registration {...registration} text={plate} x={500} width={914} />}
+    </VariantPlate>;
 }

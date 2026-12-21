@@ -24,7 +24,7 @@ const MINNESOTA_FACE: RegistrationFace = {
 export default function MinnesotaPlate(props: PlateProps) {
   const id = useId();
   const text = cleanRegistration(props.plate);
-  const run = { face: MINNESOTA_FACE, width: 372, fontSize: 328, fixedPitch: true, y: 370,
+  const run = { face: MINNESOTA_FACE, width: 372, fontSize: 328, fixedPitch: true, y: 369,
     textAnchor: "middle" as const, fill: "#090a12" };
   return (
     <BaselinePlate {...props} registrationFace={BARLOW_CONDENSED_500} state={props.state ?? "Minnesota"}
@@ -49,14 +49,14 @@ export default function MinnesotaPlate(props: PlateProps) {
           <stop stopColor="#699ed4" /><stop offset=".5" stopColor="#bdd9f7" /><stop offset="1" stopColor="#fff" />
         </radialGradient>
       </defs>
-      <rect x="3" y="3" width="994" height="494" rx="36" fill="none" stroke="#b6b9c1" strokeWidth="5" />
-      <rect x="26" y="26" width="948" height="448" rx="23" stroke="#cdd4dc" strokeWidth="4" fill="none" />
+      <rect x="5" y="5" width="990" height="490" rx="34" fill="none" stroke="#e7e6e6" strokeWidth="6" />
+      <rect x="23" y="23" width="954" height="454" rx="24" stroke="#e6e3df" strokeWidth="3" fill="none" />
       <path fill={`url(#mn-lake-${id})`} d="M26 135V51Q26 26 51 26H949Q974 26 974 51V128L856 129L904 144L772 154L822 184L648 165L555 158Q519 155 496 170L342 146L226 137Z" />
       <path fill={LAKE} d="M26 128L109 124L192 122L215 118L265 120L294 116L327 119L352 117L381 121L460 117L483 120L510 117L552 120L591 119L626 115L670 118L704 117L766 120L852 117L901 109L974 114V127L814 125L683 127L509 125L331 128L249 126L26 134Z" />
-      {[52, 69, 60, 42, 72, 58, 64, 88, 55].map((height, i) =>
-        <Pine key={i} x={878 + i * 10} y={127 - height} size={height} fill={i % 3 ? LAKE : "#185680"} />)}
+      {[40, 60, 72, 58, 62, 71, 53, 79, 61, 90, 55, 69].map((height, i) =>
+        <Pine key={i} x={873 + i * 8.5} y={127 - height} size={height} fill={i % 3 ? LAKE : "#185680"} />)}
       <path fill={LAKE} transform="translate(0 -3)" d="M460 138Q495 144 524 137L518 144H467ZM476 140V133L480 131V141ZM507 140V134L511 132V140Z" />
-      <path fill="#233774" d="M461 212H483L485 202L492 215L505 216L511 222L520 219L524 225L548 227L525 249L528 257L514 270L516 286L534 307H466L465 258L459 247L463 236Z" />
+      <path fill="#233774" d="M461 210L482 212L484 200L488 213L503 214L510 220L516 216L521 221L550 225L531 239L519 253L520 263L514 266L516 283L533 307H465L465 272L462 264L464 251L461 237Z" />
       <rect x="120" y="377" width="760" height="95" fill={`url(#mn-reflection-${id})`} />
       <g fontFamily={PLATE_SERIF} fill={NAVY} fontWeight="700">
         <text x="71" y="110" fontSize="34" textLength="183" lengthAdjust="spacingAndGlyphs">EXPLORE</text>

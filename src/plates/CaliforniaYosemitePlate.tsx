@@ -2,11 +2,12 @@
 
 import { useId } from "react";
 import type { PlateProps } from "../types.js";
-import SeriesPlate, { Legend } from "../internal/SeriesPlate.js";
+import { Legend } from "../internal/SeriesPlate.js";
+import VariantPlate, { Serial, Sticker } from "../internal/VariantPlate.js";
 import { TracedLettering } from "../internal/Lettering.js";
 import { ROUNDED_DIES } from "../internal/StampedSerial.js";
-import type { RegistrationFace } from "../internal/registrationGlyphs.js";
-import { cleanRegistration } from "../internal/Registration.js";
+import { BARLOW_CONDENSED_500, type RegistrationFace } from "../internal/registrationGlyphs.js";
+import Registration, { cleanRegistration } from "../internal/Registration.js";
 
 const valleyDies: RegistrationFace = {
   id: "yosemite",
@@ -14,6 +15,44 @@ const valleyDies: RegistrationFace = {
     ...ROUNDED_DIES.glyphs,
     6: [420, "M332 -662C222 -534 86 -373 86 -198V-145C86 1 327 1 327 -145V-210C327 -357 94 -357 86 -198"],
     C: [420, "M328 -577C316 -704 89 -704 89 -534V-162C89 5 311 5 328 -120"],
+  },
+};
+
+// Letter contours drawn from the issued reference. Other characters use the same condensed family.
+const VALLEY_OUTLINES: RegistrationFace = {
+  id: "yosemite",
+  glyphs: {
+    ...BARLOW_CONDENSED_500.glyphs,
+    "6": [484, `M 354 -701
+      C 333 -698, 324 -691, 293 -657
+      C 215 -570, 134 -438, 111 -360
+      C 108 -347, 102 -330, 100 -322
+      C 82 -265, 81 -135, 98 -96
+      C 155 39, 350 27, 395 -113
+      C 404 -139, 405 -231, 398 -262
+      C 382 -327, 333 -368, 253 -380
+      C 214 -387, 211 -394, 234 -439
+      C 268 -507, 313 -570, 378 -640
+      C 417 -681, 418 -683, 416 -691
+      C 412 -703, 391 -706, 354 -701 M 231 -300
+      C 184 -288, 167 -253, 170 -178
+      C 173 -108, 213 -72, 271 -90
+      C 312 -102, 336 -173, 321 -242
+      C 313 -280, 267 -309, 231 -300`],
+    "C": [484, `M 197 -694
+      C 139 -673, 98 -631, 87 -580
+      C 83 -560, 78 -359, 76 -174
+      C 76 -95, 98 -52, 154 -19
+      C 252 38, 377 -22, 395 -133
+      C 401 -169, 388 -185, 353 -185
+      C 320 -185, 299 -168, 299 -141
+      C 299 -104, 239 -78, 201 -98
+      C 160 -118, 159 -123, 159 -339
+      C 158 -593, 156 -575, 179 -599
+      C 215 -637, 294 -620, 306 -572
+      C 316 -529, 319 -526, 352 -523
+      C 388 -520, 401 -539, 392 -580
+      C 373 -663, 272 -721, 197 -694`],
   },
 };
 
@@ -230,7 +269,7 @@ function ForestedSlopes() {
   return <>
     <defs>
       <linearGradient id={slope} x2="0" y2="1">
-        <stop stopColor="#8f9ac4" /><stop offset=".57" stopColor="#9da8c9" />
+        <stop stopColor="#9394be" /><stop offset=".57" stopColor="#a3a6ce" />
         <stop offset="1" stopColor="#a4b7ae" />
       </linearGradient>
       <g id={pine}>
@@ -268,7 +307,7 @@ function ForestedSlopes() {
       L962 426L913 424L875 437L853 431L811 443L786 434L741 432L705 439L676 429L638 432L611 426
       L584 431L556 425L528 436L500 434L467 438L443 434L411 439L384 433L351 434L325 430L293 434
       L258 428L228 432L193 430L173 433L147 431L116 434L95 436L67 433L36 447L16 439L0 444Z" />
-    <path fill="#8999bd" opacity=".62" d="M0 200L31 219L53 239L75 251L96 263L110 282L136 302L161 318
+    <path fill="#9997be" opacity=".62" d="M0 200L31 219L53 239L75 251L96 263L110 282L136 302L161 318
       L177 330L209 342L221 353L265 367L278 376L308 383L329 390L364 397L391 401L413 397L441 402
       L473 398L503 401L540 395L553 403L522 413L491 414L455 423L418 420L390 424L352 418L311 416
       L287 410L255 410L223 397L187 402L164 391L137 386L106 371L65 354L36 350L0 354ZM572 409L628 401
@@ -282,7 +321,7 @@ function ForestedSlopes() {
       L206 446L232 440L248 458L273 449L297 457L332 450L363 460L384 450L419 455L445 447L475 453L507 448
       L534 454L561 446L591 458L619 451L651 460L680 445L710 453L742 440L766 448L798 441L817 446L844 432
       L863 438L894 430L913 432L934 426L962 434L985 426L1000 426V500H0Z" />
-    <g opacity=".63">
+    <g opacity=".65">
       {pines.map(([x, y, size, lean]) => <use key={x} href={`#${pine}`}
         transform={`translate(${x} ${y}) rotate(${lean}) scale(${size * .57} ${size})`} />)}
     </g>
@@ -298,11 +337,10 @@ function ForestedSlopes() {
 export default function CaliforniaYosemitePlate(props: PlateProps) {
   const scene = useId();
   const metal = useId();
-  const paired = Array.from(cleanRegistration(props.plate)).length === 2;
-  return <SeriesPlate {...props} jurisdiction="California" field={`url(#${metal})`} rim="transparent"
-    serial={{ ink: "#132c3a", start: 48, end: 952, top: 199, bottom: 414, weight: 26, stampedFace: valleyDies,
-      reserveGap: true, gap: paired ? [204, 798] : [418, 582] }}
-    wells={[[51, 44, 136, 80], [813, 47, 140, 83]]}>
+  const serial = cleanRegistration(props.plate);
+  const paired = /^[A-Z0-9*]{2}$/.test(serial);
+  const ink = "#132c3a";
+  return <VariantPlate {...props} jurisdiction="California" background={`url(#${metal})`}>
     <defs>
       <linearGradient id={metal} x2="0" y2="1">
         <stop stopColor="#e8e3d9" /><stop offset=".065" stopColor="#f6f1e6" />
@@ -313,14 +351,25 @@ export default function CaliforniaYosemitePlate(props: PlateProps) {
     </defs>
     <g clipPath={`url(#${scene})`}>
       <DistantValley />
-      <Granite />
+      <g transform="translate(-1 2)"><Granite /></g>
       <ForestedSlopes />
       <path d="M25 476V52Q25 18 55 18H944Q974 18 975 49V475" fill="none" stroke="#748a90"
         strokeWidth="6" opacity=".34" />
     </g>
     <path d="M16 473V57Q16 22 52 18H947Q979 22 982 54V468" fill="none" stroke="#fffdf3" strokeWidth="3.4" opacity=".75" />
     <TracedLettering text="California" fill="#85321e" paths={yosemiteWordmark}
-      transform="translate(259 34)" />
-    <Legend y={468} width={506} size={39} ink="#792b1d" weight={775}>YOSEMITE NATIONAL PARK</Legend>
-  </SeriesPlate>;
+      transform="translate(258 36)" />
+    <Legend x={343} y={468} width={187} size={40} ink="#792b1d" weight={775}>YOSEMITE</Legend>
+    <Legend x={545} y={468} width={182} size={40} ink="#792b1d" weight={775}>NATIONAL</Legend>
+    <Legend x={702} y={468} width={98} size={40} ink="#792b1d" weight={775}>PARK</Legend>
+    {props.registrationStickerAreas && <>
+      <Sticker x={51} y={44} width={136} height={80} color={ink} />
+      <Sticker x={813} y={47} width={140} height={83} color={ink} />
+    </>}
+    {paired ? <g fill={ink} fillRule="evenodd">
+      <Registration face={VALLEY_OUTLINES} text={serial[0]} x={122} y={416} width={152} fontSize={314} textAnchor="middle" />
+      <Registration face={VALLEY_OUTLINES} text={serial[1]} x={874} y={416} width={152} fontSize={314} textAnchor="middle" />
+    </g> : <Serial plate={serial} ink={ink} start={48} end={952} top={199} bottom={414} weight={26}
+      stampedFace={valleyDies} reserveGap gap={[418, 582]} />}
+  </VariantPlate>;
 }

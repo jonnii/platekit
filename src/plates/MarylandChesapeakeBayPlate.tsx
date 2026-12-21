@@ -94,7 +94,7 @@ export default function MarylandChesapeakeBayPlate(props: PlateProps) {
   const clouds = useId();
   const ink = "#090d17";
   return <SeriesPlate {...props} jurisdiction="Maryland" field="#e3e4e8"
-    serial={{ ink, start: 166, end: 837, top: 148, bottom: 379, weight: 23 }} wells={[[39,43,125,81],[836,40,124,86]]}>
+    serial={{ ink, start: 169, end: 831, top: 149, bottom: 378, weight: 26 }} wells={[[39,43,125,81],[836,40,124,86]]}>
     <defs>
       <clipPath id={panel}><rect x="19" y="22" width="961" height="463" rx="24" /></clipPath>
       <linearGradient id={field} x2="0" y2="1">

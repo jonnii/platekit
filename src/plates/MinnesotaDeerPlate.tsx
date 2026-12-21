@@ -1,10 +1,9 @@
 "use client";
 
 import { useId } from "react";
-import Registration, { cleanRegistration } from "../internal/Registration.js";
-import { BARLOW_CONDENSED_500 } from "../internal/registrationGlyphs.js";
+import { deerDies } from "../internal/minnesotaHabitat.js";
 import { Legend } from "../internal/SeriesPlate.js";
-import VariantPlate, { Sticker } from "../internal/VariantPlate.js";
+import VariantPlate, { Serial, Sticker } from "../internal/VariantPlate.js";
 import type { PlateProps } from "../types.js";
 
 const INK = "#131210";
@@ -76,8 +75,8 @@ export default function MinnesotaDeerPlate(props: PlateProps) {
       <Legend x={182} y={96} width={181} size={27} ink={INK} font="serif">REINVEST IN</Legend>
       <Legend x={502} y={462} width={390} size={41} ink="#fff" font="serif">CRITICAL HABITAT</Legend>
       {props.registrationStickerAreas && <g><Sticker x={36} y={389} width={115} height={84} color={INK} /><Sticker x={843} y={389} width={114} height={81} color={INK} /></g>}
-      <Registration text={cleanRegistration(props.plate)} face={BARLOW_CONDENSED_500} x={638} y={382}
-        width={650} fontSize={333} letterSpacing={5} textAnchor="middle" fill={INK} />
+      <Serial plate={props.plate} ink={INK} stampedFace={deerDies} start={326} end={952}
+        top={150} bottom={384} weight={27} square />
     </VariantPlate>
   );
 }

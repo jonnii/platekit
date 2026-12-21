@@ -3,6 +3,7 @@
 import { useId } from "react";
 import type { PlateProps } from "../types.js";
 import { PLATE_SANS, PLATE_SERIF } from "../internal/BaselinePlate.js";
+import { OREGON_SCENIC_DIES } from "../internal/oregonScenicDies.js";
 import SeriesPlate, { Legend } from "../internal/SeriesPlate.js";
 
 const smallerFlowers = [
@@ -214,7 +215,7 @@ export default function OregonPollinatorsPlate(props: PlateProps) {
   const sky = useId();
   const white = "#fdfefd";
   return <SeriesPlate {...props} jurisdiction="Oregon" field="#fdfdf9" rim="transparent"
-    serial={{ ink: white, start: 304, end: 955, top: 135, bottom: 361, weight: 29 }}
+    serial={{ ink: white, stampedFace: OREGON_SCENIC_DIES, start: 307, end: 955, top: 131, bottom: 371, weight: 23 }}
     wells={[[53,391,127,69],[820,391,126,69]]}>
     <defs>
       <clipPath id={print}><rect x="18" y="18" width="964" height="465" rx="23" /></clipPath>

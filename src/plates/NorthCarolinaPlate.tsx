@@ -2,10 +2,22 @@
 
 import BaselinePlate, { PLATE_SANS } from "../internal/BaselinePlate.js";
 import type { PlateProps } from "../types.js";
-import { BARLOW_CONDENSED_500 } from "../internal/registrationGlyphs.js";
+import Registration, { cleanRegistration } from "../internal/Registration.js";
+import { BARLOW_CONDENSED_500, type RegistrationFace } from "../internal/registrationGlyphs.js";
+
+const flightDies: RegistrationFace = { id: "north-carolina-flight", glyphs: {
+  ...BARLOW_CONDENSED_500.glyphs,
+  A: [339, "M27 0L109-700H189L309 0H239L218-140H120L95 0Z M134-201H205L165-531Z"],
+  N: [350, "M25 0V-700H98L265-182V-700H324V0H252L88-480V0Z"],
+  Y: [357, "M12-700H78L159-410Q170-366 182-410L265-700H335L210-326V0H140V-326Z"],
+  T: [345, "M17-700H318V-624H200V0H131V-624H17Z"],
+  E: [355, "M20-700H327V-626H89V-400H286V-331H89V-75H327V0H20Z"],
+  X: [345, "M17-700H89L165-442 254-700H320L201-354 320 0H250L164-260 83 0H13L127-354Z"],
+}};
 
 /** Reference-guided artwork; source and design caveats are in plate-compare/references.ts. */
 export default function NorthCarolinaPlate(props: PlateProps) {
+  const serial = cleanRegistration(props.plate);
   return (
     <BaselinePlate {...props} registrationFace={BARLOW_CONDENSED_500} state={props.state ?? "North Carolina"}
       name="North Carolina"
@@ -13,11 +25,16 @@ export default function NorthCarolinaPlate(props: PlateProps) {
       rim={7}
       colors={["#f6f6f3"]}
       heading="First in Flight"
-      headingStyle={{ color: "#b5221c", font: PLATE_SANS, size: 68, width: 529, weight: 700, y: 99 }}
-      serial={{ y: 383, stroke: "#d6d9ca" }}
+      headingStyle={{ color: "#b5221c", font: PLATE_SANS, size: 68, width: 529, weight: 630, y: 99, letterSpacing: 3.2 }}
+      serial={{ y: 377, stroke: "#d6d9ca", custom: /^[A-Z0-9*]{7}$/.test(serial) ? <g fill="#0c3e8e" stroke="#d5d6cb" strokeLinejoin="round" paintOrder="stroke">
+        <Registration face={flightDies} text={serial.slice(0, 3)} x={250} y={377} width={350} fontSize={333}
+          textAnchor="middle" strokeWidth={4.4} />
+        <Registration face={flightDies} text={serial.slice(3)} x={698} y={377} width={462} fontSize={333}
+          textAnchor="middle" strokeWidth={4.4} />
+      </g> : undefined }}
       ink="#154781"
       footer="NORTH CAROLINA"
-      footerStyle={{ color: "#b31c13", size: 85, length: 836, weight: 800, y: 474 }}
+      footerStyle={{ color: "#b31c13", size: 90, length: 836, weight: 800, y: 469 }}
     >
       <g fill="none" stroke="#1e70a3" strokeWidth="2.5" strokeLinejoin="round">
         <path d="M343 92 L552 32 559 45 350 107Z" stroke="#2773a3" strokeWidth="4" />

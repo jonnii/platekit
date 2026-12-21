@@ -10,7 +10,7 @@ import { BARLOW_CONDENSED_500, type RegistrationFace } from "../internal/registr
 import { TracedLettering } from "../internal/Lettering.js";
 import { VT_NAME, VT_SLOGAN } from "../internal/traces/vt.js";
 
-const GREEN = "#087353";
+const GREEN = "#167756";
 const WHITE = "#e9e8e4";
 
 // The raised bowls on this issue have nearly straight sides and tight corners.
@@ -40,13 +40,13 @@ export default function VermontPlate({ plate, state = "Vermont", className, styl
         <defs>
           <linearGradient id={`vt-green-${id}`} x2="0" y2="1">
             <stop stopColor="#258863" /><stop offset=".06" stopColor={GREEN} />
-            <stop offset=".19" stopColor="#087857" /><stop offset=".23" stopColor="#08a17e" />
-            <stop offset=".55" stopColor="#019673" /><stop offset=".77" stopColor="#008867" />
-            <stop offset=".81" stopColor="#047052" /><stop offset=".96" stopColor="#127e61" /><stop offset="1" stopColor="#228667" />
+            <stop offset=".19" stopColor="#087857" /><stop offset=".23" stopColor="#10a37d" />
+            <stop offset=".55" stopColor="#129973" /><stop offset=".77" stopColor="#138e68" />
+            <stop offset=".81" stopColor="#0b7152" /><stop offset=".96" stopColor="#20815b" /><stop offset="1" stopColor="#2b8d67" />
           </linearGradient>
           <linearGradient id={`vt-silver-${id}`} x2="0" y2="1">
-            <stop stopColor="#e1dfdb" /><stop offset=".05" stopColor="#fafaf9" />
-            <stop offset=".07" stopColor="#dedbd9" /><stop offset=".94" stopColor="#dad9d7" /><stop offset="1" stopColor="#bdbeba" />
+            <stop stopColor="#d4d8d0" /><stop offset=".05" stopColor="#eefafa" />
+            <stop offset=".07" stopColor="#cdd1cb" /><stop offset=".94" stopColor="#d1d3cd" /><stop offset="1" stopColor="#b2b9ae" />
           </linearGradient>
           <clipPath id={`vt-clip-${id}`}><rect {...PLATE_OUTLINE} /></clipPath>
         </defs>
@@ -69,10 +69,10 @@ export default function VermontPlate({ plate, state = "Vermont", className, styl
             const y = 48 + Math.sin(angle) * 37 * radius;
             return <path key={i} transform={`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${i * 47 % 360})`} d="M0 -3 1 -1 3 -2 2 0 3 1 1 2 0 3 -1 1 -3 1 -2 -1 -1 -1Z" fill={WHITE} opacity={.55 + (i % 4) * .12} />;
           })}
-          <TracedLettering text="Vermont" transform="translate(-7 -2)" paths={[{ d: VT_NAME() }]} fill={WHITE} />
-          {stampedSerial({ plate, face: VERMONT_DIES, ink: WHITE, left: 249, right: 734, width: 360, baseline: 365, size: 326, weight: 24 }) ??
+          <TracedLettering text="Vermont" transform="translate(-6 -1)" paths={[{ d: VT_NAME() }]} fill={WHITE} />
+          {stampedSerial({ plate, face: VERMONT_DIES, ink: WHITE, left: 249, right: 734, width: 360, baseline: 364, size: 325, weight: 24 }) ??
             <Registration face={BARLOW_CONDENSED_500} text={cleaned} x={500} y={373 - (329 - size) * .35} textAnchor="middle" fill={WHITE} fontSize={size} width={Math.min(858, cleaned.length * 122)} />}
-          <TracedLettering text="Green Mountain State" transform="translate(-5 -6)" paths={[{ d: VT_SLOGAN() }]} fill={WHITE} />
+          <TracedLettering text="Green Mountain State" transform="translate(-7 -4)" paths={[{ d: VT_SLOGAN() }]} fill={WHITE} />
         </g>
       </PlateSvg>
     </PlateFrame>

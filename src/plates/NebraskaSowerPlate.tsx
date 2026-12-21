@@ -79,17 +79,17 @@ export default function NebraskaSowerPlate(props: PlateProps) {
         <path d="M-1 1L1-1M0 3.3L3.3 0M2.3 4.3L4.3 2.3" stroke="#9eaaaa" opacity=".78" strokeWidth="1.25" />
       </pattern>
     </defs>
-    <path fill={`url(#${id}-header)`} d="M18 51Q18 18 51 18H948Q979 18 979 51V114H18Z" />
+    <path fill={`url(#${id}-header)`} d="M20 51Q20 18 51 18H948Q976 18 976 51V113H20Z" />
     <rect x="10" y="9" width="980" height="482" rx="26" fill="none" stroke={`url(#${id}-rim)`} strokeWidth="12" />
     <rect x="17" y="17" width="966" height="466" rx="24" fill="none" stroke="#f6f7f2" strokeOpacity=".68" strokeWidth="3" />
-    <Legend y={103} width={478} size={94} ink="#f7cc32" weight={800}>NEBRASKA</Legend>
+    <Legend y={102} width={480} size={92} ink="#f7cc32" weight={800}>NEBRASKA</Legend>
     <Sower id={id} />
     <g fill="#202423" fillRule="evenodd">
       <Registration text={serial.slice(0, cut).join("")} textAnchor="middle" x={266} y={374} width={345} fontSize={size} face={sowerDies} />
       <Registration text={serial.slice(cut).join("")} textAnchor="middle" x={735} y={374} width={351} fontSize={size} face={sowerDies} />
     </g>
-    <Legend y={456} width={136} size={57} ink="#142350" weight={780} x={343}>1867</Legend>
-    <Legend y={456} width={136} size={57} ink="#142350" weight={780} x={642}>2017</Legend>
+    <Legend y={455} width={136} size={58} ink="#142350" weight={780} x={343}>1867</Legend>
+    <Legend y={455} width={136} size={58} ink="#142350" weight={780} x={642}>2017</Legend>
     {props.registrationStickerAreas && <Sticker x={829} y={31} width={121} height={75} color="#eee5c4" />}
   </VariantPlate>;
 }

@@ -39,6 +39,9 @@ describe("refined plate lettering", () => {
     ["NV", "lake-tahoe", "lt–0*3", "tahoe"],
     ["SD", "rushmore-blue", "1bc k40", "rushmore-blue"],
     ["WA", "pets", "sm–pl*", "washington-pets"],
+    ["MN", "deer", "6aa–0*0", "minnesota-deer"],
+    ["OR", "pollinators", "00–0*0", "oregon-scenic"],
+    ["OR", "watch-for-wildlife", "00–0*0", "oregon-scenic"],
     ["MN", "moose", "aaa–0*0", "minnesota-habitat"],
     ["MS", "guitar", "hjc–1*7", "mississippi-blues"],
     ["NJ", "liberty-state-park", "sa–m*", "liberty-park"],
@@ -90,6 +93,19 @@ describe("refined plate lettering", () => {
       for (const run of runs) expect(run.left).toBeGreaterThan(420);
     }
   });
+
+  it.each(["army-veteran", "donate-life", "central-michigan", "disabled-veteran"] as const)(
+    "keeps Michigan %s hardware optional and the serial editable",
+    variant => {
+      for (const plate of ["A", "SAMP*", "ABC/1234", ""]) {
+        const html = renderToString(<LicensePlate state="MI" variant={variant} plate={plate} />);
+        expect(registrationRuns(html).map(run => run.text).join("")).toBe(plate);
+        expect(html).not.toContain("data-plate-registration-sticker-area");
+      }
+      const withTab = renderToString(<LicensePlate state="MI" variant={variant} plate="SAMPL" registrationStickerAreas />);
+      expect(withTab.includes("data-plate-registration-sticker-area")).toBe(variant !== "disabled-veteran");
+    },
+  );
 
   it("separates six-character Indiana Blackout plates into two groups", () => {
     const runs = (plate: string) => registrationRuns(renderToString(<LicensePlate state="IN" variant="blackout" plate={plate} />));

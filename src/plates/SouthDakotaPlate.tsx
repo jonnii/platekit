@@ -3,10 +3,139 @@
 import BaselinePlate from "../internal/BaselinePlate.js";
 import type { PlateProps } from "../types.js";
 import { SD_NAME } from "../internal/wordmarks.js";
-import { BARLOW_CONDENSED_700 } from "../internal/registrationGlyphs.js";
+import Registration, { cleanRegistration } from "../internal/Registration.js";
+import { BARLOW_CONDENSED_700, type RegistrationFace } from "../internal/registrationGlyphs.js";
+
+// Letter contours drawn from the issued reference. Other characters use the same condensed family.
+const DAKOTA_DIES: RegistrationFace = {
+  id: "dakota-dies",
+  glyphs: {
+    ...BARLOW_CONDENSED_700.glyphs,
+    "A": [437, `M 152 -700
+      C 151 -699, 143 -659, 133 -612
+      C 124 -566, 110 -498, 102 -462
+      C 95 -427, 84 -375, 79 -348
+      C 73 -321, 59 -253, 47 -198
+      C 28 -106, 26 -93, 25 -49
+      L 24 0 68 0
+      C 111 0, 112 0, 114 -8
+      C 115 -12, 122 -50, 130 -92
+      C 138 -134, 146 -171, 148 -173
+      C 150 -176, 170 -177, 224 -177
+      C 278 -177, 297 -176, 299 -173
+      C 301 -171, 309 -134, 317 -92
+      C 325 -50, 332 -12, 333 -8
+      C 335 0, 336 0, 383 -1
+      L 432 -2 432 -51
+      C 432 -85, 432 -94, 430 -80
+      C 429 -69, 428 -61, 427 -62
+      C 427 -64, 410 -142, 391 -236
+      C 371 -331, 349 -436, 341 -471
+      C 329 -530, 306 -639, 297 -683
+      L 293 -703 224 -703
+      C 185 -703, 153 -702, 152 -700 M 221 -577
+      C 220 -574, 208 -511, 195 -437
+      C 181 -363, 169 -299, 168 -294
+      L 166 -287 224 -287
+      L 281 -287 279 -296
+      C 278 -301, 266 -366, 252 -440
+      C 229 -567, 224 -588, 221 -577 M 25 -48
+      C 25 -21, 26 -9, 26 -23
+      C 27 -37, 27 -59, 26 -73
+      C 26 -86, 25 -75, 25 -48`],
+    "N": [437, `M 36 -701
+      C 35 -699, 36 -234, 37 -31
+      L 38 0 88 -1
+      L 138 -2 140 -280
+      C 141 -433, 143 -556, 144 -554
+      C 148 -549, 170 -484, 227 -319
+      C 248 -257, 282 -160, 302 -103
+      L 339 0 394 -1
+      L 448 -2 448 -352
+      L 448 -701 398 -702
+      L 348 -703 348 -537
+      C 347 -445, 346 -341, 345 -305
+      L 343 -241 327 -287
+      C 319 -312, 284 -414, 251 -514
+      C 217 -613, 189 -696, 187 -699
+      C 183 -704, 39 -705, 36 -701`],
+    "Y": [437, `M 49 -695
+      C 51 -686, 131 -488, 180 -372
+      L 213 -292 214 -146
+      L 215 0 266 0
+      L 317 0 317 -141
+      C 317 -272, 318 -283, 324 -297
+      C 334 -320, 430 -554, 469 -649
+      C 479 -675, 488 -698, 488 -701
+      C 488 -704, 476 -704, 437 -703
+      L 385 -701 375 -677
+      C 370 -664, 360 -641, 355 -626
+      C 324 -540, 270 -401, 267 -400
+      C 265 -399, 247 -446, 176 -644
+      L 155 -701 101 -702
+      L 47 -703 49 -695`],
+    "T": [437, `M 46 -699
+      C 45 -696, 45 -670, 45 -640
+      L 46 -585 113 -584
+      L 181 -583 181 -292
+      L 181 0 232 0
+      L 283 0 283 -292
+      L 283 -583 351 -584
+      L 418 -585 418 -643
+      L 418 -701 233 -702
+      C 83 -703, 47 -702, 46 -699`],
+    "E": [437, `M 44 -352
+      L 44 0 212 0
+      L 379 0 379 -58
+      L 379 -116 337 -116
+      C 314 -116, 262 -117, 221 -118
+      L 147 -121 148 -208
+      L 148 -295 239 -297
+      L 329 -299 329 -357
+      L 329 -415 238 -416
+      L 147 -416 147 -500
+      L 147 -584 256 -584
+      L 365 -584 367 -619
+      C 368 -638, 369 -664, 368 -677
+      L 367 -701 206 -702
+      L 44 -703 44 -352`],
+    "X": [437, `M 10 -700
+      C 10 -698, 20 -673, 33 -644
+      C 45 -616, 67 -563, 82 -527
+      C 97 -492, 119 -439, 131 -410
+      L 154 -357 123 -290
+      C 106 -253, 92 -221, 92 -220
+      C 92 -219, 88 -211, 84 -201
+      C 79 -191, 60 -147, 41 -104
+      C 22 -61, 3 -20, 0 -13
+      L -7 0 51 -1
+      L 110 -2 125 -36
+      C 133 -55, 149 -93, 161 -121
+      C 198 -207, 206 -225, 208 -225
+      C 210 -225, 247 -138, 291 -31
+      L 302 -2 360 -2
+      L 418 -2 417 -10
+      C 416 -18, 390 -78, 352 -160
+      C 346 -174, 339 -190, 337 -195
+      C 336 -199, 319 -238, 300 -280
+      L 266 -358 277 -381
+      C 282 -394, 299 -431, 313 -464
+      C 339 -526, 351 -552, 362 -575
+      C 374 -601, 414 -691, 415 -697
+      C 417 -703, 413 -703, 361 -703
+      L 305 -703 294 -677
+      C 288 -662, 268 -613, 250 -567
+      C 231 -521, 215 -483, 213 -484
+      C 209 -484, 196 -517, 163 -608
+      C 150 -644, 136 -681, 133 -689
+      L 127 -703 68 -703
+      C 34 -703, 10 -702, 10 -700`],
+  },
+};
 
 /** Reference-guided artwork; source and design caveats are in plate-compare/references.ts. */
 export default function SouthDakotaPlate(props: PlateProps) {
+  const serial = cleanRegistration(props.plate);
   return (
     <BaselinePlate {...props} registrationFace={BARLOW_CONDENSED_700} state={props.state ?? "South Dakota"}
       rim={11}
@@ -15,7 +144,13 @@ export default function SouthDakotaPlate(props: PlateProps) {
       stops={[0, 0.3, 1]}
       heading={SD_NAME}
       headingStyle={{ color: "#284f8a", size: 102, width: 420, y: 99 }}
-      ink="#16160e"
+      ink="#10100d"
+      serial={{ custom: /^[A-Z0-9*]{7}$/.test(serial) ? <g fill="#10100d" fillRule="evenodd">
+        <Registration text={serial.slice(0, 3)} x={232} y={344} width={384} fontSize={293}
+          face={DAKOTA_DIES} textAnchor="middle" fixedPitch />
+        <Registration text={serial.slice(3)} x={722} y={344} width={476} fontSize={293}
+          face={DAKOTA_DIES} textAnchor="middle" fixedPitch />
+      </g> : undefined }}
       footer="GREAT FACES. GREAT PLACES."
       footerStyle={{ color: "#294e80", size: 44, length: 571, font: "var(--font-plate-ny, sans-serif)", weight: 400 }}
     >

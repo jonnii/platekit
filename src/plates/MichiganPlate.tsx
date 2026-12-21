@@ -5,8 +5,8 @@ import PlateSvg, { PLATE_INSET_RADIUS, PLATE_OUTLINE } from "../internal/PlateSv
 import { useId } from "react";
 import { PlateProps } from "../types.js";
 import Registration, { cleanRegistration } from "../internal/Registration.js";
-import { TEKO_500, type RegistrationFace } from "../internal/registrationGlyphs.js";
-import { FLORIDA_DIES } from "../internal/floridaDies.js";
+import { TEKO_500 } from "../internal/registrationGlyphs.js";
+import { MICHIGAN_DIES } from "../internal/michiganDies.js";
 import { StampedGroups } from "../internal/StampedSerial.js";
 import { TracedLettering } from "../internal/Lettering.js";
 import { MI_NAME, MI_URL } from "../internal/traces/mi.js";
@@ -15,19 +15,6 @@ import { MI_NAME, MI_URL } from "../internal/traces/mi.js";
 const BLUE = "#193f97";
 /** The footer band is a brighter blue than the lettering ink (median of the 2017 scan's band). */
 const BAND_BLUE = "#0b4bbf";
-
-// Both series have narrow, chamfered dies. Michigan has a squared D and a deep hook on the 9.
-const MICHIGAN_DIES: RegistrationFace = {
-  id: "michigan-dies",
-  glyphs: {
-    ...FLORIDA_DIES.glyphs,
-    D: [340, "M64 -666H244L257 -622V-78L244 -34H64M78 -666V-34"],
-    J: [340, "M270 -666V-78L248 -34H104L82 -78V-113"],
-    0: [340, "M96 -666H244L264 -623V-77L244 -34H96L76 -77V-623Z"],
-    5: [340, "M263 -666H77V-389H240L266 -348V-78L241 -34H100L74 -78V-107"],
-    9: [340, "M73 -106V-77L100 -34H241L267 -77V-623L241 -666H100L73 -623V-412L100 -368H267"],
-  },
-};
 
 /** The faint security thread behind the M: two sine strands ~98° out of phase. */
 const WAVE = [-1, 1].map((side) => {
@@ -72,9 +59,9 @@ export default function MichiganPlate({ plate, state = "Michigan", className, st
         <TracedLettering text="PURE MICHIGAN" fill={BLUE} paths={[{ d: MI_NAME() }]} />
 
         {/^[A-Z*]{3}[0-9*]{4}$/.test(cleaned) ?
-          <StampedGroups face={MICHIGAN_DIES} ink="#0a3484" weight={23} baseline={377} size={325} cap="square"
-            left={{ x: 223, width: 332, text: cleaned.slice(0, 3) }}
-            right={{ x: 734, width: 449, text: cleaned.slice(3) }} />
+          <StampedGroups face={MICHIGAN_DIES} ink="#0a3484" weight={22} baseline={377} size={325} cap="square"
+            left={{ x: 221, width: 342, text: cleaned.slice(0, 3) }}
+            right={{ x: 734, width: 451, text: cleaned.slice(3) }} />
           : <Registration face={TEKO_500} text={cleaned} x={500} y={368} textAnchor="middle" fill={BLUE} fontSize={serialSize} filter={`url(#miEmboss-${id})`} letterSpacing={5} width={900} />}
 
         <TracedLettering text="michigan.org" fill="#ffffff" paths={[{ d: MI_URL() }]} />
