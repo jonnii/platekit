@@ -2905,13 +2905,13 @@
       "h": 144
     },
     "plate": {
-      "x": 12,
-      "y": 11,
-      "w": 192,
-      "h": 102
+      "x": 14,
+      "y": 25,
+      "w": 188,
+      "h": 94
     },
     "src": "/plate-references/originals/va-scenic.jpg",
-    "sha256": "2010deace505811b8cafd1c1dd26773464835a09b05825524562c2759677b652",
+    "sha256": "0a1a2d0fe9e5899da20ca2475015b2dd8b1a75153ee59469329681e9757aa3c3",
     "sourceSha256": "87af2a63813b17cf950d7c30e30d1a7623e199a8b0decbe51d3ca179ea4309f5",
     "credit": "Virginia agency sample (dmv.virginia.gov)"
   },

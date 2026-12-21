@@ -94,6 +94,25 @@ Arizona’s retail sample reads `ROUTE 66`. Using `ROUTE66` in both captures cor
 
 Hide the registration to inspect Ohio’s word collage and Oregon’s illustrations. [Ohio’s blank sheet, attachment 3](https://dam.assets.ohio.gov/image/upload/procure.ohio.gov/pdf/1130201695213OT904417.pdf#page=29) helped identify words under the registration. The Cultural Trust artwork includes a selection of the [symbols in the artist’s key](https://www.culturaltrust.org/celebrateoregon/). Only 21.5% of Cultural Trust and 22.7% of Salmon were scored. The 250 × 125 px Campeche and 188 × 94 px Virginia references limit the detail visible in the seals, crab and shells.
 
+## First medium-priority follow-up
+
+These eight redraws raised mean match from 32.5% to 62.0%, shape agreement from 14.3% to 46.8%, and registration agreement from 19.9% to 62.2%. The earlier Arizona Cardinals and Detroit Tigers redraws bring the total to 10 of 121 medium-priority designs.
+
+| Design | Match before → after | Shape before → after |
+| --- | ---: | ---: |
+| [Indiana — Blackout](http://localhost:3002/compare?state=IN-BLACKOUT) | 29.2% → 83.7% | 6.1% → 71.4% |
+| [Virginia — Butterfly Heritage](http://localhost:3002/compare?state=VA-BUTTERFLY-HERITAGE) | 29.5% → 56.1% | 14.4% → 44.5% |
+| [Washington — Preserve Our National Parks](http://localhost:3002/compare?state=WA-NATIONAL-PARKS) | 30.8% → 58.5% | 14.0% → 35.8% |
+| [Washington — Wild on Washington · Bald Eagle](http://localhost:3002/compare?state=WA-BALD-EAGLE) | 31.3% → 54.5% | 15.2% → 33.0% |
+| [Virginia — Scenic · Mountain to Seashore](http://localhost:3002/compare?state=VA-SCENIC) | 39.6% → 73.3% | 21.5% → 64.9% |
+| [Virginia — Animal Friendly](http://localhost:3002/compare?state=VA-ANIMAL-FRIENDLY) | 32.4% → 54.8% | 11.7% → 45.9% |
+| [Hawaii — Hawaiʻi Volcanoes National Park](http://localhost:3002/compare?state=HI-VOLCANOES) | 32.9% → 56.0% | 11.9% → 39.1% |
+| [Washington — Lighthouses](http://localhost:3002/compare?state=WA-LIGHTHOUSES) | 34.1% → 59.1% | 19.7% → 39.8% |
+
+The old Virginia Scenic crop included white space above the plate and cut off the shoreline. Recropping the same DMV image moved the original match from 32.0% to 39.6%. On Hawaiʻi Volcanoes, correcting the registration from `NV983` to `NY983` moved the original match from 32.7% to 32.9%. Both comparisons use the corrected inputs for the original and revised designs at 340 and 460 px.
+
+Seven plates passed every applicable artwork check. On Washington National Parks, upper-right shape agreement fell from 22.0% to 10.4%, lower-right shape agreement from 6.2% to 0.0%, and lower-right pixel agreement from 59.3% to 56.8%. The scoring regions include the bottom of the tab boxes and parts of the L and E in `SMPLE`. The artwork renderer omits both layers. The masks remain unchanged. At both widths the new ridgelines, fog and registration spacing more closely resemble the reference.
+
 ## Reading the tables
 
 Match combines shape, pixels, lettering and registration. A dagger (†) means the registration term was unavailable. Eight designs with insufficient detail show a dash. Each group is sorted by ascending artwork match. Select **Match reference registration** in the workshop to reproduce the comparison.

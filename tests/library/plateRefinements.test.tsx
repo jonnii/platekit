@@ -12,6 +12,11 @@ describe("refined plate lettering", () => {
     ["OH", "ohio-pride", "gdf–41*2", "ohio-pride"],
     ["OR", "salmon", "00–0*0", "oregon-specialty"],
     ["OR", "cultural-trust", "00–0*0", "oregon-specialty"],
+    ["HI", "volcanoes", "ny–9*3", "hawaii-volcanoes-dies"],
+    ["IN", "blackout", "new–pl*", "indiana-blackout"],
+    ["VA", "animal-friendly", "sam–p*e", "virginia-chesapeake-bay"],
+    ["VA", "butterfly-heritage", "sam–p*e", "virginia-chesapeake-bay"],
+    ["VA", "scenic", "sam–p*e", "virginia-chesapeake-bay"],
     ["VA", "chesapeake-bay", "sam–p*e", "virginia-chesapeake-bay"],
     ["MS", "gold-seal", "hac–93*3", "mississippi-gold"],
     ["LA", "bicentennial", "wqg–0*9", "louisiana-bicentennial"],
@@ -47,6 +52,34 @@ describe("refined plate lettering", () => {
         expect(runs.map(run => run.text)).toEqual(["1BC", "K40"]);
         expect(runs[0].right).toBeLessThan(runs[1].left);
       }
+    }
+  });
+
+  it("separates six-character Indiana Blackout plates into two groups", () => {
+    const runs = (plate: string) => registrationRuns(renderToString(<LicensePlate state="IN" variant="blackout" plate={plate} />));
+    const grouped = runs("ab*–123");
+    expect(grouped.map(run => run.text)).toEqual(["AB*", "123"]);
+    expect(grouped[1].left - grouped[0].right).toBeGreaterThan(60);
+    expect(runs("NEW")).toHaveLength(1);
+    expect(runs("CUSTOM1")).toHaveLength(1);
+  });
+
+  it.each([
+    ["national-parks", "NP"],
+    ["bald-eagle", "WW"],
+    ["lighthouses", "LH"],
+  ] as const)("keeps Washington %s program letters separate from the editable serial", (variant, code) => {
+    for (const plate of ["", "SMPLE", "sm–pl*", "1", "ab/**12", "ABC*123456"]) {
+      const html = renderToString(<LicensePlate state="WA" variant={variant} plate={plate} />);
+      const runs = registrationRuns(html);
+      expect(runs.map(run => run.text).join("")).toBe(plate.replace("–", "").toUpperCase());
+      expect(html).toContain('data-face="washington-specialty"');
+      for (const run of runs) {
+        expect(run.left).toBeGreaterThan(320);
+        expect(run.right).toBeLessThan(990);
+      }
+      const letters = Array.from(html.matchAll(/<text [^>]*>([A-Z])<\/text>/g), match => match[1]);
+      expect(letters.join("")).toBe(code);
     }
   });
 

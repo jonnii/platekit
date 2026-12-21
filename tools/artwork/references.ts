@@ -212,7 +212,7 @@ const designReferences = {
   "FL-FLORIDA-STATE": { serial: "SAMPL", notes: "Florida Highway Safety and Motor Vehicles, license plate brochure. The emblem is a simplified illustration. Small source. Fine detail is approximate." },
   "FL-TAMPA-BAY-BUCCANEERS": { serial: "SAMPL", notes: "Florida Highway Safety and Motor Vehicles, license plate brochure. The emblem is a simplified illustration. Small source. Fine detail is approximate." },
   "FL-VETERANS": { serial: "SAMP", notes: "Florida Highway Safety and Motor Vehicles, license plate brochure. Small source. Fine detail is approximate." },
-  "HI-VOLCANOES": { serial: "NV983", notes: "Plate Shack, issued plate photograph." },
+  "HI-VOLCANOES": { serial: "NY983", notes: "Plate Shack, issued plate photograph." },
   "HI-HALEAKALA": { serial: "NP88G", notes: "Plate Shack, issued plate photograph." },
   "HI-POLYNESIAN-VOYAGING-SOCIETY": { serial: "PV170", notes: "Plate Shack, issued plate photograph." },
   "IN-IN-GOD-WE-TRUST": { serial: "2854", notes: "s.ecrater.com, In God We Trust." },
