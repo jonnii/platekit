@@ -53,7 +53,7 @@ const designReferences = {
   "NV-SILVER-STATE": { serial: "20C287", notes: "Plate Shack, issued Nevada plate photograph. Fine detail is approximate." },
   "SC-TRAVEL-SC": { serial: "LXS478", notes: "Plate Shack, issued South Carolina plate photograph. Fine detail is approximate." },
   "SD-RUSHMORE-GOLD": { serial: "1DJ016", notes: "Plate Shack, issued South Dakota plate photograph. Fine detail is approximate." },
-  "SD-RUSHMORE-BLUE": { serial: "1BC840", notes: "Plate Shack, issued South Dakota plate photograph. Fine detail is approximate." },
+  "SD-RUSHMORE-BLUE": { serial: "1BCK40", notes: "Plate Shack, issued South Dakota plate photograph. Fine detail is approximate." },
   "TN-GREEN-HILLS": { serial: "8T89L4", notes: "Plate Shack, issued Tennessee plate photograph. County field left blank." },
   "UT-CENTENNIAL": { serial: "011OWG", notes: "Plate Shack, issued Utah plate photograph. Fine detail is approximate." },
   "UT-GREATEST-SNOW": { serial: "D609BV", notes: "Plate Shack, issued Utah plate photograph. Fine detail is approximate." },

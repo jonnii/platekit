@@ -4,7 +4,7 @@ import PlateFrame, { type MountingPoints } from "./PlateFrame.js";
 import PlateSvg, { PLATE_OUTLINE } from "./PlateSvg.js";
 import Registration, { cleanRegistration } from "./Registration.js";
 import { ROUNDED_DIES } from "./StampedSerial.js";
-import { BARLOW_CONDENSED_500 } from "./registrationGlyphs.js";
+import { BARLOW_CONDENSED_500, type RegistrationFace } from "./registrationGlyphs.js";
 import { EmbossedInk } from "./PlateFinish.js";
 
 type FaceProps = PlateProps & {
@@ -80,10 +80,12 @@ type SerialProps = {
   reserveGap?: boolean;
   separator?: ReactNode;
   square?: boolean;
+  /** Centerline dies for stamped letters, digits and masked characters. */
+  stampedFace?: RegistrationFace;
 };
 
 export function Serial({ plate, ink, top = 145, bottom = 375, start = 50, end = 950,
-  weight = 22, gap, split, reserveGap, separator, square }: SerialProps) {
+  weight = 22, gap, split, reserveGap, separator, square, stampedFace = ROUNDED_DIES }: SerialProps) {
   const id = useId();
   const text = cleanRegistration(plate);
   const chars = Array.from(text);
@@ -92,7 +94,7 @@ export function Serial({ plate, ink, top = 145, bottom = 375, start = 50, end = 
   const stamped = /^[A-Z0-9*]+$/.test(text);
   const run = (value: string, left: number, right: number) =>
     <Registration text={value} x={(left + right) / 2} y={bottom} width={right - left} fontSize={size}
-      face={stamped ? ROUNDED_DIES : BARLOW_CONDENSED_500} textAnchor="middle"
+      face={stamped ? stampedFace : BARLOW_CONDENSED_500} textAnchor="middle"
       strokeWidth={stamped ? weight : undefined} letterSpacing={stamped ? 8 : 0} />;
   const twoRuns = gap && (reserveGap || chars.length >= 5);
   // Filter percentages use the centerline bounds. Short runs need extra space for the stroke and shadow.

@@ -1,14 +1,139 @@
 "use client";
 
+import { useId } from "react";
 import type { PlateProps } from "../types.js";
-import SeriesPlate, { Legend } from "../internal/SeriesPlate.js";
-import { Rushmore } from "../internal/PreviousIllustrations.js";
+import VariantPlate, { Serial, Sticker } from "../internal/VariantPlate.js";
+import { Legend } from "../internal/SeriesPlate.js";
+import Registration, { cleanRegistration } from "../internal/Registration.js";
+import { ROUNDED_DIES } from "../internal/StampedSerial.js";
+import type { RegistrationFace } from "../internal/registrationGlyphs.js";
+
+const navy = "#151d55";
+const red = "#ba1c22";
+const dakotaDies: RegistrationFace = {
+  id: "rushmore-blue",
+  glyphs: {
+    ...ROUNDED_DIES.glyphs,
+    1: [420, "M133 -600H162L206 -666H213V-34M79 -34H341"],
+    B: [420, "M80 -34V-666H258Q338 -666 338 -561V-438Q338 -366 267 -366H80M256 -366Q338 -366 338 -267V-122Q338 -34 251 -34H80"],
+    C: [420, "M337 -575V-592Q337 -666 253 -666H165Q83 -666 83 -576V-129Q83 -34 165 -34H253Q337 -34 337 -111V-131"],
+    K: [420, "M89 -666V-34M321 -648L90 -221M215 -452L323 -46"],
+    4: [420, "M282 -34V-666H247L72 -185V-147H327"],
+    0: [420, "M210 -666C314 -666 332 -546 332 -350S314 -34 210 -34S88 -154 88 -350S106 -666 210 -666Z"],
+  },
+};
+
+// Four different depths of relief. The pale stone carries through behind the
+// number, with Jefferson's raised face in the opening between the two groups.
+function Granite() {
+  return <>
+    <path fill="#d6dfea" d="M30 65Q82 75 112 111L132 119L146 138Q188 66 226 70Q294 76 326 148
+      L347 137L431 132Q480 151 496 191L533 200L545 212L606 208L645 222L693 227L701 201L733 191
+      L772 183L844 177Q873 119 923 121L938 108L972 102V466H30Z" />
+    <path fill="#c1cad4" d="M30 110L74 129L128 152L118 183L74 224L107 189L150 153L150 197L72 275L34 282Z
+      M923 122L882 163L933 141L951 145L940 115L958 144L970 140V264L905 240L847 256L879 201Z
+      M40 401L139 309L165 296L204 321L171 361L116 408L268 402L307 377L393 353L435 391L211 456L42 456Z" />
+    {/* Washington, with the high forehead and long nose in three-quarter view. */}
+    <path fill="#e5ebf5" d="M145 150Q177 75 214 72L239 72Q284 85 307 112L325 147L296 191L316 225L297 272
+      L263 316L216 319L207 296L155 272L151 231L165 197Z" />
+    <path fill="#c2cbd6" d="M150 184L153 152Q168 130 195 135L188 162L174 161L170 178Z
+      M209 135Q236 122 277 152L261 173L235 159L223 165Z
+      M149 202L169 173L183 162Q177 197 158 211L186 219L174 229L157 226L154 246L185 278L175 288L149 270Z
+      M256 188L288 169L302 202L291 222L318 206L331 164L342 199L313 245L272 282L296 296L313 262L316 301L266 361L195 360L165 390L213 318L258 303Z" />
+    <path fill="#aebac7" d="M152 162L179 138L196 141L178 150L176 167L166 165L153 183Z
+      M220 156L239 150L267 163L246 160L230 170Z
+      M161 210L184 203L198 212L175 211L162 219Z
+      M177 244L202 236L232 246L208 245L189 250Z
+      M154 246L170 266L195 281L246 284L266 272L246 308L212 309L194 293L155 272Z" />
+    <path fill="#a2afbf" d="M154 168L163 153L176 151L186 157L173 156L174 161L166 164L165 158Z
+      M219 160L230 151L256 156L266 165L248 159L244 165L236 163L234 158Z
+      M160 211L180 207L192 212L176 211L170 217ZM180 245L208 240L229 246L203 244Z" />
+    <path fill="#ccd6e3" d="M126 161L106 197L105 234L128 203L113 244L134 225L112 269L65 293L114 254L84 262Z
+      M202 292L223 295L248 292L241 303L218 306ZM264 168L235 210L251 217L260 255L281 215L262 211Z" />
+    {/* Jefferson looks up and to the right. */}
+    <path fill="#e4ebf6" d="M307 259L344 193L365 171L409 137L435 134L465 150L489 173L493 195
+      L519 205L518 234L502 255L500 283L477 342L436 334L413 348L365 324L332 365L272 397Z" />
+    <path fill="#cbd3de" d="M350 155L385 137L425 135L452 155L479 178L489 175L505 203L484 193L458 177L423 143Z
+      M350 250L378 189L410 173L395 199L388 218L367 246L369 287L345 331L301 358Z
+      M450 175L480 186L490 207L481 233L459 226L455 210L434 196Z
+      M493 202L508 211L518 249L503 265L489 308L466 312L463 322L411 321L431 331L449 334L477 347L509 327L535 284L543 236L535 200Z" />
+    <path fill="#b9c3d0" d="M354 221L374 204L398 202L407 215L383 209L365 219L379 217L381 224L369 222Z
+      M430 195L445 192L466 202L462 218L452 215L442 204L434 209Z
+      M413 254L415 244L430 228L446 235L450 254L445 267L434 267L426 253Z
+      M395 281L410 272L439 270L456 276L427 275L413 279Z
+      M403 317L459 316L473 306L481 266L503 254L504 277L526 269L511 319L496 344L479 337L476 352L455 345L433 343L409 333Z" />
+    <path fill="#aab6c4" d="M369 217Q384 199 396 213L386 211L381 216Z
+      M438 214Q447 201 460 217L450 212L445 218ZM415 251L424 246L433 254L425 252Z" />
+    <path fill="#a6b1c0" d="M370 218L377 211L389 210L396 215L389 214L385 219L381 218L380 214Z
+      M438 211L447 207L452 209L459 216L450 213L448 217L444 215L445 211Z
+      M413 251L422 245L430 249L423 249L420 253ZM406 278L421 273L431 274L421 276Z" />
+    <path fill="#ced8e4" d="M414 195L417 217L407 241L415 236L410 250L403 246L400 258L394 240Z
+      M435 281L445 283L421 290L403 287L427 286ZM387 291L397 308L430 311L408 320L392 317Z" />
+    {/* Roosevelt's spectacles, moustache and the deep cleft beside Lincoln. */}
+    <path fill="#e4eaf4" d="M497 392L511 332L530 293L541 261L561 239L621 229L671 247L699 289L683 366L651 425L602 434L564 412Z" />
+    <path fill="#bdc7d3" d="M506 325L530 272L534 303L567 291L580 276L596 297L616 292L634 280L680 288L691 305L651 298L635 312L612 304
+      L600 322L586 308L573 315L548 311L540 302Z
+      M590 311L610 318L609 333L625 345L606 352L591 343L603 338Z
+      M551 389L575 375L599 372L615 378L637 394L614 392L604 385L587 383L568 397Z
+      M576 402L620 398L604 408ZM635 318L661 326L675 307L693 293L686 352L702 371L667 436L634 416L650 389L628 367L644 348Z" />
+    <path fill="#aebac8" d="M531 308L549 297L578 296L585 308L557 307L551 315ZM608 307L633 298L653 308L624 309L615 328Z
+      M565 394L586 383L611 386L622 394L594 390Z" />
+    <path fill="#acb8c9" d="M532 311L540 302L579 303L584 307L608 305L624 295L667 298L665 310
+      L656 332L655 308L621 305L614 312L608 330L607 314L586 314L575 329L577 314L553 311Z
+      M569 371L581 361L599 358L621 363L639 379L620 370L608 367L604 373L583 368Z
+      M569 391L579 383L598 385L615 393L598 390Z" />
+    <path fill="#e7edf6" d="M694 270L699 205L732 193L780 182L842 179L851 215L874 242L848 270L878 328L829 415L759 432L704 401Z" />
+    <path fill="#c4ced9" d="M695 265L719 215L760 200L778 211L757 227L745 248L724 254L721 284L697 301Z
+      M765 239L789 223L822 225L835 243L809 237L795 250Z
+      M735 272L756 238L770 248L753 279L787 280L783 295L747 293L724 284Z
+      M719 321L748 302L797 315L760 317L742 334L774 330L741 361L783 342L768 373L799 370L754 409L812 397L774 431L733 416L712 440L688 421L697 348L695 308Z" />
+    <path fill="#b2bdc9" d="M696 290L715 245L739 229L722 256L726 274L701 299L724 311L701 347L698 386L685 424Z
+      M734 311L756 305L782 313L752 313L741 321ZM776 237L805 230L819 240L792 237Z" />
+    <path fill="#a4b0c0" d="M729 239L744 228L758 233L749 235L741 243L739 237Z
+      M782 238L800 231L813 236L820 242L807 238L802 245L795 244L795 237Z
+      M724 284L748 277L774 284L756 283L750 289Z
+      M726 319L753 309L783 314L759 315L748 319Z" />
+    <path fill="#c8d3e0" d="M822 242L853 269L834 277L850 315L828 307L823 357L801 388L829 378L863 337L856 363L837 400L873 383L932 304L910 318L929 287L890 306L874 322L850 276L876 233L853 254Z" />
+  </>;
+}
+
+function RushmoreRegistration({ plate }: { plate: string }) {
+  const serial = cleanRegistration(plate);
+  if (!/^[A-Z0-9*]{6}$/.test(serial)) {
+    return <Serial plate={serial} ink={navy} start={45} end={955} top={152} bottom={371}
+      weight={27} square gap={[430, 562]} reserveGap />;
+  }
+  return <g fill="none" stroke={navy} strokeLinecap="square" strokeLinejoin="round">
+    <Registration face={dakotaDies} text={serial.slice(0, 3)} x={40} y={371} fontSize={310} width={396} strokeWidth={27} />
+    <Registration face={dakotaDies} text={serial.slice(3)} x={561} y={372} fontSize={310} width={399} strokeWidth={27} />
+  </g>;
+}
 
 export default function SouthDakotaRushmoreBluePlate(props: PlateProps) {
-  return <SeriesPlate {...props} jurisdiction="South Dakota" field={["#126ac1", "#c6e5fa", "#f8f9f7"]} rim="#114da2"
-    serial={{ ink: "#142450", start: 65, end: 944, top: 149, bottom: 358, weight: 24, gap: [423, 564], reserveGap: true }} wells={[[826,389,124,78]]}>
-    <Rushmore blue={true} />
-    <Legend y={103} width={439} size={94} ink="#b32227" font="script">South Dakota</Legend>
-    <Legend y={460} width={513} size={43} ink="#b32227" font="condensed">GREAT FACES. GREAT PLACES.</Legend>
-  </SeriesPlate>;
+  const id = useId();
+  return <VariantPlate {...props} jurisdiction="South Dakota" background="#e3e9f4"
+    mountingPoints={[[214,51],[790,51],[214,447],[790,447]]}>
+    <defs>
+      <linearGradient id={id + "-sky"} x2="0" y2="1">
+        <stop stopColor="#0050c5" /><stop offset=".26" stopColor="#1683e5" />
+        <stop offset=".48" stopColor="#b7dafa" /><stop offset=".58" stopColor="#dee7f1" />
+      </linearGradient>
+      <clipPath id={id + "-print"}><rect x="27" y="24" width="944" height="444" rx="29" /></clipPath>
+    </defs>
+    <g clipPath={`url(#${id}-print)`}>
+      <rect width="1000" height="500" fill={`url(#${id}-sky)`} />
+      <Granite />
+    </g>
+    <rect x="27" y="24" width="944" height="444" rx="29" stroke="#0955b5" strokeWidth="9" fill="none" />
+    <g transform="rotate(-3 500 85)">
+      <path d="M464 120Q579 97 720 120Q589 103 468 131Q454 133 464 120Z" fill={red} stroke={navy} strokeWidth="3" />
+      <Legend y={107} width={445} size={91} font="script" ink={red} outline="#141734">South Dakota</Legend>
+    </g>
+    <text x="502" y="453" textAnchor="middle" textLength="401" lengthAdjust="spacingAndGlyphs" fill={red}
+      fontFamily="var(--font-plate-ny, sans-serif)" fontSize="43">
+      <tspan fontSize="58">G</tspan>REAT <tspan fontSize="58">F</tspan>ACES. <tspan fontSize="58">G</tspan>REAT <tspan fontSize="58">P</tspan>LACES.
+    </text>
+    {props.registrationStickerAreas && <Sticker x={842} y={380} width={123} height={83} color={navy} />}
+    <RushmoreRegistration plate={props.plate} />
+  </VariantPlate>;
 }

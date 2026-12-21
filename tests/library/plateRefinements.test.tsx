@@ -7,6 +7,39 @@ import * as WORDMARKS from "../../src/internal/wordmarks.js";
 import { registrationRuns } from "./registration.js";
 
 describe("refined plate lettering", () => {
+  it.each([
+    ["NV", "lake-tahoe", "lt–0*3", "tahoe"],
+    ["SD", "rushmore-blue", "1bc k40", "rushmore-blue"],
+    ["AZ", "education", "az–0*234", "arizona-specialty"],
+    ["AZ", "pet-friendly", "az–0*23", "arizona-specialty"],
+  ] as const)("preserves custom and masked registrations on %s %s", (state, variant, sample, face) => {
+    for (const plate of [sample, "0", "I", "", "ab/**12", "custom–123456789"]) {
+      const html = renderToString(<LicensePlate state={state} variant={variant} plate={plate} />);
+      const runs = registrationRuns(html);
+      expect(runs.map(run => run.text).join("")).toBe(plate.replace(/[ –-]/g, "").toUpperCase());
+      for (const run of runs) {
+        expect(run.left).toBeGreaterThanOrEqual(40);
+        expect(run.right).toBeLessThanOrEqual(960);
+      }
+      if (plate === sample) expect(html).toContain(`data-face="${face}"`);
+      if (variant === "rushmore-blue" && plate === sample) {
+        expect(runs.map(run => run.text)).toEqual(["1BC", "K40"]);
+        expect(runs[0].right).toBeLessThan(runs[1].left);
+      }
+    }
+  });
+
+  it.each(["panther", "springs", "sea-turtles", "florida-state"] as const)(
+    "uses Florida dies and preserves punctuation on the %s specialty plate", variant => {
+      const stamped = renderToString(<LicensePlate state="FL" variant={variant} plate="sm*–123" />);
+      const custom = renderToString(<LicensePlate state="FL" variant={variant} plate="a/b–12" />);
+      expect(stamped).toContain('data-face="florida-dies"');
+      expect(registrationRuns(stamped).map(run => run.text).join("")).toBe("SM*123");
+      expect(custom).not.toContain('data-face="florida-dies"');
+      expect(registrationRuns(custom).map(run => run.text).join("")).toBe("A/B12");
+    },
+  );
+
   it("uses the Northwest Territories numeric dies only for six-digit registrations", () => {
     for (const plate of ["331-758", "001 234", "ab–**34", "12345", "1234567", ""]) {
       const html = renderToString(<LicensePlate state="CA-NT" plate={plate} />);
