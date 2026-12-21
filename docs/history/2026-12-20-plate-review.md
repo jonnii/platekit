@@ -32,7 +32,7 @@ Both captures of South Dakota’s blue Mount Rushmore design use the photographe
 
 ## Second follow-up
 
-The next ten high-priority redraws raised mean match from 35.9% to 67.1% and mean shape agreement from 20.4% to 61.1%. **14 of the 34 high-priority designs remain**, beginning with [Nebraska — Sower](http://localhost:3002/compare?state=NE-SOWER). Both captures used the same original crops, scoring coverage and registration at 340 and 460 px.
+The next ten high-priority redraws raised mean match from 35.9% to 67.1% and mean shape agreement from 20.4% to 61.1%. That left 14 high-priority designs, beginning with [Nebraska — Sower](http://localhost:3002/compare?state=NE-SOWER). Both captures used the same original crops, scoring coverage and registration at 340 and 460 px.
 
 | Design | Match before → after | Shape before → after |
 | --- | ---: | ---: |
@@ -50,6 +50,19 @@ The next ten high-priority redraws raised mean match from 35.9% to 67.1% and mea
 The Minnesota Moose reference reads `AAA000`. Correcting the transcription from `AA000` changed the original design’s match from 36.6% to 36.1% before the redraw. Mississippi’s county and expiration fields remain blank because they vary by vehicle.
 
 Nine designs passed every applicable artwork check. On Washington Pets, top-band similarity fell from 91.1% to 87.8%. The comparator shifted the render down four pixels, widening the white margin against the reference sky. We kept the new dog and tabby portraits and Mount Rainier scene after inspecting both sizes. All other checks on this design passed.
+
+## Third follow-up
+
+The next four redraws raised mean match from 40.7% to 71.8% and mean shape agreement from 20.7% to 59.8%. **10 of the 34 high-priority designs remain**, beginning with [Campeche](http://localhost:3002/compare?state=MX-CAM).
+
+| Design | Match before → after | Shape before → after |
+| --- | ---: | ---: |
+| [Michigan — Detroit Lions](http://localhost:3002/compare?state=MI-LIONS) | 42.4% → 89.8% | 32.8% → 91.5% |
+| [Washington — Western Washington University](http://localhost:3002/compare?state=WA-WESTERN-WASHINGTON) | 42.6% → 60.5% | 12.1% → 38.0% |
+| [Nebraska — Sower · 1867–2017](http://localhost:3002/compare?state=NE-SOWER) | 37.7% → 67.6% | 13.3% → 50.4% |
+| [California — Yosemite](http://localhost:3002/compare?state=CA-YOSEMITE) | 40.3% → 69.2% | 24.5% → 59.4% |
+
+All four designs passed the applicable artwork checks. The comparisons used the same reference crops and scoring masks before and after, with browser captures at 340 and 460 px. Both Nebraska captures use the photographed registration `WIZ988`, correcting the earlier transcription `WTZ988`. Western Washington’s 280 × 138 px reference limits how closely we can check the Viking’s facial details.
 
 ## Reading the tables
 

@@ -49,7 +49,7 @@ const designReferences = {
   "MS-GOLD-SEAL": { serial: "HAC973", notes: "Plate Shack, issued Mississippi plate photograph. County field left blank." },
   "MS-GUITAR": { serial: "HJC187", notes: "Plate Shack, issued Mississippi plate photograph. County field left blank." },
   "ND-DISCOVER-THE-SPIRIT": { serial: "JXJ557", notes: "Plate Shack, issued North Dakota plate photograph. Fine detail is approximate." },
-  "NE-SOWER": { serial: "WTZ988", notes: "Plate Shack, issued Nebraska plate photograph. Fine detail is approximate." },
+  "NE-SOWER": { serial: "WIZ988", notes: "Plate Shack, issued Nebraska plate photograph. Fine detail is approximate." },
   "NV-SILVER-STATE": { serial: "20C287", notes: "Plate Shack, issued Nevada plate photograph. Fine detail is approximate." },
   "SC-TRAVEL-SC": { serial: "LXS478", notes: "Plate Shack, issued South Carolina plate photograph. Fine detail is approximate." },
   "SD-RUSHMORE-GOLD": { serial: "1DJ016", notes: "Plate Shack, issued South Dakota plate photograph. Fine detail is approximate." },

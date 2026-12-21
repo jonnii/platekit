@@ -8,6 +8,10 @@ import { registrationRuns } from "./registration.js";
 
 describe("refined plate lettering", () => {
   it.each([
+    ["MI", "lions", "sa–m*l", "michigan-lions"],
+    ["WA", "western-washington", "sm–p*", "western-washington"],
+    ["NE", "sower", "wiz–9*8", "nebraska-sower"],
+    ["CA", "yosemite", "6–c", "yosemite"],
     ["NV", "lake-tahoe", "lt–0*3", "tahoe"],
     ["SD", "rushmore-blue", "1bc k40", "rushmore-blue"],
     ["WA", "pets", "sm–pl*", "washington-pets"],
@@ -49,6 +53,19 @@ describe("refined plate lettering", () => {
       expect(registrationRuns(custom).map(run => run.text).join("")).toBe("A/B12");
     },
   );
+
+  it.each([
+    ["CA", "yosemite", "6–c", 220, 780],
+    ["CA", "yosemite", "a*", 220, 780],
+    ["CA", "yosemite", "ABC1234", 418, 582],
+    ["NE", "sower", "WIZ988", 440, 559],
+    ["NE", "sower", "custom–12345", 440, 559],
+  ] as const)("keeps %s %s registration %s clear of the center artwork", (state, variant, plate, left, right) => {
+    const runs = registrationRuns(renderToString(<LicensePlate state={state} variant={variant} plate={plate} />));
+    expect(runs).toHaveLength(2);
+    expect(runs[0].right).toBeLessThanOrEqual(left);
+    expect(runs[1].left).toBeGreaterThanOrEqual(right);
+  });
 
   it("keeps Cardinals registrations between the bird and the right edge of the printed panel", () => {
     for (const plate of ["000000", "ABC123", "A", "AZ*1", "AB***34", "CUSTOM12345", "A/B", ""]) {
